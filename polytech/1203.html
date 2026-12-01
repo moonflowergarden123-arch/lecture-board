@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="ko" data-deck="1203">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI콘텐츠 크리에이터 실무 · 제작·실무편 (12.03) | 더콘텐츠스쿨</title>
+<meta name="description" content="한국폴리텍대학 서울정수캠퍼스 AI콘텐츠 크리에이터 실무 — 12월 3일(목) 제작·실무편 웹교안. 어사이드로 블로그 홈페이지형 만들기, 캐릭터 4컷 웹툰, AI 숏폼 영상, 나만의 웹교안.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0D2B22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230D2B22'/%3E%3Crect x='20' y='24' width='26' height='26' rx='6' fill='%23FFC24B'/%3E%3Crect x='54' y='24' width='26' height='26' rx='6' fill='%23FAF8F2'/%3E%3Crect x='20' y='58' width='26' height='26' rx='6' fill='%23FAF8F2'/%3E%3Crect x='54' y='58' width='26' height='26' rx='6' fill='%23FFC24B'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Paperozi';font-weight:400;font-style:normal;font-display:swap;src:url('fonts/Paperozi-400.woff2') format('woff2')}
+@font-face{font-family:'Paperozi';font-weight:500;font-style:normal;font-display:swap;src:url('fonts/Paperozi-500.woff2') format('woff2')}
+@font-face{font-family:'Paperozi';font-weight:700;font-style:normal;font-display:swap;src:url('fonts/Paperozi-700.woff2') format('woff2')}
+@font-face{font-family:'Paperozi';font-weight:800;font-style:normal;font-display:swap;src:url('fonts/Paperozi-800.woff2') format('woff2')}
+@font-face{font-family:'Paperozi';font-weight:900;font-style:normal;font-display:swap;src:url('fonts/Paperozi-900.woff2') format('woff2')}
+
+:root{
+  --deep:#0D2B22; --green:#1F3D2B; --green-2:#16352A; --green-3:#27503C;
+  --cream:#FAF8F2; --paper:#F1EDE1; --white:#FFFDF8;
+  --gold:#FFC24B; --gold-2:#D9A227; --gold-ink:#8A6410;
+  --ink:#152B22; --ink-2:#4A5F54; --ink-3:#7E9187;
+  --line:#E6DFCE; --line-2:#D5CBB3;
+  --r:16px;
+  --shadow:0 16px 40px rgba(13,43,34,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:'Paperozi','Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  background:var(--paper); color:var(--ink);
+  -webkit-font-smoothing:antialiased; line-height:1.58;
+  word-break:keep-all;
+}
+h1,h2,h3,h4,p,ul,ol,figure,pre{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
+a{color:var(--gold-ink)}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px;border-radius:6px}
+[hidden]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ─────────── login ─────────── */
+.gate{
+  min-height:100%; display:grid; place-items:center; padding:32px 20px;
+  background:
+    radial-gradient(900px 520px at 12% -10%, #27503C 0%, rgba(39,80,60,0) 62%),
+    radial-gradient(760px 480px at 96% 8%, #1B4030 0%, rgba(27,64,48,0) 60%),
+    radial-gradient(700px 460px at 50% 112%, #1A3A2C 0%, rgba(26,58,44,0) 60%),
+    var(--deep);
+}
+.gate-inner{width:100%;max-width:560px;color:var(--cream)}
+.gate-brand{display:flex;align-items:center;gap:11px;margin-bottom:42px}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--green);border:1px solid rgba(255,194,75,.45);display:grid;place-items:center;flex:0 0 auto}
+.mark i{width:12px;height:12px;border-radius:3px;background:var(--gold);box-shadow:9px 0 0 rgba(250,248,242,.92),0 9px 0 rgba(250,248,242,.92),9px 9px 0 rgba(255,194,75,.55);display:block}
+.gate-brand b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.gate-brand small{display:block;font-size:11px;color:rgba(250,248,242,.5);letter-spacing:.04em}
+.gate-eyebrow{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.gate h1{font-size:clamp(30px,5vw,42px);font-weight:900;letter-spacing:-.04em;line-height:1.2;margin:12px 0 0}
+.gate-sub{margin-top:14px;font-size:14px;color:rgba(250,248,242,.62);line-height:1.7}
+.gate-sub b{color:rgba(250,248,242,.9);font-weight:700}
+.gate form{margin-top:34px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:rgba(250,248,242,.55);margin-bottom:7px}
+.field input{
+  width:100%;padding:15px 16px;border-radius:13px;font-size:16px;font-weight:500;
+  background:rgba(250,248,242,.06);border:1px solid rgba(250,248,242,.18);color:var(--cream);
+  transition:border-color .18s,background .18s;
+}
+.field input::placeholder{color:rgba(250,248,242,.28)}
+.field input:focus{outline:none;border-color:rgba(255,194,75,.7);background:rgba(250,248,242,.1)}
+.gate-btn{
+  width:100%;margin-top:8px;padding:16px;border-radius:13px;background:var(--gold);color:#3A2A05;
+  font-size:15px;font-weight:800;transition:background .18s,transform .12s;
+}
+.gate-btn:hover{background:#FFD277}
+.gate-btn:active{transform:translateY(1px)}
+.gate-err{min-height:20px;margin-top:10px;font-size:12.5px;color:#FFB4A2;font-weight:500}
+.gate-note{margin-top:26px;font-size:11.5px;color:rgba(250,248,242,.38);line-height:1.7}
+.shake{animation:sh .34s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+
+/* ─────────── app shell ─────────── */
+.app{height:100%;display:flex;flex-direction:column;background:var(--paper)}
+.topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:12px;
+  padding:0 20px;height:56px;background:rgba(255,253,248,.94);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(10px);position:relative;z-index:30;
+}
+.tb-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1 1 auto;text-align:left}
+.tb-brand .mark{width:26px;height:26px;border-radius:8px;background:var(--green)}
+.tb-brand .mark i{width:8px;height:8px;box-shadow:6px 0 0 rgba(250,248,242,.92),0 6px 0 rgba(250,248,242,.92),6px 6px 0 rgba(255,194,75,.55)}
+.tb-brand b{font-size:12.5px;font-weight:800;color:var(--deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-brand small{font-size:11px;color:var(--ink-3);white-space:nowrap;margin-left:2px}
+.tb-right{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.tbtn{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;
+  font-size:12px;font-weight:700;color:var(--ink-2);border:1px solid transparent;transition:.16s;white-space:nowrap;
+}
+.tbtn:hover{background:#F3EEE2;color:var(--deep)}
+.tbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tbtn.ok{background:var(--deep);color:var(--cream)}
+#btnToc{display:none}
+.progress-track{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
+.progress{height:100%;width:0;background:var(--gold-2);transition:width .3s ease}
+
+.layout{flex:1 1 auto;display:flex;min-height:0}
+
+/* sidebar */
+.toc-wrap{
+  flex:0 0 286px;background:var(--deep);color:var(--cream);
+  display:flex;flex-direction:column;min-height:0;position:relative;z-index:20;
+}
+.toc-head{padding:20px 22px 14px;border-bottom:1px solid rgba(250,248,242,.1)}
+.toc-head .k{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.toc-head b{display:block;margin-top:7px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+.toc-head small{display:block;margin-top:5px;font-size:11px;color:rgba(250,248,242,.45)}
+.toc{flex:1 1 auto;overflow-y:auto;padding:12px 12px 20px}
+.toc-item{
+  width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;
+  padding:10px 11px;border-radius:10px;color:rgba(250,248,242,.66);
+  font-size:12.5px;line-height:1.45;transition:.16s;margin-bottom:2px;
+}
+.toc-item:hover{background:rgba(250,248,242,.07);color:var(--cream)}
+.toc-item .n{font-size:10.5px;font-weight:800;color:rgba(255,194,75,.75);flex:0 0 auto;padding-top:2px;letter-spacing:.04em}
+.toc-item.on{background:var(--green-3);color:var(--cream);font-weight:700}
+.toc-item.on .n{color:var(--gold)}
+.toc-foot{padding:13px 22px;border-top:1px solid rgba(250,248,242,.1);font-size:10.5px;color:rgba(250,248,242,.4);display:flex;justify-content:space-between;gap:8px}
+.toc-foot b{color:rgba(250,248,242,.72);font-weight:700}
+
+/* stage */
+.main{flex:1 1 auto;display:flex;flex-direction:column;min-width:0;min-height:0}
+.stage{flex:1 1 auto;overflow-y:auto;padding:34px 40px 10px;scroll-behavior:smooth}
+.slide{display:none;max-width:1000px;margin:0 auto;animation:fade .28s ease}
+.slide.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.slide-kicker{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--gold-ink);text-transform:uppercase}
+.slide-kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--gold-2)}
+.slide-title{font-size:clamp(24px,3.1vw,36px);font-weight:900;letter-spacing:-.035em;line-height:1.26;color:var(--deep);margin:12px 0 0;max-width:22ch}
+.slide-title em{font-style:normal;color:var(--green);box-shadow:inset 0 -12px 0 rgba(255,194,75,.45)}
+.slide-lead{margin-top:14px;font-size:14.5px;line-height:1.75;color:var(--ink-2);max-width:64ch}
+.slide-lead b{color:var(--deep);font-weight:800}
+.stack{display:flex;flex-direction:column;gap:16px;margin-top:26px}
+
+/* belt: 왜 / 얻는 것 */
+.belt{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--white);box-shadow:var(--shadow)}
+.belt>div{padding:18px 21px}
+.belt .lb{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--gold-ink);text-transform:uppercase;margin-bottom:7px}
+.belt p{font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+.belt .get{background:var(--deep);color:var(--cream)}
+.belt .get .lb{color:var(--gold)}
+.belt .get p{color:rgba(250,248,242,.86)}
+.belt .get p b{color:#fff}
+
+/* cards */
+.cards{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:17px 18px}
+.card .n{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--gold-ink)}
+.card h3{font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:var(--deep);margin:5px 0 7px;line-height:1.4}
+.card p{font-size:13px;line-height:1.62;color:var(--ink-2)}
+.card p+p{margin-top:6px}
+.card.dark{background:var(--deep);border-color:var(--deep);color:var(--cream)}
+.card.dark h3{color:#fff}
+.card.dark p{color:rgba(250,248,242,.8)}
+.card.dark .n{color:var(--gold)}
+.card .out{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line-2);font-size:12px;color:var(--gold-ink);font-weight:700}
+
+/* steps */
+.steps{display:flex;flex-direction:column;gap:0}
+.step{display:grid;grid-template-columns:34px 1fr;gap:14px;padding-bottom:16px;position:relative}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:16px;top:32px;bottom:0;width:1px;background:var(--line-2)}
+.step:last-child::before{display:none}
+.step .num{width:32px;height:32px;border-radius:50%;background:var(--white);border:1px solid var(--line-2);display:grid;place-items:center;font-size:12.5px;font-weight:800;color:var(--gold-ink);z-index:1}
+.step h3{font-size:14.5px;font-weight:800;color:var(--deep);margin:5px 0 4px;line-height:1.45}
+.step p{font-size:13px;color:var(--ink-2);line-height:1.65}
+.step p+p{margin-top:4px}
+
+/* prompt */
+.pr{background:var(--white);border:1px solid var(--line);border-left:3px solid var(--gold-2);border-radius:13px;overflow:hidden}
+.pr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px 9px;border-bottom:1px solid var(--line);background:#FBF7EC}
+.pr-tag{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--gold-ink)}
+.pr-copy{padding:5px 11px;border-radius:7px;border:1px solid var(--line-2);font-size:11px;font-weight:700;color:var(--ink-2);background:var(--white);transition:.15s}
+.pr-copy:hover{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.pr-copy.ok{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.pr pre{
+  padding:14px 15px 16px;font-family:'Paperozi',ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:12.5px;line-height:1.72;color:#2E4137;white-space:pre-wrap;word-break:keep-all;max-height:340px;overflow:auto;
+}
+
+/* note */
+.note{display:flex;gap:10px;padding:13px 16px;border-radius:12px;background:#F7F2E2;border:1px solid #EBE1C6;font-size:12.5px;line-height:1.65;color:#5C4E22}
+.note b{color:#3F350F;font-weight:800}
+.note .ic{flex:0 0 auto;font-weight:900}
+
+/* table */
+.kv{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:13px}
+.kv th,.kv td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.kv th{background:#FBF7EC;font-weight:800;color:var(--deep);font-size:12px;letter-spacing:.02em;white-space:nowrap}
+.kv td{color:var(--ink-2);line-height:1.6}
+.kv tr:last-child th,.kv tr:last-child td{border-bottom:0}
+
+/* before / after */
+.ba{display:grid;grid-template-columns:1fr 34px 1fr;gap:10px;align-items:center}
+.ba-arrow{display:grid;place-items:center;color:var(--gold-ink);font-size:18px;font-weight:900}
+.mock{background:#EDEAE0;border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
+.mock-top{display:flex;align-items:center;gap:4px;padding:7px 9px;background:#E2DDCF;font-size:9.5px;color:#8A8471}
+.mock-top i{width:6px;height:6px;border-radius:50%;background:#C6BFA9;display:block}
+.mock-top span{margin-left:6px;background:#F2EFE6;border-radius:4px;padding:2px 7px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mock-body{padding:10px;min-height:150px}
+.lbl{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--ink-3);margin-bottom:6px;text-transform:uppercase}
+.m-line{height:9px;border-radius:3px;background:#DBD5C4;margin-bottom:7px}
+.m-line.s{width:62%}
+.m-line.m{width:84%}
+.m-txt{font-size:10px;color:#8A8471}
+.m-banner{margin:-10px -10px 10px;padding:16px 14px;background:var(--deep);color:var(--cream)}
+.m-banner b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.m-banner span{display:block;font-size:9.5px;color:rgba(250,248,242,.6);margin-top:3px}
+.m-btns{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.m-btns i{height:15px;flex:1;min-width:26px;border-radius:3px;background:rgba(255,194,75,.28);border:1px solid rgba(255,194,75,.5);display:block}
+.m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.m-grid div{height:34px;border-radius:4px;background:#E7E2D4;border:1px solid #DAD3BE}
+
+/* flow */
+.flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:16px;background:var(--white);border:1px solid var(--line);border-radius:var(--r)}
+.flow span{font-size:12px;font-weight:700;color:var(--deep);background:#F6F1E3;border:1px solid var(--line-2);border-radius:999px;padding:6px 12px}
+.flow span.hot{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.flow i{color:var(--gold-ink);font-style:normal;font-weight:900;font-size:12px}
+
+/* check */
+.check{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.check li{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink-2);background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px 13px;line-height:1.55}
+.check li::before{content:"";width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line-2);flex:0 0 auto;margin-top:2px}
+.check li b{color:var(--deep);font-weight:800}
+
+/* pager */
+.pager{
+  flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:12px 40px 14px;
+  background:linear-gradient(to top,var(--paper) 70%,rgba(241,237,225,0));
+}
+.pager .pos{font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:.06em;min-width:52px;text-align:center}
+.pbtn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:11px;border:1px solid var(--line-2);background:var(--white);font-size:12.5px;font-weight:700;color:var(--ink-2);transition:.16s}
+.pbtn:hover:not([disabled]){border-color:var(--deep);color:var(--deep)}
+.pbtn[disabled]{opacity:.35;cursor:not-allowed}
+.pbtn.next{background:var(--deep);border-color:var(--deep);color:var(--cream)}
+.pbtn.next:hover:not([disabled]){background:var(--green-3);color:#fff}
+.pager .spacer{flex:1}
+.pager .keys{font-size:11px;color:var(--ink-3)}
+
+/* misc */
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.05em;color:var(--gold-ink);background:#FBF3DC;border:1px solid #EDDFB4;border-radius:999px;padding:3px 10px}
+.title-row{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.ghost-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:10px;background:var(--deep);color:var(--cream);font-size:12.5px;font-weight:700;border:0}
+.ghost-btn:hover{background:var(--green-3)}
+
+@media (max-width:1120px){
+  .stage{padding:26px 26px 8px}
+  .pager{padding:10px 26px 12px}
+}
+@media (max-width:980px){
+  .toc-wrap{position:fixed;left:0;top:56px;bottom:0;width:284px;transform:translateX(-100%);transition:transform .24s ease;box-shadow:0 0 40px rgba(0,0,0,.35)}
+  .toc-wrap.open{transform:none}
+  #btnToc{display:inline-flex}
+  .tb-brand small{display:none}
+  .stage{padding:22px 18px 6px}
+  .pager{padding:8px 18px 12px}
+  .pager .keys{display:none}
+  .belt{grid-template-columns:1fr}
+  .ba{grid-template-columns:1fr;gap:6px}
+  .ba-arrow{transform:rotate(90deg);height:22px}
+  .slide-title{max-width:none}
+  .scrim{position:fixed;inset:56px 0 0 0;background:rgba(13,43,34,.42);z-index:15}
+}
+@media (max-width:620px){
+  .tbtn span{display:none}
+  .tbtn{padding:8px}
+  .tb-brand b{font-size:11.5px}
+}
+@media print{
+  .topbar,.toc-wrap,.pager,.pr-copy{display:none !important}
+  .slide{display:block !important;page-break-after:always}
+  .stage{overflow:visible;padding:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ LOGIN ══════════ -->
+<div class="gate" id="gate">
+  <div class="gate-inner">
+    <div class="gate-brand">
+      <span class="mark"><i></i></span>
+      <div>
+        <b>더콘텐츠스쿨</b>
+        <small>한국폴리텍대학 서울정수캠퍼스 · AI콘텐츠 크리에이터 실무</small>
+      </div>
+    </div>
+    <p class="gate-eyebrow">The classroom.</p>
+    <h1>오늘의 교안</h1>
+    <p class="gate-sub">
+      12.03 (목) 09:20–15:50 · <b>제작·실무편</b><br>
+      수강생 ID와 6자리 PIN을 입력해 주세요.
+    </p>
+    <form id="gateForm" autocomplete="off">
+      <div class="field">
+        <label for="sid">수강생 ID</label>
+        <input id="sid" name="sid" placeholder="영문 소문자" autocapitalize="none" spellcheck="false" inputmode="text">
+      </div>
+      <div class="field">
+        <label for="pin">PIN</label>
+        <input id="pin" name="pin" placeholder="숫자 6자리" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+      </div>
+      <p class="gate-err" id="gateErr" role="status"></p>
+      <button type="submit" class="gate-btn">교안 열기 →</button>
+    </form>
+    <p class="gate-note">수업 기간에만 열리는 자료입니다. ID와 PIN은 강사가 수업 시작할 때 안내합니다.<br>한 번 열면 이 브라우저에서는 다시 묻지 않습니다.</p>
+  </div>
+</div>
+
+<!-- ══════════ DECK ══════════ -->
+<div class="app" id="app" hidden>
+  <header class="topbar">
+    <button class="tb-brand" id="btnHome" type="button" title="첫 장으로">
+      <span class="mark"><i></i></span>
+      <b>제작·실무편</b><small>12.03 목 · 더콘텐츠스쿨</small>
+    </button>
+    <div class="tb-right">
+      <button class="tbtn" id="btnToc" type="button" aria-label="목차 열기">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>목차</span>
+      </button>
+      <button class="tbtn" id="btnCopySlide" type="button">
+        <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg><span>현재 슬라이드 글 복사</span>
+      </button>
+      <button class="tbtn" id="btnFull" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>전체 화면</span>
+      </button>
+      <button class="tbtn" id="btnOut" type="button">
+        <svg viewBox="0 0 24 24"><path d="M15 17l5-5-5-5M20 12H9M11 4H5v16h6"/></svg><span>로그아웃</span>
+      </button>
+    </div>
+    <div class="progress-track"><div class="progress" id="progress"></div></div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc-wrap" id="tocWrap">
+      <div class="toc-head">
+        <p class="k">Contents</p>
+        <b>제작·실무편<br>오늘 손에 쥐는 네 가지</b>
+        <small>2026.12.03 목 · 6교시 · 오현주</small>
+      </div>
+      <nav class="toc" id="toc" aria-label="슬라이드 목차"></nav>
+      <div class="toc-foot"><span>더콘텐츠스쿨</span><b id="tocPos">1 / 10</b></div>
+    </aside>
+
+    <main class="main">
+      <div class="stage" id="stage">
+
+        <!-- 00 -->
+        <section class="slide on" data-title="오늘 끝나면 손에 남는 네 가지">
+          <div class="slide-kicker"><span class="dot"></span>오프닝 · 09:20</div>
+          <h1 class="slide-title">오늘 끝나면, 손에 <em>네 개</em>가 남습니다</h1>
+          <p class="slide-lead">오늘 하루 종일 하는 일은 딱 하나예요. <b>내가 만든 걸 남이 볼 수 있는 '링크'로 바꾸는 것.</b> 듣고 끝나는 수업 안 합니다. 집에 갈 때 링크 네 개 들고 갑니다.</p>
+
+          <div class="stack">
+            <div class="cards">
+              <div class="card">
+                <p class="n">01</p>
+                <h3>내 블로그 홈페이지</h3>
+                <p>어사이드에 말 한마디. 첫 화면이 회사 홈페이지처럼 바뀝니다.</p>
+                <p class="out">→ 내 블로그 주소</p>
+              </div>
+              <div class="card">
+                <p class="n">02</p>
+                <h3>캐릭터 4컷 웹툰</h3>
+                <p>캐릭터 한 장을 정하고, 그 얼굴로 네 컷.</p>
+                <p class="out">→ 4컷 이미지 1세트</p>
+              </div>
+              <div class="card">
+                <p class="n">03</p>
+                <h3>AI 숏폼 영상</h3>
+                <p>같은 네 장으로 15초 세로 영상까지.</p>
+                <p class="out">→ mp4 1개</p>
+              </div>
+              <div class="card">
+                <p class="n">04</p>
+                <h3>나만의 웹교안</h3>
+                <p>지금 보고 있는 이 화면을 내 것으로.</p>
+                <p class="out">→ 내 웹교안 + PPT 틀</p>
+              </div>
+            </div>
+
+            <div class="belt">
+              <div>
+                <p class="lb">왜 이 네 개인가</p>
+                <p>이 네 개가 있으면 강의 소개, 블로그, 인스타, 문의 답장이 <b>전부 같은 재료로 돌아갑니다.</b> 매번 처음부터 새로 만들지 않아도 됩니다.</p>
+              </div>
+              <div class="get">
+                <p class="lb">오늘의 규칙 3</p>
+                <p><b>① 손으로 만들지 않습니다.</b> 말로 시킵니다.<br><b>② 돈은 안 씁니다.</b> 무료로 되는 것만.<br><b>③ 예쁘게보다 '되는 것' 먼저.</b> 다듬는 건 다음 주에.</p>
+              </div>
+            </div>
+
+            <div class="note">
+              <span class="ic">✳</span>
+              <p>오늘 쓰는 도구는 <b>전부 웹 브라우저에서 됩니다.</b> 설치가 막힌 PC가 있으면 그 자리에서 바로 알려주세요. 설치 없이 하는 방법도 같이 준비했습니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 01 -->
+        <section class="slide" data-title="블로그는 '글'이 아니라 첫 화면으로 기억됩니다">
+          <div class="slide-kicker"><span class="dot"></span>Part 01 · 블로그</div>
+          <h1 class="slide-title">블로그는 글보다 <em>첫 화면</em>으로 기억됩니다</h1>
+          <p class="slide-lead">검색해서 들어온 사람은 3초 안에 판단해요. "여기서 뭘 하는 사람인가." 못 알아보면 뒤로 가기예요. 내 글이 나쁜 게 아니라, <b>첫 화면이 아무것도 알려주지 않은 겁니다.</b></p>
+
+          <div class="stack">
+            <div class="belt">
+              <div>
+                <p class="lb">이걸 왜 하나</p>
+                <p>블로그 글은 검색으로 들어오고, 첫 화면은 <b>남을지 나갈지를 결정합니다.</b> 글을 100개 써도 첫 화면이 글 목록이면, 사람은 '누가 쓴 건지' 모른 채 나갑니다.</p>
+              </div>
+              <div class="get">
+                <p class="lb">끝나면 손에 남는 것</p>
+                <p>첫 화면에 <b>소개·바로가기·최신 글</b>이 한 번에 보이는 블로그. 팔로우와 문의 버튼이 눈에 보이는 상태.</p>
+              </div>
+            </div>
+
+            <div class="ba">
+              <div>
+                <span class="lbl">지금</span>
+                <div class="mock">
+                  <div class="mock-top"><i></i><i></i><i></i><span>blog.naver.com/나</span></div>
+                  <div class="mock-body">
+                    <div class="m-txt" style="margin-bottom:8px">블로그 제목</div>
+                    <div class="m-line"></div><div class="m-line m"></div><div class="m-line s"></div>
+                    <div class="m-line"></div><div class="m-line m"></div><div class="m-line s"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="ba-arrow">→</div>
+              <div>
+                <span class="lbl">바꾸면</span>
+                <div class="mock">
+                  <div class="mock-top"><i></i><i></i><i></i><span>blog.naver.com/나</span></div>
+                  <div class="mock-body">
+                    <div class="m-banner"><b>글 쓰는 사람에서<br>가르치는 사람으로</b><span>AI콘텐츠 · 강의 · 컨설팅</span></div>
+                    <div class="m-btns"><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="m-grid"><div></div><div></div><div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="cards">
+              <div class="card">
+                <p class="n">A · 강사형</p>
+                <h3>"누구세요?"에 바로 답하는 구조</h3>
+                <p>소개 → 무슨 강의 → 어디서 했나 → 후기 → 문의.<br>버튼 5개: 강의 소개 / 출강 이력 / 후기 / 인스타 / 문의</p>
+              </div>
+              <div class="card">
+                <p class="n">B · 포트폴리오형</p>
+                <h3>결과물로 말하는 구조</h3>
+                <p>내가 만든 것부터 보여줍니다.<br>버튼 5개: 작업물 / 사용한 도구 / 가격 / 후기 / 문의</p>
+              </div>
+              <div class="card">
+                <p class="n">C · 콘텐츠형</p>
+                <h3>읽고 오래 머무는 구조</h3>
+                <p>글과 영상이 주인공. 구독으로 이어집니다.<br>버튼 5개: 카테고리 3개 / 유튜브 / 구독</p>
+              </div>
+            </div>
+
+            <div class="note">
+              <span class="ic">!</span>
+              <p><b>셋 중 하나만 고르세요.</b> 셋 다 하면 셋 다 안 읽힙니다. 오늘은 하나만 제대로 만듭니다.</p>
+            </div>
+
+            <div class="note">
+              <span class="ic">✳</span>
+              <p><b>한국어만 만들지 마세요.</b> 같은 홈페이지를 영어·일본어·중국어 버전으로도 한 번에 만들 수 있습니다. 프롬프트 끝에 <b>"같은 내용을 영어·일본어·중국어 버전으로도 만들어줘"</b> 한 줄만 붙이면 됩니다. 해외 문의, 외국인 수강생, 유학·이민 준비하는 분들이 바로 찾아옵니다. 만드는 시간은 세 배가 아니라 <b>한 번 더</b>입니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 -->
+        <section class="slide" data-title="어사이드로 홈페이지형 — 위젯 좌표, 이제 안 합니다">
+          <div class="slide-kicker"><span class="dot"></span>Part 01 · 실습 ①</div>
+          <h1 class="slide-title">위젯 다섯 개, 좌표 맞추기 — <em>이제 안 합니다</em></h1>
+          <p class="slide-lead">홈페이지형 블로그가 어려운 이유는 딱 하나예요. 투명 위젯 다섯 개를 만들어서 픽셀 맞춰 붙이는 일. 사람이 하면 두세 시간, <b>브라우저를 AI가 직접 움직이면 몇 분</b>입니다.</p>
+
+          <div class="stack">
+            <div class="belt">
+              <div>
+                <p class="lb">이걸 왜 하나</p>
+                <p>어사이드(Aside)는 'AI가 들어 있는 브라우저'예요. 내가 로그인해 둔 네이버 관리 화면을 <b>AI가 직접 클릭하고 입력합니다.</b> 위젯 만들기, 레이아웃 바꾸기, 배너 넣기를 말로 시킵니다.</p>
+              </div>
+              <div class="get">
+                <p class="lb">끝나면 손에 남는 것</p>
+                <p>PC 첫 화면이 홈페이지로 바뀐 <b>내 블로그 주소 하나.</b> 오늘 이 링크를 카톡방에 올리는 게 1차 목표입니다.</p>
+              </div>
+            </div>
+
+            <div class="steps">
+              <div class="step">
+                <div class="num">1</div>
+                <div>
+                  <h3>어사이드 준비 (무료)</h3>
+                  <p><b>aside.com</b>에서 내려받아 설치합니다. 무료 플랜이 있고, 이미 쓰는 ChatGPT·클로드 구독을 연결하면 크레딧을 아낄 수 있어요. 처음 켜면 쓰던 브라우저의 기록·쿠키·북마크를 가져오고, 네이버에 한 번 로그인해 둡니다.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="num">2</div>
+                <div>
+                  <h3>말로 시키기</h3>
+                  <p>아래 프롬프트를 그대로 붙여넣고, <b>대괄호 안만 내 것으로</b> 바꿉니다. 권한은 <b>Guard</b>(물어보고 하기)로 두세요. 결제·게시·발송은 멈추게 되어 있습니다.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="num">3</div>
+                <div>
+                  <h3>눈으로 확인</h3>
+                  <p>PC에서 창을 크게 열어 첫 화면을 보고, 휴대폰 앱에서도 확인합니다. <b>모바일 홈 편집은 앱에서만</b> 되니 커버 이미지는 직접 바꿉니다.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pr">
+              <div class="pr-head"><span class="pr-tag">프롬프트 ① · 어사이드에 그대로</span><button class="pr-copy" type="button">복사</button></div>
+              <pre>지금 로그인되어 있는 네이버 블로그 [내 블로그 주소]를 홈페이지형 블로그로 바꿔줘.
+
+[내 블로그 정보]
+- 블로그 이름:
+- 내가 하는 일:
+- 바로가기 버튼 5개: (1) (2) (3) (4) (5)
+- 메인 컬러: 딥 다크 그린 #1F3D2B / 크림 #FAF8F2 / 포인트 골드 #FFC24B
+
+[할 일]
+1. 레이아웃을 1단으로 바꾸고, 맨 위 타이틀 영역을 크게 확보해줘.
+2. 그 자리에 내 소개 배너가 들어가게 해줘.
+3. 투명 위젯을 필요한 만큼 만들어서 바로가기 버튼 자리를 만들고, 버튼을 누르면 각각 내 블로그 카테고리나 외부 링크로 이동하게 해줘.
+4. 최신 글이 이미지 카드처럼 보이게 정리해줘.
+
+[지켜야 할 것]
+- 결제, 게시, 발행, 메시지 발송은 절대 하지 말고 나에게 먼저 물어봐.
+- 내가 쓴 글은 지우거나 고치지 마. 디자인 설정만 건드려.
+- 저장이 안 되는 버튼이 나오면 멈추고 나에게 알려줘.
+- 끝나면 '바뀐 것 목록'과 '내가 직접 해야 할 것'을 따로 정리해줘.</pre>
+            </div>
+
+            <div class="note">
+              <span class="ic">!</span>
+              <p><b>AI가 "다 됐습니다"라고 해도 그대로 믿지 마세요.</b> 화면을 직접 보고 확인하는 게 규칙입니다. 안 된 건 캡처해서 다시 시키면 됩니다. 요금·정책은 바뀔 수 있으니 가입 화면에서 한 번 확인하세요.</p>
+            </div>
+
+            <div class="card dark">
+              <p class="n">플랜 B · 설치가 막힌 PC라면</p>
+              <h3>손으로 하는 길도 그대로 있습니다</h3>
+              <p>네이버 블로그 관리 → <b>꾸미기 설정 → 레이아웃·위젯 설정</b>에서 <b>1단 레이아웃</b>을 고르고, 맨 아래 <b>위젯 직접등록</b>을 누릅니다. 투명 PNG(가로 170px, 세로는 배너 높이)를 비공개 글로 올려 주소를 복사한 뒤, 아래 코드의 빈칸을 채워 넣습니다. 위젯은 5개까지.</p>
+            </div>
+
+            <div class="pr">
+              <div class="pr-head"><span class="pr-tag">복붙 코드 · 위젯 1개분 (w1 → w2~w5로 바꿔 5개)</span><button class="pr-copy" type="button">복사</button></div>
+              <pre>&lt;table&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;
+  &lt;img src="투명이미지주소" usemap="#w1" width="170" height="600"&gt;
+  &lt;map name="w1" id="w1"&gt;
+    &lt;area shape="rect" coords="0,0,170,600"
+          href="이동할주소" target="_top" alt="바로가기1"&gt;
+  &lt;/map&gt;
+&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 -->
+        <section class="slide" data-title="위젯 규격 — 디자인은 AI가 뽑아줍니다">
+          <div class="slide-kicker"><span class="dot"></span>Part 01 · 실습 ②</div>
+          <h1 class="slide-title">규격만 알면, 디자인은 <em>AI가 뽑아줍니다</em></h1>
+          <p class="slide-lead">홈페이지형의 90%는 두 가지예요. <b>타이틀 배너 한 장, 바로가기 버튼 다섯 개.</b> 크기만 맞추면 나머지는 말로 뽑습니다. 이게 바이브코딩의 맛보기예요.</p>
+
+          <div class="stack">
+            <div class="belt">
+              <div>
+                <p class="lb">이걸 왜 하나</p>
+                <p>크기를 모르면 다섯 번 만들고 다섯 번 지웁니다. 숫자 네 개만 외우면 <b>한 번에 맞습니다.</b></p>
+              </div>
+              <div class="get">
+                <p class="lb">끝나면 손에 남는 것</p>
+                <p>내 블로그에 그대로 붙일 수 있는 <b>위젯 코드 5개</b>와 배너 이미지 1장.</p>
+              </div>
+            </div>
+
+            <table class="kv">
+              <tr><th>타이틀 배너</th><td>가로 <b>2000px</b> · 세로 <b>600~800px</b>. 중요한 글씨는 <b>가운데 1000px</b> 안에. (모니터마다 잘리는 곳이 다릅니다)</td></tr>
+              <tr><th>바로가기 위젯</th><td>가로 <b>170px 고정</b> · 세로는 <b>배너 높이와 똑같이</b>. 위젯은 최대 <b>5개</b>.</td></tr>
+              <tr><th>투명 이미지</th><td>투명 PNG 1장을 비공개 글로 올려 <b>이미지 주소</b>만 복사해 씁니다.</td></tr>
+              <tr><th>모바일 커버</th><td><b>700×700</b> 정도. 이건 앱에서만 바뀝니다 — 직접 하세요.</td></tr>
+            </table>
+
+            <div class="cards">
+              <div class="card">
+                <p class="n">배치 · 강사형</p>
+                <h3>가운데 정렬, 소개가 먼저</h3>
+                <p>배너에 이름 + 한 줄 소개. 버튼은 강의 / 이력 / 후기 / 인스타 / 문의 순서.</p>
+              </div>
+              <div class="card">
+                <p class="n">배치 · 포트폴리오형</p>
+                <h3>이미지가 먼저</h3>
+                <p>배너를 작업물 콜라주로. 버튼은 작업물 / 도구 / 가격 / 후기 / 문의.</p>
+              </div>
+              <div class="card">
+                <p class="n">배치 · 콘텐츠형</p>
+                <h3>카테고리를 크게</h3>
+                <p>배너는 얇게, 아래에 카테고리 3개와 최신 글 카드가 바로.</p>
+              </div>
+            </div>
+
+            <div class="pr">
+              <div class="pr-head"><span class="pr-tag">프롬프트 ② · 제미나이에 붙여넣기</span><button class="pr-copy" type="button">복사</button></div>
+              <pre>너는 네이버 블로그 스킨을 만드는 웹 퍼블리셔야.
+아래 조건으로 '위젯 직접등록' 칸에 그대로 붙여넣을 수 있는 HTML 한 덩어리를 만들어줘.
+
+- 투명 이미지 주소는 IMG_URL 이라고 적어둬 (내가 나중에 바꿀 거야)
+- 가로 170px, 세로 600px
+- 클릭 영역 5개를 세로로 나눠서 각각 높이 120px씩
+- 이동 주소는 LINK1, LINK2, LINK3, LINK4, LINK5 라고 적어둬
+- 코드 밖에, 어디를 바꾸면 되는지 한글로 세 줄만 설명해줘
+- 나는 코딩을 모르니까 설명은 쉽게</pre>
+            </div>
+
+            <div class="pr">
+              <div class="pr-head"><span class="pr-tag">프롬프트 ③ · 배너 이미지 만들기</span><button class="pr-copy" type="button">복사</button></div>
+              <pre>내 블로그 타이틀 배너 이미지를 만들어줘. 가로 2000 x 세로 700.
+- 왼쪽에 큰 제목, 오른쪽은 여백 (가운데 1000px 안에 글씨가 다 들어오게)
+- 배경 딥 다크 그린 #1F3D2B, 글씨 크림 #FAF8F2, 포인트 선 하나만 골드 #FFC24B
+- 사진 없이 타이포그래피만으로. 차분하고 단정하게.
+- 제목: [ ] / 작은 글씨: [ ]</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 -->
+        <section class="slide" data-title="캐릭터 시트 1장 고정">
+          <div class="slide-kicker"><span class="dot"></span>Part 02 · 웹툰</div>
+          <h1 class="slide-title">얼굴 하나를 정하면, 그다음은 <em>자동</em>입니다</h1>
+          <p class="slide-lead">AI로 그림 만들 때 제일 많이 실패하는 이유가 뭐냐면, 매번 다른 사람이 나와서예요. 첫 장면은 긴 머리, 다음 장면은 단발. 그래서 시리즈가 안 됩니다. <b>오늘은 딱 한 장을 정하고 끝까지 그 얼굴만 씁니다.</b></p>
+
+          <div class="stack">
+            <div class="belt">
+              <div>
+                <p class="lb">이걸 왜 하나</p>
+                <p>캐릭터가 고정되지 않으면 웹툰도, 영상도, 카드뉴스도 <b>한 사람이 만든 것으로 안 보입니다.</b> 매번 새로 설명하는 시간도 사라집니다.</p>
+              </div>
+              <div class="get">
+                <p class="lb">끝나면 손에 남는 것</p>
+                <p>내 캐릭터 <b>설정표 1장</b> + 기준 이미지 <b>1장.</b> 이 두 개가 오늘 만드는 모든 그림의 재료가 됩니다.</p>
+              </div>
+            </div>
+
+            <div class="cards">
+              <div class="card"><p class="n">①</p><h3>이름과 나이대</h3><p>"40대 후반 여성, 이름은 그냥 '나'". 이름을 정하면 대사가 쉬워집니다.</p></div>
+              <div class="card"><p class="n">②</p><h3>얼굴·머리·표정</h3><p>머리 길이와 색, 안경 여부, 기본 표정 하나. 이게 얼굴이 달라지는 주범입니다.</p></div>
+              <div class="card"><p class="n">③</p><h3>옷 (색까지)</h3><p>"베이지 니트"까지 정합니다. 색을 비우면 매번 바뀝니다.</p></div>
+              <div class="card"><p class="n">④</p><h3>소품 하나</h3><p>노트북, 마이크, 가방. 손에 뭘 들고 있는지가 캐릭터를 기억하게 합니다.</p></div>
+              <div class="card"><p class="n">⑤</p><h3>말투</h3><p>반말인지 존댓말인지, 문장 길이, 자주 쓰는 말 세 개.</p></div>
+              <div class="card"><p class="n">⑥</p><h3>금지 목록</h3><p>"안경 금지", "과장된 웃음 금지". 빼고 싶은 걸 적어야 안 나옵니다.</p></div>
+            </div>
+
+            <div class="pr">
+              <div class="pr-head"><span class="pr-tag">프롬프트 ④ · 캐릭터 설정표</span><button class="pr-copy" type="button">복사</button></div>
+              <pre>나는 [내가 하는 일]을 소개하는 4컷 웹툰의 주인공 캐릭터를 만들 거야.
+아래 조건으로 캐릭터 설정표를 만들어줘. 그림은 아직 그리지 마.
+
+- 40~50대 한국 여성, 강사
+- 실제 나와 닮게: [머리 길이/색], [안경 여부], [체형]
+- 자주 입는 옷: [색과 스타일]
+- 표정 기본값: [차분함 / 웃음 / 눈썹]
+- 자주 쓰는 소품: [노트북 / 마이크 / 가방]
+- 말투: 반말, 짧게, 농담 한 스푼
+
+표로 정리하고, 마지막에 '이미지 생성용 영문 프롬프트'를 한 줄로 뽑아줘.</pre>
+            </div>
+
+            <div class="pr">
+              <div class="pr-head"><span class="pr-tag">프롬프트 ⑤ · 기준 이미지 1장</span><button class="pr-copy" type="button">복사</button></div>
+              <pre>위 캐릭터 설정표대로, 정면 상반신 캐릭터 이미지를 만들어줘.
+- 배경은 단색 크림색 (#FAF8F2)
+- 손그림 느낌의 깔끔한 라인, 파스텔 채색
+- 얼굴이 또렷하게 보이게, 여백 넉넉하게
+- 말풍선 없이</pre>
+            </div>
+
+            <div class="note">
+              <span class="ic">✓</span>
+              <p>이 이미지를 저장해 두세요. 다음부터는 <b>"이 사진 속 인물과 같은 얼굴로"</b> 하면서 첨부하면 됩니다. 캐릭터 고정의 전부가 이 한 문장입니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 05 -->
+        <section class="slide" data-title="프롬프트는 영어로 쓸수록 잘 나옵니다">
+          <div class="slide-kicker"><span class="dot"></span>Part 02 · 실전 팁</div>
+          <h1 class="slide-title">프롬프트는 <em>영어로</em> 쓸수록 잘 나옵니다</h1>
+          <p class="slide-lead">그림·영상 AI는 영어로 배웠어요. 같은 내용도 영어로 쓰면 결과가 확 다릅니다. 그런데 우리는 영어로 생각이 안 되죠. 그래서 순서를 바꿉니다. <b>한글로 구상 → AI가 영어로 바꿔줌 → 그대로 복사.</b></p>
+
+          <div class="stack">
+            <div class="belt">
+              <div>
+                <p class="lb">이걸 왜 하나</p>
+                <p>영어 프롬프트를 직접 쓸 필요는 없습니다. <b>내 말로 장면을 설명하고, 번역은 AI에게 시킵니다.</b> 이 한 단계가 결과 차이를 제일 크게 만듭니다.</p>
+              </div>
+              <div class="get">
+                <p class="lb">끝나면 손에 남는 것</p>
+                <p>내 장면 설명이 <b>영어 프롬프트 1줄</b>로. 이 한 줄을 저장해두면 계속 씁니다.</p>
+              </div>
+            </div>
+
+            <div class="steps">
+              <div class="step"><div class="num">1</div><div><h3>한글로 장면을 씁니다</h3><p>누가 · 어디서 · 무엇을 · 어떤 표정 · 어떤 빛. 다섯 개만 적으면 됩니다. 예쁜 말 필요 없어요.</p></div></div>
+              <div class="step"><div class="num">2</div><div><h3>아래 프롬프트로 영어로 바꿉니다</h3><p>제미나이·ChatGPT 아무거나. 결과가 영어 한 줄로 나옵니다.</p></div></div>
+              <div class="step"><div class="num">3</div><div><h3>그대로 복사해서 붙여넣습니다</h3><p>이미지 도구, 영상 도구에 그대로. 한국어 설명은 지우고 영어만 넣으세요.</p></div></div>
+            </div>
+
+            <div class="pr">
+              <div class="pr-head"><span class="pr-tag">프롬프트 ⑥ · 한글 → 영어 프롬프트</span><button class="pr-copy" type="button">복사</button></div>
+              <pre>너는 이미지·영상 생성 AI에게 지시하는 프롬프트 엔지니어야.
+내가 한글로 쓴 장면 설명을, 생성 AI가 가장 잘 알아듣는 영어 프롬프트로 바꿔줘.
+
+[내 장면 설명]
+
+[규칙]
+- 문장 말고, 쉼표로 구분된 키워드 나열로
+- 순서: 피사체 → 표정·행동 → 옷·소품 → 배경 → 빛 → 카메라 앵글 → 화풍·질감
+- 내가 말하지 않은 건 넣지 마. 특히 사람 수와 나이는 내가 쓴 그대로
+- 얼굴이 매번 달라지지 않게 인물 묘사를 구체적으로
+- 마지막에 영어 프롬프트만 코드 블록으로 따로, 그 아래에 한국어 요약 한 줄</pre>
+            </div>
+
+            <div class="cards">
+              <div class="card">
+                <p class="n">톤 A · 친근한 일러스트</p>
+                <h3>손그림, 파스텔</h3>
+                <p>제일 안전합니다. 교육·강의 콘텐츠에 잘 맞고, 얼굴이 조금 달라도 티가 덜 납니다.</p>
+              </div>
+              <div class="card">
+                <p class="n">톤 B · 아이폰6 감성</p>
+                <h3>필름 톤, 플래시, 살짝 흐리게</h3>
+                <p>요즘 MZ가 좋아하는 레트로. 과하게 보정하지 않은, 조금 거친 사진이 오히려 세련돼 보입니다.</p>
+              </div>
+              <div class="card">
+                <p class="n">톤 C · 단정한 브랜드</p>
+                <h3>딥그린 + 크림 + 골드</h3>
+                <p>강사·전문가 이미지. 어제 만든 블로그·교안과 같은 색으로 맞춥니다.</p>
+              </div>
+            </div>
+
+            <div class="card dark">
+              <p class="n">톤 다운 · 이렇게 연출하면 됩니다</p>
+              <h3>과한 홍보 영상은 이제 안 먹힙니다</h3>
+              <p>번쩍이는 효과, 과장된 자막, 빠른 컷 전환은 지금 역효과예요. <b>천천히, 조용히, 한 문장.</b> 대신 장면을 재미있게 만들면 됩니다. 아래 여섯 개면 한 달은 씁니다.</p>
+            </div>
+
+            <div class="flow">
+              <span>미니어처 세상</span><span>손바닥 위에 올리기</span><span>화면 밖으로 튀어나오기</span><span>공중에 띄운 배열</span><span>액체가 튀는 순간</span><span>한 장에 비포·애프터</span>
+            </div>
+
+            <div class="note">
+              <span class="ic">✓</span>
+              <p><b>영어 프롬프트는 저장해 두세요.</b> 내 캐릭터·내 배경·내 소품이 들어간 문장을 메모장에 모아두면, 다음 콘텐츠는 그 문장만 꺼내 쓰면 됩니다. 이게 쌓이면 그게 내 스타일입니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 -->
+        <section class="slide" data-title="4컷 웹툰 — 한 문장을 그림으로">
+          <div class="slide-kicker"><span class="dot"></span>Part 02 · 실습 ③</div>
+          <h1 class="slide-title">4컷은 <em>한 문장</em>을 그림으로 바꾸는 가장 짧은 훈련</h1>
+          <p class="slide-lead">4컷을 잘 만드는 사람은 강의도 잘합니다. 이유가 같아요. 하고 싶은 말을 한 문장으로 줄이고, 그걸 장면으로 바꾸는 일이니까요. <b>오늘 이 감각을 한 번 잡으면 블로그도 강의도 달라집니다.</b></p>
+
+          <div class="stack">
+            <div class="belt">
+              <div>
+                <p class="lb">이걸 왜 하나</p>
+                <p>설명을 글로 길게 쓰면 아무도 안 읽습니다. <b>네 장이면 끝까지 봅니다.</b> 강의 오프닝, 블로그 도입, 인스타 카드에 그대로 씁니다.</p>
+              </div>
+              <div class="get">
+                <p class="lb">끝나면 손에 남는 것</p>
+                <p>컷별 대사·연출이 적힌 <b>콘티 1장</b>과 <b>완성 4컷 이미지.</b></p>
+              </div>
+            </div>
+
+            <div class="cards">
+              <div class="card"><p class="n">1컷</p><h3>상황</h3><p>누가, 어디서. 배경 한 줄. 설명 없이 그림만으로.</p></div>
+              <div class="card"><p class="n">2컷</p><h3>문제</h3><p>"어? 뭔가 이상한데." 이 컷이 없으면 3컷 반전이 안 삽니다.</p></div>
+              <div class="card"><p class="n">3컷</p><h3>반전</h3><p>사실은 이거였다. 여기서 사람이 멈춥니다.</p></div>
+              <div class="card"><p class="n">4컷</p><h3>한마디</h3><p>그래서 이걸 씁니다. 제일 짧은 문장.</p></div>
+            </div>
+
+            <div class="pr">
+              <div class="pr-head"><span class="pr-tag">프롬프트 ⑦ · 4컷 콘티</span><button class="pr-copy" type="button">복사</button></div>
+              <pre>아래 내 상황으로 4컷 웹툰 콘티를 만들어줘. 그림은 아직 그리지 마.
+
+[상황] [예: 블로그에 글은 쓰는데 아무도 안 읽는다]
+[주인공] 위에서 만든 캐릭터
+[전하고 싶은 한 문장] [예: 첫 화면이 안 알려주면 아무도 안 읽는다]
+
+[형식]
+- 1~4컷 각각: 장소 / 표정 / 행동 / 대사(한 줄, 20자 이내) / 카메라(클로즈업·미디엄·와이드)
+- 3컷에 반전, 4컷에 한 문장
+- 감동을 억지로 넣지 마. 웃어도 되고, 그냥 고개 끄덕여도 되는 정도로.
+- 대사는 내가 말하듯이. 보고서 말투 금지.</pre>
+            </div>
+
+            <div class="pr">
+              <div class="pr-head"><span class="pr-tag">프롬프트 ⑧ · 컷 이미지 (1컷씩, 네 번)</span><button class="pr-copy" type="button">복사</button></div>
+              <pre>첨부한 캐릭터 이미지와 같은 인물로, 4컷 웹툰의 1컷을 그려줘.
+- 장면: [콘티 1컷 내용]
+- 표정: [ ] / 구도: [미디엄]
+- 정사각형, 손그림 라인, 파스텔 채색, 배경은 단순하게
+- 말풍선은 넣지 마 (글자는 내가 따로 넣을 거야)</pre>
+            </div>
+
+            <div class="note">
+              <span class="ic">!</span>
+              <p><b>네 컷을 한 번에 시키면 얼굴이 다 달라집니다.</b> 꼭 한 컷씩, 같은 참고 이미지로 네 번. 말풍선은 미리캔버스·Canva에서 얹으면 5분입니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 -->
+        <section class="slide" data-title="같은 네 장으로 15초 숏폼 영상">
+          <div class="slide-kicker"><span class="dot"></span>Part 02 · 실습 ④</div>
+          <h1 class="slide-title">같은 네 장으로 <em>15초</em>를 더 뽑습니다</h1>
+          <p class="slide-lead">그림만 있으면 블로그용, 움직이면 릴스·쇼츠용. 재료를 새로 만들지 않고 <b>한 번 더 쓰는 것.</b> 이게 콘텐츠가 쌓이는 방식입니다.</p>
+
+          <div class="stack">
+            <div class="belt">
+              <div>
+                <p class="lb">이걸 왜 하나</p>
+                <p>요즘 사람은 글보다 영상으로 먼저 만납니다. 영상 하나가 <b>블로그 유입과 인스타 노출을 같이</b> 만들어요.</p>
+              </div>
+              <div class="get">
+                <p class="lb">끝나면 손에 남는 것</p>
+                <p><b>15초 세로 영상 1개(mp4).</b> 1080×1920, 자막 포함. 오늘 안에 인스타에 올릴 수 있는 상태.</p>
+              </div>
+            </div>
+
+            <div class="steps">
+              <div class="step"><div class="num">1</div><div><h3>네 장을 저장</h3><p>정사각형으로 저장합니다. 파일 이름을 1, 2, 3, 4로 바꿔두면 편해요.</p></div></div>
+              <div class="step"><div class="num">2</div><div><h3>CapCut 새 프로젝트</h3><p><b>capcut.com</b>(웹) 또는 앱. 무료로 시작하고, 비율은 <b>9:16</b>으로.</p></div></div>
+              <div class="step"><div class="num">3</div><div><h3>3~4초씩 붙이기</h3><p>장면마다 아주 천천히 확대(켄번즈)를 넣습니다. 움직임은 이거 하나면 충분해요.</p></div></div>
+              <div class="step"><div class="num">4</div><div><h3>자막 4줄 + 음악</h3><p>대사는 화면 아래쪽에. 음악은 잔잔한 걸로, 목소리보다 작게.</p></div></div>
+              <div class="step"><div class="num">5</div><div><h3>내보내기</h3><p>1080p, mp4. 휴대폰으로 옮겨서 소리와 자막 위치를 확인합니다.</p></div></div>
+            </div>
+
+            <div class="pr">
+              <div class="pr-head"><span class="pr-tag">프롬프트 ⑨ · 자막 4줄</span><button class="pr-copy" type="button">복사</button></div>
+              <pre>아래 4컷 웹툰 대사로, 15초 숏폼 자막 4줄을 만들어줘.
+- 한 줄 12자 이내, 읽는 데 2초 안 걸리게
+- 첫 줄은 스크롤을 멈추게 하는 말 (질문이나 반전)
+- 마지막 줄은 저장하고 싶은 한 문장
+- 광고 문구처럼 쓰지 마
+
+[대사 4줄]</pre>
+            </div>
+
+            <div class="note">
+              <span class="ic">!</span>
+              <p><b>영상도 톤 다운이 답입니다.</b> 번쩍이는 효과, 큰 자막, 빠른 컷은 지금 역효과예요. 천천히 움직이고, 자막은 한 줄에 짧게, 목소리는 작게. 아이폰6로 찍은 듯 살짝 거친 질감이 오히려 요즘 감성입니다.</p>
+            </div>
+
+            <div class="note">
+              <span class="ic">✳</span>
+              <p><b>이미지가 움직이게 하고 싶으면</b> 클링·하이루 같은 서비스의 무료 크레딧으로 3초 클립을 만들 수 있어요. 다만 크레딧은 금방 닳습니다. 오늘은 확대·이동만으로 충분합니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07 -->
+        <section class="slide" data-title="모션그래픽 — 멈춰 있는 카드는 스크롤에서 안 멈춥니다">
+          <div class="slide-kicker"><span class="dot"></span>Part 03 · 홍보 카드</div>
+          <h1 class="slide-title">멈춰 있는 카드는 <em>스크롤에서 안 멈춥니다</em></h1>
+          <p class="slide-lead">인스타에서 사람 손가락은 0.5초에 한 번 움직여요. 그 0.5초에 걸리려면 <b>아주 작은 움직임 하나</b>면 됩니다. 화려할 필요 없어요.</p>
+
+          <div class="stack">
+            <div class="belt">
+              <div>
+                <p class="lb">이걸 왜 하나</p>
+                <p>정지 이미지는 지나가고, <b>조금 움직이는 이미지는 손이 멈춥니다.</b> 강의 첫 장, 블로그 대문, 명함에 그대로 씁니다.</p>
+              </div>
+              <div class="get">
+                <p class="lb">끝나면 손에 남는 것</p>
+                <p>움직이는 <b>명함 카드 1개(GIF 또는 mp4).</b> 나를 소개할 때 보여줄 수 있는 물건.</p>
+              </div>
+            </div>
+
+            <div class="steps">
+              <div class="step"><div class="num">1</div><div><h3>정사각 1080으로 시작</h3><p>미리캔버스나 Canva, 무료 계정으로. 배경은 크림색이나 딥그린 단색.</p></div></div>
+              <div class="step"><div class="num">2</div><div><h3>카드에 세 줄만</h3><p>누구 / 무엇을 / 연락. 세 줄이면 충분합니다. 네 줄부터는 아무도 안 읽어요.</p></div></div>
+              <div class="step"><div class="num">3</div><div><h3>애니메이션 두 개</h3><p>글자 순차 등장 + 아주 천천히 확대. 이 두 개만.</p></div></div>
+              <div class="step"><div class="num">4</div><div><h3>GIF로 내보내기</h3><p>GIF 저장이 막혀 있으면 mp4로 내보낸 뒤 <b>ezgif.com</b>에서 GIF로 바꿉니다. 무료·설치 없음.</p></div></div>
+            </div>
+
+            <div class="pr">
+              <div class="pr-head"><span class="pr-tag">프롬프트 ⑩ · 카드 문구</span><button class="pr-copy" type="button">복사</button></div>
+              <pre>내 홍보 카드에 들어갈 문구를 만들어줘. 3줄, 각 15자 이내.
+- 1줄: 나를 한 마디로 (직업 + 누구를 돕는지)
+- 2줄: 무엇을 해주는지 (구체적으로 하나만)
+- 3줄: 연락 (블로그 주소나 오픈채팅)
+
+[내 정보: ]
+말하듯이 써줘. "최고", "감동", "차별화된" 같은 말은 쓰지 마.</pre>
+            </div>
+
+            <div class="note">
+              <span class="ic">!</span>
+              <p><b>애니메이션은 두 개까지만.</b> 글자 등장 + 살짝 확대. 세 개를 넘기면 싸구려로 보입니다. 없는 게 나을 때도 많아요.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08 -->
+        <section class="slide" data-title="나만의 웹교안 · PPT 템플릿">
+          <div class="slide-kicker"><span class="dot"></span>Part 03 · 실습 ⑤</div>
+          <h1 class="slide-title">지금 보고 있는 이 화면이 <em>오늘의 결과물</em>입니다</h1>
+          <p class="slide-lead">여러분이 지금 보고 있는 이 교안, 저도 이 방식으로 만들었어요. 로그인 화면에 목차, 옆으로 넘기고, 프롬프트는 복사 버튼 한 번. <b>한 번 만들어두면 다음 강의는 내용만 갈아 끼우면 됩니다.</b></p>
+
+          <div class="stack">
+            <div class="belt">
+              <div>
+                <p class="lb">이걸 왜 하나</p>
+                <p>강의자료를 매번 새로 만들면 <b>준비가 매번 0부터</b> 시작합니다. 틀을 한 번 만들면 다음엔 10분입니다.</p>
+              </div>
+              <div class="get">
+                <p class="lb">끝나면 손에 남는 것</p>
+                <p>내 색·내 구조가 박힌 <b>웹교안 1개</b>와 <b>PPT 틀 3장</b>(표지·목차·본문).</p>
+              </div>
+            </div>
+
+            <div class="cards">
+              <div class="card">
+                <p class="n">A · 웹교안</p>
+                <h3>v0 또는 제미나이</h3>
+                <p>말로 시키면 코드가 나오고, 그 코드를 파일 하나로 저장하면 끝. 서버도 설치도 필요 없습니다. 이 페이지가 그 예시예요.</p>
+                <p class="out">→ 파일 하나, 더블클릭으로 열림</p>
+              </div>
+              <div class="card">
+                <p class="n">B · PPT 틀</p>
+                <h3>미리캔버스 · Canva</h3>
+                <p>같은 색으로 표지·목차·본문 3장만 만들고 '테마'로 저장합니다. 다음부터는 이 틀에 글만 넣습니다.</p>
+                <p class="out">→ 표지·목차·본문 3장</p>
+              </div>
+            </div>
+
+            <div class="pr">
+              <div class="pr-head"><span class="pr-tag">프롬프트 ⑪ · 웹교안 만들기 (v0 / 제미나이)</span><button class="pr-copy" type="button">복사</button></div>
+              <pre>강의용 웹교안 한 페이지를 만들어줘. 코딩을 몰라도 되게, 파일 하나로 완성해줘.
+
+[내 강의]
+- 제목:
+- 대상:
+- 오늘의 결과물:
+
+[화면]
+- 첫 화면: 수강생 ID와 숫자 PIN을 넣는 로그인 화면
+- 로그인 뒤: 왼쪽에 슬라이드 목차, 오른쪽에 슬라이드 한 장
+- 위쪽 버튼: 현재 슬라이드 글 복사 / 전체 화면 / 로그아웃
+- 아래쪽 버튼: 이전 / 다음. 키보드 좌우 방향키로도 넘어가게
+- 프롬프트 상자마다 복사 버튼
+
+[디자인]
+- 배경 크림색 #FAF8F2, 글자 딥 다크 그린 #0D2B22, 포인트 골드 #FFC24B
+- 글씨 크게, 카드로 구분, 한 화면에 한 이야기만
+- 휴대폰에서도 볼 수 있게
+
+[조건]
+- 인터넷 없이 열려도 되게 파일 하나로 (글꼴은 기본 글꼴로)
+- 슬라이드는 8장, 내용은 내가 나중에 채울 수 있게 비워둬
+- 복사 버튼이 실제로 동작하게</pre>
+            </div>
+
+            <div class="note">
+              <span class="ic">✓</span>
+              <p>v0는 무료 플랜에 사용량 제한이 있어요. 오늘은 <b>'되는 구조'만 확인</b>하고, 집에서 천천히 다듬으세요. 코드를 몰라도 됩니다. 복사해서 메모장에 붙이고 <b>.html</b>로 저장한 뒤 더블클릭하면 열립니다.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 09 -->
+        <section class="slide" data-title="복습 체크리스트 · 오늘의 프롬프트 모음">
+          <div class="slide-kicker"><span class="dot"></span>마무리 · 15:50</div>
+          <h1 class="slide-title">오늘 들고 가는 것 — <em>체크리스트</em></h1>
+          <p class="slide-lead">다 못 해도 됩니다. <b>체크 안 된 것만 다음 시간에 마저 하면 되니까.</b> 오늘 목표는 완성도가 아니라 링크입니다.</p>
+
+          <div class="stack">
+            <ul class="check">
+              <li><b>블로그 첫 화면</b>이 바뀌었다 (PC에서 직접 확인)</li>
+              <li><b>모바일 커버</b>도 바꿨다 (앱에서 직접)</li>
+              <li><b>캐릭터 설정표</b> 1장 저장</li>
+              <li><b>기준 이미지</b> 1장 저장</li>
+              <li><b>4컷 콘티</b> 저장</li>
+              <li><b>4컷 이미지</b> 네 장 완성</li>
+              <li><b>15초 영상</b> 내보내기 완료</li>
+              <li><b>웹교안 틀</b> 또는 PPT 테마 1개</li>
+            </ul>
+
+            <div class="cards">
+              <div class="card">
+                <p class="n">오늘의 프롬프트 11종</p>
+                <h3>한 번에 복사해서 보관하세요</h3>
+                <p>오늘 쓴 프롬프트를 전부 이어 붙여 복사합니다. 메모장에 붙여두고 [ ]만 바꿔 쓰면 됩니다.</p>
+                <p style="margin-top:12px"><button class="ghost-btn" id="btnCopyAll" type="button">프롬프트 11종 전체 복사</button></p>
+              </div>
+              <div class="card dark">
+                <p class="n">금요일까지 숙제</p>
+                <h3>링크 두 개</h3>
+                <p>① 내 블로그 주소 ② 내가 만든 영상이나 4컷.<br>카톡방에 올리면 제가 미리 봐두겠습니다. 잘 만든 것보다 <b>올린 것</b>이 이깁니다.</p>
+              </div>
+            </div>
+
+            <div class="belt">
+              <div>
+                <p class="lb">다음 시간 예고</p>
+                <p>12.04(금) 09:20–14:50 · <b>브랜딩·수익화편</b>. 오늘 만든 것에 이름과 가격을 붙입니다. 내 브랜드 한 줄, 팔리는 강의안, 미니 전자책 PDF.</p>
+              </div>
+              <div class="get">
+                <p class="lb">한 가지만 기억한다면</p>
+                <p>오늘 만든 건 다 허술해도 됩니다. <b>허술한 게 링크로 남아 있는 게, 완벽한 걸 생각만 하고 있는 것보다 백 배 낫습니다.</b></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="pager">
+        <button class="pbtn" id="prev" type="button">← 이전</button>
+        <span class="pos" id="pos">1 / 10</span>
+        <button class="pbtn next" id="next" type="button">다음 →</button>
+        <span class="spacer"></span>
+        <span class="keys">← → 방향키로도 넘어갑니다</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function(){
+  var DECK='1203', ID='polytech', PIN='261203';
+  var KEY='tcs-polytech-'+DECK;
+  var gate=document.getElementById('gate'), app=document.getElementById('app');
+  var form=document.getElementById('gateForm'), err=document.getElementById('gateErr');
+  var sid=document.getElementById('sid'), pin=document.getElementById('pin');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var toc=document.getElementById('toc'), stage=document.getElementById('stage');
+  var prev=document.getElementById('prev'), next=document.getElementById('next');
+  var pos=document.getElementById('pos'), tocPos=document.getElementById('tocPos');
+  var progress=document.getElementById('progress');
+  var cur=0, tocWrap=document.getElementById('tocWrap'), scrim=null;
+
+  /* ── build toc ── */
+  slides.forEach(function(s,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='toc-item';
+    var n=document.createElement('span'); n.className='n'; n.textContent=('0'+i).slice(-2);
+    var t=document.createElement('span'); t.className='t'; t.textContent=s.dataset.title;
+    b.appendChild(n); b.appendChild(t);
+    b.addEventListener('click',function(){ go(i); closeDrawer(); });
+    toc.appendChild(b);
+  });
+
+  function go(i,noHash){
+    if(i<0||i>=slides.length) return;
+    cur=i;
+    slides.forEach(function(s,k){ s.classList.toggle('on',k===i); });
+    [].forEach.call(toc.children,function(b,k){
+      b.classList.toggle('on',k===i);
+      if(k===i){ b.setAttribute('aria-current','true'); } else { b.removeAttribute('aria-current'); }
+    });
+    prev.disabled=(i===0); next.disabled=(i===slides.length-1);
+    pos.textContent=(i+1)+' / '+slides.length;
+    tocPos.textContent=(i+1)+' / '+slides.length;
+    progress.style.width=((i+1)/slides.length*100)+'%';
+    stage.scrollTop=0;
+    var c=toc.children[i]; if(c&&c.scrollIntoView){ try{ c.scrollIntoView({block:'nearest'}); }catch(e){} }
+    if(!noHash){ try{ history.replaceState(null,'','#'+(i+1)); }catch(e){ location.hash=(i+1); } }
+  }
+
+  /* ── login ── */
+  function open(){
+    gate.hidden=true; app.hidden=false;
+    var h=parseInt((location.hash||'').replace('#',''),10);
+    go(isNaN(h)?0:h-1,true);
+  }
+  if(localStorage.getItem(KEY)==='1'){ open(); }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if((sid.value||'').trim().toLowerCase()===ID && (pin.value||'').trim()===PIN){
+      localStorage.setItem(KEY,'1'); err.textContent=''; open();
+    }else{
+      err.textContent='ID와 PIN을 다시 확인해 주세요.';
+      var inner=document.querySelector('.gate-inner');
+      inner.classList.remove('shake'); void inner.offsetWidth; inner.classList.add('shake');
+      pin.focus(); pin.select();
+    }
+  });
+
+  /* ── nav ── */
+  prev.addEventListener('click',function(){ go(cur-1); });
+  next.addEventListener('click',function(){ go(cur+1); });
+  document.getElementById('btnHome').addEventListener('click',function(){ go(0); });
+  document.getElementById('btnOut').addEventListener('click',function(){
+    localStorage.removeItem(KEY); app.hidden=true; gate.hidden=false; sid.value=''; pin.value=''; err.textContent=''; sid.focus();
+  });
+  document.getElementById('btnFull').addEventListener('click',function(){
+    if(document.fullscreenElement){ document.exitFullscreen(); }
+    else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen(); }
+  });
+
+  document.addEventListener('keydown',function(e){
+    if(app.hidden) return;
+    var t=e.target.tagName;
+    if(t==='INPUT'||t==='TEXTAREA') return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ e.preventDefault(); go(cur+1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(cur-1); }
+    else if(e.key==='Home'){ e.preventDefault(); go(0); }
+    else if(e.key==='End'){ e.preventDefault(); go(slides.length-1); }
+  });
+
+  document.getElementById('btnToc').addEventListener('click',function(){
+    if(tocWrap.classList.contains('open')){ closeDrawer(); }
+    else{
+      tocWrap.classList.add('open');
+      scrim=document.createElement('div'); scrim.className='scrim';
+      scrim.addEventListener('click',closeDrawer); document.body.appendChild(scrim);
+    }
+  });
+  function closeDrawer(){
+    tocWrap.classList.remove('open');
+    if(scrim){ scrim.remove(); scrim=null; }
+  }
+
+  /* ── copy ── */
+  function flash(btn,label){
+    if(!btn) return;
+    if(!btn.dataset.orig){ btn.dataset.orig=btn.textContent; }
+    btn.textContent=label; btn.classList.add('ok');
+    setTimeout(function(){ btn.textContent=btn.dataset.orig; btn.classList.remove('ok'); },1500);
+  }
+  function copy(text,btn){
+    var done=function(){ flash(btn,'복사됨 ✓'); };
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done,function(){ fallback(text,done); });
+    }else{ fallback(text,done); }
+  }
+  function fallback(text,done){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); done();
+  }
+  function slideText(s){
+    var c=s.cloneNode(true);
+    [].forEach.call(c.querySelectorAll('button'),function(b){ b.remove(); });
+    return c.innerText.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+  }
+  document.getElementById('btnCopySlide').addEventListener('click',function(){
+    copy(slideText(slides[cur]),this);
+  });
+  [].forEach.call(document.querySelectorAll('.pr'),function(pr){
+    var btn=pr.querySelector('.pr-copy'), pre=pr.querySelector('pre');
+    if(btn&&pre){ btn.addEventListener('click',function(){ copy(pre.innerText.trim(),btn); }); }
+  });
+  var all=document.getElementById('btnCopyAll');
+  if(all){
+    all.addEventListener('click',function(){
+      var out=[];
+      [].forEach.call(document.querySelectorAll('.pr'),function(pr){
+        var tag=pr.querySelector('.pr-tag'), pre=pr.querySelector('pre');
+        out.push('■ '+(tag?tag.innerText.trim():'')+'\n'+pre.innerText.trim());
+      });
+      copy(out.join('\n\n──────────\n\n'),all);
+    });
+  }
+})();
+</script>
+</body>
+</html>
