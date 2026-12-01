@@ -3071,13 +3071,6 @@ ffmpeg -i final.mp4 -af loudnorm=print_format=summary -f null - 2>&1 | tail -6</
     if(slides[i].querySelector('.gal')) armGallery(slides[i]);
   }
 
-  /* ── 첫 화면 ── */
-  var h = parseInt((location.hash || '').replace('#', ''), 10);
-  go(isNaN(h) ? 0 : h - 1, true);
-  window.addEventListener('hashchange', function(){
-    var n = parseInt((location.hash || '').replace('#', ''), 10);
-    if(!isNaN(n) && n - 1 !== cur){ go(n - 1, true); }
-  });
 
   prev.addEventListener('click', function(){ go(cur - 1); });
   next.addEventListener('click', function(){ go(cur + 1); });
@@ -3278,6 +3271,14 @@ ffmpeg -i final.mp4 -af loudnorm=print_format=summary -f null - 2>&1 | tail -6</
       copy(txt, i, '복사됨');
       playCard(card);
     });
+  });
+
+  /* ── 첫 화면 · 해시 진입 · 뒤로가기 (갤러리 준비 후 실행) ── */
+  var h0 = parseInt((location.hash || '').replace('#', ''), 10);
+  go(isNaN(h0) ? 0 : h0 - 1, true);
+  window.addEventListener('hashchange', function(){
+    var n = parseInt((location.hash || '').replace('#', ''), 10);
+    if(!isNaN(n) && n - 1 !== cur){ go(n - 1, true); }
   });
 })();
 </script>
