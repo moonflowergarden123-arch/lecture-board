@@ -1117,6 +1117,14 @@ function pct1(n){ return (Math.round(n*10)/10).toFixed(1) + "%"; }
 function esc(s){
   return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
+/* 받침 유무로 조사를 고른다 (릴스는 / 자료형은) */
+function josa(word, withFinal, withoutFinal){
+  var s = String(word || "").trim();
+  if(!s) return withoutFinal;
+  var c = s.charCodeAt(s.length - 1);
+  if(c < 0xAC00 || c > 0xD7A3) return withoutFinal;
+  return ((c - 0xAC00) % 28) ? withFinal : withoutFinal;
+}
 function $(s, r){ return (r||document).querySelector(s); }
 function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
 function avg(arr){ return arr.length ? arr.reduce(function(a,b){return a+b;},0)/arr.length : 0; }
@@ -1689,9 +1697,9 @@ function renderSeries(){
     var ratio = trows[0].s.save / Math.max(0.1, trows[trows.length-1].s.save);
     var byFmt = groupBy(m.posts, "format");
     var frows = Object.keys(byFmt).map(function(k){ return { k: k, s: statOf(byFmt[k]) }; }).sort(function(a,b){ return b.s.engage - a.s.engage; });
-    var ih = '<div class="ins"><div class="n">1</div><div class="t"><b>' + esc(trows[0].k) + '</b>이 <b>' + esc(trows[trows.length-1].k) + '</b>보다 저장률이 <em>' + ratio.toFixed(1) + '배</em> 높습니다. 같은 계정, 같은 사람이 만든 카드입니다.</div></div>';
+    var ih = '<div class="ins"><div class="n">1</div><div class="t"><b>' + esc(trows[0].k) + '</b>' + josa(trows[0].k, "이", "가") + ' <b>' + esc(trows[trows.length-1].k) + '</b>보다 저장률이 <em>' + ratio.toFixed(1) + '배</em> 높습니다. 같은 계정, 같은 사람이 만든 카드입니다.</div></div>';
     if(frows.length){
-      ih += '<div class="ins"><div class="n">2</div><div class="t"><b>' + esc(frows[0].k) + '</b>은 평균 참여율 ' + pct1(frows[0].s.engage) + '로 가장 높지만 저장률은 ' + pct1(frows[0].s.save) + '입니다. <em>도달·참여는 릴스, 저장은 자료형</em>이 가져갑니다.</div></div>';
+      ih += '<div class="ins"><div class="n">2</div><div class="t"><b>' + esc(frows[0].k) + '</b>' + josa(frows[0].k, "은", "는") + ' 평균 참여율 ' + pct1(frows[0].s.engage) + '로 가장 높지만 저장률은 ' + pct1(frows[0].s.save) + '입니다. <em>도달·참여는 릴스, 저장은 자료형</em>이 가져갑니다.</div></div>';
     }
     $("#type-insight").innerHTML = ih;
   }
