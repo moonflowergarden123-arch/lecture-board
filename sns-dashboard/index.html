@@ -877,7 +877,7 @@ html[data-theme="green"] .tag--motion{color:#7A5A0B}
           <section class="pf-card">
             <div class="pf-no">01 PROBLEM</div>
             <h4>홍보 카드는 저장되지 않는다</h4>
-            <p>카드를 매주 올려도 월 팔로워는 <b>+10명</b>. 최근 30일 조회는 7,436회, 순 팔로워는 +10명이었습니다. 무엇이 저장을 만드는지는 감으로만 판단했습니다. 조회수는 릴스가 만들지만, 저장은 ‘나중에 쓸 자료’에서 일어난다는 걸 숫자로 확인하지 못했습니다.</p>
+            <p>카드를 매주 올려도 월 팔로워는 <b>+10명</b>. 최근 30일 조회는 <b>7,436회</b>였습니다. 무엇이 저장을 만드는지는 감으로만 판단했습니다. 조회수는 릴스가 만들지만, 저장은 ‘나중에 쓸 자료’에서 일어난다는 걸 숫자로 확인하지 못했습니다.</p>
             <div class="pf-thumbs">
               <figure class="thumb thumb--promo">
                 <div class="thumb-card">
@@ -1493,7 +1493,7 @@ function renderKpi(){
     '<div class="kpi">',
       '<div class="k-label">순 팔로워 증가 · ' + r.name + '</div>',
       '<div class="k-val">+' + nf(r.newF) + '<small>명</small></div>',
-      '<div class="k-sub">+' + r.newFpct.toFixed(1) + '% · 현재 <b>' + nf(m.followers) + '명</b></div>',
+      '<div class="k-sub">+' + r.newFpct.toFixed(1) + '% · 현재 <b>' + nf(m.followers) + '명</b> · 게시물 <b>' + nf(postsTotal) + '개</b></div>',
     '</div>',
     '<div class="kpi">',
       '<div class="k-label">3만 목표까지</div>',
@@ -1505,7 +1505,7 @@ function renderKpi(){
     '<div class="kpi">',
       '<div class="k-label">강의·협업 문의</div>',
       '<div class="k-val">' + nf(m.inquiries) + '<small>건</small></div>',
-      '<div class="k-sub">이번 달 DM·메일 합산 <b>직접 입력</b> · 게시물 <b>' + nf(postsTotal) + '개</b> 누적</div>',
+      '<div class="k-sub">이번 달 DM·메일 합산 <b>직접 입력</b></div>',
     '</div>'
   ].join("");
   $("#kpis").innerHTML = html;
