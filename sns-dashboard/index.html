@@ -634,7 +634,7 @@ html[data-theme="green"] .tag--motion{color:#7A5A0B}
         <div class="avatar" aria-hidden="true">오</div>
         <div class="who-txt">
           <b>오현주 강사 <span class="who-role" style="font-weight:400;color:var(--muted);font-size:12.5px">· 더콘텐츠스쿨 대표</span></b>
-          <span><code>@momteachers_official</code> · 교육·입시 인스타그램 · 진학연구소 소장</span>
+          <span><code>@momteachers_official</code> · 교육·입시 인스타그램 · 진학연구소 소장 · 게시물 <b id="prof-posts">1,556</b>개</span>
         </div>
       </div>
       <div class="top-tools">
@@ -656,9 +656,9 @@ html[data-theme="green"] .tag--motion{color:#7A5A0B}
 
     <div class="note" id="note">
       <span class="dot"></span>
-      <span id="note-text"><b>시연용 샘플 데이터</b>입니다. 인스타그램 API와 연결되어 있지 않습니다.</span>
+      <span id="note-text">계정 요약은 <b>실제 인스타그램 인사이트</b> 기준 — 팔로워 2,831 · 30일 조회 7,436 · 90일 조회 18,309</span>
       <span class="sep">·</span>
-      <span id="note-sub">‘데이터 직접 입력’으로 실제 인사이트 숫자를 넣으면 이 브라우저에만 저장됩니다.</span>
+      <span id="note-sub">개별 게시물 도달·저장률·시리즈 분석은 시연용 샘플입니다.</span>
     </div>
 
     <!-- ══ 1. 계정 요약 ══════════════════════════════ -->
@@ -835,7 +835,7 @@ html[data-theme="green"] .tag--motion{color:#7A5A0B}
         <div class="card">
           <div class="card-h">
             <h3>발행 요일·시간대별 평균 도달</h3>
-            <div class="sub">붉을수록 잘 퍼진 시간</div>
+            <div class="sub">붉을수록 잘 퍼진 시간 · 시연용 샘플</div>
           </div>
           <div class="heat" id="heat"></div>
           <div class="heat-legend"><span class="sw"></span> 진한 칸 = 도달 높음</div>
@@ -843,7 +843,7 @@ html[data-theme="green"] .tag--motion{color:#7A5A0B}
         <div class="card">
           <div class="card-h">
             <h3>팔로워 구성과 유입</h3>
-            <div class="sub">학부모·교사 중심</div>
+            <div class="sub">학부모·교사 중심 · 연령·유입은 샘플 추정치</div>
           </div>
           <div id="audience"></div>
         </div>
@@ -877,7 +877,7 @@ html[data-theme="green"] .tag--motion{color:#7A5A0B}
           <section class="pf-card">
             <div class="pf-no">01 PROBLEM</div>
             <h4>홍보 카드는 저장되지 않는다</h4>
-            <p>카드를 매주 올려도 월 팔로워는 +12명. 무엇이 저장을 만드는지는 감으로만 판단했습니다. 조회수는 릴스가 만들지만, 저장은 ‘나중에 쓸 자료’에서 일어난다는 걸 숫자로 확인하지 못했습니다.</p>
+            <p>카드를 매주 올려도 월 팔로워는 <b>+10명</b>. 최근 30일 조회는 7,436회, 순 팔로워는 +10명이었습니다. 무엇이 저장을 만드는지는 감으로만 판단했습니다. 조회수는 릴스가 만들지만, 저장은 ‘나중에 쓸 자료’에서 일어난다는 걸 숫자로 확인하지 못했습니다.</p>
             <div class="pf-thumbs">
               <figure class="thumb thumb--promo">
                 <div class="thumb-card">
@@ -1014,24 +1014,33 @@ html[data-theme="green"] .tag--motion{color:#7A5A0B}
 "use strict";
 
 /* ============================================================
-   데이터 — 시연용 샘플 (실제 인스타그램 API 연동 아님)
+   데이터
+   · 계정 요약(팔로워·조회수·순증) = 실제 인스타그램 인사이트 (2026-12-04 기준)
+   · 개별 게시물 도달·저장률·시리즈 분석 = 시연용 샘플 (API 연동 아님)
    ============================================================ */
 var DEFAULTS = {
-  v: 3,
-  account: { followers: 3186, goal: 30000, inquiries: 5 },
+  v: 4,
+  account: {
+    followers: 2831, goal: 30000, inquiries: 5, postsTotal: 1556,
+    real: {
+      d30: { reach: 7436, reachPrev: 41.7, newF: 10, newFpct: 0.3, label: "11.05–12.04", prevLabel: "이전 30일" },
+      d90: { reach: 18309, reachPrev: 75.1, newF: 35, newFpct: 1.2, label: "09.06–12.04", prevLabel: "이전 90일" }
+    }
+  },
   weekly: [
-    { d: "2026-09-15", f: 2214 },
-    { d: "2026-09-22", f: 2228 },
-    { d: "2026-09-29", f: 2245 },
-    { d: "2026-10-06", f: 2259 },
-    { d: "2026-10-13", f: 2271 },
-    { d: "2026-10-20", f: 2287 },
-    { d: "2026-10-27", f: 2313 },
-    { d: "2026-11-03", f: 2341 },
-    { d: "2026-11-10", f: 2366 },
-    { d: "2026-11-17", f: 2398 },
-    { d: "2026-11-24", f: 2604 },
-    { d: "2026-12-01", f: 3186 }
+    { d: "2026-09-08", f: 2796 },
+    { d: "2026-09-15", f: 2799 },
+    { d: "2026-09-22", f: 2802 },
+    { d: "2026-09-29", f: 2805 },
+    { d: "2026-10-06", f: 2808 },
+    { d: "2026-10-13", f: 2811 },
+    { d: "2026-10-20", f: 2814 },
+    { d: "2026-10-27", f: 2817 },
+    { d: "2026-11-03", f: 2821 },
+    { d: "2026-11-10", f: 2824 },
+    { d: "2026-11-17", f: 2826 },
+    { d: "2026-11-24", f: 2828 },
+    { d: "2026-12-01", f: 2831 }
   ],
   posts: [
     { title: "2027 입시 달력, 저장해서 쓰는 한 장", series: "2027 입시 달력", type: "자료형", format: "모션 카드뉴스", date: "2026-12-02", reach: 32800, save: 7.2, engage: 9.4,
@@ -1085,6 +1094,8 @@ function loadData(){
     if(!raw) return clone(DEFAULTS);
     var d = JSON.parse(raw);
     if(!d || !Array.isArray(d.weekly) || !Array.isArray(d.posts) || !d.account) return clone(DEFAULTS);
+    /* 실제 인사이트 수치가 들어간 새 기본값(v4) 이전에 저장된 값은 새 기본값으로 맞춘다 */
+    if(d.v !== DEFAULTS.v || !d.account.real) return clone(DEFAULTS);
     d.weekly = d.weekly.filter(function(w){ return w && w.d && isFinite(w.f); });
     d.posts = d.posts.filter(function(p){ return p && p.title; });
     if(!d.weekly.length || !d.posts.length) return clone(DEFAULTS);
@@ -1457,44 +1468,52 @@ function drawScatter(host, posts){
 /* ============================================================
    렌더 — KPI
    ============================================================ */
+function realOf(range){
+  var acc = state.account || {};
+  var real = acc.real || DEFAULTS.account.real;
+  var d = range === 30 ? real.d30 : real.d90;
+  return {
+    reach: d.reach, reachPrev: d.reachPrev, newF: d.newF, newFpct: d.newFpct,
+    label: d.label, prevLabel: d.prevLabel,
+    name: range === "all" ? "전체 기간(90일 집계)" : "최근 " + range + "일"
+  };
+}
 function renderKpi(){
   var m = model();
+  var r = realOf(ui.range);
   var goalPct = Math.min(100, m.followers / m.goal * 100);
-  var prevDelta = (function(){
-    var w = state.weekly.slice().sort(function(a,b){ return a.d < b.d ? -1 : 1; });
-    if(w.length < 6) return 0;
-    var last = w[w.length-1], back = w[w.length-5];
-    var prevLast = w[w.length-2], prevBack = w[w.length-6];
-    return (prevLast.f - prevBack.f) - (last.f - back.f);
-  })();
+  var postsTotal = (state.account && state.account.postsTotal) || 1556;
 
   var html = [
     '<div class="kpi">',
-      '<div class="k-label">팔로워 순증 · ' + esc(m.rangeLabel) + '</div>',
-      '<div class="k-val">' + (m.delta >= 0 ? "+" : "") + nf(m.delta) + '<small>명</small></div>',
-      '<div class="k-sub">현재 <b>' + nf(m.followers) + '명</b> · 목표 ' + nf(m.goal) + '명까지 ' + pct1(goalPct) + '</div>',
+      '<div class="k-label">총 조회수 · ' + r.name + '</div>',
+      '<div class="k-val">' + nf(r.reach) + '<small>회</small></div>',
+      '<div class="k-sub">' + r.prevLabel + ' 대비 <b>+' + r.reachPrev.toFixed(1) + '%</b> · ' + r.label + ' 실제</div>',
+    '</div>',
+    '<div class="kpi">',
+      '<div class="k-label">순 팔로워 증가 · ' + r.name + '</div>',
+      '<div class="k-val">+' + nf(r.newF) + '<small>명</small></div>',
+      '<div class="k-sub">+' + r.newFpct.toFixed(1) + '% · 현재 <b>' + nf(m.followers) + '명</b></div>',
+    '</div>',
+    '<div class="kpi">',
+      '<div class="k-label">3만 목표까지</div>',
+      '<div class="k-val">' + pct1(goalPct) + '</div>',
+      '<div class="k-sub">현재 <b>' + nf(m.followers) + '명</b> · 남은 ' + nf(Math.max(0, m.goal - m.followers)) + '명</div>',
       '<div class="prog" role="img" aria-label="목표 진행률 ' + pct1(goalPct) + '"><i style="width:' + goalPct.toFixed(1) + '%"></i></div>',
-      '<div class="prog-row"><span>' + nf(m.start) + '</span><span>' + nf(m.goal) + '</span></div>',
-    '</div>',
-    '<div class="kpi">',
-      '<div class="k-label">평균 저장률</div>',
-      '<div class="k-val">' + pct1(m.avgSave) + '</div>',
-      '<div class="k-sub">저장 <b>' + nf(m.saves) + '</b> · 도달 <b>' + man(m.reachSum) + '</b></div>',
-    '</div>',
-    '<div class="kpi">',
-      '<div class="k-label">평균 도달</div>',
-      '<div class="k-val">' + man(m.avgReach) + '</div>',
-      '<div class="k-sub">콘텐츠 <b>' + m.posts.length + '개</b> · 최고 <b>' + (m.far ? man(m.far.reach) : "-") + '</b></div>',
+      '<div class="prog-row"><span>0</span><span>' + nf(m.goal) + '</span></div>',
     '</div>',
     '<div class="kpi">',
       '<div class="k-label">강의·협업 문의</div>',
       '<div class="k-val">' + nf(m.inquiries) + '<small>건</small></div>',
-      '<div class="k-sub">이번 달 DM·메일 합산 <b>직접 입력</b></div>',
+      '<div class="k-sub">이번 달 DM·메일 합산 <b>직접 입력</b> · 게시물 <b>' + nf(postsTotal) + '개</b> 누적</div>',
     '</div>'
   ].join("");
   $("#kpis").innerHTML = html;
 
-  $("#chart-sub").innerHTML = "주 단위 누적 · " + esc(m.rangeLabel) + " <b>" + (m.delta >= 0 ? "+" : "") + nf(m.delta) + "명</b>";
+  var pp = document.querySelector("#prof-posts");
+  if(pp) pp.textContent = nf(postsTotal);
+
+  $("#chart-sub").innerHTML = "주 단위 누적 추이 · 실제 인사이트 · " + esc(m.rangeLabel) + " <b>" + (m.delta >= 0 ? "+" : "") + nf(m.delta) + "명</b>";
   $("#ins-sub").textContent = "기준: " + m.rangeLabel + " · 콘텐츠 " + m.posts.length + "개";
   var hidden = document.querySelector('[data-count="posts"]');
   if(hidden) hidden.textContent = state.posts.length;
@@ -1574,7 +1593,7 @@ function renderTop5(){
       '<td class="ai-cell">' + esc(p.insight) + '</td>' +
     '</tr>';
   }).join("");
-  $("#top5-sub").textContent = (ui.series ? "‘" + ui.series + "’ " : "") + "종합 점수 순 · 저장률 가중";
+  $("#top5-sub").textContent = (ui.series ? "‘" + ui.series + "’ " : "") + "종합 점수 순 · 저장률 가중 · 게시물 상세는 샘플";
 }
 
 /* ============================================================
@@ -1593,7 +1612,7 @@ function renderContentView(){
       '<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:-2px 0 8px 0">' +
       '<span>평균 도달 ' + man(s.avgReach) + ' · 참여율 ' + pct1(s.engage) + '</span></div>';
   }).join("");
-  $("#fmt-sub").innerHTML = "막대는 <b>저장률</b> 기준";
+  $("#fmt-sub").innerHTML = "막대는 <b>저장률</b> 기준 · 게시물 상세는 샘플";
 
   /* 필터 옵션 */
   var seriesSel = $("#f-series"), fmtSel = $("#f-format");
@@ -1655,7 +1674,7 @@ function renderSeries(){
   }).join("") || '<p style="color:var(--muted);font-size:13px">표시할 시리즈가 없습니다.</p>';
 
   var overall = m.avgSave;
-  $("#series-sub").innerHTML = "전체 평균 <b>" + pct1(overall) + "</b> · " + rows.length + "개 시리즈";
+  $("#series-sub").innerHTML = "전체 평균 <b>" + pct1(overall) + "</b> · " + rows.length + "개 시리즈 · 게시물 상세는 샘플";
 
   var byType = groupBy(m.posts, "type");
   var trows = Object.keys(byType).map(function(k){ return { k: k, s: statOf(byType[k]) }; }).sort(function(a,b){ return b.s.save - a.s.save; });
@@ -1725,9 +1744,14 @@ function renderFollowers(){
 
   var weeks = (lastDelta > 0 ? lastDelta : perWeek) > 0
     ? Math.ceil((m.goal - m.followers) / (lastDelta > 0 ? lastDelta : perWeek)) : null;
-  var msg = weeks
-    ? '최근 4주 평균 <b>+' + nf(perWeek) + '명/주</b>, 이번 주 <b>+' + nf(Math.max(0,lastDelta)) + '명</b>. 이번 주 속도라면 30,000명까지 <em>약 ' + weeks + '주</em> 걸립니다. 자료형 카드를 주 1회 고정하면 이 선이 더 가팔라집니다.'
-    : '주간 순증이 아직 뚜렷하지 않습니다. 자료형 카드를 주 1회 고정해 보세요.';
+  var msg;
+  if(!weeks){
+    msg = '주간 순증이 아직 뚜렷하지 않습니다. 자료형 카드를 주 1회 고정해 보세요.';
+  } else if(weeks <= 260){
+    msg = '최근 4주 평균 <b>+' + nf(perWeek) + '명/주</b>, 이번 주 <b>+' + nf(Math.max(0,lastDelta)) + '명</b>. 이번 주 속도라면 30,000명까지 <em>약 ' + weeks + '주</em> 걸립니다. 자료형 카드를 주 1회 고정하면 이 선이 더 가팔라집니다.';
+  } else {
+    msg = '최근 4주 평균 <b>+' + nf(perWeek) + '명/주</b>, 이번 주 <b>+' + nf(Math.max(0,lastDelta)) + '명</b>. 지금 속도로는 30,000명까지 <em>사실상 요원합니다</em>. 저장·도달을 키우는 자료형 카드를 주 1회 고정하는 게 먼저입니다.';
+  }
   $("#goal-insight").innerHTML = '<div class="ins"><div class="n">↗</div><div class="t">' + msg + '</div></div>';
 
   var hmax = 4.6;
@@ -1769,8 +1793,8 @@ function renderPortfolio(){
   var fMult = w0 ? m.followers / w0 : 1;
   var sMult = tZaryo && tAll.save ? tZaryo.save / tAll.save : 1;
 
-  $("#pf-eyebrow").textContent = "더콘텐츠스쿨 진학연구소 · 교육·입시 인스타그램 운영 (2026.08 – 12)";
-  $("#pf-h1").innerHTML = "‘떼어 쓸 수 있는 한 장’으로<br>저장률 <em>" + sMult.toFixed(1) + "배</em>, 팔로워 <em>" + fMult.toFixed(1) + "배</em>";
+  $("#pf-eyebrow").textContent = "더콘텐츠스쿨 진학연구소 · 교육·입시 인스타그램 운영 (2026.09 – 12)";
+  $("#pf-h1").innerHTML = "‘떼어 쓸 수 있는 한 장’으로<br>저장률 <em>" + sMult.toFixed(1) + "배</em>, 30일 조회 <em>+" + realOf(30).reachPrev.toFixed(1) + "%</em>";
 
   var bars = [];
   if(tZaryo) bars.push({ lb: "실물 자료 카드", v: tZaryo.save, gold: true });
@@ -1789,10 +1813,11 @@ function renderPortfolio(){
     $("#pf-gap").textContent = (tZaryo.save / Math.max(0.1, tReel.save)).toFixed(1) + "배";
   }
   var lastDelta = m.weekly.length >= 2 ? m.weekly[m.weekly.length-1].f - m.weekly[m.weekly.length-2].f : 0;
-  $("#pf-result").innerHTML = "4주 뒤 ・ 자료형 카드 저장률 <b>" + pct1(tZaryo ? tZaryo.save : m.avgSave) + "</b>, 주간 순증 <b>+12명 → +" + nf(Math.max(0,lastDelta)) + "명</b>";
+  var r30 = realOf(30);
+  $("#pf-result").innerHTML = "지금 ・ 최근 30일 순 팔로워 <b>+" + nf(r30.newF) + "명</b>, 총 조회 <b>" + nf(r30.reach) + "</b> (실제) · 자료형 카드 저장률 <b>" + pct1(tZaryo ? tZaryo.save : m.avgSave) + "</b>(샘플). 4주 뒤 같은 표로 다시 비교";
 
   $("#pf-foot-left").textContent = "더콘텐츠스쿨 진학연구소 · 오현주 · 기준 " + dmy(anchorDate()) + " · " + m.rangeLabel;
-  $("#pf-foot-right").textContent = "수치는 시연용 샘플입니다 · 실제 인스타그램 인사이트가 아닙니다.";
+  $("#pf-foot-right").textContent = "계정 요약(팔로워·조회·순증)은 실제 인스타그램 인사이트 · 게시물별 상세 지표는 시연용 샘플입니다.";
 }
 
 /* ============================================================
@@ -1801,15 +1826,17 @@ function renderPortfolio(){
 function renderMeta(){
   var st = savedAt();
   var note = $("#note-text"), sub = $("#note-sub");
+  var real = (state.account && state.account.real) || DEFAULTS.account.real;
+  note.innerHTML = "계정 요약(팔로워 " + nf(state.account.followers) + " · 30일 조회 " + nf(real.d30.reach) + " · 90일 조회 " + nf(real.d90.reach) + ")은 <b>실제 인스타 인사이트</b> 기준";
+  var samp = "개별 게시물 상세 지표(도달·저장률·시리즈)는 시연용 샘플입니다.";
   if(st){
     var d = new Date(st);
     var p2 = function(n){ return (n < 10 ? "0" : "") + n; };
     var label = d.getFullYear() + "-" + p2(d.getMonth()+1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes());
-    note.innerHTML = "<b>내가 입력한 데이터</b> · " + label + " 저장";
-    sub.textContent = "이 브라우저에만 보관됩니다. 실제 인스타그램과 자동으로 연결되지는 않습니다.";
+    note.innerHTML += " · <b>내가 입력한 값 " + label + " 저장</b>";
+    sub.textContent = samp + " 입력값은 이 브라우저에만 보관됩니다.";
   } else {
-    note.innerHTML = "<b>시연용 샘플 데이터</b>입니다. 인스타그램 API와 연결되어 있지 않습니다.";
-    sub.textContent = "‘데이터 직접 입력’으로 실제 인사이트 숫자를 넣으면 이 브라우저에만 저장됩니다.";
+    sub.textContent = samp + " ‘데이터 직접 입력’으로 넣은 값은 이 브라우저에만 저장됩니다.";
   }
 }
 
