@@ -1759,7 +1759,7 @@ function renderFollowers(){
   } else if(weeks <= 260){
     msg = '최근 4주 평균 <b>+' + nf(perWeek) + '명/주</b>, 이번 주 <b>+' + nf(Math.max(0,lastDelta)) + '명</b>. 이번 주 속도라면 30,000명까지 <em>약 ' + weeks + '주</em> 걸립니다. 자료형 카드를 주 1회 고정하면 이 선이 더 가팔라집니다.';
   } else {
-    msg = '최근 4주 평균 <b>+' + nf(perWeek) + '명/주</b>, 이번 주 <b>+' + nf(Math.max(0,lastDelta)) + '명</b>. 30,000명까지는 아직 <em>먼 길</em>입니다. 저장·도달을 키우는 자료형 카드를 주 1회 고정하면 이 선의 기슬기가 달라집니다.';
+    msg = '최근 4주 평균 <b>+' + nf(perWeek) + '명/주</b>, 이번 주 <b>+' + nf(Math.max(0,lastDelta)) + '명</b>. 30,000명까지는 아직 <em>먼 길</em>입니다. 저장·도달을 키우는 자료형 카드를 주 1회 고정하면 이 선의 기울기가 달라집니다.';
   }
   $("#goal-insight").innerHTML = '<div class="ins"><div class="n">↗</div><div class="t">' + msg + '</div></div>';
 
