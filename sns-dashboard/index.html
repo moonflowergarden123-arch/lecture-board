@@ -1357,7 +1357,6 @@ function drawCombo(host, pts){
 
   /* 주간 순증 막대 — 바닥에서 위로 */
   svg.appendChild(el("rect", { x: padL, y: barBase - barMax - 10, width: innerW, height: barMax + 10, rx: 7, fill: "var(--chip)", opacity: .55 }));
-  svg.appendChild(el("text", { x: padL + 7, y: barBase - barMax - 14, "font-size": 9.5, fill: "var(--muted)", "font-weight": 700 }, "주간 순증(명)"));
   svg.appendChild(el("line", { x1: padL, x2: W-padR, y1: barBase, y2: barBase, stroke: "var(--line)", "stroke-width": 1 }));
   var bw = Math.max(3, Math.min(22, innerW / pts.length * 0.34));
   deltas.forEach(function(d,i){
