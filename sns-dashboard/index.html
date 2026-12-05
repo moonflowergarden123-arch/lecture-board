@@ -836,10 +836,10 @@ html[data-theme="green"] .tag--motion{color:#7A5A0B}
         <div class="card">
           <div class="card-h">
             <h3>발행 요일·시간대별 평균 도달</h3>
-            <div class="sub">붉을수록 잘 퍼진 시간 · 시연용 샘플</div>
+            <div class="sub">붉을수록 잘 퍼진 시간 · 상대 지수(샘플)</div>
           </div>
           <div class="heat" id="heat"></div>
-          <div class="heat-legend"><span class="sw"></span> 진한 칸 = 도달 높음</div>
+          <div class="heat-legend"><span class="sw"></span> 진한 칸 = 도달 높음(상대 지수)</div>
         </div>
         <div class="card">
           <div class="card-h">
@@ -1044,29 +1044,29 @@ var DEFAULTS = {
     { d: "2026-12-01", f: 2831 }
   ],
   posts: [
-    { title: "2027 입시 달력, 저장해서 쓰는 한 장", series: "2027 입시 달력", type: "자료형", format: "모션 카드뉴스", date: "2026-12-02", reach: 32800, save: 7.2, engage: 9.4,
+    { title: "2027 입시 달력, 저장해서 쓰는 한 장", series: "2027 입시 달력", type: "자료형", format: "모션 카드뉴스", date: "2026-12-02", reach: 969, save: 7.2, engage: 9.4,
       insight: "‘달력’이라는 실물 욕구. 같은 주 카드보다 저장률 2배" },
-    { title: "2028 대입 가상전시관 · 15개 대학 한 화면", series: "2028 가상전시관", type: "정보형", format: "카드뉴스", date: "2026-11-28", reach: 23400, save: 6.4, engage: 8.1,
+    { title: "2028 대입 가상전시관 · 15개 대학 한 화면", series: "2028 가상전시관", type: "정보형", format: "카드뉴스", date: "2026-11-28", reach: 691, save: 6.4, engage: 8.1,
       insight: "‘15개 대학’ 숫자가 클릭을 만들고, 한 화면 정리가 저장을 만들었다" },
-    { title: "수행평가, AI로 15초에 끝내는 법", series: "수행평가 AI", type: "릴스", format: "릴스", date: "2026-12-01", reach: 48200, save: 2.3, engage: 11.8,
+    { title: "수행평가, AI로 15초에 끝내는 법", series: "수행평가 AI", type: "릴스", format: "릴스", date: "2026-12-01", reach: 1424, save: 2.3, engage: 11.8,
       insight: "도달 1위인데 저장은 최하위. 저장할 이유를 주지 않았다" },
-    { title: "피클 AI 비서 활용법 10선", series: "피클 AI 비서", type: "정보형", format: "카드뉴스", date: "2026-11-20", reach: 21600, save: 5.7, engage: 7.3,
+    { title: "피클 AI 비서 활용법 10선", series: "피클 AI 비서", type: "정보형", format: "카드뉴스", date: "2026-11-20", reach: 638, save: 5.7, engage: 7.3,
       insight: "‘10선’ 목록형. 10장 끝까지 넘긴 비율 61%" },
-    { title: "AI 시대, 로봇이 대신하는 96% · 남는 4%", series: "AI 시대 생존법", type: "릴스", format: "릴스", date: "2026-11-30", reach: 31500, save: 3.7, engage: 10.2,
+    { title: "AI 시대, 로봇이 대신하는 96% · 남는 4%", series: "AI 시대 생존법", type: "릴스", format: "릴스", date: "2026-11-30", reach: 931, save: 3.7, engage: 10.2,
       insight: "‘96%’ 숫자 훅이 첫 3초 이탈을 줄였다" },
-    { title: "정시 설명회, 서울 15개 구청 일정 한 장에", series: "정시·설명회 자료", type: "자료형", format: "카드뉴스", date: "2026-11-24", reach: 16100, save: 8.1, engage: 8.9,
+    { title: "정시 설명회, 서울 15개 구청 일정 한 장에", series: "정시·설명회 자료", type: "자료형", format: "카드뉴스", date: "2026-11-24", reach: 476, save: 8.1, engage: 8.9,
       insight: "지역·날짜를 모아 둔 표. ‘우리 구’를 찾으러 저장했다" },
-    { title: "예비고1 학부모 12월 체크리스트", series: "2027 입시 달력", type: "자료형", format: "카드뉴스", date: "2026-11-27", reach: 14900, save: 8.9, engage: 6.8,
+    { title: "예비고1 학부모 12월 체크리스트", series: "2027 입시 달력", type: "자료형", format: "카드뉴스", date: "2026-11-27", reach: 440, save: 8.9, engage: 6.8,
       insight: "저장률 1위. 체크박스가 있는 카드는 다시 꺼내 본다" },
-    { title: "AI가 못 베끼는 건 아이디어가 아니라 ‘ㅇㅇ’", series: "AI 시대 생존법", type: "릴스", format: "릴스", date: "2026-11-26", reach: 26800, save: 4.0, engage: 9.6,
+    { title: "AI가 못 베끼는 건 아이디어가 아니라 ‘ㅇㅇ’", series: "AI 시대 생존법", type: "릴스", format: "릴스", date: "2026-11-26", reach: 792, save: 4.0, engage: 9.6,
       insight: "빈칸 제목 훅. 댓글로 정답을 맞히는 흐름이 참여율을 끌어올렸다" },
-    { title: "트렌드 코리아 2027 · 안목자본·휴먼엣지·해봄경", series: "AI 시대 생존법", type: "정보형", format: "카드뉴스", date: "2026-10-28", reach: 12600, save: 4.4, engage: 5.9,
+    { title: "트렌드 코리아 2027 · 안목자본·휴먼엣지·해봄경", series: "AI 시대 생존법", type: "정보형", format: "카드뉴스", date: "2026-10-28", reach: 372, save: 4.4, engage: 5.9,
       insight: "개념 3개를 한 장에 담아 저장은 됐지만 도달은 낮았다" },
-    { title: "수능 영어 복습 LAB 5장", series: "정시·설명회 자료", type: "정보형", format: "카드뉴스", date: "2026-10-12", reach: 11400, save: 6.7, engage: 6.2,
+    { title: "수능 영어 복습 LAB 5장", series: "정시·설명회 자료", type: "정보형", format: "카드뉴스", date: "2026-10-12", reach: 337, save: 6.7, engage: 6.2,
       insight: "학생이 직접 쓰는 문제 형식. 학부모가 자녀에게 보냈다" },
-    { title: "학부모 졸업 · 수능 안 본 우리 아이 이야기", series: "학부모 언어", type: "릴스", format: "릴스", date: "2026-11-22", reach: 36400, save: 3.1, engage: 12.4,
+    { title: "학부모 졸업 · 수능 안 본 우리 아이 이야기", series: "학부모 언어", type: "릴스", format: "릴스", date: "2026-11-22", reach: 1075, save: 3.1, engage: 12.4,
       insight: "참여율 1위. 공감 댓글이 붙었지만 저장으로 이어지지 않았다" },
-    { title: "피클로 카드뉴스 10분에 만들기", series: "피클 AI 비서", type: "릴스", format: "릴스", date: "2026-09-25", reach: 18300, save: 3.4, engage: 8.8,
+    { title: "피클로 카드뉴스 10분에 만들기", series: "피클 AI 비서", type: "릴스", format: "릴스", date: "2026-09-25", reach: 541, save: 3.4, engage: 8.8,
       insight: "시연형 릴스. ‘따라 하기’ 수요는 저장보다 DM 문의로 갔다" }
   ]
 };
@@ -1771,7 +1771,7 @@ function renderFollowers(){
     html.push('<div class="hr">' + d + '</div>');
     HEAT.v[i].forEach(function(v, j){
       var a = Math.max(.06, v / hmax);
-      html.push('<div class="cell" title="' + d + ' ' + HEAT.hours[j] + ' · 평균 도달 ' + v + '만" style="--a:' + a.toFixed(2) + ';color:' + (a > .55 ? '#fff' : 'var(--ink-2)') + '">' + v.toFixed(1) + '</div>');
+      html.push('<div class="cell" title="' + d + ' ' + HEAT.hours[j] + ' · 상대 도달 지수 ' + v + '" style="--a:' + a.toFixed(2) + ';color:' + (a > .55 ? '#fff' : 'var(--ink-2)') + '">' + v.toFixed(1) + '</div>');
     });
   });
   $("#heat").innerHTML = html.join("");
