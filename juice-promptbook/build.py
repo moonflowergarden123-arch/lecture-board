@@ -50,7 +50,7 @@ button:focus-visible,.prompt-text:focus-visible,input:focus-visible{outline:3px 
 .mast{min-height:clamp(70px,12svh,124px);display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--hair)}
 .mast .mark{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .mast .mark b{font-size:clamp(15px,1.15vw,19px);font-weight:800;letter-spacing:.24em;color:#eef4ff}
-.mast .mark span{font-size:clamp(12px,1vw,14px);letter-spacing:.18em;color:#9fb8e6}
+.mast .mark span{font-size:clamp(12px,1vw,14px);letter-spacing:.18em;color:#9fb8e6;white-space:nowrap}
 .entry{width:100%;max-width:1560px;margin:auto;flex:1;display:grid;align-items:center;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(20px,3.4vw,60px);padding:clamp(20px,4.6svh,56px) 0}
 .intro{position:relative;z-index:2;min-width:0}
 .kicker{margin:0 0 22px;font-size:clamp(12px,1.05vw,15px);letter-spacing:.3em;color:#a8c1ee;text-transform:uppercase}
@@ -73,6 +73,7 @@ button:focus-visible,.prompt-text:focus-visible,input:focus-visible{outline:3px 
 .bloom{position:absolute;inset:6% 4%;background:radial-gradient(ellipse at center,#8fbeff6b 0%,#579aff3d 30%,#579aff00 68%);filter:blur(6px);z-index:-1}
 .shot{margin:0;width:min(100%,430px);aspect-ratio:3/4;border-radius:32px;overflow:hidden;border:1px solid rgba(224,236,255,.34);box-shadow:0 30px 70px #02102f6b,0 2px 0 #ffffff2e inset;transform:rotate(2.2deg);background:#12325f}
 .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:52% 45%}
+.shot img.wide{display:none}
 .cap{margin:22px 0 0;text-align:center;font-size:13px;letter-spacing:.18em;color:#9fb8e6;text-transform:uppercase}
 .orbit{position:absolute;left:50%;top:50%;width:118%;height:120%;margin-left:-59%;border:1px solid #b6d9ff45;border-radius:50%;transform:translateY(-50%) rotate(-24deg);pointer-events:none}
 .foot{border-top:1px solid var(--hair);padding:20px 0 26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.1em;color:#8fa9d6}
@@ -99,7 +100,7 @@ main{background:#f6f8fb;padding:32px 54px;min-height:0;display:block;min-width:0
 .number{font-size:70px;letter-spacing:-4px;line-height:1;font-weight:800;color:var(--accent);flex:none;min-width:76px}
 h1{font-size:58px;line-height:1.18;letter-spacing:-2px;font-weight:800;margin:0;word-break:keep-all;text-wrap:balance}
 .guide{margin:8px 0 0 98px;padding:0;font-size:21px;line-height:1.6;font-weight:450;color:#53677b}
-.guide p{margin:0}
+.guide p{margin:0;word-break:keep-all}
 .actions{grid-area:action;position:static;display:flex;align-items:center;justify-content:flex-end;flex-direction:row;gap:20px;padding:0;width:auto;height:72px;justify-self:end}
 .topic-art{display:flex;width:80px;height:72px;margin:0;align-items:center;justify-content:center}
 .topic-art svg{width:100%;height:100%;overflow:visible;filter:none}
@@ -181,7 +182,9 @@ MQ = r"""
  .prompt-text{padding:24px 28px 20px;font-size:20px}
  .entry{grid-template-columns:minmax(0,1fr);gap:26px}
  .product{order:-1;justify-items:start}
- .shot{width:min(100%,320px);aspect-ratio:4/3;transform:none}
+ .shot{width:min(100%,340px);aspect-ratio:16/10;transform:none}
+ .shot img.wide{display:block}
+ .shot img.tall{display:none}
  .orbit{display:none}
 }
 @media(max-width:780px){
@@ -189,7 +192,8 @@ MQ = r"""
  .app{display:flex;flex-direction:column;height:calc(100dvh - 40px)}
  aside{flex-shrink:0;border:0}
  .brand{padding:18px 20px;font-size:20px}
- nav{display:flex;overflow:auto;padding:3px 12px 14px;gap:7px}
+ nav{display:flex;overflow:auto;padding:3px 12px 14px;gap:7px;scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none;height:0}
  .nav-item{width:190px;flex-shrink:0;margin:0;font-size:16px;min-height:54px;padding:11px 12px;align-items:center}
  nav hr{width:1px;height:36px;border:0;border-left:1px solid #c5d1df;margin:8px 6px;flex-shrink:0}
  main{padding:18px 16px;flex:1;min-height:0}
@@ -294,7 +298,7 @@ def build():
       <div class="studio">
         <div class="bloom" aria-hidden="true"></div>
         <div class="orbit" aria-hidden="true"></div>
-        <figure class="shot"><img src="assets/juice-bottle.jpg" alt="햇살 아래 놓인 오렌지 주스병" width="750" height="1024" fetchpriority="high"></figure>
+        <figure class="shot"><img class="tall" src="assets/juice-bottle.jpg" alt="햇살 아래 놓인 오렌지 주스병" width="750" height="1024" fetchpriority="high"><img class="wide" src="assets/juice-wide.jpg" alt="햇살 아래 놓인 오렌지 주스병" width="1200" height="800" loading="lazy"></figure>
       </div>
       <p class="cap">ORANGE · COLD PRESSED · 1 BOTTLE</p>
     </div>
