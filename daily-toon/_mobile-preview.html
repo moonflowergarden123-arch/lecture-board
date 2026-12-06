@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>390 preview</title>
+<style>body{margin:0;background:#8a8a8a;font:12px sans-serif;display:flex;gap:24px;align-items:flex-start;padding:12px}
+figure{margin:0}figcaption{color:#fff;padding:4px}.f{width:390px;border:0;background:#fff;display:block}</style></head>
+<body>
+<figure><figcaption>index · 390px</figcaption><iframe class="f" id="a" src="index.html"></iframe></figure>
+<figure><figcaption>ep01 · 390px</figcaption><iframe class="f" id="b" src="ep01.html"></iframe></figure>
+<script>
+function fit(id){var f=document.getElementById(id);try{var h=f.contentDocument.documentElement.scrollHeight;f.style.height=h+'px';}catch(e){}}
+['a','b'].forEach(function(id){var f=document.getElementById(id);f.addEventListener('load',function(){setTimeout(function(){fit(id)},700)})});
+</script></body></html>
