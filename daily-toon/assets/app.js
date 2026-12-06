@@ -32,6 +32,7 @@
   function paintMusic(on) {
     if (!musicBtn) return;
     musicBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    musicBtn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
     musicBtn.querySelector('.label').textContent = on ? '음악 끄기' : '음악 켜기';
   }
 
@@ -189,15 +190,18 @@
   /* ── 목록 화면: 진행률 표시 ─────────── */
   var bar = document.getElementById('cardProgress');
   var state = document.getElementById('cardState');
+  var cta = document.querySelector('.ep-cta');
   if (bar && state) {
     var r = parseFloat(ls(K_POS) || '0');
     if (ls(K_READ) === '1' || r >= 0.92) {
       bar.style.width = '100%';
       state.textContent = '✓ 읽음';
       state.classList.add('read');
+      if (cta) cta.firstChild.textContent = '다시 보기 ';
     } else if (r > 0.04) {
       bar.style.width = Math.round(r * 100) + '%';
       state.textContent = '이어보기 ' + Math.round(r * 100) + '%';
+      if (cta) cta.firstChild.textContent = '이어서 읽기 ';
     } else {
       state.textContent = '처음부터';
     }
