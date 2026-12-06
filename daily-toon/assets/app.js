@@ -83,6 +83,7 @@
   /* ── 읽은 위치 기억 ─────────────────── */
   var rail = document.querySelector('.progress-rail i');
   var resuming = false;
+  var scrolled = false;
 
   function ratio() {
     var h = document.documentElement;
@@ -93,6 +94,7 @@
   function savePos() {
     if (resuming) return;
     var r = ratio();
+    if (!scrolled && r < 0.03) return;   // 아직 안 내려간 상태로 저장값을 지우지 않는다
     ls(K_POS, String(r));
     if (r >= 0.92) ls(K_READ, '1');
   }
@@ -100,6 +102,7 @@
   if (rail) {
     var tick = false;
     window.addEventListener('scroll', function () {
+      scrolled = true;
       var r = ratio();
       rail.style.width = (r * 100).toFixed(1) + '%';
       if (!tick) {
