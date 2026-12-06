@@ -70,7 +70,7 @@ nav{padding:0 14px 28px;overflow:auto;flex:1}
 .side-foot{padding:14px 20px 22px;border-top:1px solid #d5dfea;font-size:11.5px;color:#7c8ea1;line-height:1.7}
 
 main{padding:clamp(20px,3vw,48px) clamp(16px,3.4vw,56px) 90px;min-width:0}
-.page{display:none;max-width:1120px}
+.page{display:none;max-width:1120px;scroll-margin-top:16px}
 .page.on{display:block;animation:fade .28s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
@@ -239,6 +239,7 @@ textarea.f::placeholder{color:#9fadb9}
   nav::-webkit-scrollbar{display:none}
   .nav-item{width:auto;white-space:nowrap;margin:0;min-height:44px;font-size:13.5px;padding:10px 12px;flex:none;gap:8px}
   main{padding:22px 16px 84px}
+  .page{scroll-margin-top:80px}
 }
 @media(max-width:760px){
   .five .row{grid-template-columns:1fr;gap:9px}
@@ -929,8 +930,13 @@ function copyText(txt,btn){
 }
 function show(id){
   $$(".page").forEach(function(p){p.classList.toggle("on",p.id===id)});
-  $$(".nav-item").forEach(function(b){if(b.dataset.target===id){b.setAttribute("aria-current","page")}else{b.removeAttribute("aria-current")}});
+  var active=null;
+  $$(".nav-item").forEach(function(b){
+    if(b.dataset.target===id){b.setAttribute("aria-current","page");active=b}
+    else{b.removeAttribute("aria-current")}
+  });
   window.scrollTo(0,0);
+  if(active&&window.innerWidth<980&&active.scrollIntoView){try{active.scrollIntoView({block:"nearest",inline:"center",behavior:"auto"})}catch(e){}}
 }
 function enter(id){$("#cover").hidden=true;$("#app").hidden=false;show(id)}
 
@@ -1070,7 +1076,7 @@ $(".durBtn[data-dur=\""+S.dur+"\"]").setAttribute("aria-pressed","true");
 renderJuice();renderInd();renderFrChips();renderFr();renderFinal();renderPP();updCk();
 setPP(S.pp);
 var want=(location.hash||"").replace("#","");
-if(/^p0[1-7]$/.test(want)){enter(want)}else{show("p01")}
+if(/^p0[1-7]$/.test(want)){enter(want);setTimeout(function(){window.scrollTo(0,0)},80)}else{show("p01")}
 })();
 </script>
 </body>
