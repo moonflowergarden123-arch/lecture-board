@@ -222,7 +222,7 @@ textarea.f::placeholder{color:#9fadb9}
 
 /* 반응형 */
 @media(max-width:900px){
-  .entry{grid-template-columns:1fr;gap:22px}
+  .entry{grid-template-columns:minmax(0,1fr);gap:22px}
   .product{order:-1;justify-items:start}
   .shot{width:118px;border-radius:18px;transform:none;box-shadow:0 14px 30px #02102f6b}
   .shot figcaption{display:none}
@@ -231,7 +231,7 @@ textarea.f::placeholder{color:#9fadb9}
   .mast{min-height:56px}
 }
 @media(max-width:980px){
-  .app{grid-template-columns:1fr}
+  .app{grid-template-columns:minmax(0,1fr)}
   aside{position:sticky;top:0;z-index:5;border-right:0;border-bottom:1px solid #dce4ed;flex-direction:row;align-items:stretch;background:#e9eef5f2;backdrop-filter:blur(8px)}
   .brand{display:none}
   .side-foot{display:none}
