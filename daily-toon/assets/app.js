@@ -151,8 +151,8 @@
   }
 
   /* ── 공유 ───────────────────────────── */
-  var pageTitle = '현주강사의 일상툰 · 1화 낮엔 블룸의 택소노미, 밤엔 115,900원';
-  var pageText = '부모교육 강사에서 AI 강사로 — 종일 입시 공부하고 돌아온 현주강사의 현실 귀갓길';
+  var pageTitle = '현주강사의 일상툰 · 1화 낮엔 강의 아이디어, 밤엔 115,900원';
+  var pageText = '부모교육 강사에서 AI 강사로 — 주말 종일 공부하고 돌아온 현주강사의 소소한 하루';
 
   var shareBtn = document.getElementById('shareBtn');
   if (shareBtn) {
