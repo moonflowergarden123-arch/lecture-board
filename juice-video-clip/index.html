@@ -1069,7 +1069,8 @@ $$(".durBtn").forEach(function(x){x.setAttribute("aria-pressed",(+x.dataset.dur=
 $(".durBtn[data-dur=\""+S.dur+"\"]").setAttribute("aria-pressed","true");
 renderJuice();renderInd();renderFrChips();renderFr();renderFinal();renderPP();updCk();
 setPP(S.pp);
-show("p01");
+var want=(location.hash||"").replace("#","");
+if(/^p0[1-7]$/.test(want)){enter(want)}else{show("p01")}
 })();
 </script>
 </body>
