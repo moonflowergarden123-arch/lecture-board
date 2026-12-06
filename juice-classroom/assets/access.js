@@ -2,7 +2,7 @@
    ID 는 소문자로 바꿔 비교하고, PIN 과 함께 해시값으로만 보관합니다. */
 (function () {
   var KEY = 'dcz-juice-classroom';
-  var HASH = 'a8b2b2e5869731db8647809ac4cf535d8cc27db2c0c86a687ed708b22c8f6ad9';
+  var HASH = 'f798ec6a0bb2792b7b2953a336f4062c1024abbfcf0f8898c5465621b0eb0df4';
   var form = document.getElementById('access');
   if (!form) return;
   var error = document.getElementById('error');
@@ -26,6 +26,7 @@
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     var id = (form.elements.login.value || '').trim().toLowerCase();
+    if (id.normalize) id = id.normalize('NFC');
     var pin = (form.elements.secret.value || '').trim();
     if (!id || !/^[0-9]+$/.test(pin)) {
       error.hidden = false;
