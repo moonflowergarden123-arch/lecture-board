@@ -618,6 +618,9 @@ img { max-width: 100%; display: block; }
   max-width: calc(100% - 28px);
 }
 .resume.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.resume { flex-wrap: nowrap; }
+.resume span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.resume button { flex: 0 0 auto; }
 .resume b { color: var(--gold); }
 .resume button {
   border: 0;
@@ -694,7 +697,8 @@ img { max-width: 100%; display: block; }
   .bubble::after { display: none; }
   .cut { margin: 20px 0 30px; }
   .cut-num { width: 26px; height: 26px; font-size: 12px; }
-  .resume { bottom: 14px; font-size: 12.5px; padding: 8px 8px 8px 14px; }
+  .resume { bottom: 14px; font-size: 12px; padding: 7px 7px 7px 13px; gap: 7px; }
+  .resume button { padding: 7px 11px; font-size: 12px; }
   .ep-nav { grid-template-columns: 1fr; }
   .ep-nav .right { text-align: left; align-items: flex-start; }
 }
