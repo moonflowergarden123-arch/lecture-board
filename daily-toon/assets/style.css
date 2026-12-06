@@ -1,4 +1,4 @@
-/* 오현주의 일상툰 — 더콘텐츠스쿨 톤 */
+/* 현주강사의 일상툰 — 더콘텐츠스쿨 톤 */
 @font-face {
   font-family: 'Paperozi';
   src: url('fonts/paperozi-400.woff2') format('woff2');
@@ -315,6 +315,14 @@ img { max-width: 100%; display: block; }
   background: rgba(255, 253, 248, .5);
 }
 .soon b { color: var(--green); }
+.soon-sticker {
+  width: 64px;
+  height: auto;
+  flex: 0 0 auto;
+  align-self: center;
+  filter: drop-shadow(0 5px 12px rgba(31, 61, 43, .12));
+}
+.soon > div { line-height: 1.7; }
 
 /* ── 읽기 화면 ───────────────────────── */
 .progress-rail {
@@ -511,6 +519,110 @@ img { max-width: 100%; display: block; }
   color: #b9c8ba;
 }
 
+/* 1줄 보너스 — 블룸 6단계 미니 카드 */
+.bonus {
+  position: relative;
+  margin: 0 0 32px;
+  background: var(--paper);
+  border: 2px solid var(--green);
+  border-radius: 24px;
+  padding: 26px 26px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+.bonus-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  background: var(--green);
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 6px 15px;
+  border-radius: 999px;
+}
+.bonus-head .gift { font-size: 13px; line-height: 1; }
+.bonus-sticker {
+  position: absolute;
+  top: -26px;
+  right: 16px;
+  width: 96px;
+  height: auto;
+  transform: rotate(-5deg);
+  filter: drop-shadow(0 8px 16px rgba(31, 61, 43, .16));
+  pointer-events: none;
+}
+.bonus-title {
+  margin: 15px 0 3px;
+  font-size: clamp(18px, 2.4vw, 23px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--green-deep);
+}
+.bonus-sub {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.steps {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 26px;
+}
+.step {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--cream-2);
+  padding: 12px 4px 11px;
+}
+.step b {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  margin: 0 auto 5px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+}
+.step span {
+  font-size: clamp(13px, 1.55vw, 15px);
+  font-weight: 700;
+  color: var(--green-deep);
+  letter-spacing: -0.02em;
+}
+.step::after {
+  content: "→";
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #c9c2ae;
+}
+.step:last-child::after { display: none; }
+.step.t2 { background: #eef2e5; }
+.step.t3 {
+  background: var(--green);
+  border-color: var(--green);
+}
+.step.t3 b { background: var(--gold); color: var(--green-deep); }
+.step.t3 span { color: var(--cream); }
+.bonus-line {
+  margin: 0;
+  font-size: clamp(13.5px, 1.7vw, 15.5px);
+  line-height: 1.8;
+  color: var(--green-soft);
+}
+
 /* 공감·공유 */
 .reactions {
   display: flex;
@@ -640,6 +752,10 @@ img { max-width: 100%; display: block; }
   position: fixed;
   left: 50%; bottom: 88px;
   transform: translate(-50%, 12px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
   background: rgba(13, 43, 34, .94);
   color: var(--cream);
   font-size: 13px;
@@ -652,6 +768,14 @@ img { max-width: 100%; display: block; }
   white-space: nowrap;
   max-width: calc(100% - 28px);
 }
+.toast .toast-face {
+  display: none;
+  width: 38px;
+  height: auto;
+  margin: -8px 2px -8px -4px;
+}
+.toast.with-face { padding-left: 9px; }
+.toast.with-face .toast-face { display: block; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* 푸터 */
@@ -701,4 +825,12 @@ img { max-width: 100%; display: block; }
   .resume button { padding: 7px 11px; font-size: 12px; }
   .ep-nav { grid-template-columns: 1fr; }
   .ep-nav .right { text-align: left; align-items: flex-start; }
+  .bonus { padding: 22px 16px 20px; border-radius: 20px; }
+  .bonus-sticker { width: 68px; top: -22px; right: 4px; }
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .step { padding: 10px 4px 9px; }
+  .step::after { display: none; }
+  .bonus-line br { display: none; }
+  .soon { padding: 20px 16px; gap: 10px; }
+  .soon-sticker { width: 52px; }
 }

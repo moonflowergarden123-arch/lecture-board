@@ -1,4 +1,4 @@
-/* 오현주의 일상툰 — 공통 동작 */
+/* 현주강사의 일상툰 — 공통 동작 */
 (function () {
   'use strict';
 
@@ -16,13 +16,15 @@
     return null;
   }
 
-  function toast(msg) {
+  function toast(msg, face) {
     var el = document.getElementById('toast');
     if (!el) return;
-    el.textContent = msg;
+    var span = el.querySelector('.toast-msg');
+    if (span) span.textContent = msg; else el.textContent = msg;
+    el.classList.toggle('with-face', !!face);
     el.classList.add('show');
     clearTimeout(el._t);
-    el._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+    el._t = setTimeout(function () { el.classList.remove('show'); }, 2400);
   }
 
   /* ── 배경음악 ───────────────────────── */
@@ -74,7 +76,7 @@
         ls(K_LIKE, '1');
         likeBtn.classList.add('done');
         countEl.textContent = String(base + 1);
-        toast('공감 고마워요! 다음 화 그리는 힘이 됩니다 ♥');
+        toast('공감 고마워요! 큰 힘이 돼요 ♥', true);
       });
     }
     countEl.textContent = String(base + (liked ? 1 : 0));
@@ -149,8 +151,8 @@
   }
 
   /* ── 공유 ───────────────────────────── */
-  var pageTitle = '오현주의 일상툰 · 1화 낮엔 블룸의 택소노미, 밤엔 115,900원';
-  var pageText = '종일 입시 공부하고 돌아온 50대 AI 강사의 현실 귀갓길';
+  var pageTitle = '현주강사의 일상툰 · 1화 낮엔 블룸의 택소노미, 밤엔 115,900원';
+  var pageText = '부모교육 강사에서 AI 강사로 — 종일 입시 공부하고 돌아온 현주강사의 현실 귀갓길';
 
   var shareBtn = document.getElementById('shareBtn');
   if (shareBtn) {
