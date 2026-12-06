@@ -106,6 +106,7 @@
         requestAnimationFrame(function () { savePos(); tick = false; });
       }
     }, { passive: true });
+    rail.style.width = (ratio() * 100).toFixed(1) + '%';
     window.addEventListener('pagehide', savePos);
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'hidden') savePos();
