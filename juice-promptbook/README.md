@@ -4,7 +4,7 @@
 `프롬프트 복사` 버튼으로 복사해 chatgpt에 붙여넣는 방식으로 진행합니다.
 
 - 라이브: https://moonflowergarden123-arch.github.io/lecture-board/juice-promptbook/
-- 로그인: 수업에서 안내하는 아이디 / 숫자 PIN (강사가 `index.html`의 `ID`, `PIN` 값으로 변경)
+- 로그인: 수업에서 안내하는 아이디 / 숫자 PIN (아이디·PIN은 해시값으로만 들어 있어 소스에 그대로 보이지 않습니다)
 - `로그아웃` 버튼으로 나가면 다음 사람이 다시 아이디를 입력해야 합니다.
 
 ## 구성
@@ -20,7 +20,7 @@
 
 - 프롬프트 문구: `p1.txt`~`p9.txt`(원고) 수정 → `python3 build.py` → 커밋·푸시
 - 목차 제목·아이콘: `build.py`의 `TITLES`, `SVGS` 수정
-- 로그인 아이디/PIN: `build.py`의 `ID`, `PIN` 수정 후 재빌드
+- 로그인 아이디/PIN: `python3 -c "import hashlib;print(hashlib.sha256(b'아이디|핀').hexdigest())"` 로 해시를 만들어 `build.py`의 `HASH` 값 교체 후 재빌드
 
 ## 참고
 

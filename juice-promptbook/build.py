@@ -283,7 +283,7 @@ def build():
       <form class="form" id="loginForm" autocomplete="off">
         <div class="field">
           <label for="uid">아이디</label>
-          <input id="uid" name="uid" type="text" placeholder="thecontents" inputmode="latin" autocapitalize="none" spellcheck="false">
+          <input id="uid" name="uid" type="text" placeholder="아이디" inputmode="latin" autocapitalize="none" spellcheck="false">
         </div>
         <div class="field">
           <label for="pin">PIN</label>
@@ -325,11 +325,12 @@ def build():
 (function(){{
   'use strict';
   var KEY='tcs_juice_ok';
-  var ID='thecontents', PIN='261207';
+  var HASH='6fe1f0fa643ff485187236915de331d3985a051b957a7c2d5c0eed586b5a5146';
   var gate=document.getElementById('gate'), room=document.getElementById('classroom');
   var form=document.getElementById('loginForm'), err=document.getElementById('loginErr');
   var uid=document.getElementById('uid'), pin=pin0();
   function pin0(){{return document.getElementById('pin');}}
+  function digest(t){{var d=new TextEncoder().encode(t);return crypto.subtle.digest('SHA-256',d).then(function(b){{return Array.prototype.map.call(new Uint8Array(b),function(x){{return ('0'+x.toString(16)).slice(-2);}}).join('');}});}}
   function show(){{var ok=false;try{{ok=sessionStorage.getItem(KEY)==='1';}}catch(e){{}}
     if(ok){{gate.hidden=true;room.hidden=false;}}else{{gate.hidden=false;room.hidden=true;}}}}
   function enter(){{gate.hidden=true;room.hidden=false;}}
@@ -337,13 +338,17 @@ def build():
   form.addEventListener('submit',function(e){{
     e.preventDefault();
     var v=(uid.value||'').trim().toLowerCase(), p=(pin.value||'').trim();
-    if(v===ID && p===PIN){{
-      try{{sessionStorage.setItem(KEY,'1');}}catch(e){{}}
-      err.textContent='';enter();
-    }}else{{
-      err.textContent='아이디나 PIN이 맞지 않습니다. 수업 안내를 다시 확인해 주세요.';
-      pin.value='';pin.focus();
-    }}
+    if(!v || !/^[0-9]+$/.test(p)){{err.textContent='아이디와 숫자 PIN을 모두 입력해 주세요.';pin.focus();return;}}
+    if(!(window.crypto && crypto.subtle)){{err.textContent='이 브라우저에서는 로그인을 사용할 수 없습니다. 크롬·엣지·사파리 최신 버전으로 열어 주세요.';return;}}
+    digest(v+'|'+p).then(function(h){{
+      if(h===HASH){{
+        try{{sessionStorage.setItem(KEY,'1');}}catch(x){{}}
+        err.textContent='';enter();
+      }}else{{
+        err.textContent='아이디나 PIN이 맞지 않습니다. 수업 안내를 다시 확인해 주세요.';
+        pin.value='';pin.focus();
+      }}
+    }});
   }});
   document.getElementById('logout').addEventListener('click',function(){{
     try{{sessionStorage.removeItem(KEY);}}catch(e){{}}
