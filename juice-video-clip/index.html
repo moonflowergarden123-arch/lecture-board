@@ -1010,6 +1010,12 @@ $("#clearAll").addEventListener("click",function(){
   S.clips=[blankClip(),blankClip(),blankClip(),blankClip()];
   renderBuilder();renderFinal();renderPP();save();toast("비웠어요. 처음부터 다시 만드세요.");
 });
+$("#indFilters").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-f]");if(!b)return;
+  var f=b.dataset.f;
+  $$("#indFilters button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+  $$("#indGrid .ind").forEach(function(card){card.hidden=(f!=="all"&&card.dataset.t!==f)});
+});
 document.addEventListener("click",function(e){
   var f=e.target.closest("[data-fill]");
   if(f){var i=+f.dataset.fill;S.clips[i]=juiceClip(JUICE[i],i);renderBuilder();renderFinal();renderPP();save();toast("클립 "+(i+1)+"에 넣었어요.");return}
