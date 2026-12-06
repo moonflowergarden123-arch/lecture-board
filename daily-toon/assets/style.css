@@ -666,9 +666,10 @@ img { max-width: 100%; display: block; }
 
 /* ── 반응형 ─────────────────────────── */
 @media (max-width: 760px) {
-  .hero { margin-top: 14px; border-radius: 20px; }
+  .hero { margin-top: 14px; border-radius: 20px; display: flex; flex-direction: column; }
   .hero-text {
     position: static;
+    order: -1;
     width: auto;
     padding: 20px 20px 6px;
     background: none;
