@@ -1,4 +1,4 @@
-/* 현주강사의 일상툰 — 공통 동작 */
+/* 현주강사의 웹툰 일기 — 공통 동작 */
 (function () {
   'use strict';
 
@@ -151,8 +151,8 @@
   }
 
   /* ── 공유 ───────────────────────────── */
-  var pageTitle = '현주강사의 일상툰 · 1화 낮엔 강의 아이디어, 밤엔 115,900원';
-  var pageText = '부모교육 강사에서 AI 강사로 — 주말 종일 공부하고 돌아온 현주강사의 소소한 하루';
+  var pageTitle = '현주강사의 웹툰 일기 · 1화 낮엔 학생부 연구, 밤엔 115,900원';
+  var pageText = '부모교육 강사에서 AI 강사로, 어느 열정 강사의 일요일';
 
   var shareBtn = document.getElementById('shareBtn');
   if (shareBtn) {
