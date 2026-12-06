@@ -1,0 +1,41 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>주스 사진으로 배우는 이미지 연출 10가지</title><link rel="stylesheet" href="assets/style.css"></head>
+    <body class="reader"><header class="tools"><button id="copy-slide" class="quiet">현재 슬라이드 글 복사</button><span id="feedback" role="status"></span><span class="who">더콘텐츠스쿨 · 오현주 강사</span><form id="logout"><button class="quiet">로그아웃</button></form></header>
+        <iframe title="주스 사진으로 배우는 이미지 연출 10가지" id="lesson" src="lesson.html" allow="fullscreen" allowfullscreen></iframe>
+        <script>
+const KEY = 'dcz-juice-classroom';
+let unlocked = false;
+try { unlocked = sessionStorage.getItem(KEY) === '1'; } catch (e) { unlocked = true; }
+if (!unlocked) location.replace('index.html');
+const lesson = document.querySelector('#lesson');
+const copySlide = document.querySelector('#copy-slide');
+if (copySlide) {
+  copySlide.addEventListener('click', async () => {
+    const doc = lesson.contentDocument;
+    const text = ['#title', '#alias', '#lesson'].map(id => doc?.querySelector(id)?.innerText.trim()).filter(Boolean).join('\n\n');
+    const status = document.querySelector('#feedback');
+    if (!text) { status.textContent = '자료가 열리면 다시 시도해 주세요.'; return; }
+    try {
+      if (navigator.clipboard) await navigator.clipboard.writeText(text);
+      else {
+        const field = document.createElement('textarea');
+        field.value = text;
+        document.body.append(field);
+        field.select();
+        const copied = document.execCommand('copy');
+        field.remove();
+        copySlide.focus();
+        if (!copied) throw new Error();
+      }
+      status.textContent = '복사했습니다.';
+    } catch { status.textContent = '브라우저의 복사 권한을 확인해 주세요.'; }
+  });
+}
+document.querySelector('#logout').addEventListener('submit', event => {
+  event.preventDefault();
+  try { sessionStorage.removeItem(KEY); } catch (e) {}
+  location.replace('index.html');
+});
+</script></body></html>
