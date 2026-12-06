@@ -667,8 +667,17 @@ img { max-width: 100%; display: block; }
 /* ── 반응형 ─────────────────────────── */
 @media (max-width: 760px) {
   .hero { margin-top: 14px; border-radius: 20px; }
-  .hero-text { width: 60%; padding: 14px; gap: 5px; }
-  .hero-note { display: none; }
+  .hero-text {
+    position: static;
+    width: auto;
+    padding: 20px 20px 6px;
+    background: none;
+    gap: 7px;
+  }
+  .hero-title { font-size: clamp(30px, 9vw, 40px); }
+  .hero-sub { font-size: 13.5px; }
+  .hero-note { font-size: 11.5px; margin-top: 6px; }
+  .music-btn { font-size: 12px; padding: 7px 11px; }
   .ep-card { grid-template-columns: 1fr; }
   .ep-cover { min-height: 0; aspect-ratio: 16 / 9; }
   .ep-body { padding: 18px; }
