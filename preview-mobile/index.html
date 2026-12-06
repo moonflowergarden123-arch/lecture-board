@@ -1,10 +1,22 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><title>mobile preview</title>
-<style>html,body{margin:0;background:#ddd}iframe{display:block;width:390px;height:844px;border:0}</style>
+<style>
+html,body{margin:0;background:#cfd6df;font-family:sans-serif}
+.row{display:flex;gap:18px;padding:14px;align-items:flex-start}
+.cell{flex:none}
+.cap{font:600 13px/1.4 sans-serif;color:#33465a;margin:0 0 6px}
+.frame{width:289px;height:624px;overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 6px 18px #0003}
+.frame iframe{width:390px;height:844px;border:0;transform:scale(.74);transform-origin:top left}
+</style>
 </head><body>
-<iframe id="fr" src="../juice-video-clip/"></iframe>
+<div class="row" id="row"></div>
 <script>
-var p=new URLSearchParams(location.search).get('p')||'';
-document.getElementById('fr').src='../juice-video-clip/?cb='+Date.now()+'#'+p;
+var ids=(new URLSearchParams(location.search).get('p')||'p01,p04,p05,p07').split(',');
+var row=document.getElementById('row');
+ids.forEach(function(id){
+  var c=document.createElement('div');c.className='cell';
+  c.innerHTML='<p class="cap">'+id+'</p><div class="frame"><iframe src="../juice-video-clip/?cb='+Date.now()+id+'#'+id+'"></iframe></div>';
+  row.appendChild(c);
+});
 </script>
 </body></html>
