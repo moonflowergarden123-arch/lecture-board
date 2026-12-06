@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3교시 AI 영상 클립 생성 | 더콘텐츠스쿨 오현주 강사</title>
+<meta name="description" content="사진 한 장을 영상 클립으로. 영상 프롬프트 5요소, 카메라 무빙 6종, 클립 4개 만들기, Frames 전환까지 — 더콘텐츠스쿨 오현주 강사의 3교시 실습 화면">
+<meta name="theme-color" content="#061c4c">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AC%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#1c3042;--muted:#55697d;--soft:#7d8fa1;--accent:#bf502c;--accent-l:#f6e4dc;
+  --line:#dbe3ec;--line2:#e9eef4;--navy:#061c4c;--cream:#fff4dc;--gold:#f4c46a;
+  --paper:#ffffff;--bg:#f4f7fb;--green:#1f3d2b;--r:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,'Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-synthesis:none;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+
+/* ───────── 표지 ───────── */
+.cover{--hair:rgba(210,224,255,.3);position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100svh;padding:0 clamp(20px,5vw,88px);color:var(--cream);
+  background:radial-gradient(ellipse at 50% 46%,#204fa5 0%,#123a88 26%,#0a2867 55%,#061c4c 92%);overflow-x:clip}
+.cover:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(112deg,rgba(65,120,231,.16),transparent 38%,transparent 72%,rgba(2,9,31,.26))}
+.mast{min-height:clamp(62px,11svh,110px);display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--hair)}
+.mast .mark{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mast b{font-size:clamp(13px,1.1vw,17px);font-weight:800;letter-spacing:.22em;color:#eef4ff}
+.mast span{font-size:clamp(11px,1vw,13px);letter-spacing:.16em;color:#9fb8e6}
+.entry{flex:1;display:grid;align-items:center;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(18px,3.2vw,56px);padding:clamp(18px,4.4svh,52px) 0;width:100%;max-width:1500px;margin:auto}
+.intro{min-width:0}
+.kicker{margin:0 0 18px;font-size:clamp(11px,1vw,13px);letter-spacing:.3em;text-transform:uppercase;color:#a8c1ee}
+.intro h1{margin:0;font-weight:700;font-size:clamp(34px,5.1vw,72px);line-height:1.1;letter-spacing:-.045em;color:#fff7e6;word-break:keep-all}
+.intro h1 em{font-style:normal;color:#ffd996}
+.intro .lead{margin:22px 0 0;font-size:clamp(14px,1.05vw,17px);line-height:1.85;color:#d6e2fa;letter-spacing:-.015em;max-width:33em;word-break:keep-all}
+.facts{margin:26px 0 0;display:grid;gap:9px;max-width:33em}
+.facts li{display:flex;gap:10px;font-size:clamp(12.5px,.95vw,15px);color:#c3d5f4;line-height:1.6}
+.facts li b{color:#ffd996;font-weight:700;flex:none;min-width:5.4em}
+.cta{margin-top:clamp(22px,3.6svh,36px);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn-go{height:56px;padding:0 30px;border-radius:15px;border:1px solid #ffe0a2;background:linear-gradient(150deg,#ffe5b0,#f2c163);color:#12244a;font-weight:800;font-size:16.5px;letter-spacing:-.01em;box-shadow:0 12px 28px #04143a55,inset 0 1px 0 #fff9;transition:transform .15s,box-shadow .15s}
+.btn-go:hover{transform:translateY(-2px);box-shadow:0 16px 32px #04143a66,inset 0 1px 0 #fff9}
+.btn-go:active{transform:translateY(1px)}
+.ghost{border:0;background:transparent;color:#bcd0f2;font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:10px 4px}
+.product{position:relative;display:grid;place-items:center;min-width:0}
+.shot{margin:0;width:min(100%,330px);aspect-ratio:3/4;border-radius:30px;overflow:hidden;border:1px solid rgba(224,236,255,.34);box-shadow:0 30px 64px #02102f6b,inset 0 0 0 1px #ffffff22;transform:rotate(2.4deg);background:#12325f}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:52% 42%}
+.shot figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 14px;font-size:12px;letter-spacing:.06em;color:#fff;background:linear-gradient(transparent,#04102bcc)}
+.orbit{position:absolute;left:50%;top:50%;width:112%;height:114%;margin-left:-56%;border:1px solid #b6d9ff40;border-radius:50%;transform:translateY(-50%) rotate(-22deg);pointer-events:none}
+.cover .foot{border-top:1px solid var(--hair);padding:16px 0 22px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;letter-spacing:.1em;color:#8fa9d6}
+
+/* ───────── 수업 화면 ───────── */
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1560px;margin:auto;min-height:100svh}
+aside{background:#e9eef5;border-right:1px solid #dce4ed;display:flex;flex-direction:column;position:relative;z-index:2}
+.brand{padding:32px 22px 26px;font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.4}
+.brand small{display:block;margin-top:8px;font-size:12px;font-weight:600;letter-spacing:.12em;color:#6b8095;text-transform:uppercase}
+nav{padding:0 14px 28px;overflow:auto;flex:1}
+.nav-item{display:flex;align-items:flex-start;gap:12px;width:100%;padding:12px 13px;min-height:54px;border-radius:12px;border:1px solid transparent;background:transparent;color:#4c6176;font-size:16px;line-height:1.45;text-align:left;word-break:keep-all;margin:5px 0;transition:background .15s,color .15s}
+.nav-item .n{font-variant-numeric:tabular-nums;color:#8394a6;min-width:20px;flex:none;font-weight:700}
+.nav-item:hover{background:#ffffff80;color:#1c3042}
+.nav-item[aria-current="page"]{background:#fff;color:var(--navy);border-color:#cfdae7;box-shadow:0 2px 8px #7d94ab1f}
+.nav-item[aria-current="page"] .n{color:var(--accent)}
+.side-foot{padding:14px 20px 22px;border-top:1px solid #d5dfea;font-size:11.5px;color:#7c8ea1;line-height:1.7}
+
+main{padding:clamp(20px,3vw,48px) clamp(16px,3.4vw,56px) 90px;min-width:0}
+.page{display:none;max-width:1120px}
+.page.on{display:block;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
+.eyebrow:before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.page h1{font-size:clamp(26px,3.3vw,40px);line-height:1.24;letter-spacing:-.035em;font-weight:800;word-break:keep-all;text-wrap:balance}
+.page .sub{margin-top:16px;font-size:clamp(14.5px,1.15vw,17px);line-height:1.85;color:var(--muted);word-break:keep-all;max-width:44em}
+.page h2{margin:38px 0 14px;font-size:clamp(18px,1.7vw,22px);letter-spacing:-.02em;font-weight:800}
+.page h3{margin:0 0 8px;font-size:16.5px;letter-spacing:-.02em;font-weight:800}
+.lede{font-size:14.5px;line-height:1.8;color:var(--muted);margin-bottom:18px;word-break:keep-all}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.2vw,28px)}
+.card+.card{margin-top:14px}
+.next{margin-top:34px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.next .btn-next{height:50px;padding:0 24px;border-radius:13px;border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 20px #061c4c33}
+.next .btn-next:hover{background:#0b2a68}
+.next .hintline{font-size:13px;color:var(--soft)}
+
+/* 5요소 */
+.five{display:grid;gap:10px;margin-top:6px}
+.five .row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px 18px;padding:15px 16px;border:1px solid var(--line2);border-radius:14px;background:#fbfcfe;align-items:start}
+.five .k{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px}
+.five .k i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-style:normal;font-weight:700;flex:none}
+.five .k span{letter-spacing:-.02em}
+.five .what{font-size:13.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+.ex{display:grid;gap:5px;font-size:13.5px;line-height:1.6}
+.ex .bad,.ex .good{display:flex;gap:8px;align-items:baseline}
+.ex em{font-style:normal;flex:none;font-size:11px;font-weight:800;letter-spacing:.04em;padding:2px 7px;border-radius:6px}
+.ex .bad em{background:#fdeceb;color:#b03a2e}
+.ex .good em{background:#e7f4ec;color:#1f6b45}
+.ex .bad b{color:#8f9dab;font-weight:500;text-decoration:line-through;text-decoration-color:#c9d3dc}
+.ex .good b{color:var(--ink);font-weight:700}
+
+/* 무빙 카드 */
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.move{border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:#fff}
+.move b{display:block;font-size:15.5px;letter-spacing:-.02em}
+.move p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
+.move span{display:inline-block;margin-top:9px;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-l);padding:3px 8px;border-radius:6px}
+
+/* 콜아웃 */
+.note{margin-top:16px;padding:15px 17px;border-radius:14px;background:#f7faf5;border:1px solid #dfeadd;font-size:14px;line-height:1.75;color:#3c5142}
+.note b{color:#22392a}
+.warn{margin-top:16px;padding:15px 17px;border-radius:14px;background:#fff8ec;border:1px solid #f2e0c2;font-size:14px;line-height:1.75;color:#7a5a24}
+.warn b{color:#6b4b12}
+
+/* 재생성 표 */
+.regen{display:grid;gap:8px;margin-top:6px}
+.regen .r{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1fr);gap:10px;padding:13px 15px;border:1px solid var(--line2);border-radius:12px;font-size:13.5px;line-height:1.55;background:#fff;align-items:start}
+.regen .r.head{background:#f2f6fa;font-weight:800;font-size:12.5px;letter-spacing:.02em;border-color:#e3eaf2}
+.regen .c1{font-weight:800}
+.regen .go{color:#2c6b4a}
+.regen .no{color:#a8432c}
+.regen .go:before{content:"넘어가요 · ";font-size:11px;font-weight:800;color:#7fa38d}
+.regen .no:before{content:"다시 만들어요 · ";font-size:11px;font-weight:800;color:#c08c7d}
+
+/* 스텝 */
+.steps{display:grid;gap:10px;counter-reset:s}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:13px;padding:14px 16px;border-radius:14px;background:#fbfcfe;border:1px solid var(--line2)}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--navy);color:#fff;font-weight:700;font-size:13px}
+.step b{display:block;font-size:14.5px}
+.step p{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.65}
+
+/* 클립 카드 */
+.clips{display:grid;gap:14px}
+.clip{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.clip-h{display:flex;align-items:center;gap:12px;padding:16px clamp(16px,2vw,22px);border-bottom:1px solid var(--line2);background:linear-gradient(#fbfcfe,#fff)}
+.clip-h .no{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;flex:none}
+.clip-h b{font-size:16px;letter-spacing:-.02em}
+.clip-h .role{font-size:12.5px;color:var(--soft);font-weight:600}
+.clip-b{padding:clamp(16px,2vw,22px);display:grid;gap:14px}
+.spec{display:grid;gap:7px}
+.spec .line{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;font-size:13.5px;line-height:1.6}
+.spec .line span{color:var(--soft);font-weight:700;font-size:12.5px;padding-top:1px}
+.spec .line b{font-weight:600;color:var(--ink)}
+.prompt{margin:0;padding:14px 15px;border-radius:12px;background:#0d2138;color:#e8f1ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.prompt-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn-copy{border:1px solid #cfdae7;background:#fff;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;color:#2b4056}
+.btn-copy:hover{background:#f2f6fb;border-color:#b9c9da}
+.btn-copy.done{background:#e7f4ec;border-color:#bde0cb;color:#1f6b45}
+.btn-fill{border:0;background:var(--navy);color:#fff;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700}
+.btn-fill:hover{background:#0b2a68}
+.btn-mini{border:1px solid #d3dde8;background:#fff;border-radius:9px;padding:7px 11px;font-size:12.5px;font-weight:700;color:#3a5468}
+.btn-mini:hover{background:#f1f6fb}
+
+/* 필터 */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}
+.filters button{border:1px solid #d3dde8;background:#fff;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;color:#41586d}
+.filters button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid-ind{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.ind{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;display:grid;gap:10px;align-content:start}
+.ind-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ind-h b{font-size:15.5px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:6px;background:#eef3f9;color:#4d6c8a}
+.ind dl{margin:0;display:grid;gap:4px;font-size:12.8px;line-height:1.55}
+.ind dl div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px}
+.ind dt{color:var(--soft);font-weight:700;font-size:11.5px}
+.ind dd{margin:0;color:#31485c}
+.ind .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.7;color:#3c5568;background:#f6f9fc;border-radius:9px;padding:10px 11px;word-break:break-word}
+.ind .ops{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ───────── 실습 빌더 ───────── */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:22px 0 14px}
+.tb-left{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;background:#e9eff6;border-radius:12px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;color:#4b647a;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 4px #7d94ab33}
+.btn-line{border:1px solid #cfdae7;background:#fff;border-radius:11px;padding:9px 14px;font-size:13px;font-weight:700;color:#2b4056}
+.btn-line:hover{background:#f2f6fb}
+.btn-line.pri{background:#12244a;border-color:#12244a;color:#fff}
+.btn-line.pri:hover{background:#0b2a68}
+
+.builder{display:grid;gap:14px}
+.panel{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.panel-h{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line2);background:#fbfcfe}
+.panel-h .t{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px;letter-spacing:-.02em}
+.panel-h .t i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#12244a;color:#fff;font-size:13px;font-style:normal;flex:none}
+.panel-h .t small{font-weight:600;font-size:12px;color:var(--soft);letter-spacing:0}
+.panel-h .state{font-size:12px;font-weight:700;color:#8f9dab;white-space:nowrap}
+.panel-h .state.ok{color:#2c6b4a}
+.panel-b{padding:15px 16px;display:grid;gap:15px}
+.grp{display:grid;gap:8px}
+.grp-t{display:flex;align-items:baseline;gap:8px;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.grp-t em{font-style:normal;font-size:11.5px;color:var(--soft);font-weight:600}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid #d3dde8;background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;color:#3a5468;line-height:1.3;text-align:left}
+.chip:hover{background:#f4f8fc}
+.chip[aria-pressed="true"]{background:#12244a;border-color:#12244a;color:#fff}
+.chip.sub{border-radius:11px;font-size:12.5px;padding:9px 12px;max-width:100%}
+textarea.f{width:100%;min-height:62px;border:1px solid #d3dde8;border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.6;resize:vertical;background:#fff}
+textarea.f::placeholder{color:#9fadb9}
+.out{border-radius:12px;background:#0d2138;color:#e8f1ff;padding:14px 15px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.out-ko{font-size:12.8px;line-height:1.7;color:var(--muted)}
+.mini-note{font-size:12.3px;line-height:1.65;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* 체크리스트 */
+.checks{display:grid;gap:8px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid var(--line2);border-radius:12px;background:#fff;font-size:14.5px;line-height:1.6;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:1.5px solid #c4d1de;border-radius:7px;flex:none;display:grid;place-items:center;margin:1px 0 0;background:#fff;cursor:pointer}
+.check input:checked{background:#12244a;border-color:#12244a}
+.check input:checked::after{content:"";width:11px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.check:has(input:checked){background:#f7faf7;border-color:#d7e6db}
+.check:has(input:checked) span{color:#5a7261;text-decoration:line-through;text-decoration-color:#b9cdbe}
+.prog{margin-top:16px;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:9px;border-radius:99px;background:#e6edf4;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2b6b4c,#7fbf8f);transition:width .3s}
+.prog b{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#12244a;color:#fff;padding:12px 20px;border-radius:12px;font-size:13.5px;font-weight:700;box-shadow:0 12px 30px #061c4c47;transition:.25s;z-index:9;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 반응형 */
+@media(max-width:900px){
+  .entry{grid-template-columns:1fr;gap:22px}
+  .product{order:-1;justify-items:start}
+  .shot{width:118px;border-radius:18px;transform:none;box-shadow:0 14px 30px #02102f6b}
+  .shot figcaption{display:none}
+  .orbit{display:none}
+  .intro h1{font-size:clamp(30px,8.2vw,44px)}
+  .mast{min-height:56px}
+}
+@media(max-width:980px){
+  .app{grid-template-columns:1fr}
+  aside{position:sticky;top:0;z-index:5;border-right:0;border-bottom:1px solid #dce4ed;flex-direction:row;align-items:stretch;background:#e9eef5f2;backdrop-filter:blur(8px)}
+  .brand{display:none}
+  .side-foot{display:none}
+  nav{display:flex;gap:6px;overflow-x:auto;padding:9px 12px;flex:1;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  .nav-item{width:auto;white-space:nowrap;margin:0;min-height:44px;font-size:13.5px;padding:10px 12px;flex:none;gap:8px}
+  main{padding:22px 16px 84px}
+}
+@media(max-width:760px){
+  .five .row{grid-template-columns:1fr;gap:9px}
+  .two{grid-template-columns:1fr}
+  .regen .r{grid-template-columns:1fr;gap:6px}
+  .regen .r.head{display:none}
+  .regen .go{margin-top:2px}
+  .clip-h .role{display:none}
+  .spec .line{grid-template-columns:56px minmax(0,1fr)}
+  .toolbar{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ═════════ 표지 ═════════ -->
+<div class="cover" id="cover">
+  <div class="mast">
+    <div class="mark"><b>더콘텐츠스쿨</b><span>THE CLASSROOM</span></div>
+    <div class="mark"><span>3교시</span><span>오현주 강사</span></div>
+  </div>
+
+  <div class="entry">
+    <div class="intro">
+      <p class="kicker">Step 3 · AI Video Clip</p>
+      <h1>사진 한 장이,<br><em>움직이는 5초</em>가 됩니다</h1>
+      <p class="lead">1~2교시에서 만든 주스병 사진, 그대로 올리면 그냥 사진입니다. 여기서 영상 클립 3~5개로 바꿉니다. 오늘 목표는 딱 하나 — 확정된 사진에서, 구글 플로우에 그대로 붙일 수 있는 영문 프롬프트를 뽑아내는 것.</p>
+      <ul class="facts">
+        <li><b>오늘 결과물</b>AI 클립 3~5개 + Frames 전환 클립 1개</li>
+        <li><b>쓰는 도구</b>구글 플로우 (Veo) · 휴대폰으로도 가능</li>
+        <li><b>걸리는 시간</b>설명 15분 + 실습 40분</li>
+      </ul>
+      <div class="cta">
+        <button class="btn-go" id="startBtn">3교시 시작하기</button>
+        <button class="ghost" id="jumpPractice">바로 실습으로 &rarr;</button>
+      </div>
+    </div>
+    <div class="product">
+      <div class="orbit" aria-hidden="true"></div>
+      <figure class="shot">
+        <img src="assets/juice-bottle.jpg" alt="1~2교시에서 확정한 주스병 사진" loading="eager">
+        <figcaption>1~2교시에서 확정한 이 사진 &rarr; 클립 4개</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>더콘텐츠스쿨 · 오현주 강사</span>
+    <span>3교시 · AI 영상 클립 생성</span>
+  </div>
+</div>
+
+<!-- ═════════ 수업 화면 ═════════ -->
+<div class="app" id="app" hidden>
+  <aside>
+    <div class="brand">더콘텐츠스쿨 | 오현주 강사<small>3교시 · AI 영상 클립</small></div>
+    <nav id="nav" aria-label="3교시 목차">
+      <button class="nav-item" data-target="p01"><span class="n">01</span><span>개념 · 프롬프트 5요소</span></button>
+      <button class="nav-item" data-target="p02"><span class="n">02</span><span>예시 · 우리 주스 4컷</span></button>
+      <button class="nav-item" data-target="p03"><span class="n">03</span><span>예시 · 업종별 12가지</span></button>
+      <button class="nav-item" data-target="p04"><span class="n">04</span><span>실습 · 클립 1~4 만들기</span></button>
+      <button class="nav-item" data-target="p05"><span class="n">05</span><span>실습 · Frames 전환</span></button>
+      <button class="nav-item" data-target="p06"><span class="n">06</span><span>정리 · 영문 프롬프트</span></button>
+      <button class="nav-item" data-target="p07"><span class="n">07</span><span>마무리 · 체크리스트</span></button>
+    </nav>
+    <div class="side-foot">작성한 내용은 이 기기에 자동 저장됩니다.<br>수업이 끝나면 캡처해 두세요.</div>
+  </aside>
+
+  <main>
+    <!-- ───── 01 ───── -->
+    <section class="page" id="p01">
+      <p class="eyebrow">01 · 개념</p>
+      <h1>영상 프롬프트는<br>다섯 칸입니다</h1>
+      <p class="sub">다섯 칸이 다 차면 AI가 헤매지 않습니다. 한 칸이라도 비면 AI가 제 마음대로 채웁니다. 내 제품이 아닌 것이 나오는 이유가 여기 있습니다.</p>
+
+      <h2>칸마다 이렇게 적습니다</h2>
+      <div class="five">
+        <div class="row">
+          <div class="k"><i>1</i><span>피사체</span></div>
+          <div>
+            <p class="what">무엇이 화면에 있는가</p>
+            <div class="ex">
+              <div class="bad"><em>아니</em><b>화장품</b></div>
+              <div class="good"><em>좋아</em><b>투명 유리 앰플 병, 은색 캡, 라벨 정면</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="k"><i>2</i><span>동작</span></div>
+          <div>
+            <p class="what">어떻게 움직이나 (속도·방향)</p>
+            <div class="ex">
+              <div class="bad"><em>아니</em><b>움직인다</b></div>
+              <div class="good"><em>좋아</em><b>스포이드에서 한 방울이 천천히 떨어진다</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="k"><i>3</i><span>카메라</span></div>
+          <div>
+            <p class="what">렌즈와 무빙 1개</p>
+            <div class="ex">
+              <div class="bad"><em>아니</em><b>클로즈업</b></div>
+              <div class="good"><em>좋아</em><b>매크로 렌즈, 아주 느린 돌리인</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="k"><i>4</i><span>조명</span></div>
+          <div>
+            <p class="what">빛의 방향과 세기</p>
+            <div class="ex">
+              <div class="bad"><em>아니</em><b>밝게</b></div>
+              <div class="good"><em>좋아</em><b>부드러운 측광, 옅은 그림자</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="k"><i>5</i><span>스타일</span></div>
+          <div>
+            <p class="what">장르와 질감</p>
+            <div class="ex">
+              <div class="bad"><em>아니</em><b>예쁘게</b></div>
+              <div class="good"><em>좋아</em><b>미니멀 광고, 파스텔 톤, 옅은 필름 그레인</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><b>이 표 하나만 기억하세요.</b> 나머지는 이 페이지가 다 채워 드립니다. 04번에서 칩만 눌러도 다섯 칸이 완성됩니다.</div>
+
+      <h2>카메라 무빙 6종 — 클립 하나에 하나만</h2>
+      <p class="lede">무빙이 많으면 AI가 카메라를 두 번 움직이려다 흔들립니다. 한 클립에 하나, 그게 제일 예쁩니다.</p>
+      <div class="moves">
+        <div class="move"><b>돌리인</b><p>천천히 다가감</p><span>집중 · 신뢰</span></div>
+        <div class="move"><b>팬</b><p>좌우로 훑음</p><span>구성품 · 공간 소개</span></div>
+        <div class="move"><b>틸트</b><p>위아래로 이동</p><span>크기 · 길이 강조</span></div>
+        <div class="move"><b>오빗</b><p>주위를 회전</p><span>입체감 · 프리미엄</span></div>
+        <div class="move"><b>핸드헬드</b><p>미세한 흔들림</p><span>일상감 · 리얼리티</span></div>
+        <div class="move"><b>고정</b><p>움직임 없음</p><span>스펙 · 텍스트 전달</span></div>
+      </div>
+
+      <h2>다시 만들까, 넘어갈까</h2>
+      <p class="lede">완벽을 기다리면 오늘 클립을 못 만듭니다. 아래 기준으로 바로 판단하세요.</p>
+      <div class="regen">
+        <div class="r head"><div></div><div>그냥 넘어갑니다</div><div>재생성합니다</div></div>
+        <div class="r"><div class="c1">배경</div><div class="go">소품이 조금 다르다</div><div class="no">무관한 로고가 보인다</div></div>
+        <div class="r"><div class="c1">인물</div><div class="go">표정이 미묘하게 다르다</div><div class="no">다른 사람으로 보인다</div></div>
+        <div class="r"><div class="c1">조명</div><div class="go">빛의 세기가 약간 다르다</div><div class="no">낮 · 밤이 뒤바뀐다</div></div>
+        <div class="r"><div class="c1">제품 · 공간</div><div class="go">각도가 살짝 틀어졌다</div><div class="no">색 · 형태가 다른 것이 되었다</div></div>
+      </div>
+
+      <h2>기다리는 2~4분에 할 일</h2>
+      <div class="card">
+        <p class="lede" style="margin-bottom:12px">클립 하나에 2~4분 걸립니다. 손 놓고 보지 마세요.</p>
+        <div class="steps">
+          <div class="step"><div><b>자막 8줄 다듬기</b><p>4교시에서 붙일 자막을 미리 줄여 둡니다. 한 줄 12자 이내.</p></div></div>
+          <div class="step"><div><b>대본 소리 내어 읽기</b><p>25초 안에 읽히는지 재 봅니다. 안 읽히면 자막을 줄입니다.</p></div></div>
+          <div class="step"><div><b>실사 사진 3장 준비</b><p>캔바에 올릴 실제 매장 · 제품 사진을 폰 앨범에서 골라 둡니다.</p></div></div>
+          <div class="step"><div><b>썸네일 문구 쓰기</b><p>첫 3초에 보일 한 줄. 이게 조회수를 가릅니다.</p></div></div>
+        </div>
+      </div>
+
+      <h2>구글 플로우, 이 순서로</h2>
+      <div class="steps">
+        <div class="step"><div><b>새 프로젝트 만들기</b><p>flow.google.com에 로그인하고 프로젝트를 하나 만듭니다.</p></div></div>
+        <div class="step"><div><b>영상 방식 고르기</b><p>프롬프트 상자에서 Video를 고르고, Frames(시작·끝 이미지)로 들어갑니다.</p></div></div>
+        <div class="step"><div><b>사진 올리고 프롬프트 붙이기</b><p>1~2교시에서 확정한 사진을 시작 프레임으로 올리고, 06번에서 복사한 영문 프롬프트를 붙여넣습니다.</p></div></div>
+        <div class="step"><div><b>9:16 · 8초 확인 후 생성</b><p>비율은 세로, 길이는 8초 이내. 마음에 드는 컷만 내려받습니다.</p></div></div>
+      </div>
+      <div class="warn"><b>화면 이름은 업데이트에 따라 조금씩 달라집니다.</b> 버튼 이름을 외우지 마세요. 원리는 하나입니다 — <b>이미지를 넣고, 그 사이에 어떤 움직임이 일어날지글로 쓴다.</b></div>
+      <div class="note"><b>피클로도 됩니다.</b> 같은 영문 프롬프트를 피클에 붙여도 됩니다. 이미지에서 영상으로 넘어가는 방식은 같습니다.</div>
+
+      <div class="next">
+        <span class="hintline">다음: 오늘 우리 예시를 봅니다.</span>
+        <button class="btn-next" data-go="p02">02 · 우리 주스 4컷 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ───── 02 ───── -->
+    <section class="page" id="p02">
+      <p class="eyebrow">02 · 우리 예시</p>
+      <h1>주스병 하나로<br>네 컷</h1>
+      <p class="sub">같은 병, 같은 조명, 다른 움직임. 네 컷을 이어 붙이면 20초, 자막과 전환을 넣으면 25초짜리 릴스 한 편이 됩니다. 오늘은 이 네 컷을 그대로 따라 만들어 봅니다.</p>
+
+      <div class="clips" id="juiceClips"><!-- JS --></div>
+
+      <div class="note"><b>왜 네 컷인가요?</b> AI 영상은 한 번에 8초까지만 나옵니다. 그래서 25초를 만들려면 나눠서 찍고 이어 붙여야 합니다. 나눠 찍으면 한 컷이 마음에 안 들 때 그 컷만 다시 만들 수 있어요.</div>
+
+      <div class="next">
+        <span class="hintline">같은 방식으로, 내 업종 예시도 있습니다.</span>
+        <button class="btn-next" data-go="p03">03 · 업종별 12가지 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ───── 03 ───── -->
+    <section class="page" id="p03">
+      <p class="eyebrow">03 · 업종별 예시</p>
+      <h1>내 업종이 없어도<br>괜찮습니다</h1>
+      <p class="sub">가까운 것을 골라 두세 단어만 바꾸세요. 다섯 칸의 구조는 그대로 두면 됩니다. 카드의 영문 프롬프트를 그대로 복사해도 되고, 내 값으로 바꿔 04번에서 다시 만들 수도 있습니다.</p>
+
+      <div class="filters" id="indFilters" role="group" aria-label="업종 유형 거르기">
+        <button data-f="all" aria-pressed="true">전체</button>
+        <button data-f="제품판매형" aria-pressed="false">제품판매형</button>
+        <button data-f="매장서비스형" aria-pressed="false">매장서비스형</button>
+        <button data-f="교육·전문서비스형" aria-pressed="false">교육·전문서비스형</button>
+      </div>
+
+      <div class="grid-ind" id="indGrid"><!-- JS --></div>
+
+      <div class="next">
+        <span class="hintline">이제 내 값을 넣어 직접 만듭니다.</span>
+        <button class="btn-next" data-go="p04">04 · 클립 1~4 만들기 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ───── 04 ───── -->
+    <section class="page" id="p04">
+      <p class="eyebrow">04 · 실습</p>
+      <h1>칩만 눌러도<br>다섯 칸이 다 찹니다</h1>
+      <p class="sub">피사체를 고르거나 직접 쓰고, 동작 · 카메라 · 조명 · 스타일을 누르면 아래에 영문 프롬프트가 바로 나옵니다. 복사해서 플로우에 붙이면 끝. 영어를 잘 몰라도 됩니다.</p>
+
+      <div class="toolbar">
+        <div class="tb-left">
+          <div class="seg" role="group" aria-label="질문 모드">
+            <button id="modeSimple" aria-pressed="true">간단 모드</button>
+            <button id="modeFull" aria-pressed="false">상세 모드</button>
+          </div>
+          <div class="seg" role="group" aria-label="클립 길이">
+            <button class="durBtn" data-dur="5" aria-pressed="true">5초</button>
+            <button class="durBtn" data-dur="8" aria-pressed="false">8초</button>
+          </div>
+        </div>
+        <div class="tb-left">
+          <button class="btn-line pri" id="loadJuice">주스 4컷 불러오기</button>
+          <button class="btn-line" id="clearAll">비우기</button>
+        </div>
+      </div>
+      <p class="mini-note" id="modeNote" style="margin:-4px 0 16px">간단 모드는 피사체 · 동작 · 카메라만 묻습니다. 조명과 스타일은 <b>부드러운 측광 · 따뜻한 감성</b>으로 자동으로 들어갑니다. 수업 시간 안에 끝내려면 이 모드로 하세요.</p>
+
+      <div class="builder" id="builder"><!-- JS --></div>
+
+      <div class="warn"><b>피사체를 직접 쓰셨다면</b> 영문 프롬프트에 그 한국어가 그대로 들어갑니다. 플로우는 영어가 훨씬 정확하니, 직접 쓴 경우에는 06번의 <b>영문 프롬프트 받기</b>를 한 번 거쳐 주세요. 예시 칩을 쓰면 이 과정이 필요 없습니다.</div>
+
+      <div class="next">
+        <span class="hintline">클립이 3개 이상 나왔으면 다음으로.</span>
+        <button class="btn-next" data-go="p05">05 · Frames 전환 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ───── 05 ───── -->
+    <section class="page" id="p05">
+      <p class="eyebrow">05 · 실습</p>
+      <h1>시작과 끝을<br>잇는 한 컷</h1>
+      <p class="sub">Frames는 사진 두 장을 주고 그 사이를 채우는 방식입니다. 시술 전 &rarr; 후, 빈 매장 &rarr; 손님 가득, 병 클로즈업 &rarr; 완성된 한 잔. 이 한 컷이 릴스에서 제일 감동적인 자리에 들어갑니다.</p>
+
+      <div class="card">
+        <div class="two">
+          <div class="grp">
+            <div class="grp-t">시작 이미지 <em>플로우에 올릴 첫 장면</em></div>
+            <textarea class="f" id="frStart" rows="2" placeholder="예: 카운터 위 주스병 클로즈업, 라벨 정면"></textarea>
+            <div class="chips" id="frStartChips"></div>
+          </div>
+          <div class="grp">
+            <div class="grp-t">끝 이미지 <em>마지막 장면</em></div>
+            <textarea class="f" id="frEnd" rows="2" placeholder="예: 손에 든 주스 한 잔, 미소"></textarea>
+            <div class="chips" id="frEndChips"></div>
+          </div>
+        </div>
+        <div class="grp" style="margin-top:14px">
+          <div class="grp-t">전환 느낌 <em>여러 개 골라도 됩니다</em></div>
+          <div class="chips" id="frChips"></div>
+        </div>
+        <div class="grp" style="margin-top:16px">
+          <div class="grp-t">영문 지시문</div>
+          <div class="out" id="frOut">시작 이미지와 끝 이미지를 적으면 여기에 영문 지시문이 나옵니다.</div>
+          <div class="prompt-bar">
+            <button class="btn-copy" data-copy="#frOut">복사</button>
+            <button class="btn-line" id="frExample">주스 예시 넣기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="note"><b>세 가지만 지키면 됩니다.</b> ① 시작과 끝의 구도 · 조명이 너무 다르면 AI가 헤맵니다. ② 한 클립에는 큰 변화 하나만. ③ 프롬프트에는 그림 설명이 아니라 <b>움직임</b>을 적습니다. 그림은 사진이 이미 말하고 있으니까요.</div>
+
+      <h2>이런 전환에 씁니다</h2>
+      <div class="moves">
+        <div class="move"><b>완성 요리 &rarr; 식사</b><p>접시 위 요리에서 한 입 뜨는 장면으로</p></div>
+        <div class="move"><b>시술 전 &rarr; 후</b><p>부스스한 머리에서 완성 스타일로</p></div>
+        <div class="move"><b>결과물 &rarr; 수업</b><p>완성작 클로즈업에서 수강생 가득한 교실로</p></div>
+        <div class="move"><b>빈 공간 &rarr; 손님</b><p>빈 강의실 · 빈 매장에서 사람이 앉은 모습으로</p></div>
+      </div>
+
+      <div class="next">
+        <span class="hintline">이제 네 컷을 한 번에 복사합니다.</span>
+        <button class="btn-next" data-go="p06">06 · 영문 프롬프트 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ───── 06 ───── -->
+    <section class="page" id="p06">
+      <p class="eyebrow">06 · 정리</p>
+      <h1>복사해서,<br>붙이기만</h1>
+      <p class="sub">04번에서 만든 네 컷이 여기 모였습니다. 한 컷씩 복사해 플로우에 붙이고, 생성된 영상은 컷 번호 순으로 내려받으세요.</p>
+
+      <div class="card">
+        <div class="panel-h" style="padding:0 0 12px;border:0;background:none">
+          <div class="t"><i>4</i><span>네 컷 영문 프롬프트</span></div>
+          <button class="btn-copy" id="copyAll">네 컷 전부 복사</button>
+        </div>
+        <div id="finalList" style="display:grid;gap:12px"></div>
+      </div>
+
+      <div class="card">
+        <h3>영문 프롬프트 받기 <span style="font-weight:600;font-size:12.5px;color:var(--soft)">— 더 다듬고 싶을 때</span></h3>
+        <p class="lede">챗GPT나 제미나이 대화창에 아래 문장을 붙여넣으면, 내 클립을 영문 프롬프트 표로 만들어 줍니다. 결과를 복사해 플로우에 붙이세요.</p>
+        <div class="grp" style="margin-bottom:12px">
+          <div class="grp-t">고정 블록 <em>1교시에서 받은 브랜드 문장 · 비워두어도 됩니다</em></div>
+          <textarea class="f" id="fixedBlock" placeholder="예: warm cream background, premium glass bottle, soft natural light, Korean juice brand mood"></textarea>
+        </div>
+        <div class="seg" role="group" aria-label="보조 프롬프트 종류" style="margin-bottom:10px">
+          <button id="ppSimple" aria-pressed="true">간단 프롬프트</button>
+          <button id="ppFull" aria-pressed="false">상세 프롬프트</button>
+        </div>
+        <div class="out" id="ppOut"></div>
+        <div class="prompt-bar"><button class="btn-copy" data-copy="#ppOut">복사</button><button class="btn-line" id="ppRefresh">지금 값으로 다시 채우기</button></div>
+      </div>
+
+      <div class="note"><b>팁 — AI가 글자를 넣을 때가 있습니다.</b> 프롬프트 끝에 <b>no text, no letters</b>가 들어 있으면 그런 사고가 줄어듭니다. 글자는 나중에 캔바에서 얹는 게 훨씬 깔끔합니다.</div>
+
+      <div class="next">
+        <span class="hintline">마지막으로 빠뜨린 것만 확인합니다.</span>
+        <button class="btn-next" data-go="p07">07 · 체크리스트 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ───── 07 ───── -->
+    <section class="page" id="p07">
+      <p class="eyebrow">07 · 마무리</p>
+      <h1>이것만 확인하고<br>끝냅니다</h1>
+      <p class="sub">체크가 다 채워지기 전에는 다음 교시로 넘어가지 마세요. 여기서 빠진 한 칸이 4교시에서 30분을 잡아먹습니다.</p>
+
+      <div class="card">
+        <div class="checks" id="checks">
+          <label class="check"><input type="checkbox" data-ck="c1"><span>클립마다 5요소를 모두 골랐다</span></label>
+          <label class="check"><input type="checkbox" data-ck="c2"><span>영문 영상 프롬프트를 받았다</span></label>
+          <label class="check"><input type="checkbox" data-ck="c3"><span>AI 클립 3~5개를 확보했다</span></label>
+          <label class="check"><input type="checkbox" data-ck="c4"><span>Frames 전환 클립 1개를 만들었다</span></label>
+          <label class="check"><input type="checkbox" data-ck="c5"><span>모든 클립이 세로 9:16이다</span></label>
+          <label class="check"><input type="checkbox" data-ck="c6"><span>캔바에 올릴 실사 사진 3장을 준비했다</span></label>
+          <label class="check"><input type="checkbox" data-ck="c7"><span>클립 이름을 컷 번호 순으로 정리했다 (clip1, clip2 …)</span></label>
+          <label class="check"><input type="checkbox" data-ck="c8"><span>3교시 실습 완료</span></label>
+        </div>
+        <div class="prog"><div class="bar"><i id="progBar"></i></div><b id="progTxt">0 / 8</b></div>
+        <div class="prompt-bar"><button class="btn-line" id="resetCk">체크 초기화</button></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>다음, 4교시 예고</h3>
+        <p class="lede">여기서 만든 클립은 캔바에서 이어 붙입니다. 순서만 지키면 되돌아갈 일이 없습니다.</p>
+        <div class="steps">
+          <div class="step"><div><b>클립을 순서대로 올리기</b><p>clip1 &rarr; clip2 &rarr; clip3 &rarr; clip4. 25초를 넘으면 각 컷을 조금씩 자릅니다.</p></div></div>
+          <div class="step"><div><b>자막은 안전 영역 안에</b><p>화면 아래 1/3은 플랫폼 버튼이 가립니다. 그 위에 놓으세요.</p></div></div>
+          <div class="step"><div><b>음악 · 마무리 문구</b><p>상업 이용이 허용된 음원만. 마지막 5초에 한 번만, 크게.</p></div></div>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top:16px"><b>3교시 끝.</b> 수고하셨습니다. 이 화면은 나중에 다시 열어도 04번에 적은 값이 그대로 남아 있습니다. 다음 수업 전에 한 번 더 열어 프롬프트만 복사해 가세요.</div>
+
+      <div class="next">
+        <span class="hintline">더콘텐츠스쿨 · 오현주 강사</span>
+        <button class="btn-next" data-go="p01">&uarr; 처음으로</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+var ACT=[
+["천천히 회전한다","the object slowly rotates"],
+["한 방울 떨어진다","a single drop slowly falls"],
+["손이 들어와 집는다","a hand enters the frame and picks it up"],
+["김이 피어오른다","steam rises slowly"],
+["따르고 붓는다","the liquid pours slowly into the glass"],
+["머리카락이 흩날린다","the hair flutters lightly"],
+["붓·펜이 지나간다","a brush moves once across the paper"],
+["포장하고 리본을 묶는다","hands wrap it and tie a ribbon"],
+["문이 열린다","the door slowly opens"],
+["고개를 돌려 웃는다","the person turns and smiles"],
+["전후가 바뀐다","the scene changes from before to after"],
+["고객과 대화하며 설명한다","the person explains calmly to a customer"],
+["천을 걷어 공개한다","a cloth is pulled away to reveal it"],
+["우유가 부어져 라떼아트가 생긴다","milk is poured to form a heart latte art"],
+["다리를 뻗어 스트레칭한다","the leg extends slowly in a stretch"],
+["커튼이 흔들리며 바다가 드러난다","sheer curtains sway in the breeze and reveal the sea"],
+["광택을 보여주며 손을 돌린다","the hand turns slowly to show the gloss"],
+["동그라미를 그린다","a pen draws a circle around an answer"]
+];
+var CAM=[
+["돌리인(다가가기)","very slow dolly-in"],
+["돌리아웃(멀어지기)","slow dolly-out"],
+["팬(좌우)","slow side pan"],
+["틸트(위아래)","slow tilt up"],
+["오빗(회전)","slow orbit around the subject"],
+["핸드헬드","gentle handheld camera"],
+["고정","static camera"],
+["매크로 클로즈업","macro close-up"],
+["위에서 내려찍기","top-down shot"],
+["오버숄더","over-the-shoulder shot"]
+];
+var LIGHT=[
+["부드러운 측광","soft side light"],
+["창가 자연광","natural window light"],
+["따뜻한 전구색","warm tungsten light"],
+["골든아워(해질녘)","golden hour light"],
+["균일한 확산광","even diffused light"],
+["역광 실루엣","backlit silhouette"],
+["얕은 심도(배경 흐림)","shallow depth of field"],
+["밝고 하이키","bright high-key light"]
+];
+var STYLE=[
+["미니멀 광고","minimal commercial style"],
+["파스텔 톤","pastel tones"],
+["옅은 필름 그레인","light film grain"],
+["시네마틱","cinematic"],
+["브이로그 느낌","vlog style"],
+["다큐멘터리 톤","documentary tone"],
+["웰니스·클린","clean wellness style"],
+["따뜻한 감성","warm natural style"],
+["고급 매거진","editorial magazine style"]
+];
+var FEEL=[
+["천천히 자연스럽게","slow and natural"],
+["빠르고 경쾌하게","fast and lively"],
+["줌인하며","pushing in"],
+["줌아웃하며","pulling out"],
+["빛이 바뀌며","with the light changing"]
+];
+var ROLE=["훅 · 첫인상","재료 · 신선함","매장 · 사람","마무리 · CTA"];
+var SUBJ=[
+[
+["손에 든 갈색 유리병 주스, 라벨 정면","a hand holding a brown glass bottle of fresh orange juice, label facing the camera"],
+["화장품 앰플 병 클로즈업","a clear glass ampoule bottle with a silver cap, label facing the camera"],
+["카페 라떼 잔 위에서","a latte in a white mug seen from above"],
+["미용실 부스스한 옆머리를 만지는 손님","a customer touching her frizzy side hair"],
+["드로잉클래스 빈 도화지 앞에서 망설이는 손","a hesitant hand in front of a blank sheet of paper"],
+["국밥집 끓는 검은 뚝배기","a boiling black earthenware pot of soup"]
+],[
+["반으로 자른 오렌지와 유리잔에 따르는 주스","two halved oranges and juice pouring into a clear glass"],
+["화장품 화이트 배경 제품 단독","a cosmetic product alone on a white background"],
+["미용실 모발 결을 살피는 디자이너 손","a stylist’s hands checking the texture of a customer’s hair"],
+["필라테스 리포머 위 강사","an instructor on a pilates reformer"],
+["드로잉클래스 강사의 선 긋기 시범","an instructor drawing a single confident line"],
+["세무상담 서류를 가리키며 설명하는 손","a hand pointing at documents during a tax consultation"]
+],[
+["매장 카운터 위의 주스병과 손님의 손","a juice bottle on a shop counter and a customer’s hand"],
+["화장품 세안 후 바르는 손","hands applying a cosmetic after washing the face"],
+["미용실 드라이 후 거울 속 완성 스타일","the finished hairstyle in the mirror after blow-drying"],
+["꽃집 크라프트지로 감싸는 꽃다발","a bouquet being wrapped in kraft paper"],
+["드로잉클래스 완성작을 들고 웃는 수강생","a student smiling while holding her finished drawing"],
+["펜션 바다가 보이는 통창","a floor-to-ceiling window with a view of the sea"]
+],[
+["크림 배경 위 주스병 정면, 왼쪽 아래 문구 여백","a juice bottle centered on a clean cream background with empty space at the lower left for text"],
+["화장품 제품 정면 + 문구 여백","a cosmetic product facing the camera with clean space for text"],
+["카페 매장 입구 간판","the entrance and sign of a cafe"],
+["공부방 정리된 책상과 칠판","a tidy desk and a small blackboard in a study room"],
+["드로잉클래스 수업 공간 전경","a wide view of a drawing class studio"],
+["네일샵 완성된 손끝 클로즈업","a macro shot of freshly finished nails"]
+]
+];
+var JUICE=[
+{s:0,a:[0],c:[7,0],l:[1,0],st:[0,2]},
+{s:0,a:[4],c:[8,6],l:[7],st:[7]},
+{s:0,a:[2],c:[9,3],l:[2],st:[4]},
+{s:0,a:[0],c:[6],l:[4],st:[0]}
+];
+var IND=[
+{n:"화장품",t:"제품판매형",s:"투명 유리 앰플, 은색 캡",se:"a clear glass ampoule with a silver cap",a:"한 방울 떨어진다",c:["매크로 클로즈업","돌리인(다가가기)"],l:["부드러운 측광"],st:["미니멀 광고","파스텔 톤"],en:"Macro shot of a clear glass ampoule with a silver cap; a single drop slowly falls from the dropper. Very slow dolly-in. Soft side light. Minimal commercial style, pastel tones."},
+{n:"반찬가게",t:"제품판매형",s:"흰 반찬 용기 3칸",se:"a white 3-compartment side-dish container",a:"손이 들어와 집는다",c:["위에서 내려찍기","고정"],l:["창가 자연광"],st:["따뜻한 감성"],en:"Top-down shot of a white 3-compartment side-dish container; a hand opens the lid and picks food with chopsticks. Static camera. Warm natural light. Cozy home style."},
+{n:"카페",t:"매장서비스형",s:"흰 머그의 라떼",se:"a latte in a white mug",a:"우유가 부어져 라떼아트가 생긴다",c:["위에서 내려찍기","고정"],l:["창가 자연광"],st:["옅은 필름 그레인"],en:"Top-down shot of a latte in a white mug; milk is poured to form a heart latte art. Static camera. Morning window light. Light film grain."},
+{n:"미용실",t:"매장서비스형",s:"어깨 길이 갈색 머리 뒷모습",se:"the back of a woman’s shoulder-length brown hair",a:"머리카락이 흩날린다",c:["핸드헬드"],l:["따뜻한 전구색"],st:["브이로그 느낌"],en:"Back view of a woman’s shoulder-length brown hair; strands lightly flutter in the hairdryer breeze. Handheld camera. Warm tungsten light. Vlog style."},
+{n:"국밥집",t:"매장서비스형",s:"검은 뚝배기 국밥",se:"a black earthenware pot of soup",a:"김이 피어오른다",c:["매크로 클로즈업","틸트(위아래)"],l:["따뜻한 전구색","얕은 심도(배경 흐림)"],st:["시네마틱"],en:"Close-up of a black earthenware pot of soup; steam rises slowly as a spoon dips in. Static macro, then slow tilt up. Warm tungsten light, shallow depth of field. Cinematic food style."},
+{n:"꽃집",t:"매장서비스형",s:"크라프트지 꽃다발",se:"a bouquet wrapped in kraft paper",a:"포장하고 리본을 묶는다",c:["오빗(회전)"],l:["부드러운 측광"],st:["따뜻한 감성"],en:"A bouquet wrapped in kraft paper; hands tie a ribbon. Slow orbit around the bouquet. Soft side light. Warm natural style."},
+{n:"필라테스",t:"교육·전문서비스형",s:"리포머 위 강사",se:"an instructor on a reformer",a:"다리를 뻗어 스트레칭한다",c:["팬(좌우)"],l:["창가 자연광"],st:["웰니스·클린"],en:"An instructor on a reformer slowly extends her leg in a stretch. Slow side pan. Bright window light. Clean wellness style."},
+{n:"드로잉클래스",t:"교육·전문서비스형",s:"수강생의 손과 흰 도화지",se:"a student’s hand and a blank sheet of paper",a:"붓·펜이 지나간다",c:["매크로 클로즈업","고정"],l:["창가 자연광"],st:["다큐멘터리 톤"],en:"Close-up of a student’s hand; a brush sweeps once across white paper and the watercolor spreads. Static macro. Natural window light. Documentary tone."},
+{n:"공부방",t:"교육·전문서비스형",s:"학생 손과 노트 (얼굴 없음)",se:"a child’s hand and a notebook, no face",a:"동그라미를 그린다",c:["위에서 내려찍기","고정"],l:["밝고 하이키"],st:["미니멀 광고"],en:"Top-down shot of a child’s hand and notebook, no face; a red pen draws a circle around an answer. Static. Bright high-key light. Clean education ad style."},
+{n:"세무상담",t:"교육·전문서비스형",s:"마주 앉은 대표와 고객 (뒷모습)",se:"a consultant and a client at a desk, seen from behind",a:"고객과 대화하며 설명한다",c:["오버숄더","돌리인(다가가기)"],l:["균일한 확산광"],st:["고급 매거진"],en:"Over-the-shoulder view of a consultant and a client at a desk; he points to a document and explains calmly. Slow dolly-in. Even diffused light. Editorial corporate style."},
+{n:"펜션",t:"매장서비스형",s:"바다가 보이는 통창",se:"a floor-to-ceiling window with a view of the ocean",a:"커튼이 흔들리며 바다가 드러난다",c:["돌리아웃(멀어지기)"],l:["골든아워(해질녘)"],st:["브이로그 느낌"],en:"A floor-to-ceiling window; sheer curtains sway in the breeze revealing the ocean. Slow dolly-out. Golden hour light. Travel vlog style."},
+{n:"네일샵",t:"매장서비스형",s:"완성된 손끝",se:"freshly done nails",a:"광택을 보여주며 손을 돌린다",c:["매크로 클로즈업"],l:["균일한 확산광"],st:["파스텔 톤"],en:"Macro of freshly done nails; the hand slowly turns to show the gloss. Soft even light. Pastel tones."}
+];
+var FR_START=[
+["주스","카운터 위 주스병 클로즈업","a macro close-up of the juice bottle on the counter, label facing the camera"],
+["화장품","앰플 클로즈업","a macro close-up of the ampoule"],
+["미용실","시술 전 부스스한 머리","frizzy hair before the treatment"],
+["국밥집","끓는 뚝배기","a boiling earthenware pot"],
+["드로잉","완성 그림 클로즈업","a macro close-up of the finished drawing"],
+["펜션","닫힌 커튼","closed curtains"]
+];
+var FR_END=[
+["주스","손에 든 주스 한 잔, 미소","a hand holding a glass of fresh juice, warm smile"],
+["화장품","바르는 장면","hands applying the ampoule"],
+["미용실","시술 후 완성 스타일","the finished hairstyle after the treatment"],
+["국밥집","한 숟가락 뜨는 손","a hand lifting a spoonful"],
+["드로잉","수업 공간 전체","a wide shot of the class studio"],
+["펜션","바다가 보이는 통창","a floor-to-ceiling window with the sea"]
+];
+
+var KEY="tc3_clip_v1";
+function blankClip(){return {subj:{ko:"",en:""},act:[],cam:[],light:[],style:[],note:""}}
+function defaults(){return {mode:"simple",dur:5,clips:[blankClip(),blankClip(),blankClip(),blankClip()],fr:{start:{ko:"",en:""},end:{ko:"",en:""},feel:[]},fixed:"",pp:"simple",ck:{}}}
+var S=defaults();
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.clips&&p.clips.length===4){S=Object.assign(defaults(),p);S.fr=Object.assign({start:{ko:"",en:""},end:{ko:"",en:""},feel:[]},p.fr||{});S.ck=p.ck||{};S.clips=S.clips.map(function(c){return Object.assign(blankClip(),c)})}}}catch(e){}
+var saveT;function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},220)}
+
+function en(arr,ko){for(var i=0;i<arr.length;i++){if(arr[i][0]===ko)return arr[i][1]}return ko}
+function mapEn(arr,list){return list.map(function(k){return en(arr,k)})}
+function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function join(list,fallback){return list.length?list.join(", "):fallback}
+
+function lights(c){return c.light.length?c.light:(S.mode==="simple"?["부드러운 측광"]:[])}
+function styles(c){return c.style.length?c.style:(S.mode==="simple"?["따뜻한 감성"]:[])}
+function buildEN(c,dur){
+  var subjEn=c.subj.en||c.subj.ko;
+  var head=subjEn?cap(subjEn)+".":"⟨피사체를 적어 주세요⟩";
+  var a=mapEn(ACT,c.act),cm=mapEn(CAM,c.cam),li=mapEn(LIGHT,lights(c)),st=mapEn(STYLE,styles(c));
+  var out=head+" "+join(a,"⟨동작⟩")+". "+join(cm,"⟨카메라⟩")+". "+join(li,"⟨조명⟩")+". "+join(st,"⟨스타일⟩")+", vertical 9:16, "+(dur||S.dur)+" seconds, no text, no letters.";
+  if(c.note&&c.note.trim())out+=" "+c.note.trim();
+  return out;
+}
+function buildKO(c){
+  var autoL=c.light.length?"":(S.mode==="simple"?" (자동)":""),autoS=c.style.length?"":(S.mode==="simple"?" (자동)":"");
+  return "피사체 · "+(c.subj.ko||"—")+"\n동작 · "+(c.act.join(", ")||"—")+"\n카메라 · "+(c.cam.join(", ")||"—")+"\n조명 · "+(lights(c).join(", ")||"—")+autoL+"\n스타일 · "+(styles(c).join(", ")||"—")+autoS;
+}
+function filledCount(c){
+  var n=0;if(c.subj.ko)n++;if(c.act.length)n++;if(c.cam.length)n++;if(lights(c).length)n++;if(styles(c).length)n++;return n;
+}
+
+/* ── 클립 칩 ── */
+function chip(kind,i,ko,on){return '<button class="chip" type="button" data-k="'+kind+'" data-i="'+i+'" data-ko="'+esc(ko)+'" aria-pressed="'+(on?"true":"false")+'">'+esc(ko)+'</button>'}
+function panelHTML(i,c){
+  var subjChips=SUBJ[i].map(function(s,k){
+    var on=(c.subj.ko===s[0]&&c.subj.en===s[1]);
+    return '<button class="chip sub" type="button" data-k="subjPreset" data-i="'+i+'" data-v="'+k+'" aria-pressed="'+(on?"true":"false")+'">'+esc(s[0])+'</button>';
+  }).join("");
+  return '<div class="panel" data-i="'+i+'">'+
+    '<div class="panel-h"><div class="t"><i>'+(i+1)+'</i>클립 '+(i+1)+'<small>'+ROLE[i]+(i===3?" · 선택":"")+'</small></div><span class="state" id="st'+i+'">—</span></div>'+
+    '<div class="panel-b">'+
+      '<div class="grp"><div class="grp-t">① 피사체 <em>무엇이 보이나 · 칩을 누르면 채워집니다</em></div>'+
+        '<textarea class="f" data-k="subj" data-i="'+i+'" rows="1" style="min-height:46px" placeholder="예: 손에 든 갈색 유리병 주스, 라벨 정면">'+esc(c.subj.ko)+'</textarea>'+
+        '<div class="chips">'+subjChips+'</div></div>'+
+      '<div class="grp"><div class="grp-t">② 동작 <em>여러 개 가능</em></div><div class="chips">'+ACT.map(function(a){return chip("act",i,a[0],c.act.indexOf(a[0])>-1)}).join("")+'</div></div>'+
+      '<div class="grp"><div class="grp-t">③ 카메라 <em>무빙 1개 + 앵글 1개까지</em></div><div class="chips">'+CAM.map(function(a){return chip("cam",i,a[0],c.cam.indexOf(a[0])>-1)}).join("")+'</div></div>'+
+      '<div class="grp full-only"><div class="grp-t">④ 조명 <em>여러 개 가능</em></div><div class="chips">'+LIGHT.map(function(a){return chip("light",i,a[0],c.light.indexOf(a[0])>-1)}).join("")+'</div></div>'+
+      '<div class="grp full-only"><div class="grp-t">⑤ 스타일 <em>여러 개 가능</em></div><div class="chips">'+STYLE.map(function(a){return chip("style",i,a[0],c.style.indexOf(a[0])>-1)}).join("")+'</div></div>'+
+      '<div class="grp"><div class="grp-t">추가 코멘트 <em>영문 프롬프트 끝에 그대로 붙습니다</em></div>'+
+        '<textarea class="f" data-k="note" data-i="'+i+'" rows="2" placeholder="예: keep the label clean, no logo">'+esc(c.note)+'</textarea></div>'+
+      '<div class="grp"><div class="grp-t">영문 프롬프트</div><div class="out" id="out'+i+'"></div>'+
+        '<div class="out-ko" id="outko'+i+'" style="white-space:pre-line"></div>'+
+        '<div class="prompt-bar"><button class="btn-copy" type="button" data-copy="#out'+i+'">복사</button></div></div>'+
+    '</div></div>';
+}
+function renderBuilder(){
+  var b=$("#builder");
+  b.innerHTML=S.clips.map(function(c,i){return panelHTML(i,c)}).join("");
+  b.classList.toggle("simple",S.mode==="simple");
+  $$(".full-only",b).forEach(function(g){g.hidden=(S.mode==="simple")});
+  S.clips.forEach(function(c,i){updatePanel(i)});
+}
+function updatePanel(i){
+  var c=S.clips[i];
+  var o=$("#out"+i),k=$("#outko"+i),s=$("#st"+i);
+  if(!o)return;
+  o.textContent=buildEN(c);
+  k.textContent=buildKO(c);
+  var n=filledCount(c);
+  s.textContent=n===5?"5요소 완성":n+" / 5";
+  s.className="state"+(n===5?" ok":"");
+}
+
+/* ── Frames ── */
+function renderFrChips(){
+  $("#frStartChips").innerHTML=FR_START.map(function(x,k){return '<button class="chip sub" type="button" data-fk="start" data-v="'+k+'" aria-pressed="'+(S.fr.start.ko===x[1]&&S.fr.start.en===x[2]?"true":"false")+'">'+esc(x[0]+" · "+x[1])+'</button>'}).join("");
+  $("#frEndChips").innerHTML=FR_END.map(function(x,k){return '<button class="chip sub" type="button" data-fk="end" data-v="'+k+'" aria-pressed="'+(S.fr.end.ko===x[1]&&S.fr.end.en===x[2]?"true":"false")+'">'+esc(x[0]+" · "+x[1])+'</button>'}).join("");
+  $("#frChips").innerHTML=FEEL.map(function(x){return '<button class="chip" type="button" data-fk="feel" data-ko="'+esc(x[0])+'" aria-pressed="'+(S.fr.feel.indexOf(x[0])>-1?"true":"false")+'">'+esc(x[0])+'</button>'}).join("");
+}
+function renderFr(){
+  var st=S.fr.start.en||S.fr.start.ko, en2=S.fr.end.en||S.fr.end.ko;
+  var out=$("#frOut");
+  if(!st&&!en2){out.textContent="시작 이미지와 끝 이미지를 적으면 여기에 영문 지시문이 나옵니다.";return}
+  var t="Start with "+(st||"the start frame")+". End with "+(en2||"the end frame")+". ";
+  if(S.fr.feel.length)t+="The transition is "+mapEn(FEEL,S.fr.feel).join(", ")+". ";
+  t+="Keep the framing, lighting and product shape consistent between the two frames. Vertical 9:16, "+S.dur+" seconds, no text, no letters.";
+  out.textContent=t;
+}
+
+/* ── 06 정리 ── */
+function renderFinal(){
+  var wrap=$("#finalList");if(!wrap)return;
+  wrap.innerHTML=S.clips.map(function(c,i){
+    return '<div><div class="grp-t" style="margin-bottom:6px">클립 '+(i+1)+' <em>'+ROLE[i]+'</em></div><div class="out" id="fin'+i+'"></div><div class="prompt-bar"><button class="btn-copy" type="button" data-copy="#fin'+i+'">복사</button></div></div>';
+  }).join("");
+  S.clips.forEach(function(c,i){var el=$("#fin"+i);if(el)el.textContent=buildEN(c)});
+}
+function buildPP(){
+  var fixed=S.fixed.trim()||"(없음)";
+  var clips=S.clips.map(function(c,i){
+    return "- 클립 "+(i+1)+": 피사체 "+(c.subj.ko||"(비움)")+" / 동작 "+(c.act.join(", ")||"(비움)")+" / 카메라 "+(c.cam.join(", ")||"(비움)")+" / 조명 "+(c.light.join(", ")||"기본 조명")+" / 스타일 "+(c.style.join(", ")||"브랜드 톤");
+  }).join("\n");
+  var fr="- Frames 전환: 시작 "+(S.fr.start.ko||"(비움)")+" → 끝 "+(S.fr.end.ko||"(비움)");
+  if(S.pp==="simple"){
+    return "아래 클립을 구글 플로우 영상 프롬프트(영문)로 바꿔 줘. 각 프롬프트 맨 앞에 고정 블록을 붙이고, 피사체·동작·카메라·조명·스타일 5요소를 모두 넣어 줘. 세로 9:16, 클립당 8초 이내, 한 클립에 카메라 무빙은 1개만.\n"+
+    "- 고정 블록: "+fixed+"\n"+clips+"\n"+fr+"\n출력: 표 한 개. 열은 클립 | 영문 프롬프트(그대로 복사해서 쓰는 형태)";
+  }
+  return "[R] 역할\n너는 구글 플로우(Veo) 영상 프롬프트를 쓰는 사람이다.\n\n[C] 맥락\n- 고정 블록(모든 프롬프트 맨 앞에 그대로 붙인다): "+fixed+"\n"+clips+"\n"+fr+"\n- 규격: 세로 9:16, 클립당 8초 이내, 한 클립에 카메라 무빙 1개만\n\n[T] 할 일\n1) 클립마다 피사체 / 동작 / 카메라 / 조명 / 스타일 다섯 요소를 모두 넣은 영문 프롬프트를 쓴다. 동작은 속도와 방향까지 적는다.\n2) 비어 있는 요소는 브랜드 톤에 맞게 채우고, 채운 부분에 (자동)이라고 표시한다.\n3) 각 프롬프트 맨 앞에 고정 블록을 붙인다.\n4) Frames 전환용 짧은 영문 지시문을 하나 쓴다.\n5) 클립마다 '다시 만들까' 판단 기준을 한국어 한 줄로 적는다.\n\n[F] 형식\n표. 열 = 클립 | 영문 프롬프트(복사용) | 카메라 | 다시 만들 기준\n표 아래에 Frames 지시문.";
+}
+function renderPP(){var el=$("#ppOut");if(el)el.textContent=buildPP()}
+
+/* ── 02 / 03 ── */
+function juiceClip(def,i){
+  return {
+    subj:{ko:SUBJ[i][def.s][0],en:SUBJ[i][def.s][1]},
+    act:def.a.map(function(x){return ACT[x][0]}),
+    cam:def.c.map(function(x){return CAM[x][0]}),
+    light:def.l.map(function(x){return LIGHT[x][0]}),
+    style:def.st.map(function(x){return STYLE[x][0]}),
+    note:""
+  };
+}
+function renderJuice(){
+  var wrap=$("#juiceClips");if(!wrap)return;
+  wrap.innerHTML=JUICE.map(function(d,i){
+    var c=juiceClip(d,i);
+    return '<article class="clip"><div class="clip-h"><span class="no">'+(i+1)+'</span><b>클립 '+(i+1)+'</b><span class="role">'+ROLE[i]+'</span></div><div class="clip-b">'+
+      '<div class="spec">'+
+        '<div class="line"><span>① 피사체</span><b>'+esc(c.subj.ko)+'</b></div>'+
+        '<div class="line"><span>② 동작</span><b>'+esc(c.act.join(", "))+'</b></div>'+
+        '<div class="line"><span>③ 카메라</span><b>'+esc(c.cam.join(", "))+'</b></div>'+
+        '<div class="line"><span>④ 조명</span><b>'+esc(c.light.join(", "))+'</b></div>'+
+        '<div class="line"><span>⑤ 스타일</span><b>'+esc(c.style.join(", "))+'</b></div>'+
+      '</div>'+
+      '<div><div class="grp-t" style="margin-bottom:6px">영문 프롬프트</div><div class="prompt" id="ju-'+i+'"></div>'+
+      '<div class="prompt-bar"><button class="btn-copy" type="button" data-copy="#ju-'+i+'">복사</button><button class="btn-fill" type="button" data-fill="'+i+'">이 값으로 클립 '+(i+1)+' 채우기</button></div></div>'+
+    '</div></article>';
+  }).join("");
+  JUICE.forEach(function(d,i){var el=$("#ju-"+i);if(el)el.textContent=buildEN(juiceClip(d,i),5)});
+}
+function renderInd(){
+  var g=$("#indGrid");if(!g)return;
+  g.innerHTML=IND.map(function(x,i){
+    return '<article class="ind" data-t="'+esc(x.t)+'"><div class="ind-h"><b>'+esc(x.n)+'</b><span class="tag">'+esc(x.t)+'</span></div>'+
+      '<dl><div><dt>① 피사체</dt><dd>'+esc(x.s)+'</dd></div><div><dt>② 동작</dt><dd>'+esc(x.a)+'</dd></div><div><dt>③ 카메라</dt><dd>'+esc(x.c.join(", "))+'</dd></div><div><dt>④ 조명</dt><dd>'+esc(x.l.join(", "))+'</dd></div><div><dt>⑤ 스타일</dt><dd>'+esc(x.st.join(", "))+'</dd></div></dl>'+
+      '<div class="en" id="inen-'+i+'"></div>'+
+      '<div class="ops"><button class="btn-mini" type="button" data-copy="#inen-'+i+'">복사</button><span class="mini-note" style="align-self:center;margin-left:2px">클립에 넣기</span>'+
+      [0,1,2,3].map(function(c){return '<button class="btn-mini" type="button" data-fillind="'+i+'" data-toclip="'+c+'">'+(c+1)+'</button>'}).join("")+'</div></article>';
+  }).join("");
+  IND.forEach(function(x,i){var el=$("#inen-"+i);if(el)el.textContent=x.en+" Vertical 9:16."});
+}
+
+/* ── 공통 ── */
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("on")},1900)}
+function copyText(txt,btn){
+  function done(){if(btn){var o=btn.textContent;btn.textContent="복사했어요";btn.classList.add("done");setTimeout(function(){btn.textContent=o;btn.classList.remove("done")},1500)}toast("복사했어요. 플로우에 붙여넣으세요.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){legacy()})}else{legacy()}
+  function legacy(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);done()}
+}
+function show(id){
+  $$(".page").forEach(function(p){p.classList.toggle("on",p.id===id)});
+  $$(".nav-item").forEach(function(b){if(b.dataset.target===id){b.setAttribute("aria-current","page")}else{b.removeAttribute("aria-current")}});
+  window.scrollTo(0,0);
+}
+function enter(id){$("#cover").hidden=true;$("#app").hidden=false;show(id)}
+
+/* ── 이벤트 ── */
+$("#startBtn").addEventListener("click",function(){enter("p01")});
+$("#jumpPractice").addEventListener("click",function(){enter("p04")});
+$("#nav").addEventListener("click",function(e){var b=e.target.closest(".nav-item");if(b)show(b.dataset.target)});
+document.addEventListener("click",function(e){
+  var g=e.target.closest("[data-go]");if(g){show(g.dataset.go);return}
+  var c=e.target.closest("[data-copy]");if(c){var el=$(c.dataset.copy);if(el)copyText(el.innerText||el.textContent,c);return}
+});
+
+/* 빌더 */
+$("#builder").addEventListener("click",function(e){
+  var b=e.target.closest(".chip");if(!b)return;
+  var i=+b.dataset.i,k=b.dataset.k,c=S.clips[i];
+  if(k==="subjPreset"){
+    var s=SUBJ[i][+b.dataset.v];
+    var same=(c.subj.ko===s[0]&&c.subj.en===s[1]);
+    c.subj=same?{ko:"",en:""}:{ko:s[0],en:s[1]};
+    var p=b.closest(".panel");
+    var ta=p.querySelector('textarea[data-k="subj"]');
+    if(ta)ta.value=c.subj.ko;
+    $$('.chip[data-k="subjPreset"]',p).forEach(function(x){x.setAttribute("aria-pressed","false")});
+    if(!same)b.setAttribute("aria-pressed","true");
+    updatePanel(i);renderFinal();renderPP();save();return;
+  }
+  var arr=c[k];if(!arr)return;
+  var ko=b.dataset.ko,idx=arr.indexOf(ko);
+  if(idx>-1){arr.splice(idx,1)}
+  else{
+    if(k==="cam"&&arr.length>=2){arr.shift();toast("카메라는 무빙 1개 + 앵글 1개까지만 골라 주세요.")}
+    arr.push(ko);
+  }
+  var pn=b.closest(".panel");
+  $$('.chip[data-k="'+k+'"]',pn).forEach(function(x){x.setAttribute("aria-pressed",arr.indexOf(x.dataset.ko)>-1?"true":"false")});
+  updatePanel(i);renderFinal();renderPP();save();
+});
+$("#builder").addEventListener("input",function(e){
+  var t=e.target;if(!t||t.tagName!=="TEXTAREA")return;
+  var i=+t.dataset.i,k=t.dataset.k,c=S.clips[i];if(!c)return;
+  if(k==="subj"){c.subj={ko:t.value,en:""};var p=t.closest(".panel");$$('.chip[data-k="subjPreset"]',p).forEach(function(x){x.setAttribute("aria-pressed","false")})}
+  else if(k==="note"){c.note=t.value}
+  updatePanel(i);renderFinal();renderPP();save();
+});
+
+function setMode(m){
+  S.mode=m;
+  $("#modeSimple").setAttribute("aria-pressed",m==="simple"?"true":"false");
+  $("#modeFull").setAttribute("aria-pressed",m==="full"?"true":"false");
+  $("#modeNote").innerHTML=m==="simple"?"간단 모드는 피사체 · 동작 · 카메라만 묻습니다. 조명과 스타일은 <b>부드러운 측광 · 따뜻한 감성</b>으로 자동으로 들어갑니다. 수업 시간 안에 끝내려면 이 모드로 하세요.":"상세 모드는 조명 · 스타일까지 직접 고릅니다. 내 브랜드 색을 정확히 잡고 싶을 때 쓰세요. 간단 모드에서 고른 값은 그대로 남습니다.";
+  renderBuilder();renderFinal();renderPP();save();
+}
+$("#modeSimple").addEventListener("click",function(){setMode("simple")});
+$("#modeFull").addEventListener("click",function(){setMode("full")});
+$$(".durBtn").forEach(function(b){b.addEventListener("click",function(){
+  S.dur=+b.dataset.dur;
+  $$(".durBtn").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+  renderJuice();S.clips.forEach(function(c,i){updatePanel(i)});renderFinal();renderFr();renderPP();save();
+})});
+
+$("#loadJuice").addEventListener("click",function(){
+  S.clips=JUICE.map(function(d,i){return juiceClip(d,i)});
+  renderBuilder();renderFinal();renderPP();save();
+  toast("주스 4컷을 클립 1~4에 채웠어요.");
+});
+$("#clearAll").addEventListener("click",function(){
+  S.clips=[blankClip(),blankClip(),blankClip(),blankClip()];
+  renderBuilder();renderFinal();renderPP();save();toast("비웠어요. 처음부터 다시 만드세요.");
+});
+document.addEventListener("click",function(e){
+  var f=e.target.closest("[data-fill]");
+  if(f){var i=+f.dataset.fill;S.clips[i]=juiceClip(JUICE[i],i);renderBuilder();renderFinal();renderPP();save();toast("클립 "+(i+1)+"에 넣었어요.");return}
+  var g=e.target.closest("[data-fillind]");
+  if(g){var x=IND[+g.dataset.fillind],ci=+g.dataset.toclip;S.clips[ci]={subj:{ko:x.s,en:x.se},act:[x.a],cam:x.c.slice(),light:x.l.slice(),style:x.st.slice(),note:""};renderBuilder();renderFinal();renderPP();save();toast(x.n+" 예시를 클립 "+(ci+1)+"에 넣었어요.")}
+});
+
+/* Frames */
+function frInput(which){return which==="start"?$("#frStart"):$("#frEnd")}
+$("#frStart").value=S.fr.start.ko;$("#frEnd").value=S.fr.end.ko;
+$("#frStart").addEventListener("input",function(){S.fr.start={ko:this.value,en:""};renderFrChips();renderFr();renderPP();save()});
+$("#frEnd").addEventListener("input",function(){S.fr.end={ko:this.value,en:""};renderFrChips();renderFr();renderPP();save()});
+$("#frChips").addEventListener("click",function(e){
+  var b=e.target.closest(".chip");if(!b)return;var ko=b.dataset.ko,idx=S.fr.feel.indexOf(ko);
+  if(idx>-1)S.fr.feel.splice(idx,1);else S.fr.feel.push(ko);
+  b.setAttribute("aria-pressed",S.fr.feel.indexOf(ko)>-1?"true":"false");renderFr();renderPP();save();
+});
+document.addEventListener("click",function(e){
+  var b=e.target.closest('[data-fk]');if(!b)return;
+  var which=b.dataset.fk;
+  if(which==="feel")return;
+  var list=which==="start"?FR_START:FR_END,it=list[+b.dataset.v];
+  var cur=which==="start"?S.fr.start:S.fr.end;
+  var same=(cur.ko===it[1]&&cur.en===it[2]);
+  var val=same?{ko:"",en:""}:{ko:it[1],en:it[2]};
+  if(which==="start")S.fr.start=val;else S.fr.end=val;
+  frInput(which).value=val.ko;
+  renderFrChips();renderFr();renderPP();save();
+});
+$("#frExample").addEventListener("click",function(){
+  S.fr.start={ko:FR_START[0][1],en:FR_START[0][2]};
+  S.fr.end={ko:FR_END[0][1],en:FR_END[0][2]};
+  S.fr.feel=["천천히 자연스럽게","빛이 바뀌며"];
+  $("#frStart").value=S.fr.start.ko;$("#frEnd").value=S.fr.end.ko;
+  renderFrChips();renderFr();renderPP();save();toast("주스 예시를 넣었어요.");
+});
+
+/* 06 */
+$("#fixedBlock").value=S.fixed;
+$("#fixedBlock").addEventListener("input",function(){S.fixed=this.value;renderPP();save()});
+function setPP(m){S.pp=m;$("#ppSimple").setAttribute("aria-pressed",m==="simple"?"true":"false");$("#ppFull").setAttribute("aria-pressed",m==="full"?"true":"false");renderPP();save()}
+$("#ppSimple").addEventListener("click",function(){setPP("simple")});
+$("#ppFull").addEventListener("click",function(){setPP("full")});
+$("#ppRefresh").addEventListener("click",function(){renderPP();toast("지금 값으로 다시 채웠어요.")});
+$("#copyAll").addEventListener("click",function(e){
+  var txt=S.clips.map(function(c,i){return "클립 "+(i+1)+" ("+ROLE[i]+")\n"+buildEN(c)}).join("\n\n");
+  copyText(txt,e.currentTarget);
+});
+
+/* 07 */
+function updCk(){
+  var n=0,tot=$$('#checks input').length;
+  $$('#checks input').forEach(function(x){if(x.checked)n++});
+  $("#progBar").style.width=(tot?Math.round(n/tot*100):0)+"%";
+  $("#progTxt").textContent=n+" / "+tot;
+}
+$$('#checks input').forEach(function(x){
+  x.checked=!!S.ck[x.dataset.ck];
+  x.addEventListener("change",function(){S.ck[x.dataset.ck]=x.checked;updCk();save()});
+});
+$("#resetCk").addEventListener("click",function(){S.ck={};$$('#checks input').forEach(function(x){x.checked=false});updCk();save()});
+
+/* init */
+setMode(S.mode);
+$$(".durBtn").forEach(function(x){x.setAttribute("aria-pressed",(+x.dataset.dur===S.dur)?"true":"false")});
+$(".durBtn[data-dur=\""+S.dur+"\"]").setAttribute("aria-pressed","true");
+renderJuice();renderInd();renderFrChips();renderFr();renderFinal();renderPP();updCk();
+setPP(S.pp);
+show("p01");
+})();
+</script>
+</body>
+</html>
