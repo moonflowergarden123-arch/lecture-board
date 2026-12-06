@@ -6,5 +6,9 @@ figure{margin:0}figcaption{color:#fff;padding:4px}.f{width:390px;border:0;backgr
 <figure><figcaption>ep01 · 390px</figcaption><iframe class="f" id="b" src="ep01.html"></iframe></figure>
 <script>
 function fit(id){var f=document.getElementById(id);try{var h=f.contentDocument.documentElement.scrollHeight;f.style.height=h+'px';}catch(e){}}
-['a','b'].forEach(function(id){var f=document.getElementById(id);f.addEventListener('load',function(){setTimeout(function(){fit(id)},700)})});
+var t=Date.now();
+['a','b'].forEach(function(id){var f=document.getElementById(id);
+  f.addEventListener('load',function(){setTimeout(function(){fit(id)},700)});
+  f.src=(id==='a'?'index.html':'ep01.html')+'?cb='+t;
+});
 </script></body></html>
