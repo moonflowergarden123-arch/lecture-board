@@ -51,10 +51,10 @@ button:focus-visible,.prompt-text:focus-visible,input:focus-visible{outline:3px 
 .mast .mark{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .mast .mark b{font-size:clamp(15px,1.15vw,19px);font-weight:800;letter-spacing:.24em;color:#eef4ff}
 .mast .mark span{font-size:clamp(12px,1vw,14px);letter-spacing:.18em;color:#9fb8e6}
-.entry{width:100%;max-width:1560px;margin:auto;flex:1;display:grid;align-items:center;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(20px,3.4vw,60px);padding:clamp(24px,6svh,72px) 0}
+.entry{width:100%;max-width:1560px;margin:auto;flex:1;display:grid;align-items:center;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(20px,3.4vw,60px);padding:clamp(20px,4.6svh,56px) 0}
 .intro{position:relative;z-index:2;min-width:0}
 .kicker{margin:0 0 22px;font-size:clamp(12px,1.05vw,15px);letter-spacing:.3em;color:#a8c1ee;text-transform:uppercase}
-.intro h1{margin:0;font:400 clamp(46px,5.6vw,96px)/.98 'Baskerville','Times New Roman',serif;letter-spacing:-.045em;color:#fff6e2}
+.intro h1{margin:0;font:600 clamp(42px,5.2vw,88px)/1.06 Pretendard,'Pretendard Variable','Baskerville','Times New Roman',serif;letter-spacing:-.05em;color:#fff6e2}
 .intro h1 em{display:inline-block;font-style:italic;font-size:.93em;letter-spacing:-.05em;color:#ffe6b8}
 .intro .lead{margin:26px 0 0;font-size:clamp(14px,1.08vw,18px);line-height:1.85;color:#d5e2fb;letter-spacing:-.02em;max-width:34em}
 .form{margin-top:clamp(24px,4svh,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) auto;gap:10px;align-items:end;max-width:620px}
@@ -82,6 +82,7 @@ button:focus-visible,.prompt-text:focus-visible,input:focus-visible{outline:3px 
 .tools button{border:0;background:transparent;color:#4c6176;font-size:15px;padding:6px 10px;border-radius:9px}
 .tools button:hover{background:#ffffffb0;color:var(--ink)}
 .app{height:calc(100dvh - 44px);display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);max-width:2400px;margin:auto;overflow:hidden}
+.topic-radio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 aside{background:#e9eef5;border-right:1px solid #dce4ed;min-height:0;display:flex;flex-direction:column}
 .brand{font-size:22px;font-weight:700;letter-spacing:-.7px;line-height:1.4;padding:43px 24px 39px;white-space:nowrap}
 nav{padding:3px 16px 30px;overflow:auto;scrollbar-width:thin;scrollbar-color:#b9c6d6 transparent;min-height:0}
