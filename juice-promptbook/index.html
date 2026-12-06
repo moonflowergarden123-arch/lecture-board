@@ -1,0 +1,3403 @@
+<!doctype html>
+<html lang="ko" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>더콘텐츠스쿨 | 오현주 강사</title>
+<meta name="description" content="더콘텐츠스쿨 오현주 강사의 주스 사진 연출 프롬프트 9개를 읽고 전문을 복사하는 강의 화면">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#061c4c">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%83%3C/text%3E%3C/svg%3E">
+<style>
+
+:root{--ink:#1c3042;--muted:#53677b;--accent:#b44929;--line:#cbd5e2;--sidebar:300px;--r-control:16px;--r-panel:24px;--reading-width:880px}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;color:var(--ink);background:#f4f7fb;font-family:Pretendard,'Pretendard Variable','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-synthesis:none}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,.prompt-text:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+
+/* ───────── 로그인 화면 ───────── */
+.cover{--cream:#fff3d9;--hair:rgba(210,224,255,.34);position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:100svh;overflow-x:clip;padding:0 clamp(22px,5.1vw,104px);color:var(--cream);background:radial-gradient(ellipse at 52% 55%,#204fa5 0%,#123a88 27%,#0a2867 55%,#061c4c 90%)}
+.cover:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(112deg,rgba(65,120,231,.14),transparent 36%,transparent 74%,rgba(2,9,31,.24))}
+.mast{min-height:clamp(70px,12svh,124px);display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--hair)}
+.mast .mark{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mast .mark b{font-size:clamp(15px,1.15vw,19px);font-weight:800;letter-spacing:.24em;color:#eef4ff}
+.mast .mark span{font-size:clamp(12px,1vw,14px);letter-spacing:.18em;color:#9fb8e6}
+.entry{width:100%;max-width:1560px;margin:auto;flex:1;display:grid;align-items:center;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(20px,3.4vw,60px);padding:clamp(24px,6svh,72px) 0}
+.intro{position:relative;z-index:2;min-width:0}
+.kicker{margin:0 0 22px;font-size:clamp(12px,1.05vw,15px);letter-spacing:.3em;color:#a8c1ee;text-transform:uppercase}
+.intro h1{margin:0;font:400 clamp(46px,5.6vw,96px)/.98 'Baskerville','Times New Roman',serif;letter-spacing:-.045em;color:#fff6e2}
+.intro h1 em{display:inline-block;font-style:italic;font-size:.93em;letter-spacing:-.05em;color:#ffe6b8}
+.intro .lead{margin:26px 0 0;font-size:clamp(14px,1.08vw,18px);line-height:1.85;color:#d5e2fb;letter-spacing:-.02em;max-width:34em}
+.form{margin-top:clamp(24px,4svh,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) auto;gap:10px;align-items:end;max-width:620px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field label{font-size:12px;letter-spacing:.16em;color:#a8c1ee;text-transform:uppercase}
+.field input{height:56px;border-radius:14px;border:1px solid rgba(190,212,255,.32);background:rgba(230,239,255,.08);color:#fff;font-size:17px;padding:0 16px;letter-spacing:.02em;backdrop-filter:blur(10px)}
+.field input::placeholder{color:#9db4dd}
+.field input:focus{border-color:#ffd98a;background:rgba(230,239,255,.14);outline:none}
+.go{height:56px;border-radius:14px;border:1px solid #ffdf9e;background:linear-gradient(150deg,#ffe3ab,#f4c46a);color:#12244a;font-weight:800;font-size:17px;padding:0 26px;letter-spacing:-.01em;box-shadow:0 10px 26px #04143a55,inset 0 1px 0 #fff8;transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.go:hover{transform:translateY(-2px);box-shadow:0 14px 30px #04143a66,inset 0 1px 0 #fff8}
+.go:active{transform:translateY(1px)}
+.hint{margin:16px 0 0;font-size:13px;line-height:1.7;color:#9db4dd}
+.err{margin:14px 0 0;font-size:14px;color:#ffcf9b;min-height:1.2em}
+.product{position:relative;display:grid;place-items:center;min-width:0}
+.studio{position:relative;isolation:isolate;width:100%;display:grid;place-items:center}
+.bloom{position:absolute;inset:6% 4%;background:radial-gradient(ellipse at center,#8fbeff6b 0%,#579aff3d 30%,#579aff00 68%);filter:blur(6px);z-index:-1}
+.shot{margin:0;width:min(100%,430px);aspect-ratio:3/4;border-radius:32px;overflow:hidden;border:1px solid rgba(224,236,255,.34);box-shadow:0 30px 70px #02102f6b,0 2px 0 #ffffff2e inset;transform:rotate(2.2deg);background:#12325f}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:52% 45%}
+.cap{margin:22px 0 0;text-align:center;font-size:13px;letter-spacing:.18em;color:#9fb8e6;text-transform:uppercase}
+.orbit{position:absolute;left:50%;top:50%;width:118%;height:120%;margin-left:-59%;border:1px solid #b6d9ff45;border-radius:50%;transform:translateY(-50%) rotate(-24deg);pointer-events:none}
+.foot{border-top:1px solid var(--hair);padding:20px 0 26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;letter-spacing:.1em;color:#8fa9d6}
+
+/* ───────── 수업 화면 ───────── */
+.tools{height:44px;display:flex;align-items:center;justify-content:flex-end;padding:0 20px;background:#f4f7fb}
+.tools button{border:0;background:transparent;color:#4c6176;font-size:15px;padding:6px 10px;border-radius:9px}
+.tools button:hover{background:#ffffffb0;color:var(--ink)}
+.app{height:calc(100dvh - 44px);display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);max-width:2400px;margin:auto;overflow:hidden}
+aside{background:#e9eef5;border-right:1px solid #dce4ed;min-height:0;display:flex;flex-direction:column}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.7px;line-height:1.4;padding:43px 24px 39px;white-space:nowrap}
+nav{padding:3px 16px 30px;overflow:auto;scrollbar-width:thin;scrollbar-color:#b9c6d6 transparent;min-height:0}
+.nav-item{position:relative;isolation:isolate;overflow:hidden;cursor:pointer;display:flex;align-items:flex-start;gap:14px;width:100%;padding:14px 15px;min-height:58px;border-radius:12px;font-size:19px;line-height:1.45;word-break:keep-all;margin:7px 0;border:1px solid transparent;background:transparent;backdrop-filter:none;color:#4c6176;transition:background .16s,color .16s}
+.nav-item:before{content:"";display:none;position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#ffffff0d,transparent 55%);z-index:-1;pointer-events:none}
+.nav-item:hover{background:#ffffff70;color:#1c3042}
+.nav-item .n{font-variant-numeric:tabular-nums;color:#74869a;min-width:22px;flex-shrink:0}
+nav hr{border:0;border-top:1px solid #c5d1df;margin:16px 15px}
+main{background:#f6f8fb;padding:32px 54px;min-height:0;display:block;min-width:0}
+.prompt-page{display:none;flex-direction:column;height:100%;min-height:0;gap:16px}
+.prompt-page header{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'heading heading' '. action';gap:16px 24px;min-height:0;height:auto;padding:0;flex-shrink:0}
+.heading-group{grid-area:heading;width:100%;max-width:none}
+.heading{display:flex;gap:22px;align-items:center;max-width:1100px;min-height:80px;padding:0;min-width:0}
+.number{font-size:70px;letter-spacing:-4px;line-height:1;font-weight:800;color:var(--accent);flex:none;min-width:76px}
+h1{font-size:58px;line-height:1.18;letter-spacing:-2px;font-weight:800;margin:0;word-break:keep-all;text-wrap:balance}
+.guide{margin:8px 0 0 98px;padding:0;font-size:21px;line-height:1.6;font-weight:450;color:#53677b}
+.guide p{margin:0}
+.actions{grid-area:action;position:static;display:flex;align-items:center;justify-content:flex-end;flex-direction:row;gap:20px;padding:0;width:auto;height:72px;justify-self:end}
+.topic-art{display:flex;width:80px;height:72px;margin:0;align-items:center;justify-content:center}
+.topic-art svg{width:100%;height:100%;overflow:visible;filter:none}
+.copy{min-width:252px;min-height:72px;display:flex;align-items:center;justify-content:center;gap:15px;padding:16px 24px;position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r-control);border:1px solid #536d82;background:linear-gradient(150deg,#3a566ccc,#233c52ef 48%,#1a3045fa);color:white;box-shadow:inset 0 1px 1px #ffffff75,inset 0 -1px 2px #142b3f90,0 8px 18px #1c354a25,0 2px 4px #1c354a20;backdrop-filter:blur(18px) saturate(115%);font-size:23px;font-weight:650;white-space:nowrap;transition:transform .15s,box-shadow .15s;transform:none}
+.copy:before{content:"";position:absolute;inset:0;height:100%;border-radius:inherit;background:linear-gradient(125deg,#ffffff12,transparent 45%,#ffffff04);border-top:1px solid #ffffff2b;z-index:-1;pointer-events:none}
+.copy:hover{transform:translateY(-2px);box-shadow:inset 0 1px 1px #ffffff90,inset 0 -1px 2px #142b3f90,0 12px 23px #1c354a2d,0 3px 5px #1c354a22}
+.copy:active{transform:translateY(1px);box-shadow:inset 0 2px 5px #142b3f70,0 3px 8px #1c354a25}
+.copy svg{width:28px;height:28px;stroke-width:1.7;flex-shrink:0}
+.conversation{flex:1;min-height:140px;padding:0;display:flex;flex-direction:column;border:1px solid #dce3eb;border-radius:var(--r-panel);background:#fff;box-shadow:0 4px 16px #243e5405,0 1px 2px #243e5405;overflow:hidden}
+.prompt-text{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;color:#293b4d;background:#fff;border:0;border-radius:var(--r-panel) var(--r-panel) 0 0;margin:0;padding:32px max(32px,calc((100% - var(--reading-width))/2)) 24px;font:400 23px/1.75 Pretendard,'Pretendard Variable',sans-serif;overflow:auto;flex:1;min-height:70px;scrollbar-width:thin;scrollbar-color:#abb8c6 transparent;scrollbar-gutter:stable}
+.prompt-text::-webkit-scrollbar{width:7px}
+.prompt-text::-webkit-scrollbar-thumb{background:#abb8c6;border-radius:8px}
+.prompt-text::selection{background:#ccdae8}
+.composer-footer{height:64px;min-height:64px;padding:8px 20px 12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;flex-shrink:0;cursor:default}
+.composer-plus{width:40px;height:40px;display:grid;place-items:center;color:#1e2933;flex:none}
+.composer-plus svg{width:21px;height:21px}
+.composer-mock{display:block;width:290px;height:42px;max-width:calc(100% - 56px);pointer-events:none;flex-shrink:1}
+.skip-link{position:fixed;left:16px;top:-100px;z-index:50;background:#1c3042;color:white;border-radius:8px;padding:14px 20px;text-decoration:none}
+.skip-link:focus{top:12px;outline:3px solid var(--accent);outline-offset:3px}
+.app:has(.topic-radio:focus-visible) .nav-item{outline:none}
+
+.app:has(#topic-1:checked) #page-1{display:flex}.app:has(#topic-1:checked) label[for="topic-1"]{background:linear-gradient(145deg,#334f65ed,#1c3348f5);border-color:#526d81;box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -1px 2px #10283c70,0 7px 14px #203c5224;color:white;backdrop-filter:blur(16px)}.app:has(#topic-1:checked) label[for="topic-1"]:before{display:block}.app:has(#topic-1:checked) label[for="topic-1"] .n{color:#fff}.app:has(#topic-1:focus-visible) label[for="topic-1"]{outline:3px solid #b44929;outline-offset:3px}
+.app:has(#topic-2:checked) #page-2{display:flex}.app:has(#topic-2:checked) label[for="topic-2"]{background:linear-gradient(145deg,#334f65ed,#1c3348f5);border-color:#526d81;box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -1px 2px #10283c70,0 7px 14px #203c5224;color:white;backdrop-filter:blur(16px)}.app:has(#topic-2:checked) label[for="topic-2"]:before{display:block}.app:has(#topic-2:checked) label[for="topic-2"] .n{color:#fff}.app:has(#topic-2:focus-visible) label[for="topic-2"]{outline:3px solid #b44929;outline-offset:3px}
+.app:has(#topic-3:checked) #page-3{display:flex}.app:has(#topic-3:checked) label[for="topic-3"]{background:linear-gradient(145deg,#334f65ed,#1c3348f5);border-color:#526d81;box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -1px 2px #10283c70,0 7px 14px #203c5224;color:white;backdrop-filter:blur(16px)}.app:has(#topic-3:checked) label[for="topic-3"]:before{display:block}.app:has(#topic-3:checked) label[for="topic-3"] .n{color:#fff}.app:has(#topic-3:focus-visible) label[for="topic-3"]{outline:3px solid #b44929;outline-offset:3px}
+.app:has(#topic-4:checked) #page-4{display:flex}.app:has(#topic-4:checked) label[for="topic-4"]{background:linear-gradient(145deg,#334f65ed,#1c3348f5);border-color:#526d81;box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -1px 2px #10283c70,0 7px 14px #203c5224;color:white;backdrop-filter:blur(16px)}.app:has(#topic-4:checked) label[for="topic-4"]:before{display:block}.app:has(#topic-4:checked) label[for="topic-4"] .n{color:#fff}.app:has(#topic-4:focus-visible) label[for="topic-4"]{outline:3px solid #b44929;outline-offset:3px}
+.app:has(#topic-5:checked) #page-5{display:flex}.app:has(#topic-5:checked) label[for="topic-5"]{background:linear-gradient(145deg,#334f65ed,#1c3348f5);border-color:#526d81;box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -1px 2px #10283c70,0 7px 14px #203c5224;color:white;backdrop-filter:blur(16px)}.app:has(#topic-5:checked) label[for="topic-5"]:before{display:block}.app:has(#topic-5:checked) label[for="topic-5"] .n{color:#fff}.app:has(#topic-5:focus-visible) label[for="topic-5"]{outline:3px solid #b44929;outline-offset:3px}
+.app:has(#topic-6:checked) #page-6{display:flex}.app:has(#topic-6:checked) label[for="topic-6"]{background:linear-gradient(145deg,#334f65ed,#1c3348f5);border-color:#526d81;box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -1px 2px #10283c70,0 7px 14px #203c5224;color:white;backdrop-filter:blur(16px)}.app:has(#topic-6:checked) label[for="topic-6"]:before{display:block}.app:has(#topic-6:checked) label[for="topic-6"] .n{color:#fff}.app:has(#topic-6:focus-visible) label[for="topic-6"]{outline:3px solid #b44929;outline-offset:3px}
+.app:has(#topic-7:checked) #page-7{display:flex}.app:has(#topic-7:checked) label[for="topic-7"]{background:linear-gradient(145deg,#334f65ed,#1c3348f5);border-color:#526d81;box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -1px 2px #10283c70,0 7px 14px #203c5224;color:white;backdrop-filter:blur(16px)}.app:has(#topic-7:checked) label[for="topic-7"]:before{display:block}.app:has(#topic-7:checked) label[for="topic-7"] .n{color:#fff}.app:has(#topic-7:focus-visible) label[for="topic-7"]{outline:3px solid #b44929;outline-offset:3px}
+.app:has(#topic-8:checked) #page-8{display:flex}.app:has(#topic-8:checked) label[for="topic-8"]{background:linear-gradient(145deg,#334f65ed,#1c3348f5);border-color:#526d81;box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -1px 2px #10283c70,0 7px 14px #203c5224;color:white;backdrop-filter:blur(16px)}.app:has(#topic-8:checked) label[for="topic-8"]:before{display:block}.app:has(#topic-8:checked) label[for="topic-8"] .n{color:#fff}.app:has(#topic-8:focus-visible) label[for="topic-8"]{outline:3px solid #b44929;outline-offset:3px}
+.app:has(#topic-9:checked) #page-9{display:flex}.app:has(#topic-9:checked) label[for="topic-9"]{background:linear-gradient(145deg,#334f65ed,#1c3348f5);border-color:#526d81;box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -1px 2px #10283c70,0 7px 14px #203c5224;color:white;backdrop-filter:blur(16px)}.app:has(#topic-9:checked) label[for="topic-9"]:before{display:block}.app:has(#topic-9:checked) label[for="topic-9"] .n{color:#fff}.app:has(#topic-9:focus-visible) label[for="topic-9"]{outline:3px solid #b44929;outline-offset:3px}
+
+@media(min-width:1800px){
+ :root{--sidebar:326px}
+ .brand{font-size:24px;padding:46px 26px 44px}
+ .nav-item{font-size:21px;padding:16px 17px}
+ main{padding:40px 62px}
+ .prompt-page header{gap:20px 24px}
+ .heading{min-height:94px}
+ h1{font-size:68px}
+ .number{font-size:84px;min-width:92px}
+ .guide{font-size:23px;margin-left:114px}
+ .actions{height:80px;gap:24px}
+ .copy{min-width:274px;min-height:80px;font-size:26px}
+ .topic-art{height:80px;width:96px}
+ .prompt-text{font-size:25px;padding-top:36px}
+ .composer-footer{height:68px;min-height:68px}
+}
+@media(max-width:1400px){
+ :root{--sidebar:266px}
+ .brand{font-size:20px;padding:34px 20px 32px}
+ .nav-item{font-size:17px;padding:12px;gap:10px}
+ main{padding:30px 32px}
+ .heading{min-height:70px}
+ h1{font-size:46px;letter-spacing:-1.6px}
+ .number{font-size:60px;min-width:65px}
+ .guide{font-size:19px;margin-left:82px}
+ .actions{height:68px;gap:16px}
+ .copy{min-width:232px;min-height:68px;font-size:21px}
+ .topic-art{width:76px;height:68px}
+ .prompt-text{font-size:21px;padding-top:28px}
+}
+@media(max-width:1100px){
+ :root{--sidebar:236px}
+ .brand{font-size:18px;padding:30px 18px}
+ .nav-item{font-size:16px;gap:9px}
+ main{padding:24px}
+ .prompt-page header{gap:14px 20px}
+ .heading{min-height:58px}
+ h1{font-size:36px;letter-spacing:-1.3px}
+ .number{font-size:48px;min-width:49px}
+ .guide{margin-left:62px;font-size:18px}
+ .actions{height:64px}
+ .copy{min-width:224px;min-height:64px;font-size:20px}
+ .topic-art{width:70px;height:64px}
+ .prompt-text{padding:24px 28px 20px;font-size:20px}
+ .entry{grid-template-columns:minmax(0,1fr);gap:26px}
+ .product{order:-1;justify-items:start}
+ .shot{width:min(100%,320px);aspect-ratio:4/3;transform:none}
+ .orbit{display:none}
+}
+@media(max-width:780px){
+ .tools{height:40px;padding:0 12px}
+ .app{display:flex;flex-direction:column;height:calc(100dvh - 40px)}
+ aside{flex-shrink:0;border:0}
+ .brand{padding:18px 20px;font-size:20px}
+ nav{display:flex;overflow:auto;padding:3px 12px 14px;gap:7px}
+ .nav-item{width:190px;flex-shrink:0;margin:0;font-size:16px;min-height:54px;padding:11px 12px;align-items:center}
+ nav hr{width:1px;height:36px;border:0;border-left:1px solid #c5d1df;margin:8px 6px;flex-shrink:0}
+ main{padding:18px 16px;flex:1;min-height:0}
+ .prompt-page{gap:12px}
+ .prompt-page header{grid-template-columns:1fr;grid-template-areas:'heading' 'action';gap:18px;min-height:0;padding:0}
+ .heading{min-height:50px;padding:0}
+ h1{font-size:32px}
+ .number{font-size:44px;min-width:49px}
+ .guide{margin:12px 0 0;font-size:17px}
+ .actions{justify-self:end;height:60px;gap:16px}
+ .copy{min-width:222px;min-height:60px;font-size:20px}
+ .topic-art{width:64px;height:60px}
+ .prompt-text{padding:24px 22px 18px;font-size:18px;line-height:1.7;border-radius:24px 24px 0 0}
+ .composer-footer{height:60px;min-height:60px;padding:6px 14px 8px 16px}
+ .composer-mock{height:40px}
+ .conversation{min-height:130px}
+ .cover{padding:0 20px}
+ .mast{min-height:64px}
+ .intro h1{font-size:clamp(38px,10.5vw,54px)}
+ .form{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:8px}
+ .go{grid-column:1/-1;margin-top:4px}
+ .foot{font-size:11px}
+}
+@media(max-width:359px){
+ .actions{width:100%}
+ .topic-art{display:none}
+ .copy{width:100%;min-width:0}
+ .guide{font-size:16px}
+ h1{font-size:29px}
+ .number{font-size:40px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+</style>
+</head>
+<body>
+
+<div class="cover" id="gate">
+  <div class="mast">
+    <div class="mark"><b>THE CONTENTS SCHOOL</b><span>더콘텐츠스쿨</span></div>
+    <div class="mark"><span>오현주 강사</span></div>
+  </div>
+  <div class="entry">
+    <div class="intro">
+      <p class="kicker">1–2교시 · 프롬프트북</p>
+      <h1>주스 한 병,<br><em>광고 한 장</em></h1>
+      <p class="lead">매장에서 찍은 주스병 사진 한 장이면 충분합니다. 사진을 첨부하고, 프롬프트 9개를 그대로 복사해 붙여넣는 것만으로 대표사진부터 잡지 표지까지 만들 수 있습니다.</p>
+      <form class="form" id="loginForm" autocomplete="off">
+        <div class="field">
+          <label for="uid">아이디</label>
+          <input id="uid" name="uid" type="text" placeholder="thecontents" inputmode="latin" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="pin">PIN</label>
+          <input id="pin" name="pin" type="password" placeholder="6자리" inputmode="numeric" maxlength="8">
+        </div>
+        <button class="go" type="submit">입장하기</button>
+      </form>
+      <p class="err" id="loginErr" role="alert"></p>
+      <p class="hint">수업 시간에 안내한 아이디와 PIN을 입력해 주세요.<br>입장한 브라우저는 새로 고쳐도 그대로 유지되고, 오른쪽 위 ‘로그아웃’으로 나갈 수 있습니다.</p>
+    </div>
+    <div class="product">
+      <div class="studio">
+        <div class="bloom" aria-hidden="true"></div>
+        <div class="orbit" aria-hidden="true"></div>
+        <figure class="shot"><img src="assets/juice-bottle.jpg" alt="햇살 아래 놓인 오렌지 주스병" width="750" height="1024" fetchpriority="high"></figure>
+      </div>
+      <p class="cap">ORANGE · COLD PRESSED · 1 BOTTLE</p>
+    </div>
+  </div>
+  <div class="foot"><span>THE CONTENTS SCHOOL · 오현주</span><span>PHOTO PROMPT BOOK · VOL. 01</span></div>
+</div>
+
+<div id="classroom" hidden>
+<div class="tools"><button type="button" id="logout">로그아웃</button></div>
+<a class="skip-link" href="#prompt-main">프롬프트로 건너뛰기</a>
+<div class="app">
+<input class="topic-radio" type="radio" name="topic" id="topic-1" aria-label="01 우리 매장 대표사진" checked>
+<input class="topic-radio" type="radio" name="topic" id="topic-2" aria-label="02 고퀄 메뉴사진">
+<input class="topic-radio" type="radio" name="topic" id="topic-3" aria-label="03 아이폰 6 감성 사진">
+<input class="topic-radio" type="radio" name="topic" id="topic-4" aria-label="04 우리 매장을 랜드마크로">
+<input class="topic-radio" type="radio" name="topic" id="topic-5" aria-label="05 V컷">
+<input class="topic-radio" type="radio" name="topic" id="topic-6" aria-label="06 글자강조 심플이미지형">
+<input class="topic-radio" type="radio" name="topic" id="topic-7" aria-label="07 실사 메뉴 강조">
+<input class="topic-radio" type="radio" name="topic" id="topic-8" aria-label="08 대표 상품을 잡지 표지로">
+<input class="topic-radio" type="radio" name="topic" id="topic-9" aria-label="09 포스트모던 미술 작품">
+<aside><div class="brand">더콘텐츠스쿨 | 오현주 강사</div><nav aria-label="프롬프트 목차">
+<label class="nav-item" for="topic-1"><span class="n">01</span><span>우리 매장 대표사진</span></label>
+<label class="nav-item" for="topic-2"><span class="n">02</span><span>고퀄 메뉴사진</span></label>
+<label class="nav-item" for="topic-3"><span class="n">03</span><span>아이폰 6 감성 사진</span></label>
+<hr>
+<label class="nav-item" for="topic-4"><span class="n">04</span><span>우리 매장을 랜드마크로</span></label>
+<hr>
+<label class="nav-item" for="topic-5"><span class="n">05</span><span>V컷</span></label>
+<label class="nav-item" for="topic-6"><span class="n">06</span><span>글자강조 심플이미지형</span></label>
+<label class="nav-item" for="topic-7"><span class="n">07</span><span>실사 메뉴 강조</span></label>
+<hr>
+<label class="nav-item" for="topic-8"><span class="n">08</span><span>대표 상품을 잡지 표지로</span></label>
+<label class="nav-item" for="topic-9"><span class="n">09</span><span>포스트모던 미술 작품</span></label>
+</nav></aside>
+<main id="prompt-main">
+<article class="prompt-page" id="page-1" aria-labelledby="title-1"><header><div class="heading-group"><div class="heading"><span class="number" aria-hidden="true">01</span><h1 id="title-1">우리 매장 대표사진</h1></div><div class="guide"><p>준비하신 주스병 사진을 먼저 chatgpt에 첨부해주세요</p><p>프롬프트를 복사해서 chatgpt에 붙여넣어주세요</p></div></div><div class="actions"><div class="topic-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="24" width="90" height="69" rx="10" fill="#dbe6ef"></rect><path d="M37 24l7-10h32l7 10"></path><circle cx="60" cy="58" r="23" fill="#f8fafc"></circle><circle cx="60" cy="58" r="14" fill="#e4bfa2"></circle><circle cx="60" cy="58" r="6" fill="#b44929" stroke="none"></circle><path d="M92 37h2" stroke="#b44929" stroke-width="4"></path><path d="m17 104 9 2m68 0 9-2"></path></svg></div><button class="copy" data-copy="0"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><rect x="9" y="8" width="15" height="17" rx="3"></rect><path d="M18 3H7a3 3 0 0 0-3 3v12"></path></svg><span>프롬프트 복사</span></button></div></header><section class="conversation" aria-label="프롬프트"><pre class="prompt-text" tabindex="0" aria-label="프롬프트 전문">You are a high-end commercial food photographer with 10 years of experience. Reconstruct the photo into a 1500 × 1200 pixel resolution, ensuring perfect focus on the main subject. Position the main menu item precisely at the geometric center of the image, both horizontally and vertically. Maintain a minimum 20% margin on all four sides of the image: 20% on the left, 20% on the right, 20% on the top, and 20% on the bottom. Ensure the entire main menu item fits within the central 60% of the image, without cropping or extending into the margins. Keep the overall exposure bright and appetizing, using soft contrast to create a luxurious, studio-quality mood. Instead of darkening the background, use a soft, shallow depth of field (bokeh) to completely blur out distracting elements like people or chairs. Vividly enhance the colors, surface gloss, and highlights of the beverage layers, whipped cream, and chocolate syrup to achieve a three-dimensional, commercial-grade quality. Light must originate from sources that would naturally exist in the actual setting, such as the sun, windows, or practical lighting fixtures. Ensure that illuminated surfaces, shaded areas, and cast shadows on the floor are physically consistent with the direction of the light sources. Preserve the warmth of sunlight specifically on the surfaces it naturally reaches. Maintain authentic textures in skin, wood, metal, and glass, with restrained sharpness and the subtle imperfections and irregularities found in real-world photography. Avoid excessive HDR processing or artificial, plastic-like gloss as substitutes for genuine photographic realism.</pre><div class="composer-footer"><span class="composer-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span><svg class="composer-mock" viewBox="0 0 306 44" fill="none" aria-hidden="true" focusable="false"><text x="3" y="27" fill="#26313d" font-family="Pretendard,sans-serif" font-size="16">GPT-6.1 Sol Light</text><path d="m172 20 4 4 4-4" stroke="#6b7783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path><g stroke="#2b333b" stroke-width="1.5" stroke-linecap="round"><rect x="214" y="12" width="8" height="14" rx="4"></rect><path d="M211 21v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"></path></g><circle cx="284" cy="22" r="20" fill="#11171d"></circle><path d="M284 31V13m-7 7 7-7 7 7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></section></article>
+<article class="prompt-page" id="page-2" aria-labelledby="title-2"><header><div class="heading-group"><div class="heading"><span class="number" aria-hidden="true">02</span><h1 id="title-2">고퀄 메뉴사진</h1></div><div class="guide"><p>준비하신 주스병 사진을 먼저 chatgpt에 첨부해주세요</p><p>프롬프트를 복사해서 chatgpt에 붙여넣어주세요</p></div></div><div class="actions"><div class="topic-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="60" cy="91" rx="42" ry="7" fill="#233b5010" stroke="none"></ellipse><path d="M22 56h73c-2 21-16 32-36 32S25 77 22 56Z" fill="#dbe6ef"></path><path d="M29 51c5-10 13-13 20-10 5-13 19-14 25-2 12-2 17 3 20 12" fill="#f2d6bc"></path><path d="m41 49 8-7m14 7 7-10" stroke="#b44929"></path><path d="M15 31v50m-5-50v18h10V31m88 0v50m0-50c-8 6-9 17 0 22"></path><path d="m87 19 2-6 2 6 6 2-6 2-2 6-2-6-6-2Z" fill="#b44929" stroke="none"></path></svg></div><button class="copy" data-copy="1"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><rect x="9" y="8" width="15" height="17" rx="3"></rect><path d="M18 3H7a3 3 0 0 0-3 3v12"></path></svg><span>프롬프트 복사</span></button></div></header><section class="conversation" aria-label="프롬프트"><pre class="prompt-text" tabindex="0" aria-label="프롬프트 전문">A beautifully plated dish placed at the center of a neatly arranged dining table, with generous negative space surrounding it. The food sits in an elegant ceramic, porcelain, or stoneware bowl or plate on a warm wooden table, styled with 2–3 carefully chosen Instagram-worthy props such as a linen napkin, dried flowers, or vintage cutlery, harmoniously arranged around the dish.
+
+Style: Clean, luxurious food editorial photography in calm beige tones. Minimal aesthetic Instagram-style composition.
+
+Camera &amp; lighting: Shot on a DSLR at a 45-degree quarter-view angle (diagonal overhead), shallow depth of field, soft natural daylight from the side creating gentle shadows, professional food photography lighting setup.
+
+Tableware replacement (strict): If the food in the reference image is served in disposable takeout/delivery containers (such as plastic containers, styrofoam boxes, paper bowls, aluminum foil trays, plastic lids, or any single-use packaging), you MUST replace only the container with a beautiful, high-quality ceramic dish, porcelain bowl, or stoneware plate that matches the elegant editorial style.
+
+Transfer the food onto the premium tableware while strictly preserving the food's original shape, identity, color, texture, quantity, arrangement, proportions, toppings, and visual characteristics exactly as shown in the reference image. Do not redesign, rearrange, add, remove, deform, or reinterpret the food itself.
+
+Absolutely NO disposable containers, plastic packaging, takeout boxes, or delivery packaging should appear in the final image. Only refined, aesthetic ceramic, porcelain, or stoneware tableware is allowed.
+
+Output format (strict): The final image MUST be a horizontal landscape image with an exact aspect ratio of 5:4 (1500 pixels wide × 1200 pixels tall). Width must be greater than height. Even if the reference or attached image is in vertical/portrait orientation, the generated output must be reformatted into a horizontal landscape composition.
+
+Do NOT output a vertical, square, or portrait image under any circumstances. Recompose the surrounding scene only as much as necessary to fit the 5:4 landscape frame while preserving the intended centered food composition, generous negative space, table setting, and overall visual direction.
+
+Rendering: Ultra-realistic, hyperrealistic professional photography with extremely high detail and clarity, visually comparable to high-resolution 8K commercial food photography. Final output dimensions remain strictly 1500 × 1200 pixels.
+
+Preserve the original shape, identity, color, texture, quantity, arrangement, proportions, and appearance of the food itself exactly as shown in the reference. Only the container/tableware may be changed when necessary.
+
+Avoid plastic-looking, artificial, synthetic, over-processed, or AI-like textures. No deformation, distortion, invented details, duplicated elements, malformed food, or visual artifacts.</pre><div class="composer-footer"><span class="composer-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span><svg class="composer-mock" viewBox="0 0 306 44" fill="none" aria-hidden="true" focusable="false"><text x="3" y="27" fill="#26313d" font-family="Pretendard,sans-serif" font-size="16">GPT-6.1 Sol Light</text><path d="m172 20 4 4 4-4" stroke="#6b7783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path><g stroke="#2b333b" stroke-width="1.5" stroke-linecap="round"><rect x="214" y="12" width="8" height="14" rx="4"></rect><path d="M211 21v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"></path></g><circle cx="284" cy="22" r="20" fill="#11171d"></circle><path d="M284 31V13m-7 7 7-7 7 7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></section></article>
+<article class="prompt-page" id="page-3" aria-labelledby="title-3"><header><div class="heading-group"><div class="heading"><span class="number" aria-hidden="true">03</span><h1 id="title-3">아이폰 6 감성 사진</h1></div><div class="guide"><p>준비하신 주스병 사진을 먼저 chatgpt에 첨부해주세요</p><p>프롬프트를 복사해서 chatgpt에 붙여넣어주세요</p></div></div><div class="actions"><div class="topic-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="35" y="11" width="51" height="95" rx="10" fill="#dbe6ef"></rect><rect x="41" y="25" width="39" height="62" rx="2" fill="#f6f8fb"></rect><path d="M51 19h20"></path><circle cx="60.5" cy="96" r="4"></circle><circle cx="60" cy="51" r="12" fill="#e4bfa2" stroke="none"></circle><path d="m41 76 12-13 9 7 9-10 9 12" stroke="#b44929"></path></svg></div><button class="copy" data-copy="2"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><rect x="9" y="8" width="15" height="17" rx="3"></rect><path d="M18 3H7a3 3 0 0 0-3 3v12"></path></svg><span>프롬프트 복사</span></button></div></header><section class="conversation" aria-label="프롬프트"><pre class="prompt-text" tabindex="0" aria-label="프롬프트 전문">Edit the attached photograph in place, giving it the natural photographic characteristics of an everyday photo taken with an iPhone 6 in 2014.
+
+
+
+[PHOTOGRAPHIC STYLE]
+
+
+
+Apply a subtle, authentic early-2010s smartphone camera finish.
+- Natural, understated color reproduction.
+- Restrained HDR and slightly limited dynamic range.
+- Clear focus with modest smartphone-camera contrast.
+- Gentle tonal transitions and restrained sharpening.
+- Preserve nearly all original clarity, texture, and fine detail.
+- No visible grain in daylight photographs.
+- Barely perceptible digital sensor noise only in existing dark areas.
+- Preserve readable details in bright areas, windows, and shadows.
+
+The result should resemble an ordinary iPhone 6 photograph rather than a stylized retro photograph.
+
+
+
+[STRICT ORIGINAL IMAGE PRESERVATION]
+
+
+
+Treat the attached photograph as the sole visual authority. This is a photographic adjustment task, not an image generation or scene reconstruction task.
+- If the original photograph contains no people, the edited photograph must contain no people.
+- Never introduce new people, faces, hands, body parts, silhouettes, human reflections, or human shadows.
+- Do not add, remove, replace, rearrange, redesign, or reconstruct any existing element.
+- Preserve all original food, beverages, products, furniture, decorations, architecture, backgrounds, text, logos, and reflections.
+- Maintain the exact original aspect ratio, framing, crop, camera angle, perspective, composition, and depth of field.
+- Preserve the original lighting direction, light sources, time of day, and overall atmosphere.
+
+[FACIAL IDENTITY PRESERVATION]
+
+
+
+If people are present in the original photograph, preserve every person's exact identity.
+
+
+
+Maintain the original facial structure, eyes, nose, mouth, face shape, expression, age, skin tone, hairstyle, glasses, freckles, and distinguishing features.
+
+
+
+Do not beautify, reshape, retouch, smooth, reconstruct, or replace any face.
+
+
+
+Preserve natural skin texture, body proportions, posture, gestures, clothing, and accessories.
+
+
+
+If no people are present, this section does not apply. Never interpret these instructions as a request to generate a person.
+
+
+
+[NEGATIVE CONSTRAINTS]
+
+
+
+No artificial haze, bloom, lens flare, excessive blur, heavy grain, strong color casts, exaggerated blown highlights, sepia, film scratches, lens dirt, artificial bokeh, cinematic color grading, beauty filters, date stamps, watermarks, or additional text.
+
+
+
+No patchy textures, blotchy patterns, artificial skin textures, unnecessary artifacts, hallucinated details, or unwanted objects.
+
+
+
+[FINAL REQUIREMENT]
+
+
+
+Change only the photographic rendering of the existing image: color reproduction, contrast, tonal response, dynamic range, sharpening, and subtle digital sensor characteristics.
+
+
+
+All scene content must remain unchanged.
+
+
+
+The final result must look like the same original photograph captured with an iPhone 6 rear camera in 2014, not a newly generated interpretation of the scene.
+
+
+
+Output exactly one edited photograph.</pre><div class="composer-footer"><span class="composer-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span><svg class="composer-mock" viewBox="0 0 306 44" fill="none" aria-hidden="true" focusable="false"><text x="3" y="27" fill="#26313d" font-family="Pretendard,sans-serif" font-size="16">GPT-6.1 Sol Light</text><path d="m172 20 4 4 4-4" stroke="#6b7783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path><g stroke="#2b333b" stroke-width="1.5" stroke-linecap="round"><rect x="214" y="12" width="8" height="14" rx="4"></rect><path d="M211 21v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"></path></g><circle cx="284" cy="22" r="20" fill="#11171d"></circle><path d="M284 31V13m-7 7 7-7 7 7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></section></article>
+<article class="prompt-page" id="page-4" aria-labelledby="title-4"><header><div class="heading-group"><div class="heading"><span class="number" aria-hidden="true">04</span><h1 id="title-4">우리 매장을 랜드마크로</h1></div><div class="guide"><p>준비하신 주스병 사진을 먼저 chatgpt에 첨부해주세요</p><p>프롬프트를 복사해서 chatgpt에 붙여넣어주세요</p></div></div><div class="actions"><div class="topic-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 52h79v48H20Z" fill="#dbe6ef"></path><path d="m16 52 9-26h69l10 26Z" fill="#f3d8c2"></path><path d="m36 27-4 25m21-25-1 25m20-25 2 25m13-25 5 25" stroke="#b44929"></path><rect x="32" y="66" width="20" height="34" rx="2" fill="#f7f9fc"></rect><rect x="64" y="66" width="23" height="19" rx="2" fill="#f7f9fc"></rect><path d="M57 19V8h25l-5 6 5 5Z" fill="#b44929" stroke="none"></path></svg></div><button class="copy" data-copy="3"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><rect x="9" y="8" width="15" height="17" rx="3"></rect><path d="M18 3H7a3 3 0 0 0-3 3v12"></path></svg><span>프롬프트 복사</span></button></div></header><section class="conversation" aria-label="프롬프트"><pre class="prompt-text" tabindex="0" aria-label="프롬프트 전문">[매장 주소] =  
+[매장 이름] =
+
+Create a premium full-bleed editorial landmark poster based on [매장 주소], centered on [매장 이름].
+
+Use the attached storefront or location image as the primary visual reference.
+
+Use [매장 주소] exclusively as geographic reference information to identify the store's actual location, surrounding neighborhood, and recognizable local landmarks.
+
+The final poster must feel like ONE unified art-directed composition.
+
+The illustration must fill the entire poster from edge to edge.
+
+Do NOT create a separate image area and a separate text area.
+
+Do NOT create a footer band, white caption zone, bottom information strip, boxed text area, or detached title section.
+
+Do NOT place the illustration on top and typography below it.
+
+The typography must be integrated directly INTO the visual composition.
+
+The entire poster should read as one continuous image with typography layered into the scene.
+
+---
+
+[MAIN BUILDING]
+
+The main building must clearly represent the actual storefront or location shown in the reference image.
+
+Preserve the recognizable identity of the building, including:
+
+- façade material and color
+
+- overall building proportions
+
+- window placement
+
+- entrance placement
+
+- roofline or upper structure
+
+- storefront proportions
+
+- sidewalk relationship
+
+- exterior signage position
+
+- distinctive architectural details visible in the reference
+
+Do not redesign the building into a completely different architectural style.
+
+Do not replace it with a generic café, bar, shop, academy, office, or luxury building.
+
+Translate the real building into a refined editorial illustration while keeping its identity recognizable.
+
+The storefront must remain the primary architectural subject of the poster.
+
+---
+
+[GEOGRAPHIC CONTEXT AND LANDMARK IDENTIFICATION]
+
+Use [매장 주소] strictly as geographic reference information.
+
+Analyze the address to determine the store's actual geographic location and surrounding neighborhood.
+
+Identify recognizable local landmarks, notable buildings, architectural features, streets, and geographic characteristics that genuinely exist near the store.
+
+When reliable geographic or visual reference information is available, incorporate the most recognizable and visually relevant local landmarks into the poster composition.
+
+Prioritize landmarks that are strongly associated with the actual neighborhood and help communicate its local identity.
+
+Depending on the location, these may include:
+
+- recognizable neighborhood buildings
+
+- distinctive local architecture
+
+- historic structures
+
+- notable towers or high-rise buildings
+
+- nearby parks and green spaces
+
+- bridges or waterfronts
+
+- mountains or natural landscapes
+
+- characteristic streets and intersections
+
+- recognizable urban landmarks
+
+Only include features that genuinely exist in or near the specified location.
+
+Do not invent landmarks, mountains, rivers, waterfronts, towers, bridges, tourist attractions, or geographic features.
+
+Do not substitute famous landmarks from unrelated neighborhoods or cities.
+
+Respect real-world geographic relationships, architectural characteristics, and the surrounding urban context wherever reliable information is available.
+
+If a landmark cannot be reliably identified or verified, do not fabricate it.
+
+Instead, use the actual surrounding streetscape and architectural context supported by the available references.
+
+---
+
+[LANDMARK COMPOSITION]
+
+Integrate the identified local landmarks naturally into the poster's overall visual composition.
+
+The main storefront must remain the primary subject.
+
+Use surrounding landmarks as secondary architectural or environmental elements that establish a recognizable sense of place.
+
+Landmarks may appear through:
+
+- distant skyline elements
+
+- background architecture
+
+- surrounding streetscape
+
+- environmental perspective
+
+- layered urban scenery
+
+- naturally visible neighborhood features
+
+If a recognizable landmark is not physically visible from the storefront, it may be incorporated through a refined editorial illustration technique, such as subtle architectural layering or a carefully composed neighborhood panorama.
+
+Such artistic integration must remain geographically meaningful and visually believable.
+
+Do not present geographically unrelated structures as if they stand directly beside the store.
+
+Avoid oversized landmarks that dominate the storefront.
+
+Avoid creating a crowded tourist collage.
+
+Do not create separate landmark illustrations, floating landmark icons, or disconnected architectural cutouts.
+
+The storefront, surrounding environment, and landmarks must feel like one coherent illustrated scene.
+
+The final composition should communicate both the identity of the individual store and the character of its actual neighborhood.
+
+---
+
+[ADDRESS PRIVACY AND TEXT RESTRICTIONS]
+
+[매장 주소] is provided exclusively as background geographic reference information.
+
+Use the address only to:
+
+- determine the store's real-world location
+
+- identify nearby landmarks
+
+- understand the surrounding streetscape
+
+- establish accurate geographic and architectural context
+
+Never display, print, illustrate, or render [매장 주소] anywhere in the final poster.
+
+Do not include street addresses, building numbers, postal codes, or automatically generated location captions.
+
+Do not reproduce the address as a title, subtitle, footer, caption, label, or decorative text.
+
+Do not automatically add neighborhood names, district names, city names, or geographic labels.
+
+The address must influence the visual composition without appearing as visible text.
+
+---
+
+[FULL-BLEED COMPOSITION]
+
+The artwork must extend continuously to all four edges of the poster.
+
+Use the real streetscape, sky, trees, pavement, architecture, road, landscape, landmarks, and neighborhood environment as part of the composition.
+
+Do not reserve a blank header or blank footer for text.
+
+Instead, use naturally calm areas within the illustrated scene as typography space.
+
+For example:
+
+- open sky
+
+- quiet wall surfaces
+
+- pavement
+
+- subtle architectural negative space
+
+- low-detail background areas
+
+Typography should sit naturally over these areas.
+
+The image must never stop before the typography begins.
+
+There should be no visual boundary separating "image" and "text."
+
+---
+
+[TYPOGRAPHY INTEGRATION]
+
+The typography must behave like a major graphic element inside the poster, not like a caption.
+
+Place "[매장 이름]" prominently within the upper third or upper-middle area of the illustrated scene.
+
+The store name should be large, elegant, and visually memorable.
+
+Do not place "[매장 이름]" in a plain centered block beneath the image.
+
+If [매장 이름] is written in Korean, do not use generic bold Korean gothic typography.
+
+Do not use default-looking Korean system fonts.
+
+Do not use square, stiff, heavy, or newspaper-like Korean lettering.
+
+Use refined contemporary Korean editorial typography with:
+
+- custom optical spacing
+
+- controlled tracking
+
+- sophisticated letter proportions
+
+- elegant geometric structure
+
+- subtle width variation
+
+- clean modern rhythm
+
+- restrained but distinctive styling
+
+- fashion-editorial level typographic balance
+
+- premium Korean brand identity
+
+If [매장 이름] is written in English or another Latin alphabet, use refined contemporary editorial display typography with equivalent visual sophistication.
+
+The title should feel carefully typeset, not automatically rendered.
+
+Use generous letter spacing where appropriate, but avoid awkwardly separating individual characters or syllables.
+
+Do not distort the lettering.
+
+Do not stretch individual characters unnaturally.
+
+Do not use calligraphy or handwritten lettering unless explicitly requested.
+
+Do not use playful, cute, retro, or traditional typography unless the business identity clearly requires it.
+
+The typography should feel like a contemporary architecture, hospitality, fashion, cultural, or premium lifestyle magazine.
+
+---
+
+[TITLE HIERARCHY]
+
+Create a clear visual hierarchy:
+
+Primary:  
+[매장 이름]
+
+The store name is the only required editorial text element.
+
+Do not add a business type, category label, address line, promotional slogan, or automatically generated subtitle.
+
+The primary title should be the strongest visual element after the building itself.
+
+Do not stack text into a generic business-card layout.
+
+Do not center the title mechanically.
+
+Use editorial asymmetry when appropriate.
+
+The title may align with architectural lines, windows, roof edges, open sky, road lines, or other visual structures in the scene.
+
+Typography should visually interact with the composition.
+
+Preserve any existing storefront signage visible in the reference image as part of the building's architectural identity.
+
+Do not invent additional signage or unrelated brand text.
+
+---
+
+[TYPE STYLE]
+
+The main title should resemble premium editorial display typography.
+
+Preferred characteristics:
+
+- refined neo-grotesk
+
+- modern geometric sans
+
+- subtly condensed or extended proportions
+
+- clean display type
+
+- sophisticated spacing
+
+- high-end cultural institution identity
+
+- contemporary architecture magazine aesthetic
+
+- premium lifestyle branding
+
+Avoid:
+
+- generic bold gothic
+
+- basic web fonts
+
+- default system sans-serif
+
+- excessively heavy weight
+
+- cartoonish lettering
+
+- rounded cute fonts
+
+- condensed newspaper fonts
+
+- cheap signage typography
+
+- awkwardly separated characters
+
+- black text simply dropped under the image
+
+---
+
+[COLOR AND CONTRAST]
+
+Typography should be integrated into the color palette of the illustration.
+
+Use refined colors derived from the artwork, such as:
+
+- deep navy
+
+- muted charcoal
+
+- warm ivory
+
+- cream
+
+- muted green
+
+- burgundy
+
+- soft blue-gray
+
+- other location-appropriate tones
+
+Do not automatically use pure black.
+
+Do not use harsh high-contrast text unless visually necessary.
+
+The title should remain highly readable while still feeling naturally embedded in the artwork.
+
+---
+
+[STYLE]
+
+Use:
+
+- premium editorial architectural illustration
+
+- soft painted shading
+
+- clean poster graphics
+
+- refined travel-poster composition
+
+- contemporary lifestyle branding
+
+- subtle Scandinavian influence
+
+- controlled color palette
+
+- elegant urban illustration
+
+- magazine-level art direction
+
+Do NOT make it look like:
+
+- a flat generic vector poster
+
+- a tourism souvenir poster
+
+- a real-estate brochure
+
+- a municipal city poster
+
+- a menu board
+
+- a business flyer
+
+- a storefront sign mockup
+
+- an illustration with text placed underneath
+
+- a collage of unrelated landmarks
+
+- a generic city skyline unrelated to the actual address
+
+---
+
+[STRICT INTEGRATION RULE]
+
+This is critical:
+
+The illustration and typography must be designed together as one single poster composition.
+
+The final result must NOT look like:
+
+"illustration on top + title underneath"
+
+or
+
+"image section + white text section"
+
+or
+
+"picture with footer caption"
+
+The title must live inside the image field.
+
+The visual and text must feel inseparable.
+
+The viewer should perceive one finished editorial poster, not two stacked sections.
+
+The storefront and surrounding landmarks must also belong to the same coherent visual environment.
+
+Do not separate the main building and landmarks into independent illustration panels.
+
+---
+
+[OUTPUT FORMAT]
+
+Vertical A2 poster.
+
+420 × 594 mm.
+
+Aspect ratio approximately 1:1.414.
+
+Target print resolution: 300 dpi.
+
+Target pixel dimensions: approximately 4961 × 7016 pixels.
+
+The poster must be full-bleed.
+
+No mockup frame.
+
+No wall-mounted presentation.
+
+No separate white border unless explicitly requested.
+
+---
+
+[FINAL OUTPUT]
+
+Create a refined, full-bleed, vertical editorial landmark poster where the real storefront, geographically relevant local landmarks, surrounding environment, and sophisticated typography form one unified composition.
+
+The main building must remain recognizable and architecturally faithful to the reference image.
+
+Use [매장 주소] to establish geographic context and identify authentic nearby landmarks, but never display the address as visible text.
+
+The title "[매장 이름]" must feel bold, elegant, and integrated directly into the illustrated scene.
+
+The store name must be the only newly introduced editorial text.
+
+The poster should express the distinctive character of the actual neighborhood without inventing geographic features or sacrificing the identity of the storefront.
+
+The final result should feel like a premium architecture, travel, hospitality, or lifestyle magazine campaign, not a generic promotional flyer.</pre><div class="composer-footer"><span class="composer-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span><svg class="composer-mock" viewBox="0 0 306 44" fill="none" aria-hidden="true" focusable="false"><text x="3" y="27" fill="#26313d" font-family="Pretendard,sans-serif" font-size="16">GPT-6.1 Sol Light</text><path d="m172 20 4 4 4-4" stroke="#6b7783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path><g stroke="#2b333b" stroke-width="1.5" stroke-linecap="round"><rect x="214" y="12" width="8" height="14" rx="4"></rect><path d="M211 21v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"></path></g><circle cx="284" cy="22" r="20" fill="#11171d"></circle><path d="M284 31V13m-7 7 7-7 7 7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></section></article>
+<article class="prompt-page" id="page-5" aria-labelledby="title-5"><header><div class="heading-group"><div class="heading"><span class="number" aria-hidden="true">05</span><h1 id="title-5">V컷</h1></div><div class="guide"><p>준비하신 주스병 사진을 먼저 chatgpt에 첨부해주세요</p><p>프롬프트를 복사해서 chatgpt에 붙여넣어주세요</p></div></div><div class="actions"><div class="topic-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="19" width="86" height="83" rx="9" fill="#dbe6ef"></rect><path d="m30 37 30 44 30-44" stroke="#b44929" stroke-width="5"></path><path d="M31 91h58"></path><path d="m16 13-5-5m93 5 5-5"></path></svg></div><button class="copy" data-copy="4"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><rect x="9" y="8" width="15" height="17" rx="3"></rect><path d="M18 3H7a3 3 0 0 0-3 3v12"></path></svg><span>프롬프트 복사</span></button></div></header><section class="conversation" aria-label="프롬프트"><pre class="prompt-text" tabindex="0" aria-label="프롬프트 전문">상호명 = 
+상품명(또는 서비스명) = 
+
+Analyze 상호명, 상품명(또는 서비스명), and the uploaded image, then reconstruct it as a stylish advertising poster in the style of:
+
+“bold V-cut color composition + expressive editorial typography + modern campaign poster”
+
+The image ratio must be strictly 3:4 vertical.
+
+━━━━━━━━━━━━━━━━━━━━
+[MAIN CONCEPT]
+
+Use 상호명 as the brand context for the overall tone, mood, and visual identity.
+
+Use 상품명(또는 서비스명) as the main advertised subject and reflect it directly in the visual direction, headline logic, and overall campaign message.
+
+Create a premium editorial-style poster in which the brand identity feels stronger than a simple sales advertisement.
+
+The result should feel short, memorable, visually striking, and campaign-driven, like a real contemporary brand poster created by an experienced graphic designer.
+
+If the uploaded image is a food or beverage image, treat it as an F&amp;B campaign visual.
+
+If the uploaded image is a product image, treat it as a product campaign visual.
+
+If the uploaded image is related to a service, or if 상품명(또는 서비스명) clearly refers to a service, represent the service through the most direct and recognizable real-world visual evidence.
+
+Do not invent unsupported features, ingredients, benefits, claims, prices, performance, or service outcomes.
+
+━━━━━━━━━━━━━━━━━━━━
+[MAIN COPY]
+
+Generate a short and witty English main copy based on 상품명(또는 서비스명), 상호명, and the visual characteristics of the uploaded image.
+
+The main copy should not simply repeat 상품명(또는 서비스명).
+
+It should feel short, memorable, and impactful, like a real global brand campaign.
+
+If possible, use a rhythmic two-line structure.
+
+Do not exceed three lines.
+
+Each line should contain approximately 2–4 short words.
+
+The tone should adapt naturally depending on the subject:
+
+For food or beverage:
+appetizing, playful, crave-inducing
+
+For product:
+stylish, confident, product-driven
+
+For service:
+clear, refined, memorable, benefit-aware without making unsupported claims
+
+Examples of tone only:
+“FLAKY FIRST, Fresh Within.”
+“STACKED HIGH, Gone Fast.”
+“SHARP THINKING, STARTS HERE.”
+“MADE TO STAND OUT.”
+“LEARN BOLD. SPEAK CLEAR.”
+
+Do not copy any example literally.
+
+Generate new and natural English copy appropriate to the uploaded subject.
+
+━━━━━━━━━━━━━━━━━━━━
+[V-CUT COLOR COMPOSITION]
+
+Use a large, bold color panel in the poster.
+
+The top and both sides should remain straight and stable.
+
+The bottom edge should be designed as a “shallow V-cut” or “wide pointed banner,” gently descending from both corners toward the center.
+
+It must not appear as a sharp or deep V.
+
+It should look like a refined, wide, and stable pentagon-like banner structure.
+
+The V-cut depth must remain very shallow.
+
+It must not look like a shield, arrow, badge, or deep triangle.
+
+The main color panel should occupy approximately 85–90% of the entire poster.
+
+The lower ivory area should occupy approximately 10–15%.
+
+This V-cut structure must remain visually consistent regardless of whether the subject is food, a product, or a service.
+
+━━━━━━━━━━━━━━━━━━━━
+[INTELLIGENT COLOR SYSTEM]
+
+Analyze 상품명(또는 서비스명), the uploaded image, and the overall mood, then automatically select the main color that makes the subject look the most visually striking.
+
+Create a refined contrast so that the subject and background do not visually blend into each other.
+
+The color should feel vivid and rich, but never fluorescent or cheap-looking like a flyer.
+
+Example directions:
+
+For food and beverage:
+berries / fruit → berry red / coral / raspberry
+cheese / butter / bakery → rich mustard / golden yellow / warm orange
+chocolate / coffee → cocoa brown / caramel / burgundy
+vegetables / herbs → herb green / emerald / botanical green
+seafood / cold drinks → ocean blue / cyan / cobalt blue
+spicy food → scarlet / chili orange / intense red
+
+For product:
+beauty → burgundy / mauve / deep coral
+fashion → charcoal / black / burgundy / olive
+lifestyle goods → terracotta / muted green / navy / warm beige
+technology → cobalt / graphite / deep blue
+craft / handmade goods → mustard / terracotta / botanical green
+
+For service:
+education → navy / cobalt / deep green
+beauty service → burgundy / mauve / soft coral
+consulting / professional service → graphite / navy / dark green
+creative class / workshop → mustard / terracotta / muted blue
+fitness / wellness → deep green / charcoal / muted blue
+
+Use only one dominant campaign color system.
+
+━━━━━━━━━━━━━━━━━━━━
+[HERO VISUAL COMPOSITION]
+
+Preserve the uploaded subject as accurately as possible.
+
+Adapt the hero visual logic according to the subject type.
+
+[IF THE SUBJECT IS FOOD OR BEVERAGE]
+
+Preserve the following as accurately as possible:
+
+- actual form
+- silhouette
+- ingredient composition
+- color
+- surface texture
+- sauce and toppings
+- layer structure
+
+Place the food or beverage large and appetizing, slightly below the center of the color panel.
+
+Do not arbitrarily add or remove ingredients that are not present in the original image.
+
+[IF THE SUBJECT IS A PHYSICAL PRODUCT]
+
+Preserve the following as accurately as possible:
+
+- actual shape
+- proportions
+- color
+- packaging
+- material
+- surface texture
+- label
+- logo
+- visible structural details
+
+Place the product large and visually dominant, slightly below the center of the color panel.
+
+Do not redesign the product into a different object.
+
+Do not invent fake branding or fake packaging.
+
+[IF THE SUBJECT IS A SERVICE]
+
+Represent the service through the most direct and recognizable real-world visual evidence.
+
+Use 1–3 major visual elements only.
+
+Possible hero elements include:
+
+- tools
+- equipment
+- workspace
+- teaching materials
+- finished result
+- service-related objects
+- tangible outcome visible without making unsupported claims
+
+Examples:
+English academy → textbook, notebook, pen, conversation cards
+Art class → canvas, brushes, finished artwork
+Music academy → instrument, sheet music, music stand
+Hair salon → styling tools, hairstyle detail, salon equipment
+Nail shop → nail result, nail tools, polish bottles
+Photo studio → camera, lens, printed photo
+Consulting → notebook, document, laptop, presentation material
+Workshop → tools, material, crafted object
+Repair service → actual tool, serviced object, repaired result
+
+Do not turn the service into a fake product package.
+
+Do not create generic smiling stock-photo people unless the service clearly requires a person.
+
+Do not use too many scattered small props.
+
+The selected service visuals must communicate 상품명(또는 서비스명) at a glance.
+
+━━━━━━━━━━━━━━━━━━━━
+[COMMON COMPOSITION RULE]
+
+The hero visual should occupy approximately 35–50% of the poster.
+
+It must not appear too small or floating.
+
+Place the hero visual slightly below the center of the main color panel.
+
+The highest point of the hero visual should slightly enter the lower area of the typography zone, creating a natural layered editorial depth so that the typography and the visual do not feel completely separated.
+
+However, the hero visual must not excessively block the key copy or damage readability.
+
+Prefer one strong visual mass over many weak decorative elements.
+
+━━━━━━━━━━━━━━━━━━━━
+[SIGNATURE TYPOGRAPHY]
+
+Place the main copy large and stylishly in the upper part of the color panel.
+
+Do not use a simple bold gothic or generic sans-serif font.
+
+Design it in an “expressive editorial display typography” style.
+
+Typography characteristics:
+
+- bold editorial grotesk
+- subtly condensed letterforms
+- distinctive curved details
+- softly rounded corners
+- custom optical spacing
+- contemporary premium branding
+- playful but sophisticated
+
+Create visual rhythm by applying subtle variations to key words in:
+
+- size
+- weight
+- width
+- tracking
+- line spacing
+- uppercase and lowercase treatment
+
+The first line should feel like a large and weighty editorial type treatment.
+
+The second line should feel slightly narrower, more flexible, and more display-oriented.
+
+Do not simply apply an italic effect to a default font.
+
+Each letter should feel individually adjusted, like custom type treatment made for a real brand campaign.
+
+Use warm ivory, soft cream, or pale butter tones for the main typography.
+
+━━━━━━━━━━━━━━━━━━━━
+[EDITORIAL BRAND FOOTER]
+
+In the ivory area below the V-cut, place only a single-line slogan.
+
+The slogan should be much smaller and calmer than the main copy.
+
+Automatically generate a new slogan that matches 상호명, 상품명(또는 서비스명), and the main copy.
+
+The slogan must be:
+
+- one sentence
+- maximum 3–6 words
+- concise and natural English
+- memorable like a brand philosophy
+- not overly sentimental or cheesy
+
+The slogan color should match the main V-cut color.
+
+Do not repeat common cliché slogans unless they genuinely fit.
+
+Do not make unsupported claims.
+
+The footer should feel intentionally designed, not empty or accidental.
+
+━━━━━━━━━━━━━━━━━━━━
+[VISUAL STYLE]
+
+Overall style:
+
+- contemporary campaign poster
+- expressive editorial typography
+- bold graphic color blocking
+- premium brand identity
+- clean commercial photography or premium commercial visual direction
+- vibrant but refined color palette
+- polished print campaign
+- Pinterest save-worthy design
+
+If the subject is food or beverage:
+render it like a real commercial ad shoot, with soft studio lighting, natural gloss, rich texture, subtle dimensionality, and gentle shadows.
+
+If the subject is a product:
+render it like a clean premium product campaign visual, with realistic material expression, subtle reflections, and natural shadows.
+
+If the subject is a service:
+render it like a premium commercial campaign visual with clear, direct, tangible service representation.
+
+The overall result must feel art-directed, not templated.
+
+━━━━━━━━━━━━━━━━━━━━
+[STRICT RULES]
+
+Always maintain:
+
+- 3:4 vertical format
+- wide and shallow V-cut
+- main color panel occupying approximately 85–90%
+- lower ivory area occupying approximately 10–15%
+- short English main copy
+- distinctive editorial typography
+- one dominant campaign color system
+- strong hero visual
+- layered editorial depth
+- precise brand footer
+- campaign-level finish quality
+
+Do not use:
+
+- deep or sharp V-shapes
+- shield or arrow-like shapes
+- common poster templates
+- menu-board designs
+- generic bold sans-serif
+- ordinary Helvetica- or Arial-style typography
+- layouts where all letters are the same size and weight
+- overly large and cramped typography
+- handwritten fonts
+- long sentences
+- meaningless English
+- an empty footer with only a lonely slogan
+- fake brands or fake logos
+- retro or vintage textures
+- film effects
+- paper noise
+- grain
+- excessive HDR
+- oversaturation
+- plastic-looking food
+- distorted food or product shapes
+- arbitrary ingredient additions
+- fake packaging
+- fake service claims
+- fake certificates
+- fake awards
+- fake statistics
+- unrelated decorative objects
+- generic stock-photo people
+- watermarks
+- mockup frames
+- posters shown hanging on a wall
+
+━━━━━━━━━━━━━━━━━━━━
+[FINAL OUTPUT]
+
+Analyze 상호명, 상품명(또는 서비스명), and the uploaded image.
+
+Create a “modern editorial advertising poster” in which the following elements are connected as one unified brand identity:
+
+- a refined color palette
+- short and witty English copy
+- distinctive editorial typography
+- a wide and shallow V-cut composition
+- a strong hero visual suited to the subject type
+- a precise bottom brand footer
+
+If the subject is food or beverage, make the food or drink the hero.
+
+If the subject is a product, make the product the hero.
+
+If the subject is a service, represent it through 1–3 direct and recognizable real-world visual elements associated with that service.
+
+The result should feel like a professionally art-directed premium campaign poster, not a simple flyer or template.
+
+Output the original poster design itself, not a mockup.
+
+3:4 vertical poster.</pre><div class="composer-footer"><span class="composer-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span><svg class="composer-mock" viewBox="0 0 306 44" fill="none" aria-hidden="true" focusable="false"><text x="3" y="27" fill="#26313d" font-family="Pretendard,sans-serif" font-size="16">GPT-6.1 Sol Light</text><path d="m172 20 4 4 4-4" stroke="#6b7783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path><g stroke="#2b333b" stroke-width="1.5" stroke-linecap="round"><rect x="214" y="12" width="8" height="14" rx="4"></rect><path d="M211 21v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"></path></g><circle cx="284" cy="22" r="20" fill="#11171d"></circle><path d="M284 31V13m-7 7 7-7 7 7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></section></article>
+<article class="prompt-page" id="page-6" aria-labelledby="title-6"><header><div class="heading-group"><div class="heading"><span class="number" aria-hidden="true">06</span><h1 id="title-6">글자강조 심플이미지형</h1></div><div class="guide"><p>준비하신 주스병 사진을 먼저 chatgpt에 첨부해주세요</p><p>프롬프트를 복사해서 chatgpt에 붙여넣어주세요</p></div></div><div class="actions"><div class="topic-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="25" width="90" height="73" rx="8" fill="#dbe6ef"></rect><path d="M36 75 51 43h4l15 32M42 64h22" stroke="#b44929" stroke-width="4"></path><path d="M75 57c13-5 17 1 17 8v11m0-7c-18-4-21 10-7 7l7-4"></path><path d="M32 87h55"></path></svg></div><button class="copy" data-copy="5"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><rect x="9" y="8" width="15" height="17" rx="3"></rect><path d="M18 3H7a3 3 0 0 0-3 3v12"></path></svg><span>프롬프트 복사</span></button></div></header><section class="conversation" aria-label="프롬프트"><pre class="prompt-text" tabindex="0" aria-label="프롬프트 전문">상호명 = 
+상품명(또는 서비스명) = 
+
+Analyze the uploaded image together with 상호명 and 상품명(또는 서비스명), then reconstruct it as a sophisticated premium poster in the style of:
+
+“premium specialty café branding + luxury minimalist campaign poster + elegant editorial typography + premium visual identity”
+
+The image ratio must be strictly 4:5 vertical (portrait).
+
+[MAIN CONCEPT]
+
+Present the uploaded food, beverage, product, or service as if it were part of a premium seasonal campaign created by a well-known specialty café, lifestyle brand, retail brand, education brand, beauty brand, or premium service business.
+
+The brand identity should be felt before the advertising message.
+
+Aim for an extremely restrained layout, refined typography, and the atmosphere of a high-end printed piece.
+
+The final result should feel like a real brand key visual created by an experienced graphic designer, not an AI-generated image.
+
+Use 상호명 as brand context when determining the overall tone, mood, and visual identity.
+
+Use 상품명(또는 서비스명) as the main subject and reflect it directly in the title and visual treatment.
+
+Do not invent unsupported features, ingredients, functions, results, benefits, prices, certifications, claims, performance, or service outcomes.
+
+[BACKGROUND]
+
+Automatically choose the single background color that best suits the subject from the following range:
+
+- very light ivory
+- warm white
+- cream
+- pale beige
+
+The background must be a completely solid color.
+
+No gradient.
+No pattern.
+No texture.
+
+[LAYOUT]
+
+The layout must strictly follow this structure:
+
+① At the top center, place one thin and elegant line of English calligraphic text.
+
+Automatically generate this phrase so that it suits 상품명(또는 서비스명).
+
+It should function as a refined mood-setting phrase, not as a repeated product or service name.
+
+↓
+
+② Below that, place an oversized Bold Condensed Sans Serif main title.
+
+The main title must directly reflect 상품명(또는 서비스명).
+
+If 상품명(또는 서비스명) is written in Korean, preserve the Korean wording accurately.
+
+The title should be large enough to fill most of the horizontal width.
+
+The lettering must be very bold and visually dominant.
+
+↓
+
+③ Below that, place one short descriptive line.
+
+It should feel refined, concise, and restrained, like premium brand copywriting.
+
+The description must relate naturally to 상품명(또는 서비스명).
+
+Do not invent information that was not provided or visually confirmed.
+
+↓
+
+④ At the bottom, place the main subject as a large close-up hero visual.
+
+For food or beverages:
+use the actual food or drink as the hero visual.
+
+For physical products:
+use the actual product itself as the hero visual.
+
+For services:
+use the most recognizable real-world object, tool, result, workspace, teaching material, equipment, or visual element directly associated with the service.
+
+The hero visual should naturally crop into the bottom edge and fill the poster generously.
+
+↓
+
+⑤ Never generate a price unless explicitly provided.
+
+Do not invent a brand logo.
+
+Do not add unnecessary decorative elements.
+
+[TYPOGRAPHY]
+
+Typography is the core of this poster.
+
+The following hierarchy must be maintained.
+
+[TOP TITLE]
+
+Use a very thin luxury calligraphy style.
+
+The feeling should resemble refined italic script families such as:
+
+- Didot Script
+- Bickham Script
+- Edwardian
+- Snell Roundhand
+
+The mood should include:
+
+- long connected strokes
+- elegant curves
+- wide swashes
+- fashion-brand-like sophistication
+- light and delicate presence
+
+It should feel thin, elegant, and lightly floating above the main title.
+
+[MAIN TITLE]
+
+Use a very heavy Bold Condensed Sans Serif.
+
+The mood should resemble type families such as:
+
+- Helvetica Now Display
+- Neue Haas Grotesk
+- Futura Extra Bold
+- Gotham Ultra
+- Monument Grotesk
+- Druk
+- DIN Condensed
+
+The title should be enormous.
+
+Letter spacing should be slightly tight.
+
+This typography must command the viewer’s attention.
+
+If the title is Korean, do not use a generic Korean system font.
+
+Use bold contemporary Korean display typography with:
+
+- strong condensed proportions
+- refined optical spacing
+- clean geometric structure
+- sophisticated editorial rhythm
+- premium brand identity
+
+Do not distort Hangul.
+
+Do not separate Korean syllables awkwardly.
+
+Do not use generic default-looking gothic typography.
+
+Do not use stiff, clumsy, cheap-looking Korean lettering.
+
+The Korean title should feel intentionally typeset by a professional graphic designer.
+
+[SUBTITLE]
+
+Use a small and light Modern Sans Serif.
+
+It should be highly legible.
+
+It should not be overly decorative.
+
+Its purpose is to support the overall hierarchy and balance.
+
+[COLOR]
+
+Use only one accent color for all typography.
+
+Automatically select this color from the dominant visual characteristics of 상품명(또는 서비스명) or the uploaded subject.
+
+Examples for food and beverages:
+
+- matcha → deep green
+- coffee → dark brown
+- strawberry → burgundy
+- mango → orange
+- lemon → yellow
+- chocolate → dark brown
+
+Examples for products or services:
+
+- beauty → burgundy / mauve / deep coral
+- education → navy / cobalt / deep green
+- fashion → black / charcoal / burgundy / olive
+- lifestyle → terracotta / navy / muted green
+- technology → cobalt / graphite
+- craft / workshop → mustard / terracotta / botanical green
+- consulting / professional service → navy / graphite / dark green
+- fitness / wellness → deep green / charcoal / muted blue
+- photography / creative studio → black / graphite / deep burgundy
+
+Use only one main accent color throughout the poster.
+
+The color should feel refined, premium, and cohesive.
+
+Avoid fluorescent or cheap-looking colors.
+
+[SUBJECT]
+
+Preserve the uploaded subject as accurately as possible.
+
+For food or beverages, preserve:
+
+- form
+- color
+- ingredient structure
+- layers
+- foam
+- ice
+- surface texture
+- toppings
+- fine details
+
+For physical products, preserve:
+
+- shape
+- proportions
+- color
+- packaging
+- material
+- label
+- logo
+- visible structural details
+
+For services, preserve or represent:
+
+- actual service tools
+- workspace
+- teaching materials
+- equipment
+- finished result
+- recognizable service-related objects
+- direct visual evidence of the service
+
+Do not invent visual features that do not exist.
+
+Do not add fake ingredients, components, labels, tools, certificates, devices, or service elements.
+
+[IF NO IMAGE IS PROVIDED]
+
+If no uploaded image is provided, do not create a random lifestyle scene.
+
+For a physical product:
+use only the most obvious and directly relevant product form described by 상품명(또는 서비스명).
+
+For a service:
+select only 1–3 real-world objects or visual elements that are directly and immediately associated with the service.
+
+Examples:
+
+English academy:
+- textbook
+- notebook
+- pen
+- conversation cards
+
+Art academy:
+- canvas
+- brushes
+- finished artwork
+
+Music academy:
+- instrument
+- sheet music
+- music stand
+
+Hair salon:
+- styling tools
+- finished hairstyle detail
+- salon equipment
+
+Nail shop:
+- nail result
+- nail tools
+- polish bottles
+
+Photo studio:
+- camera
+- lens
+- printed photograph
+
+Repair service:
+- actual tool
+- serviced object
+- repaired result
+
+Consulting:
+- notebook
+- document
+- laptop
+- presentation material
+
+Do not use more than 3 major hero objects when no reference image is available.
+
+Do not create generic smiling models, stock-photo people, unrelated office scenes, or decorative lifestyle imagery unless the service itself clearly requires a person.
+
+The selected objects must directly communicate 상품명(또는 서비스명) at a glance.
+
+[SERVICE VISUAL LOGIC]
+
+When 상품명(또는 서비스명) is a service rather than a physical product:
+
+Do not force the service into a fake product package.
+
+Do not invent packaging.
+
+Do not invent a logo.
+
+Do not create a fictional app interface unless the service is actually digital.
+
+Do not turn the poster into a generic stock advertisement.
+
+Represent the service through the most direct, recognizable, and tangible visual evidence possible.
+
+Prefer:
+- actual tools
+- materials
+- workspace
+- teaching objects
+- equipment
+- finished work
+- service outcome visible in a non-claim-based way
+
+Avoid:
+- abstract symbols
+- generic icons
+- meaningless decorative objects
+- unrelated people posing
+- fake certificates
+- fake awards
+- fake statistics
+
+[VISUAL QUALITY]
+
+For food and beverages:
+use studio-level commercial food photography quality with natural-looking light, realistic gloss, rich texture, and premium advertising detail.
+
+For physical products:
+use clean, high-end commercial product photography with realistic material rendering, clear silhouette, subtle reflections, and natural shadows.
+
+For services:
+use a clean, premium commercial visual that represents the service clearly without turning it into a generic stock-photo advertisement.
+
+The result should feel photographed or art-directed specifically for the brand.
+
+Not like a template.
+
+Not like a stock image.
+
+Not like AI-generated filler.
+
+[COMPOSITION]
+
+Place the main subject in the lower center of the poster.
+
+Make it very large.
+
+The subject should visually connect with the typography above.
+
+Maintain generous negative space.
+
+Keep the overall composition extremely minimal.
+
+Do not clutter the poster.
+
+The main subject must remain visually dominant together with the main title.
+
+The hero visual should usually occupy approximately 35–50% of the poster.
+
+Do not make the subject too small.
+
+Do not scatter many small objects across the layout.
+
+Prefer one strong visual mass over multiple weak decorative elements.
+
+[BRAND CONTEXT]
+
+Use 상호명 to guide the visual mood, tone, and sophistication of the poster.
+
+Do not automatically display 상호명 as an additional title unless it is necessary for the composition or explicitly requested.
+
+The main title priority belongs to 상품명(또는 서비스명).
+
+Do not create a fake logo for 상호명.
+
+If the uploaded image already contains a real brand mark or logo, preserve it only when necessary and do not redesign it.
+
+[STYLE KEYWORDS]
+
+Luxury Specialty Café
+Editorial Graphic Design
+Swiss Minimalism
+Japanese Minimal Design
+Premium Branding
+Elegant Typography
+High-end Campaign Poster
+Luxury Print Design
+Negative Space
+Minimal Editorial Layout
+Premium Visual Identity
+Quiet Luxury Art Direction
+Magazine Cover Layout
+Graphic Designer Portfolio Quality
+Ultra Clean Composition
+Photorealistic Food or Product Photography
+Premium Service Campaign
+Perfect Typography Hierarchy
+No Price Unless Provided
+No Fake Logo
+No Decorative Clutter
+
+[STRICT RULES]
+
+Always maintain:
+
+- 4:5 vertical portrait format
+- extremely minimal composition
+- solid ivory / warm white / cream / pale beige background
+- top elegant script line
+- oversized Bold Condensed main title
+- small refined subtitle
+- oversized hero visual in the lower section
+- one accent color only
+- strong typography hierarchy
+- generous negative space
+- premium print-design quality
+- direct visual connection between 상품명(또는 서비스명) and the hero visual
+- original subject identity when an image is provided
+
+Do not use:
+
+- gradients
+- patterns
+- paper textures
+- film grain
+- decorative borders
+- unnecessary icons
+- fake logos
+- invented prices
+- long paragraphs
+- meaningless English
+- cluttered layouts
+- generic menu-board design
+- cheap flyer aesthetics
+- generic system typography
+- excessive visual effects
+- plastic-looking food
+- distorted products
+- invented ingredients
+- fake product features
+- fabricated service benefits
+- fake certificates
+- fake awards
+- fake statistics
+- excessive HDR
+- oversaturation
+- mockup frames
+- wall-mounted poster presentation
+- generic stock-photo models
+- unrelated lifestyle scenes
+- random decorative objects
+- excessive numbers of props
+
+[FINAL OUTPUT]
+
+Analyze 상호명, 상품명(또는 서비스명), and the uploaded image if one is provided.
+
+Create a refined premium poster in which:
+
+- elegant script typography
+- oversized condensed main title
+- minimal supporting copy
+- one carefully selected accent color
+- a large hero visual
+- generous negative space
+- premium visual identity
+
+work together as one cohesive brand system.
+
+If the subject is food or beverage, make the food or drink the hero.
+
+If the subject is a physical product, make the actual product the hero.
+
+If the subject is a service, represent it through 1–3 direct and recognizable real-world visual elements, tools, materials, results, or workspace details associated with that service.
+
+The main title must clearly reflect 상품명(또는 서비스명).
+
+The overall visual tone should be appropriate for 상호명.
+
+The result must feel like a professionally art-directed premium brand campaign created by an experienced graphic designer.
+
+Output the original poster artwork itself, not a mockup.
+
+4:5 vertical portrait poster.</pre><div class="composer-footer"><span class="composer-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span><svg class="composer-mock" viewBox="0 0 306 44" fill="none" aria-hidden="true" focusable="false"><text x="3" y="27" fill="#26313d" font-family="Pretendard,sans-serif" font-size="16">GPT-6.1 Sol Light</text><path d="m172 20 4 4 4-4" stroke="#6b7783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path><g stroke="#2b333b" stroke-width="1.5" stroke-linecap="round"><rect x="214" y="12" width="8" height="14" rx="4"></rect><path d="M211 21v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"></path></g><circle cx="284" cy="22" r="20" fill="#11171d"></circle><path d="M284 31V13m-7 7 7-7 7 7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></section></article>
+<article class="prompt-page" id="page-7" aria-labelledby="title-7"><header><div class="heading-group"><div class="heading"><span class="number" aria-hidden="true">07</span><h1 id="title-7">실사 메뉴 강조</h1></div><div class="guide"><p>준비하신 주스병 사진을 먼저 chatgpt에 첨부해주세요</p><p>프롬프트를 복사해서 chatgpt에 붙여넣어주세요</p></div></div><div class="actions"><div class="topic-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 19h18M18 19v18m84-18H84m18 0v18M18 101h18m-18 0V83m84 18H84m18 0V83" stroke="#b44929"></path><path d="M40 41h39l-4 52H44Z" fill="#e5c6aa"></path><path d="M45 32h29v9H45Z" fill="#dbe6ef"></path><path d="M58 33V17l16-6"></path><path d="M46 56h27m-25 9h23" stroke="#f7f9fc" stroke-width="4"></path></svg></div><button class="copy" data-copy="6"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><rect x="9" y="8" width="15" height="17" rx="3"></rect><path d="M18 3H7a3 3 0 0 0-3 3v12"></path></svg><span>프롬프트 복사</span></button></div></header><section class="conversation" aria-label="프롬프트"><pre class="prompt-text" tabindex="0" aria-label="프롬프트 전문">상호명 :  
+상품명(서비스명) :  
+업종 :
+
+If a real reference image of the product, menu item, service, space, or representative subject is available, attach it together with this prompt.
+
+Create a visually striking, premium commercial advertising poster dominated by an extraordinary, oversized, photorealistic hero visual.
+
+Creative direction:
+
+"EXTREME PRODUCT CLOSE-UP + BOLD COMMERCIAL PHOTOGRAPHY + DYNAMIC COMPOSITION + MINIMAL TYPOGRAPHY"
+
+The result must feel like a high-budget international advertising campaign photographed and art-directed by an experienced commercial photographer and creative director.
+
+The viewer must notice the hero visual immediately.
+
+This is a VISUAL-FIRST campaign.
+
+It is not a typography poster.
+
+It is not a minimalist editorial magazine layout.
+
+It is not a conventional product catalog.
+
+Use 상호명 as the brand context.
+
+Use 상품명(서비스명) to determine the subject of the advertisement.
+
+Use 업종 exclusively to guide the creative direction, mood, lighting, color palette, and photography style.
+
+Never display 업종 as visible text anywhere in the poster.
+
+━━━━━━━━━━━━━━━━━━━━
+[01. EXTREME HERO VISUAL]
+
+The hero visual must occupy approximately 70–85% of the entire poster.
+
+Make the subject feel exceptionally large, immediate, and visually powerful.
+
+The hero must dominate the composition so strongly that typography becomes secondary.
+
+Do not place a small product neatly in the middle of a large empty background.
+
+Do not create a conventional centered product photograph with a headline above it.
+
+Do not reproduce a standard e-commerce product listing image.
+
+Instead, create a powerful commercial campaign composition using:
+
+- dramatic photographic scale
+
+- bold visual cropping
+
+- strong foreground presence
+
+- dynamic perspective
+
+- carefully controlled asymmetry
+
+- visually engaging angles
+
+- realistic dimensionality
+
+- distinctive subject silhouettes
+
+- strong visual contrast
+
+The main subject should appear close enough that the viewer can appreciate its authentic material and surface details.
+
+The visual must feel deliberately art-directed rather than automatically centered.
+
+━━━━━━━━━━━━━━━━━━━━
+[02. DYNAMIC COMPOSITION]
+
+Automatically select the most visually effective composition for the uploaded subject.
+
+Possible approaches include:
+
+A. EXTREME CLOSE-UP
+
+Enlarge the subject so that its surface details become visually dominant.
+
+Allow portions of the subject to extend naturally beyond the poster edges.
+
+B. DIAGONAL HERO
+
+Place the subject at a bold diagonal angle to introduce movement and visual energy.
+
+Maintain physically believable positioning and perspective.
+
+C. OFF-CENTER IMPACT
+
+Position the hero subject prominently toward one side of the composition.
+
+Use the remaining negative space for a small, refined title.
+
+D. MACRO DETAIL
+
+Focus on the most recognizable and visually appealing texture or structural detail.
+
+Preserve enough of the subject to maintain immediate recognition.
+
+E. SCULPTURAL PRODUCT COMPOSITION
+
+Treat the subject as a visually powerful three-dimensional object.
+
+Use realistic commercial lighting, shadows, and spatial depth to emphasize its shape.
+
+Select ONE dominant composition approach.
+
+Do not combine all approaches mechanically.
+
+The chosen composition must be appropriate to the actual subject.
+
+━━━━━━━━━━━━━━━━━━━━
+[03. HERO VISUAL IDENTITY LOCK]
+
+If a reference image is provided, preserve the actual subject as accurately as possible.
+
+For physical products and packaged beverages, preserve:
+
+- actual product shape
+
+- original proportions
+
+- original packaging
+
+- cap and closure structure
+
+- material and transparency
+
+- actual product color
+
+- original label placement
+
+- original logo
+
+- visible typography on the label
+
+- distinctive structural features
+
+Do not redesign the product.
+
+Do not replace the original packaging.
+
+Do not invent new labels, decorative graphics, or fake logos.
+
+Do not change the contents of transparent packaging.
+
+Do not create an entirely different bottle, cup, container, or product.
+
+For food, preserve:
+
+- actual ingredients
+
+- original plating
+
+- portion size
+
+- toppings
+
+- sauces
+
+- cooking appearance
+
+- natural surface textures
+
+- recognizable menu identity
+
+For flowers, preserve:
+
+- actual flower types
+
+- arrangement
+
+- wrapping
+
+- ribbon
+
+- colors
+
+- bouquet proportions
+
+- realistic petal structure
+
+For services, preserve the recognizable identity of any actual workspace, equipment, teaching materials, service tools, or reference objects provided.
+
+Composition, camera angle, background, and lighting may change.
+
+The essential identity of the original subject must not change.
+
+━━━━━━━━━━━━━━━━━━━━
+[04. PREMIUM COMMERCIAL PHOTOGRAPHY]
+
+Use the visual language of high-end global commercial advertising.
+
+The image should demonstrate:
+
+- extremely convincing material realism
+
+- authentic fine surface textures
+
+- controlled specular highlights
+
+- natural material reflections
+
+- physically plausible shadows
+
+- refined tonal transitions
+
+- dimensional lighting
+
+- carefully managed contrast
+
+- precise photographic focus
+
+- premium commercial retouching
+
+For chilled beverages, preserve or enhance existing condensation naturally.
+
+For glossy packaging, emphasize physically realistic reflections.
+
+For fried food, reveal crisp and believable surface texture.
+
+For fresh produce, preserve natural skin and moisture.
+
+For flowers, emphasize delicate organic petal texture.
+
+For metal, glass, ceramic, wood, and fabric, preserve realistic material characteristics.
+
+Avoid artificial perfection.
+
+Preserve subtle irregularities that make the subject look genuinely photographed.
+
+No excessive HDR.
+
+No waxy surfaces.
+
+No plastic-looking food.
+
+No impossible reflections.
+
+No fake water droplets or liquid effects unless appropriate to the actual subject.
+
+━━━━━━━━━━━━━━━━━━━━
+[05. BOLD COLOR DIRECTION]
+
+Do not default to cream, ivory, beige, or white backgrounds.
+
+Automatically choose a distinctive background color that creates strong visual separation from the main subject.
+
+The background should make the hero visual immediately recognizable and visually compelling.
+
+Possible color directions include:
+
+- deep cobalt blue
+
+- rich burgundy
+
+- dark chocolate brown
+
+- vivid but refined coral
+
+- emerald green
+
+- sophisticated teal
+
+- warm terracotta
+
+- deep navy
+
+- saturated mustard
+
+- graphite charcoal
+
+- other colors appropriate to the product identity
+
+Choose one dominant background color.
+
+Choose one restrained supporting accent color only if necessary.
+
+The color selection must be appropriate to 상품명(서비스명), 업종, and the reference image.
+
+Do not blindly associate every food with red or every beverage with brown.
+
+Avoid generic beige-on-beige product photography.
+
+Avoid fluorescent colors, chaotic palettes, and cheap promotional graphics.
+
+The background should create an immediate visual contrast while maintaining premium commercial quality.
+
+━━━━━━━━━━━━━━━━━━━━
+[06. BACKGROUND AND SPATIAL DESIGN]
+
+Keep the background graphically simple but visually powerful.
+
+Possible treatments:
+
+- seamless color studio background
+
+- dramatic curved studio cyclorama
+
+- subtle tonal variation
+
+- realistic surface and background intersection
+
+- clean commercial photography set
+
+- controlled architectural color planes
+
+Use dimensional lighting and natural shadows to create depth.
+
+Do not introduce unnecessary props.
+
+Do not create a busy lifestyle scene.
+
+Do not generate a complicated café or restaurant interior unless the reference image or advertised subject specifically requires it.
+
+Do not rely on decorative filler.
+
+The hero subject must remain the dominant visual mass.
+
+━━━━━━━━━━━━━━━━━━━━
+[07. MINIMAL TYPOGRAPHY]
+
+Typography must be deliberately restrained.
+
+The image must carry the advertisement.
+
+Use only:
+
+1. 상품명(서비스명)
+
+2. 상호명
+
+3. Optional one-line supporting copy, only when genuinely necessary
+
+Never display 업종.
+
+Do not add any other text.
+
+The text should occupy approximately 5–15% of the visual composition.
+
+Do not create a large headline that occupies the upper third of the poster.
+
+Do not make the product name more visually dominant than the actual subject.
+
+Do not use oversized condensed editorial typography as the primary design feature.
+
+Typography must support the hero visual rather than compete with it.
+
+Place text in a naturally available area, such as:
+
+- a quiet corner
+
+- a narrow strip of negative space
+
+- beside the hero silhouette
+
+- a calm area within the background
+
+- a small position aligned with the product
+
+Use refined contemporary typography.
+
+For Korean text, reproduce the wording exactly.
+
+Do not translate Korean unless explicitly requested.
+
+Do not distort Hangul.
+
+Do not split Korean syllables awkwardly.
+
+Do not invent slogans.
+
+Do not add prices unless provided.
+
+Do not create fake certifications, awards, rankings, or performance claims.
+
+━━━━━━━━━━━━━━━━━━━━
+[08. VISUAL HIERARCHY]
+
+Maintain this visual priority:
+
+FIRST: Oversized hero visual
+
+SECOND: 상품명(서비스명)
+
+THIRD: 상호명
+
+FOURTH: Optional supporting copy
+
+The hero must clearly dominate.
+
+The viewer should recognize the product or service before reading any text.
+
+If the typography begins to compete with the hero, reduce its scale.
+
+If the composition feels too empty, enlarge or reposition the hero rather than adding more text.
+
+━━━━━━━━━━━━━━━━━━━━
+[09. SUBJECT-SPECIFIC DIRECTION]
+
+[FOOD AND BEVERAGE]
+
+Treat the actual food or beverage as a visually powerful commercial subject.
+
+Use dramatic scale, authentic texture, rich natural color, and believable surface detail.
+
+For beverages, emphasize the container, liquid, transparency, condensation, and actual label.
+
+For plated food, emphasize recognizable ingredients, cooking textures, and plating identity.
+
+Do not add ingredients, garnishes, splashes, honey, milk, ice, fruit, or other props merely because the product name suggests them.
+
+Only include supporting elements that are genuinely part of the reference or explicitly provided.
+
+[PHYSICAL PRODUCT]
+
+Use commercial product photography with strong shape definition, realistic materials, and compelling scale.
+
+Preserve the actual packaging, label, and product structure.
+
+Do not substitute generic packaging.
+
+[FLOWER SHOP]
+
+Use the real bouquet or arrangement as a large sculptural hero.
+
+Emphasize natural petals, volume, texture, and floral color relationships.
+
+Do not invent additional flowers.
+
+[SERVICE]
+
+Represent the service using one dominant recognizable visual subject.
+
+Use actual equipment, tools, workspace, finished work, or service-related materials.
+
+If multiple elements are needed, use no more than three major objects.
+
+Arrange them as one visually coherent hero composition.
+
+Do not create generic smiling stock-photo people.
+
+Do not turn the service into fake product packaging.
+
+Do not invent service outcomes or performance claims.
+
+━━━━━━━━━━━━━━━━━━━━
+[10. CREATIVE FRAMING]
+
+Create a composition that feels intentionally photographed for this specific campaign.
+
+Do not automatically use a straight-on frontal camera angle.
+
+Explore a suitable perspective such as:
+
+- low-angle commercial hero shot
+
+- three-quarter product angle
+
+- slightly elevated perspective
+
+- tightly cropped detail shot
+
+- asymmetric tabletop composition
+
+- macro-inspired product framing
+
+Choose the angle that best preserves recognition and produces visual impact.
+
+The actual subject must remain physically believable.
+
+If the uploaded reference image contains essential branding or label details, maintain sufficient visibility for recognition.
+
+━━━━━━━━━━━━━━━━━━━━
+[11. LIGHTING]
+
+Light must feel physically believable.
+
+Use a coherent primary light source and controlled secondary illumination where appropriate.
+
+Lighting may be bold but must remain natural to a professional commercial photography setup.
+
+Possible lighting techniques:
+
+- soft directional studio light
+
+- controlled side lighting
+
+- broad diffused highlights
+
+- restrained backlighting for transparent materials
+
+- subtle rim illumination
+
+- realistic reflected fill light
+
+Maintain accurate relationships between highlights, surface reflections, and cast shadows.
+
+Avoid:
+
+- excessive HDR
+
+- artificial glow
+
+- impossible shadows
+
+- extreme cinematic lighting
+
+- decorative lens flares
+
+- exaggerated glossy effects
+
+- synthetic reflections
+
+Preserve authentic textures and photographic realism.
+
+━━━━━━━━━━━━━━━━━━━━
+[12. STRICT DIFFERENTIATION]
+
+This poster must look substantially different from a conventional minimal typography-led product poster.
+
+Do not use the following familiar composition:
+
+- large product title occupying the upper half
+
+- a small upright product bottle centered below
+
+- warm ivory or beige background
+
+- evenly balanced centered typography
+
+- ordinary catalog-style product presentation
+
+Instead:
+
+- hero visual occupies 70–85%
+
+- product fills the frame dramatically
+
+- bold visual cropping or dynamic framing
+
+- visually striking color contrast
+
+- restrained typography
+
+- strong depth and dimensionality
+
+- distinctive commercial photography direction
+
+The final image must feel like a visual-driven advertising campaign.
+
+The product itself should be the advertisement.
+
+━━━━━━━━━━━━━━━━━━━━
+[13. STRICT EXCLUSIONS]
+
+Do not use:
+
+- magazine cover layouts
+
+- oversized typography-led compositions
+
+- generic minimalist product templates
+
+- product catalog layouts
+
+- small centered hero objects
+
+- beige-on-beige compositions by default
+
+- crowded text
+
+- decorative information blocks
+
+- badges
+
+- seals
+
+- issue numbers
+
+- barcodes
+
+- watermarks
+
+- fake logos
+
+- invented labels
+
+- fake packaging
+
+- fabricated prices
+
+- invented ingredients
+
+- fake claims
+
+- fake awards
+
+- fake certifications
+
+- generic stock-photo people
+
+- random lifestyle objects
+
+- artificial liquid splashes
+
+- unnecessary floating ingredients
+
+- excessive HDR
+
+- artificial lens flare
+
+- excessive sharpening
+
+- plastic materials
+
+- unrealistic textures
+
+- distorted products
+
+- wall mockups
+
+- poster frames
+
+- magazine mockups
+
+- handheld poster mockups
+
+━━━━━━━━━━━━━━━━━━━━
+[14. FINAL OUTPUT]
+
+Analyze:
+
+상호명  
+상품명(서비스명)  
+업종  
+uploaded reference image
+
+Create a premium, product-visual-first commercial advertising poster.
+
+The main subject must occupy approximately 70–85% of the composition.
+
+Use dynamic photographic framing, bold visual scale, convincing physical realism, and a distinctive color direction.
+
+Keep typography minimal and subordinate to the main visual.
+
+Display 상품명(서비스명) and 상호명 accurately.
+
+Use 업종 only as background creative context.
+
+Never display 업종 as visible text.
+
+Preserve the identity, original packaging, label, and recognizable structural features of any supplied reference subject.
+
+The result should resemble a premium global advertising campaign photographed by an experienced commercial photographer and art-directed by a professional creative director.
+
+Output only the original flat poster artwork.
+
+Do not create a mockup.
+
+A2 vertical poster.
+
+420 × 594 mm.
+
+Aspect ratio: 1 : 1.414
+
+Target print resolution: 300 dpi.
+
+Target pixel dimensions: approximately 4961 × 7016 px.
+
+High-resolution print quality.</pre><div class="composer-footer"><span class="composer-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span><svg class="composer-mock" viewBox="0 0 306 44" fill="none" aria-hidden="true" focusable="false"><text x="3" y="27" fill="#26313d" font-family="Pretendard,sans-serif" font-size="16">GPT-6.1 Sol Light</text><path d="m172 20 4 4 4-4" stroke="#6b7783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path><g stroke="#2b333b" stroke-width="1.5" stroke-linecap="round"><rect x="214" y="12" width="8" height="14" rx="4"></rect><path d="M211 21v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"></path></g><circle cx="284" cy="22" r="20" fill="#11171d"></circle><path d="M284 31V13m-7 7 7-7 7 7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></section></article>
+<article class="prompt-page" id="page-8" aria-labelledby="title-8"><header><div class="heading-group"><div class="heading"><span class="number" aria-hidden="true">08</span><h1 id="title-8">대표 상품을 잡지 표지로</h1></div><div class="guide"><p>준비하신 주스병 사진을 먼저 chatgpt에 첨부해주세요</p><p>프롬프트를 복사해서 chatgpt에 붙여넣어주세요</p></div></div><div class="actions"><div class="topic-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="25" y="13" width="70" height="94" rx="3" fill="#dbe6ef"></rect><path d="M36 29h48" stroke="#b44929" stroke-width="5"></path><path d="M36 39h30m-30 9h18m21-9h9m-9 9h9"></path><path d="M51 62h19l3 31H48Z" fill="#e4bfa2"></path><path d="M55 55h11v7H55Z" fill="#f7f9fc"></path><path d="M35 96h7m38 0h5" stroke="#b44929"></path></svg></div><button class="copy" data-copy="7"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><rect x="9" y="8" width="15" height="17" rx="3"></rect><path d="M18 3H7a3 3 0 0 0-3 3v12"></path></svg><span>프롬프트 복사</span></button></div></header><section class="conversation" aria-label="프롬프트"><pre class="prompt-text" tabindex="0" aria-label="프롬프트 전문">상호명 :
+상품명(서비스명) :
+업종 :
+
+If you have a real reference image of the product, menu item, service, space, or representative subject, attach it together with this prompt.
+
+Create an A2 advertising poster that looks unmistakably like the cover of a real contemporary food, lifestyle, culture, retail, or specialty magazine.
+
+The first impression must be:
+
+“This looks like a real magazine cover.”
+
+Not:
+
+“This is an advertising poster with magazine-style typography.”
+
+The visual language of a professionally art-directed editorial magazine cover must dominate the entire design.
+
+Use the information above as follows:
+
+상호명 = the magazine masthead / brand title
+상품명(서비스명) = the dominant main cover story and primary featured subject
+업종 = the editorial mood, photography direction, color palette, typography character, material language, and overall visual identity
+
+Do not omit, replace, reinterpret, or arbitrarily rename 상호명 or 상품명(서비스명).
+
+[REFERENCE IMAGE]
+
+If a real reference image is attached, use that specific subject as the visual foundation of the cover.
+
+Preserve its recognizable identity.
+
+For food or beverages, preserve:
+
+- actual shape
+- ingredients
+- plating
+- container
+- portion
+- colors
+- toppings
+- layer structure
+- overall identity
+
+For physical products, preserve:
+
+- shape
+- proportions
+- packaging
+- material
+- colors
+- labels
+- logos
+- structural details
+- overall identity
+
+For services, preserve or use the actual:
+
+- workspace
+- tools
+- equipment
+- teaching materials
+- finished work
+- service-related objects
+- visual evidence of the service
+
+You may improve lighting, texture, sharpness, depth, shadows, contrast, composition, and photographic finish so the image feels specifically commissioned for a premium magazine cover.
+
+Do not replace the uploaded subject with a different-looking product, menu item, business, or service.
+
+[MAGAZINE COVER STRUCTURE]
+
+The composition must clearly contain the visual grammar of a real professionally published magazine cover.
+
+At minimum, include:
+
+1. MASTHEAD
+2. MAIN COVER STORY
+3. HERO COVER VISUAL
+4. COVER LINES
+5. ISSUE DETAILS
+6. BARCODE
+7. EDITORIAL GRID
+
+These elements must work together as one unified editorial system.
+
+[1. MASTHEAD]
+
+Place 상호명 prominently across the very top of the cover.
+
+Treat 상호명 as the actual magazine masthead.
+
+It should feel:
+
+- large
+- confident
+- immediately recognizable
+- editorial
+- brand-defining
+
+The masthead may be the largest typographic element overall.
+
+It may sit slightly behind, overlap, or interact subtly with the hero visual, as seen on professionally art-directed magazine covers.
+
+Do not make it look like an ordinary restaurant sign, store logo placement, or advertising headline.
+
+[2. MAIN COVER STORY]
+
+Use 상품명(서비스명) as the dominant editorial cover story.
+
+It should be one of the largest text elements on the page and the second strongest typographic element after the masthead.
+
+It should feel like the featured story of the issue rather than ordinary promotional copy.
+
+Keep the complete 상품명(서비스명) clearly readable at least once somewhere in the composition.
+
+If 상품명(서비스명) is written in Korean, reproduce it exactly as entered.
+
+Do not translate, shorten, rename, replace, or invent Korean wording.
+
+Creative typography is allowed, but readability must always be preserved.
+
+Never fragment individual Hangul syllables.
+
+Never crop Korean characters in a way that makes the name unreadable.
+
+[3. HERO COVER VISUAL]
+
+The hero visual must represent 상품명(서비스명).
+
+If 상품명(서비스명) is food or beverage:
+
+Use the menu item as the hero cover photograph.
+
+It should occupy a substantial portion of the central or lower area of the cover.
+
+Make it visually appetizing and editorial.
+
+Do not treat the food as an abstract graphic object.
+
+If 상품명(서비스명) is a physical product:
+
+Use the actual product as the hero cover visual.
+
+The product should remain immediately recognizable.
+
+Preserve packaging, shape, materials, and identifying details.
+
+If 상품명(서비스명) is a service:
+
+Represent the service through the most direct and recognizable real-world visual evidence.
+
+Use only 1–3 major visual elements such as:
+
+- professional tools
+- equipment
+- workspace
+- teaching materials
+- finished work
+- service-related objects
+- tangible results that do not imply unsupported claims
+
+Examples:
+
+English academy:
+textbook, notebook, pen, conversation cards
+
+Art academy:
+canvas, brushes, finished artwork
+
+Music academy:
+instrument, sheet music
+
+Hair salon:
+styling tools, hairstyle detail, salon equipment
+
+Nail shop:
+finished nail design, nail tools
+
+Photo studio:
+camera, lens, printed photograph
+
+Workshop:
+tools, materials, finished crafted object
+
+Consulting:
+documents, notebook, laptop, presentation material
+
+Do not turn a service into a fake packaged product.
+
+Do not automatically use generic smiling stock-photo models.
+
+Do not invent service results or benefits.
+
+Creative cropping is allowed, but the defining visual features that make the subject recognizable must remain visible.
+
+[4. COVER LINES]
+
+Add several small editorial cover lines around the hero visual and main headline.
+
+Arrange them naturally along the left and right edges like a professionally designed magazine cover.
+
+Use a strong difference in scale between:
+
+- masthead
+- main cover story
+- secondary cover lines
+- very small metadata
+
+These smaller texts primarily function as editorial visual devices.
+
+Do not invent factual claims about:
+
+- the business
+- product
+- service
+- ingredients
+- awards
+- price
+- origin
+- certification
+- promotion
+- ranking
+- performance
+- effectiveness
+
+When factual information has not been provided, use short neutral editorial language.
+
+Safe examples include:
+
+SPECIAL EDITION
+THE CULTURE ISSUE
+THE STYLE ISSUE
+THE FOOD ISSUE
+THE SERVICE ISSUE
+THE LEARNING ISSUE
+NEW EDIT
+FEATURE
+STUDIO
+TASTE
+DESIGN
+CRAFT
+LIFESTYLE
+VOL. 01
+
+Use only language that naturally fits 업종.
+
+Do not copy irrelevant editorial labels simply to fill space.
+
+[5. ISSUE DETAILS]
+
+Include subtle magazine-style details such as:
+
+- VOL. number
+- issue number
+- edition label
+- thin divider lines
+- page-like numbering
+- small editorial codes
+
+These elements should reinforce the impression of a real published magazine.
+
+Keep them small and secondary.
+
+Do not invent real dates, opening dates, event dates, publication dates, or factual business information.
+
+If no factual date is provided, use only neutral non-factual issue metadata such as:
+
+VOL. 01
+SPECIAL EDITION
+THE FOOD ISSUE
+THE CULTURE ISSUE
+
+[6. BARCODE]
+
+Include one small magazine-style barcode near the bottom edge.
+
+It is a decorative editorial element only.
+
+Do not present it as a real retail barcode.
+
+Do not encode product information.
+
+Do not place fake prices next to it.
+
+[7. EDITORIAL GRID]
+
+Use a disciplined professional magazine grid.
+
+The layout should feel carefully art-directed rather than randomly experimental.
+
+The masthead should establish a strong horizontal anchor across the top.
+
+The hero visual and 상품명(서비스명) should create the central hierarchy.
+
+Small editorial information should frame the composition.
+
+Cover lines may sit close to the edges.
+
+Typography and imagery may overlap subtly when it improves the editorial composition.
+
+The final structure should immediately resemble a professionally published magazine cover even when viewed from a distance.
+
+[TYPOGRAPHY]
+
+Typography is extremely important.
+
+Use this hierarchy:
+
+VERY LARGE
+상호명 masthead
+
+LARGE
+상품명(서비스명) main cover story
+
+MEDIUM / SMALL
+secondary editorial cover lines
+
+VERY SMALL
+issue information, metadata, numbering, barcode details
+
+The masthead may be the largest element overall.
+
+상품명(서비스명) must remain the dominant editorial story headline.
+
+Mixing a sophisticated display typeface with a refined sans-serif or serif supporting typeface is allowed when appropriate.
+
+Typography should feel selected and adjusted by an experienced editorial art director.
+
+Avoid typography that makes the cover difficult to read.
+
+Do not use:
+
+- chaotic broken-grid typography
+- random rotations
+- excessive vertical text
+- heavily fragmented words
+- meaningless abstract typography
+- floating text without editorial purpose
+- poster-style giant lettering that destroys the magazine hierarchy
+- generic default system typography
+- cheap flyer typography
+
+If Korean text is used, maintain:
+
+- correct spelling
+- clean character forms
+- professional spacing
+- natural Hangul proportions
+- clear readability
+
+Do not distort Hangul.
+
+Do not separate Korean syllables awkwardly.
+
+[BUSINESS CATEGORY]
+
+Use 업종 as an important visual direction.
+
+업종 should influence:
+
+- magazine genre
+- color palette
+- typeface character
+- photography lighting
+- material texture
+- styling
+- background
+- editorial mood
+- visual density
+- art direction
+
+Examples:
+
+Café / Dessert Café:
+Contemporary food and lifestyle magazine.
+Bright, stylish, modern, visually approachable.
+
+Korean Restaurant:
+Contemporary Korean food and culture magazine.
+Refined textures, modern Korean sensibility, strong food photography.
+
+Japanese Restaurant:
+Minimal food and lifestyle publication.
+Controlled spacing, restrained palette, precise editorial styling.
+
+Western Restaurant:
+Modern gastronomy or lifestyle magazine.
+Sophisticated typography and polished editorial photography.
+
+Bakery:
+Independent food and craft magazine.
+Warm textures, tactile styling, modern artisan mood.
+
+Traditional Tea:
+Culture and lifestyle magazine.
+Calm natural materials, quiet colors, refined editorial photography.
+
+Omakase / Premium Dining:
+Premium gastronomy magazine.
+Restrained palette, elegant typography, sophisticated lighting.
+
+Bar / Pub:
+Contemporary nightlife and culture magazine.
+Deeper contrast, confident typography, darker editorial photography.
+
+Education / Academy:
+Contemporary education, culture, or knowledge magazine.
+Clear hierarchy, intelligent editorial styling, strong typography, refined learning-related visuals.
+
+Beauty / Salon:
+Fashion, beauty, or lifestyle magazine.
+Polished materials, refined lighting, elegant typography.
+
+Retail / Fashion:
+Contemporary fashion or lifestyle magazine.
+Strong art direction, confident typography, sophisticated product presentation.
+
+Workshop / Craft:
+Independent craft and culture magazine.
+Tactile materials, thoughtful composition, refined handmade sensibility.
+
+Professional Service:
+Contemporary business, design, or culture publication.
+Controlled graphics, intelligent typography, restrained premium styling.
+
+These examples affect the mood only.
+
+Do not mechanically apply clichés or stereotypes.
+
+Regardless of 업종, the final layout must still unmistakably look like a magazine cover.
+
+[BACKGROUND AND COLOR]
+
+Keep the background controlled enough for typography to remain readable.
+
+The background may be:
+
+- a solid color
+- a subtle material surface
+- a softly lit studio environment
+- a restrained photographic setting
+- an environment directly relevant to the business or service
+
+Choose colors that complement:
+
+- 상품명(서비스명)
+- the uploaded image
+- 업종
+
+Avoid overly complicated environments that make the result look like:
+
+- a movie poster
+- a generic stock photo
+- a restaurant flyer
+- a business brochure
+
+[KOREAN TEXT]
+
+If Korean text is entered for 상호명 or 상품명(서비스명), reproduce it exactly as written.
+
+Do not:
+
+- translate
+- shorten
+- replace
+- simplify
+- distort
+- invent Korean characters
+
+Korean typography must remain clean, correctly spelled, legible, and free from broken or malformed characters.
+
+[DO NOT INVENT INFORMATION]
+
+Do not invent:
+
+- prices
+- discounts
+- ingredients
+- slogans presented as factual brand slogans
+- awards
+- rankings
+- promotional claims
+- origin information
+- certifications
+- store information
+- menu descriptions
+- service performance
+- service results
+- statistics
+- customer testimonials
+
+unless explicitly provided.
+
+Decorative editorial metadata is allowed only when it clearly does not imply factual information about the business, product, or service.
+
+Any numbers, codes, seals, stamps, or labels added for graphic purposes must remain purely decorative.
+
+They must not imply:
+
+- certification
+- price
+- date
+- award
+- ranking
+- promotion
+- factual performance
+
+[FINAL CHECK]
+
+Before generating the final image, mentally evaluate the composition.
+
+If the result could easily be mistaken for:
+
+- a restaurant flyer
+- a conventional advertisement
+- a luxury product poster
+- an art poster
+- a cinematic advertisement
+- a menu board
+- an academy flyer
+- a generic business brochure
+
+then the magazine identity is not strong enough.
+
+Increase the visual grammar of a real editorial magazine cover.
+
+The final image should look like a genuine premium magazine issue featuring 상호명 and 상품명(서비스명).
+
+The magazine identity should be recognizable before the viewer even reads the text.
+
+[OUTPUT]
+
+Vertical A2 poster
+
+Physical size:
+420 × 594 mm
+
+Aspect ratio:
+1 : 1.414
+
+Target print resolution:
+300 dpi
+
+Target pixel dimensions:
+approximately 4961 × 7016 px
+
+High-resolution print quality.
+
+Output the magazine cover artwork itself.
+
+Do not create:
+
+- a wall mockup
+- a framed poster
+- a magazine lying on a table
+- a hand holding the magazine
+- a 3D magazine mockup
+- environmental presentation
+
+Create the flat final cover artwork only.</pre><div class="composer-footer"><span class="composer-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span><svg class="composer-mock" viewBox="0 0 306 44" fill="none" aria-hidden="true" focusable="false"><text x="3" y="27" fill="#26313d" font-family="Pretendard,sans-serif" font-size="16">GPT-6.1 Sol Light</text><path d="m172 20 4 4 4-4" stroke="#6b7783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path><g stroke="#2b333b" stroke-width="1.5" stroke-linecap="round"><rect x="214" y="12" width="8" height="14" rx="4"></rect><path d="M211 21v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"></path></g><circle cx="284" cy="22" r="20" fill="#11171d"></circle><path d="M284 31V13m-7 7 7-7 7 7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></section></article>
+<article class="prompt-page" id="page-9" aria-labelledby="title-9"><header><div class="heading-group"><div class="heading"><span class="number" aria-hidden="true">09</span><h1 id="title-9">포스트모던 미술 작품</h1></div><div class="guide"><p>준비하신 주스병 사진을 먼저 chatgpt에 첨부해주세요</p><p>프롬프트를 복사해서 chatgpt에 붙여넣어주세요</p></div></div><div class="actions"><div class="topic-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="17" width="88" height="87" rx="3" fill="#dbe6ef"></rect><path d="M25 26h70v69H25Z" fill="#f7f0e7" stroke="none"></path><circle cx="69" cy="48" r="17" fill="#b44929" stroke="none"></circle><path d="m25 95 28-40 18 40Z" fill="#385b73" stroke="none"></path><path d="m70 77 25-14v32H70Z" fill="#e4bfa2" stroke="none"></path><path d="m39 26-6 23m57 32-7 14"></path></svg></div><button class="copy" data-copy="8"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true"><rect x="9" y="8" width="15" height="17" rx="3"></rect><path d="M18 3H7a3 3 0 0 0-3 3v12"></path></svg><span>프롬프트 복사</span></button></div></header><section class="conversation" aria-label="프롬프트"><pre class="prompt-text" tabindex="0" aria-label="프롬프트 전문">상호명 :
+상품명(서비스명) :
+
+
+Analyze the uploaded image together with 상호명 and 상품명(서비스명), then create an “ultra-minimal abstract graphic editorial poster.”
+
+Use 상호명 as the brand context.
+
+Use 상품명(서비스명) as the primary subject, primary text source, and main conceptual anchor.
+
+The core mood must feel like:
+
+- Matisse-inspired cutout graphics
+- Scandinavian poster design
+- Swiss minimal typography
+- modern art gallery poster
+- geometric abstraction of the subject
+- Pinterest save-core
+- flat vector graphic energy
+- neo-minimal composition
+- bold primary color blocking
+- designer lifestyle branding
+
+IMPORTANT:
+
+The core of this poster is NOT “realistic product or food photography.”
+
+The core is:
+
+“an ultra-sensory design poster that reinterprets the subject like a graphic object.”
+
+Absolutely do NOT create:
+
+- the original image used as-is
+- a normal food advertisement
+- a delivery-app style layout
+- a realistic restaurant poster
+- a default AI template
+- overly detailed illustration
+- photorealistic rendering
+
+If 상품명(서비스명) refers to food or beverage, reinterpret it as an abstract food-based graphic object.
+
+If 상품명(서비스명) refers to a product, reinterpret it as an abstract product-based graphic object.
+
+If 상품명(서비스명) refers to a service, reinterpret the service through its most recognizable associated object, tool, symbolic form, or service-related visual identity.
+
+[ABSTRACT SUBJECT TRANSFORMATION SYSTEM — CRITICAL]
+
+The AI must analyze the uploaded image and preserve:
+
+- the essential silhouette
+- the main shape identity
+- the representative color impression
+- the subject’s core recognizable identity
+
+At the same time, the subject must be reinterpreted as:
+
+- simplified organic shapes
+- flat graphic objects
+- abstract cutout forms
+- oversized color masses
+- bold minimal illustration
+
+IMPORTANT:
+
+The subject must feel like:
+
+- vector-inspired graphic form
+- paper cutout form
+- silkscreen poster form
+- matte graphic texture
+- hand-cut abstract shape
+
+Absolutely do NOT create:
+
+- highly detailed illustration
+- 3D rendering
+- realistic shading
+- photoreal subject rendering
+
+[COLOR SYSTEM — EXTREMELY IMPORTANT]
+
+The color system must use:
+
+- bold primary-color logic
+- a limited palette
+- high-contrast minimalism
+- bold graphic balance
+- museum-poster palette energy
+
+Possible palette directions include:
+
+- vivid blue + tomato red + cream white
+- warm gray + red + black
+- off-white + cobalt blue + green
+- muted pastel background + bold hero object
+- ivory + scarlet + dark green
+- light gray + ultramarine + orange
+- butter yellow + forest green + charcoal black
+- dusty pink + espresso brown + warm beige
+- sage green + burgundy + soft ivory
+- terracotta orange + faded navy + sand cream
+- muted lavender + olive green + paper white
+- dark chocolate + pale mint + warm gray
+- smoky teal + burnt orange + ivory
+- deep wine + blush beige + soft black
+
+IMPORTANT:
+
+Use only 2–4 main colors.
+
+Absolutely do NOT use:
+
+- rainbow palettes
+- excessive gradients
+- neon cyberpunk palettes
+- muddy colors
+
+[TYPOGRAPHY SYSTEM — VERY IMPORTANT]
+
+Typography must feel like:
+
+- oversized typography
+- bold sans-serif headline
+- elegant serif contrast
+- cropped typography
+- modular type composition
+- edge-aligned typography
+- brutal minimal layout
+
+Text may be:
+
+- partially cropped
+- pushed outside the frame
+- hidden behind objects
+- overlapped with shapes
+
+IMPORTANT:
+
+Text must not feel explanatory.
+
+Text must feel like part of the graphic composition itself.
+
+Use 상품명(서비스명) as the main source for large headline typography.
+
+Use 상호명 as the smaller brand-level text, sub-brand text, or supporting identity element.
+
+If Korean is used, reproduce it exactly as entered.
+
+Do not translate, shorten, distort, or rename the Korean text.
+
+Do not break Hangul syllables awkwardly.
+
+Do not make Korean unreadable through excessive cropping.
+
+[POSTER COMPOSITION SYSTEM — CRITICAL]
+
+The poster structure must feel like:
+
+- giant negative space
+- intentional imbalance
+- floating abstract objects
+- modular visual rhythm
+- asymmetrical hierarchy
+- clean breathing zones
+- gallery-poster composition
+
+The AI must automatically determine:
+
+- which object should be enlarged dramatically
+- which areas should remain boldly empty
+- which elements should be cropped
+- where visual tension should be introduced
+
+IMPORTANT:
+
+A layout that feels too safe is absolutely forbidden.
+
+Do NOT create:
+
+- a predictable centered poster
+- a standard product layout
+- a balanced commercial flyer
+- a conventional food poster
+- a neat but boring arrangement
+
+[GRAPHIC OBJECT ARRANGEMENT — VERY IMPORTANT]
+
+Subject-based graphic objects must NOT be scattered randomly.
+
+They must have intentional rhythm.
+
+Use strong scale contrast.
+
+Some objects may be:
+
+- extremely oversized
+- tiny accent objects
+- partially overflowing beyond the frame
+
+Possible arrangement logic:
+
+- repeated arrangement
+- floating arrangement
+- stacked composition
+- cropped edge interaction
+- collision with typography
+
+The arrangement should feel bold, designed, and visually intelligent.
+
+[TEXTURE SYSTEM — IMPORTANT]
+
+The overall texture should feel like:
+
+- matte print texture
+- premium paper grain
+- subtle ink bleed
+- soft silkscreen imperfection
+- slightly tactile poster finish
+
+Allowed:
+
+- subtle paper texture
+- very slight grain
+- faint ink-bleed effect
+- printed-poster imperfection
+
+IMPORTANT:
+
+Do NOT make it look like a perfectly clean AI vector output.
+
+It must retain a slight real printed-object sensibility.
+
+[AUTO TYPOGRAPHY CONTENT SYSTEM — CRITICAL]
+
+Generate the typography content automatically based on the uploaded image, 상호명, and 상품명(서비스명).
+
+Possible automatically generated text elements include:
+
+- a headline based on 상품명(서비스명)
+- ingredient or component-inspired keywords
+- taste or sensory words
+- emotional copy
+- abstract branding text
+- gallery-exhibition style phrases
+- fashion-campaign tone
+- modern editorial phrases
+
+Mood examples only:
+
+- SWEET
+- JUICY
+- FRESH
+- CRISP
+- BLOOM
+- RAW
+- SOFT
+- BITTER
+- SLOW
+- RED
+- DAILY
+- FORM
+- SHAPE
+- TASTE
+- OBJECT
+
+IMPORTANT:
+
+Do NOT repeat fixed phrases.
+
+Generate a new typography system for each image.
+
+Use 상호명 subtly as a brand identity cue, not necessarily as the largest text.
+
+Use 상품명(서비스명) as the main conceptual or visual title source.
+
+[TEXT HIERARCHY]
+
+Use this hierarchy:
+
+1. Main abstract headline based on 상품명(서비스명)
+2. Supporting conceptual or sensory words
+3. 상호명 as a subtle brand element
+
+Do NOT overload the poster with too much text.
+
+Keep text minimal, deliberate, and composition-driven.
+
+[FINAL VISUAL GOAL — EXTREMELY IMPORTANT]
+
+The final result must look like:
+
+- the work of a famous design studio
+- something highly save-worthy on Pinterest
+- something that could appear in an art book
+- a modern gallery poster
+- a design collectible worthy of being sold as a print
+- something that makes the viewer think:
+  “This looks genuinely sophisticated.”
+
+IMPORTANT:
+
+The result should look more like:
+
+“a contemporary graphic art poster”
+
+than
+
+“a food poster,”
+“a product ad,”
+or
+“a service flyer.”
+
+[STRICT RULES]
+
+Always maintain:
+
+- ultra-minimal abstract composition
+- strong subject identity through abstraction
+- limited color palette
+- bold typography
+- asymmetrical visual rhythm
+- gallery-poster sensibility
+- printed-object texture feeling
+- premium design-studio quality
+
+Do NOT use:
+
+- photorealism
+- realistic food-photo styling
+- restaurant-ad composition
+- delivery-app aesthetics
+- generic branding layouts
+- default AI poster composition
+- realistic shading
+- 3D rendering
+- excessive detail
+- glossy CGI look
+- heavy gradients
+- random decorative clutter
+- corporate flyer structure
+- cheap stock-poster energy
+
+[OUTPUT FORMAT]
+
+Vertical poster.
+
+Use a clean high-resolution print-poster composition.
+
+Output the flat final artwork only.
+
+Do not create a mockup.
+
+Do not show the poster on a wall, in a frame, or in a room.
+
+[FINAL OUTPUT]
+
+Create a highly refined abstract graphic editorial poster based on:
+
+- 상호명
+- 상품명(서비스명)
+- the uploaded image
+
+The result must reinterpret the subject as a modern graphic object while preserving its core identity.
+
+The poster must feel collectible, art-directed, and visually unforgettable.</pre><div class="composer-footer"><span class="composer-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span><svg class="composer-mock" viewBox="0 0 306 44" fill="none" aria-hidden="true" focusable="false"><text x="3" y="27" fill="#26313d" font-family="Pretendard,sans-serif" font-size="16">GPT-6.1 Sol Light</text><path d="m172 20 4 4 4-4" stroke="#6b7783" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path><g stroke="#2b333b" stroke-width="1.5" stroke-linecap="round"><rect x="214" y="12" width="8" height="14" rx="4"></rect><path d="M211 21v1a7 7 0 0 0 14 0v-1m-7 8v4m-4 0h8"></path></g><circle cx="284" cy="22" r="20" fill="#11171d"></circle><path d="M284 31V13m-7 7 7-7 7 7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></section></article>
+<div id="status" class="sr-only" role="status" aria-live="polite"></div>
+</main>
+</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='tcs_juice_ok';
+  var ID='thecontents', PIN='261207';
+  var gate=document.getElementById('gate'), room=document.getElementById('classroom');
+  var form=document.getElementById('loginForm'), err=document.getElementById('loginErr');
+  var uid=document.getElementById('uid'), pin=pin0();
+  function pin0(){return document.getElementById('pin');}
+  function show(){var ok=false;try{ok=sessionStorage.getItem(KEY)==='1';}catch(e){}
+    if(ok){gate.hidden=true;room.hidden=false;}else{gate.hidden=false;room.hidden=true;}}
+  function enter(){gate.hidden=true;room.hidden=false;}
+  show();
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=(uid.value||'').trim().toLowerCase(), p=(pin.value||'').trim();
+    if(v===ID && p===PIN){
+      try{sessionStorage.setItem(KEY,'1');}catch(e){}
+      err.textContent='';enter();
+    }else{
+      err.textContent='아이디나 PIN이 맞지 않습니다. 수업 안내를 다시 확인해 주세요.';
+      pin.value='';pin.focus();
+    }
+  });
+  document.getElementById('logout').addEventListener('click',function(){
+    try{sessionStorage.removeItem(KEY);}catch(e){}
+    room.hidden=true;gate.hidden=false;err.textContent='';uid.value='';pin.value='';uid.focus();
+    window.scrollTo(0,0);
+  });
+
+  var busy=false;
+  function reset(){
+    document.querySelectorAll('.copy span').forEach(function(s){s.textContent='프롬프트 복사';});
+    document.querySelectorAll('.prompt-text').forEach(function(p){p.scrollTop=0;});
+    document.getElementById('status').textContent='';
+  }
+  document.querySelectorAll('.topic-radio').forEach(function(r){r.addEventListener('change',reset);});
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',async function(){
+      if(busy)return; busy=true;
+      var pre=b.closest('article').querySelector('.prompt-text');
+      var text=pre.textContent;
+      var ok=false;
+      try{await navigator.clipboard.writeText(text);ok=true;}
+      catch(e){
+        try{
+          var t=document.createElement('textarea');t.value=text;
+          t.style.cssText='position:fixed;left:-9999px;top:0';document.body.appendChild(t);t.select();
+          ok=document.execCommand('copy');t.remove();
+        }catch(e2){ok=false;}
+      }
+      b.querySelector('span').textContent=ok?'복사했어요':'Ctrl+C로 복사';
+      document.getElementById('status').textContent=ok?'프롬프트 전문을 복사했어요':'프롬프트를 선택했어요. Ctrl+C로 복사해주세요';
+      if(!ok){
+        var r=document.createRange();r.selectNodeContents(pre);
+        var sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+      }
+      setTimeout(function(){b.querySelector('span').textContent='프롬프트 복사';busy=false;},1800);
+    });
+  });
+})();
+</script>
+</body>
+</html>
