@@ -122,8 +122,6 @@ main{padding:clamp(20px,3vw,48px) clamp(16px,3.4vw,56px) 90px;min-width:0}
 .regen .c1{font-weight:800}
 .regen .go{color:#2c6b4a}
 .regen .no{color:#a8432c}
-.regen .go:before{content:"넘어가요 · ";font-size:11px;font-weight:800;color:#7fa38d}
-.regen .no:before{content:"다시 만들어요 · ";font-size:11px;font-weight:800;color:#c08c7d}
 
 /* 스텝 */
 .steps{display:grid;gap:10px;counter-reset:s}
@@ -411,7 +409,7 @@ textarea.f::placeholder{color:#9fadb9}
         <div class="step"><div><b>사진 올리고 프롬프트 붙이기</b><p>1~2교시에서 확정한 사진을 시작 프레임으로 올리고, 06번에서 복사한 영문 프롬프트를 붙여넣습니다.</p></div></div>
         <div class="step"><div><b>9:16 · 8초 확인 후 생성</b><p>비율은 세로, 길이는 8초 이내. 마음에 드는 컷만 내려받습니다.</p></div></div>
       </div>
-      <div class="warn"><b>화면 이름은 업데이트에 따라 조금씩 달라집니다.</b> 버튼 이름을 외우지 마세요. 원리는 하나입니다 — <b>이미지를 넣고, 그 사이에 어떤 움직임이 일어날지글로 쓴다.</b></div>
+      <div class="warn"><b>화면 이름은 업데이트에 따라 조금씩 달라집니다.</b> 버튼 이름을 외우지 마세요. 원리는 하나입니다 — <b>이미지를 넣고, 그 사이에 어떤 움직임이 일어날지 글로 씁니다.</b></div>
       <div class="note"><b>피클로도 됩니다.</b> 같은 영문 프롬프트를 피클에 붙여도 됩니다. 이미지에서 영상으로 넘어가는 방식은 같습니다.</div>
 
       <div class="next">
@@ -772,10 +770,23 @@ function lights(c){return c.light.length?c.light:(S.mode==="simple"?["부드러�
 function styles(c){return c.style.length?c.style:(S.mode==="simple"?["따뜻한 감성"]:[])}
 function buildEN(c,dur){
   var subjEn=c.subj.en||c.subj.ko;
-  var head=subjEn?cap(subjEn)+".":"⟨피사체를 적어 주세요⟩";
-  var a=mapEn(ACT,c.act),cm=mapEn(CAM,c.cam),li=mapEn(LIGHT,lights(c)),st=mapEn(STYLE,styles(c));
-  var out=head+" "+join(a,"⟨동작⟩")+". "+join(cm,"⟨카메라⟩")+". "+join(li,"⟨조명⟩")+". "+join(st,"⟨스타일⟩")+", vertical 9:16, "+(dur||S.dur)+" seconds, no text, no letters.";
+  var parts=[];
+  if(subjEn)parts.push(cap(subjEn)+".");
+  c.act.forEach(function(k){parts.push(cap(en(ACT,k))+".")});
+  if(c.cam.length)parts.push(cap(mapEn(CAM,c.cam).join(", "))+".");
+  var li=mapEn(LIGHT,lights(c)),st=mapEn(STYLE,styles(c));
+  if(li.length)parts.push(cap(li.join(", "))+".");
+  if(st.length)parts.push(cap(st.join(", "))+".");
+  if(!parts.length)return "칸을 채우면 여기에 영문 프롬프트가 나옵니다. 영문은 칸을 채우는 순간 바로 생깁니다.";
+  parts.push("Vertical 9:16, "+(dur||S.dur)+" seconds, no text, no letters.");
+  var out=parts.join(" ");
   if(c.note&&c.note.trim())out+=" "+c.note.trim();
+  var missing=[];
+  if(!subjEn)missing.push("피사체");
+  if(!c.act.length)missing.push("동작");
+  if(!c.cam.length)missing.push("카메라");
+  if(S.mode==="full"){if(!c.light.length)missing.push("조명");if(!c.style.length)missing.push("스타일")}
+  if(missing.length)out+="\n※ "+missing.join(" · ")+" 칸이 비어 있어요.";
   return out;
 }
 function buildKO(c){
@@ -783,7 +794,9 @@ function buildKO(c){
   return "피사체 · "+(c.subj.ko||"—")+"\n동작 · "+(c.act.join(", ")||"—")+"\n카메라 · "+(c.cam.join(", ")||"—")+"\n조명 · "+(lights(c).join(", ")||"—")+autoL+"\n스타일 · "+(styles(c).join(", ")||"—")+autoS;
 }
 function filledCount(c){
-  var n=0;if(c.subj.ko)n++;if(c.act.length)n++;if(c.cam.length)n++;if(lights(c).length)n++;if(styles(c).length)n++;return n;
+  var n=0;if(c.subj.ko)n++;if(c.act.length)n++;if(c.cam.length)n++;
+  if(S.mode==="full"){if(c.light.length)n++;if(c.style.length)n++}
+  return n;
 }
 
 /* ── 클립 칩 ── */
@@ -823,9 +836,9 @@ function updatePanel(i){
   if(!o)return;
   o.textContent=buildEN(c);
   k.textContent=buildKO(c);
-  var n=filledCount(c);
-  s.textContent=n===5?"5요소 완성":n+" / 5";
-  s.className="state"+(n===5?" ok":"");
+  var n=filledCount(c),tot=(S.mode==="simple"?3:5);
+  s.textContent=(n>=tot)?"완성":n+" / "+tot;
+  s.className="state"+(n>=tot?" ok":"");
 }
 
 /* ── Frames ── */
