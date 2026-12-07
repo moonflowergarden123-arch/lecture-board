@@ -53,8 +53,8 @@ button:focus-visible,.prompt-text:focus-visible,input:focus-visible{outline:3px 
 .mast .mark span{font-size:clamp(12px,1vw,14px);letter-spacing:.18em;color:#9fb8e6;white-space:nowrap}
 .entry{width:100%;max-width:1560px;margin:auto;flex:1;display:grid;align-items:center;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(20px,3.4vw,60px);padding:clamp(20px,4.6svh,56px) 0}
 .intro{position:relative;z-index:2;min-width:0}
-.kicker{margin:0 0 22px;font-size:clamp(12px,1.05vw,15px);letter-spacing:.3em;color:#a8c1ee;text-transform:uppercase}
-.intro h1{margin:0;font:600 clamp(42px,5.2vw,88px)/1.06 Pretendard,'Pretendard Variable','Baskerville','Times New Roman',serif;letter-spacing:-.05em;color:#fff6e2}
+.kicker{margin:0 0 22px;font-size:clamp(12px,1.05vw,15px);letter-spacing:.12em;color:#a8c1ee}
+.intro h1{margin:0;font:600 clamp(42px,5.2vw,88px)/1.06 'Baskerville','Times New Roman',Georgia,'Nanum Myeongjo',serif;letter-spacing:-.03em;color:#fff6e2}
 .intro h1 em{display:inline-block;font-style:italic;font-size:.93em;letter-spacing:-.05em;color:#ffe6b8}
 .intro .lead{margin:26px 0 0;font-size:clamp(14px,1.08vw,18px);line-height:1.85;color:#d5e2fb;letter-spacing:-.02em;max-width:34em}
 .form{margin-top:clamp(24px,4svh,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr) auto;gap:10px;align-items:end;max-width:620px}
