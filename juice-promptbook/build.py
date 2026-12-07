@@ -21,7 +21,7 @@ SVGS = [
 """<svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="17" width="88" height="87" rx="3" fill="#dbe6ef"></rect><path d="M25 26h70v69H25Z" fill="#f7f0e7" stroke="none"></path><circle cx="69" cy="48" r="17" fill="#b44929" stroke="none"></circle><path d="m25 95 28-40 18 40Z" fill="#385b73" stroke="none"></path><path d="m70 77 25-14v32H70Z" fill="#e4bfa2" stroke="none"></path><path d="m39 26-6 23m57 32-7 14"></path></svg>""",
 ]
 
-GUIDE = ("<p>준비하신 주스병 사진을 먼저 chatgpt에 첨부해주세요</p>"
+GUIDE = ("<p>준비하신 이미지를 먼저 chatgpt에 첨부해주세요</p>"
          "<p>프롬프트를 복사해서 chatgpt에 붙여넣어주세요</p>")
 
 COPY_ICON = ('<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true">'
@@ -246,7 +246,7 @@ def build():
 
     pages = []
     for i, t in enumerate(TITLES, 1):
-        pages.append(f"""<article class="prompt-page" id="page-{i}" aria-labelledby="title-{i}"><header><div class="heading-group"><div class="heading"><span class="number" aria-hidden="true">{i:02d}</span><h1 id="title-{i}">{esc(t)}</h1></div><div class="guide">{GUIDE}</div></div><div class="actions"><div class="topic-art" aria-hidden="true">{SVGS[i-1]}</div><button class="copy" data-copy="{i-1}">{COPY_ICON}<span>프롬프트 복사</span></button></div></header><section class="conversation" aria-label="프롬프트"><pre class="prompt-text" tabindex="0" aria-label="프롬프트 전문">{esc(prompts[i-1])}</pre>{COMPOSER}</section></article>""")
+        pages.append(f"""<article class="prompt-page" id="page-{i}" aria-labelledby="title-{i}"><header><div class="heading-group"><div class="heading"><span class="number" aria-hidden="true">{i:02d}</span><h1 id="title-{i}">{esc(t)}</h1></div><div class="guide">{GUIDE}</div></div><div class="actions"><button class="copy" data-copy="{i-1}">{COPY_ICON}<span>프롬프트 복사</span></button></div></header><section class="conversation" aria-label="프롬프트"><pre class="prompt-text" tabindex="0" aria-label="프롬프트 전문">{esc(prompts[i-1])}</pre>{COMPOSER}</section></article>""")
     pages_html = "\n".join(pages)
 
     html = f"""<!doctype html>
@@ -255,7 +255,7 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>더콘텐츠스쿨 | 오현주 강사</title>
-<meta name="description" content="더콘텐츠스쿨 오현주 강사의 주스 사진 연출 프롬프트 9개를 읽고 전문을 복사하는 강의 화면">
+<meta name="description" content="더콘텐츠스쿨 오현주 강사의 사진 연출 프롬프트 9개를 읽고 전문을 복사하는 강의 화면">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta name="theme-color" content="#061c4c">
@@ -277,33 +277,31 @@ def build():
   </div>
   <div class="entry">
     <div class="intro">
-      <p class="kicker">1–2교시 · 프롬프트북</p>
-      <h1>주스 한 병,<br><em>광고 한 장</em></h1>
-      <p class="lead">매장에서 찍은 주스병 사진 한 장이면 충분합니다. 사진을 첨부하고, 프롬프트 9개를 그대로 복사해 붙여넣는 것만으로 대표사진부터 잡지 표지까지 만들 수 있습니다.</p>
+      <p class="kicker">1~2교시 프롬프트북</p>
+      <h1><em>The</em><br>classroom.</h1>
+      <p class="lead">수강생 ID와 PIN으로 열어보세요.</p>
       <form class="form" id="loginForm" autocomplete="off">
         <div class="field">
-          <label for="uid">아이디</label>
-          <input id="uid" name="uid" type="text" placeholder="아이디" inputmode="text" autocapitalize="none" spellcheck="false">
+          <label for="uid">수강생 ID</label>
+          <input id="uid" name="uid" type="text" placeholder="수강생 ID" inputmode="text" autocapitalize="none" spellcheck="false">
         </div>
         <div class="field">
-          <label for="pin">PIN</label>
-          <input id="pin" name="pin" type="password" placeholder="6자리" inputmode="numeric" maxlength="8">
+          <label for="pin">숫자 PIN</label>
+          <input id="pin" name="pin" type="password" placeholder="숫자 PIN" inputmode="numeric" maxlength="8">
         </div>
-        <button class="go" type="submit">입장하기</button>
+        <button class="go" type="submit">자료 열기 <span aria-hidden="true">↗</span></button>
       </form>
       <p class="err" id="loginErr" role="alert"></p>
-      <p class="hint">수업 시간에 안내한 아이디와 PIN을 입력해 주세요.<br>입장한 브라우저는 새로 고쳐도 그대로 유지되고, 오른쪽 위 ‘로그아웃’으로 나갈 수 있습니다.</p>
     </div>
     <div class="product">
       <div class="studio">
         <div class="bloom" aria-hidden="true"></div>
         <div class="orbit" aria-hidden="true"></div>
-        <figure class="shot"><img class="tall" src="assets/juice-bottle.jpg" alt="햇살 아래 놓인 오렌지 주스병" width="750" height="1024" fetchpriority="high"><img class="wide" src="assets/juice-wide.jpg" alt="햇살 아래 놓인 오렌지 주스병" width="1200" height="800" loading="lazy"></figure>
+        <figure class="shot"><img class="tall" src="assets/cover-store.jpg" alt="햇살이 드는 동네 카페 매장" width="900" height="1200" fetchpriority="high"><img class="wide" src="assets/cover-store-wide.jpg" alt="햇살이 드는 동네 카페 매장" width="1400" height="933" loading="lazy"></figure>
       </div>
-      <p class="cap">ORANGE · COLD PRESSED · 1 BOTTLE</p>
     </div>
   </div>
-  <div class="foot"><span>THE CONTENTS SCHOOL · 오현주</span><span>PHOTO PROMPT BOOK · VOL. 01</span></div>
+  <div class="foot" aria-hidden="true"></div>
 </div>
 
 <div id="classroom" hidden>
