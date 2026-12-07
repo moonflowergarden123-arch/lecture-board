@@ -61,7 +61,7 @@ button:focus-visible,.prompt-text:focus-visible,input:focus-visible{outline:3px 
 .tools{height:44px;display:flex;align-items:center;justify-content:flex-end;padding:0 20px;background:#f4f7fb}
 .tools button{border:0;background:transparent;color:#4c6176;font-size:15px;padding:6px 10px;border-radius:9px}
 .tools button:hover{background:#ffffffb0;color:var(--ink)}
-.app{height:calc(100dvh - 44px);display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);max-width:2400px;margin:auto;overflow:hidden}
+.app{height:100dvh;display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);max-width:2400px;margin:auto;overflow:hidden}
 .topic-radio{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 aside{background:#e9eef5;border-right:1px solid #dce4ed;min-height:0;display:flex;flex-direction:column}
 .brand{font-size:22px;font-weight:700;letter-spacing:-.7px;line-height:1.4;padding:43px 24px 39px;white-space:nowrap}
@@ -164,7 +164,7 @@ h1{font-size:58px;line-height:1.18;letter-spacing:-2px;font-weight:800;margin:0;
 }
 @media(max-width:780px){
  .tools{height:40px;padding:0 12px}
- .app{display:flex;flex-direction:column;height:calc(100dvh - 40px)}
+ .app{display:flex;flex-direction:column;height:100dvh}
  aside{flex-shrink:0;border:0}
  .brand{padding:18px 20px;font-size:20px}
  nav{display:flex;overflow:auto;padding:3px 12px 14px;gap:7px;scrollbar-width:none}
@@ -206,42 +206,7 @@ h1{font-size:58px;line-height:1.18;letter-spacing:-2px;font-weight:800;margin:0;
 </head>
 <body>
 
-<div class="cover" id="gate">
-  <div class="mast">
-    <div class="mark"><b>THE CONTENTS SCHOOL</b><span>더콘텐츠스쿨</span></div>
-    <div class="mark"><span>오현주 강사</span></div>
-  </div>
-  <div class="entry">
-    <div class="intro">
-      <p class="kicker">1~2교시 프롬프트북</p>
-      <h1><em>The</em><br>classroom.</h1>
-      <p class="lead">수강생 ID와 PIN으로 열어보세요.</p>
-      <form class="form" id="loginForm" autocomplete="off">
-        <div class="field">
-          <label for="uid">수강생 ID</label>
-          <input id="uid" name="uid" type="text" placeholder="수강생 ID" inputmode="text" autocapitalize="none" spellcheck="false">
-        </div>
-        <div class="field">
-          <label for="pin">숫자 PIN</label>
-          <input id="pin" name="pin" type="password" placeholder="숫자 PIN" inputmode="numeric" maxlength="8">
-        </div>
-        <button class="go" type="submit">자료 열기 <span aria-hidden="true">↗</span></button>
-      </form>
-      <p class="err" id="loginErr" role="alert"></p>
-    </div>
-    <div class="product">
-      <div class="studio">
-        <div class="bloom" aria-hidden="true"></div>
-        <div class="orbit" aria-hidden="true"></div>
-        <figure class="shot"><img class="tall" src="assets/cover-store.jpg" alt="햇살이 드는 동네 카페 매장" width="900" height="1200" fetchpriority="high"><img class="wide" src="assets/cover-store-wide.jpg" alt="햇살이 드는 동네 카페 매장" width="1400" height="933" loading="lazy"></figure>
-      </div>
-    </div>
-  </div>
-  <div class="foot" aria-hidden="true"></div>
-</div>
-
-<div id="classroom" hidden>
-<div class="tools"><button type="button" id="logout">로그아웃</button></div>
+<div id="classroom">
 <a class="skip-link" href="#prompt-main">프롬프트로 건너뛰기</a>
 <div class="app">
 <input class="topic-radio" type="radio" name="topic" id="topic-1" aria-label="01 우리 매장 대표사진" checked>
@@ -3371,39 +3336,6 @@ The poster must feel collectible, art-directed, and visually unforgettable.</pre
 <script>
 (function(){
   'use strict';
-  var KEY='tcs_juice_ok';
-  var HASH='f798ec6a0bb2792b7b2953a336f4062c1024abbfcf0f8898c5465621b0eb0df4';
-  var gate=document.getElementById('gate'), room=document.getElementById('classroom');
-  var form=document.getElementById('loginForm'), err=document.getElementById('loginErr');
-  var uid=document.getElementById('uid'), pin=pin0();
-  function pin0(){return document.getElementById('pin');}
-  function digest(t){var d=new TextEncoder().encode(t);return crypto.subtle.digest('SHA-256',d).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');});}
-  function show(){var ok=false;try{ok=sessionStorage.getItem(KEY)==='1';}catch(e){}
-    if(ok){gate.hidden=true;room.hidden=false;}else{gate.hidden=false;room.hidden=true;}}
-  function enter(){gate.hidden=true;room.hidden=false;}
-  show();
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var v=(uid.value||'').trim().toLowerCase(); if(v.normalize) v=v.normalize('NFC');
-    var p=(pin.value||'').trim();
-    if(!v || !/^[0-9]+$/.test(p)){err.textContent='아이디와 숫자 PIN을 모두 입력해 주세요.';pin.focus();return;}
-    if(!(window.crypto && crypto.subtle)){err.textContent='이 브라우저에서는 로그인을 사용할 수 없습니다. 크롬·엣지·사파리 최신 버전으로 열어 주세요.';return;}
-    digest(v+'|'+p).then(function(h){
-      if(h===HASH){
-        try{sessionStorage.setItem(KEY,'1');}catch(x){}
-        err.textContent='';enter();
-      }else{
-        err.textContent='아이디나 PIN이 맞지 않습니다. 수업 안내를 다시 확인해 주세요.';
-        pin.value='';pin.focus();
-      }
-    });
-  });
-  document.getElementById('logout').addEventListener('click',function(){
-    try{sessionStorage.removeItem(KEY);}catch(e){}
-    room.hidden=true;gate.hidden=false;err.textContent='';uid.value='';pin.value='';uid.focus();
-    window.scrollTo(0,0);
-  });
-
   var busy=false;
   function reset(){
     document.querySelectorAll('.copy span').forEach(function(s){s.textContent='프롬프트 복사';});
