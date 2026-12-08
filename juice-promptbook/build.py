@@ -41,6 +41,7 @@ body{margin:0;color:var(--ink);background:#f4f7fb;font-family:Pretendard,'Preten
 button,input{font:inherit}
 button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,.prompt-text:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.check-notice{margin:0;padding:12px 18px;background:#fff3d9;color:#6b3b12;border-bottom:1px solid #e8cf9b;font-size:14px;line-height:1.6;text-align:center;font-weight:600}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 [hidden]{display:none!important}
 
@@ -272,6 +273,7 @@ def build():
 
 <div id="classroom">
 <a class="skip-link" href="#prompt-main">프롬프트로 건너뛰기</a>
+<div class="check-notice" role="note">2026-12-08 점검 중 — 01번 &lsquo;우리 매장 대표사진&rsquo;의 원본 프롬프트가 매장 사진이 아니라 메뉴 사진 기준이라, 매장 사진을 첨부하면 원하는 결과가 나오지 않습니다. 수정 전까지는 02~09번을 쓰세요.</div>
 <div class="app">
 {radios}
 <aside><div class="brand">더콘텐츠스쿨 | 오현주 강사</div><nav aria-label="프롬프트 목차">
