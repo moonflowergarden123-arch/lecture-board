@@ -6,14 +6,13 @@ import io, json, os, pathlib
 BASE = pathlib.Path(__file__).resolve().parent
 SRC = BASE.parent.parent / "work" / "juice"
 
-TITLES = ["우리 매장 대표사진", "고퀄 메뉴사진", "아이폰 6 감성 사진", "우리 매장을 랜드마크로", "V컷",
+TITLES = ["우리 매장 대표사진", "고퀄 메뉴사진", "아이폰 6 감성 사진", "V컷",
           "글자강조 심플이미지형", "실사 메뉴 강조", "대표 상품을 잡지 표지로", "포스트모던 미술 작품"]
 
 SVGS = [
-"""<svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="24" width="90" height="69" rx="10" fill="#dbe6ef"></rect><path d="M37 24l7-10h32l7 10"></path><circle cx="60" cy="58" r="23" fill="#f8fafc"></circle><circle cx="60" cy="58" r="14" fill="#e4bfa2"></circle><circle cx="60" cy="58" r="6" fill="#b44929" stroke="none"></circle><path d="M92 37h2" stroke="#b44929" stroke-width="4"></path><path d="m17 104 9 2m68 0 9-2"></path></svg>""",
+"""<svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 52h79v48H20Z" fill="#dbe6ef"></path><path d="m16 52 9-26h69l10 26Z" fill="#f3d8c2"></path><path d="m36 27-4 25m21-25-1 25m20-25 2 25m13-25 5 25" stroke="#b44929"></path><rect x="32" y="66" width="20" height="34" rx="2" fill="#f7f9fc"></rect><rect x="64" y="66" width="23" height="19" rx="2" fill="#f7f9fc"></rect><path d="M57 19V8h25l-5 6 5 5Z" fill="#b44929" stroke="none"></path></svg>""",
 """<svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="60" cy="91" rx="42" ry="7" fill="#233b5010" stroke="none"></ellipse><path d="M22 56h73c-2 21-16 32-36 32S25 77 22 56Z" fill="#dbe6ef"></path><path d="M29 51c5-10 13-13 20-10 5-13 19-14 25-2 12-2 17 3 20 12" fill="#f2d6bc"></path><path d="m41 49 8-7m14 7 7-10" stroke="#b44929"></path><path d="M15 31v50m-5-50v18h10V31m88 0v50m0-50c-8 6-9 17 0 22"></path><path d="m87 19 2-6 2 6 6 2-6 2-2 6-2-6-6-2Z" fill="#b44929" stroke="none"></path></svg>""",
 """<svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="35" y="11" width="51" height="95" rx="10" fill="#dbe6ef"></rect><rect x="41" y="25" width="39" height="62" rx="2" fill="#f6f8fb"></rect><path d="M51 19h20"></path><circle cx="60.5" cy="96" r="4"></circle><circle cx="60" cy="51" r="12" fill="#e4bfa2" stroke="none"></circle><path d="m41 76 12-13 9 7 9-10 9 12" stroke="#b44929"></path></svg>""",
-"""<svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 52h79v48H20Z" fill="#dbe6ef"></path><path d="m16 52 9-26h69l10 26Z" fill="#f3d8c2"></path><path d="m36 27-4 25m21-25-1 25m20-25 2 25m13-25 5 25" stroke="#b44929"></path><rect x="32" y="66" width="20" height="34" rx="2" fill="#f7f9fc"></rect><rect x="64" y="66" width="23" height="19" rx="2" fill="#f7f9fc"></rect><path d="M57 19V8h25l-5 6 5 5Z" fill="#b44929" stroke="none"></path></svg>""",
 """<svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="19" width="86" height="83" rx="9" fill="#dbe6ef"></rect><path d="m30 37 30 44 30-44" stroke="#b44929" stroke-width="5"></path><path d="M31 91h58"></path><path d="m16 13-5-5m93 5 5-5"></path></svg>""",
 """<svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="25" width="90" height="73" rx="8" fill="#dbe6ef"></rect><path d="M36 75 51 43h4l15 32M42 64h22" stroke="#b44929" stroke-width="4"></path><path d="M75 57c13-5 17 1 17 8v11m0-7c-18-4-21 10-7 7l7-4"></path><path d="M32 87h55"></path></svg>""",
 """<svg viewBox="0 0 120 120" fill="none" stroke="#375368" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 19h18M18 19v18m84-18H84m18 0v18M18 101h18m-18 0V83m84 18H84m18 0V83" stroke="#b44929"></path><path d="M40 41h39l-4 52H44Z" fill="#e5c6aa"></path><path d="M45 32h29v9H45Z" fill="#dbe6ef"></path><path d="M58 33V17l16-6"></path><path d="M46 56h27m-25 9h23" stroke="#f7f9fc" stroke-width="4"></path></svg>""",
@@ -24,21 +23,21 @@ SVGS = [
 GUIDE = ("<p>준비하신 이미지를 먼저 chatgpt에 첨부해주세요</p>"
          "<p>프롬프트를 복사해서 chatgpt에 붙여넣어주세요</p>")
 
-GUIDE_01 = ("<p>간판이나 가게 공간이 나온 <b>매장 사진</b>을 먼저 첨부해주세요. 메뉴·음식 사진으로는 이 프롬프트가 작동하지 않습니다.</p>"
-            "<p>그다음 프롬프트를 복사해서 붙여넣으면, 사진 속 매장을 그대로 살려 대표사진으로 다듬어 줍니다.</p>")
+GUIDE_01 = ("<p>01번은 매장을 <b>랜드마크 포스터</b>로 그려 주는 프롬프트입니다. 간판이나 가게 공간이 나온 <b>매장 외관 사진</b>을 먼저 첨부해주세요. 메뉴·음식 사진으로는 이 프롬프트가 작동하지 않습니다.</p>"
+            "<p>맨 윗줄 <b>[매장 주소]·[매장 이름]</b>을 먼저 채운 뒤 프롬프트를 복사해서 붙여넣어 주세요. 주소는 동네를 찾는 데만 쓰이고 포스터에 글자로 나오지는 않습니다.</p>")
 
-GUIDE_06 = ("<p>06번은 <b>글자가 주인공인 4:5 세로 포스터</b>입니다. 사진은 아래쪽 히어로 컷으로만 들어갑니다.</p>"
+GUIDE_05 = ("<p>05번은 <b>글자가 주인공인 4:5 세로 포스터</b>입니다. 사진은 아래쪽 히어로 컷으로만 들어갑니다.</p>"
             "<p>맨 윗줄 상호명·상품명을 먼저 채운 뒤 이미지를 첨부하고, 프롬프트를 복사해서 붙여넣어 주세요.</p>")
 
-FILL_NOTE = ('<p class="guide-note">첫 줄 <b>[상호명] · [상품명] · [매장 주소]</b> 칸을 내 매장에 맞게 꼭 채워 주세요. '
+FILL_NOTE = ('<p class="guide-note">첫 줄 <b>[상호명] · [상품명]</b> 칸을 내 매장에 맞게 꼭 채워 주세요. '
              '비워 두면 AI가 없는 이름을 지어냅니다.</p>')
 
 def guide_for(i):
     if i == 1:
         return GUIDE_01
-    if i == 6:
-        return GUIDE_06
-    if 4 <= i <= 9:
+    if i == 5:
+        return GUIDE_05
+    if 4 <= i <= 8:
         return GUIDE + FILL_NOTE
     return GUIDE
 
@@ -144,7 +143,7 @@ h1{font-size:58px;line-height:1.18;letter-spacing:-2px;font-weight:800;margin:0;
 
 def selected_css():
     out = []
-    for i in range(1, 10):
+    for i in range(1, 9):
         out.append(
             f'.app:has(#topic-{i}:checked) #page-{i}{{display:flex}}'
             f'.app:has(#topic-{i}:checked) label[for="topic-{i}"]{{background:linear-gradient(145deg,#334f65ed,#1c3348f5);border-color:#526d81;box-shadow:inset 0 1px 1px #ffffff5c,inset 0 -1px 2px #10283c70,0 7px 14px #203c5224;color:white;backdrop-filter:blur(16px)}}'
@@ -249,12 +248,12 @@ MQ = r"""
 
 def build():
     prompts = []
-    for i in range(1, 10):
+    for i in range(1, 9):
         prompts.append(io.open(SRC / f"p{i}.txt", encoding="utf-8").read())
 
     nav = []
     for i, t in enumerate(TITLES, 1):
-        if i in (4, 5, 8):
+        if i in (2, 4, 7):
             nav.append("<hr>")
         nav.append(f'<label class="nav-item" for="topic-{i}"><span class="n">{i:02d}</span><span>{esc(t)}</span></label>')
     nav_html = "\n".join(nav)
@@ -274,7 +273,7 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>더콘텐츠스쿨 | 오현주 강사</title>
-<meta name="description" content="더콘텐츠스쿨 오현주 강사의 매장 대표사진·사진 연출 프롬프트 9개를 읽고 전문을 복사하는 강의 화면">
+<meta name="description" content="더콘텐츠스쿨 오현주 강사의 매장 대표사진·사진 연출 프롬프트 8개를 읽고 전문을 복사하는 강의 화면">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta name="theme-color" content="#061c4c">
