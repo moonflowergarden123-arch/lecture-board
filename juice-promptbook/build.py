@@ -24,6 +24,24 @@ SVGS = [
 GUIDE = ("<p>준비하신 이미지를 먼저 chatgpt에 첨부해주세요</p>"
          "<p>프롬프트를 복사해서 chatgpt에 붙여넣어주세요</p>")
 
+GUIDE_01 = ("<p>간판이나 가게 공간이 나온 <b>매장 사진</b>을 먼저 첨부해주세요. 메뉴·음식 사진으로는 이 프롬프트가 작동하지 않습니다.</p>"
+            "<p>그다음 프롬프트를 복사해서 붙여넣으면, 사진 속 매장을 그대로 살려 대표사진으로 다듬어 줍니다.</p>")
+
+GUIDE_06 = ("<p>06번은 <b>글자가 주인공인 4:5 세로 포스터</b>입니다. 사진은 아래쪽 히어로 컷으로만 들어갑니다.</p>"
+            "<p>맨 윗줄 상호명·상품명을 먼저 채운 뒤 이미지를 첨부하고, 프롬프트를 복사해서 붙여넣어 주세요.</p>")
+
+FILL_NOTE = ('<p class="guide-note">첫 줄 <b>[상호명] · [상품명] · [매장 주소]</b> 칸을 내 매장에 맞게 꼭 채워 주세요. '
+             '비워 두면 AI가 없는 이름을 지어냅니다.</p>')
+
+def guide_for(i):
+    if i == 1:
+        return GUIDE_01
+    if i == 6:
+        return GUIDE_06
+    if 4 <= i <= 9:
+        return GUIDE + FILL_NOTE
+    return GUIDE
+
 COPY_ICON = ('<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" aria-hidden="true">'
              '<rect x="9" y="8" width="15" height="17" rx="3"></rect>'
              '<path d="M18 3H7a3 3 0 0 0-3 3v12"></path></svg>')
@@ -41,7 +59,6 @@ body{margin:0;color:var(--ink);background:#f4f7fb;font-family:Pretendard,'Preten
 button,input{font:inherit}
 button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,.prompt-text:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.check-notice{margin:0;padding:12px 18px;background:#fff3d9;color:#6b3b12;border-bottom:1px solid #e8cf9b;font-size:14px;line-height:1.6;text-align:center;font-weight:600}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 [hidden]{display:none!important}
 
@@ -102,6 +119,7 @@ main{background:#f6f8fb;padding:32px 54px;min-height:0;display:block;min-width:0
 h1{font-size:58px;line-height:1.18;letter-spacing:-2px;font-weight:800;margin:0;word-break:keep-all;text-wrap:balance}
 .guide{margin:8px 0 0 98px;padding:0;font-size:21px;line-height:1.6;font-weight:450;color:#53677b}
 .guide p{margin:0;word-break:keep-all}
+.guide .guide-note{margin-top:7px;color:#8a4a2c;font-size:.93em;font-weight:500}
 .actions{grid-area:action;position:static;display:flex;align-items:center;justify-content:flex-end;flex-direction:row;gap:20px;padding:0;width:auto;height:72px;justify-self:end}
 .topic-art{display:flex;width:80px;height:72px;margin:0;align-items:center;justify-content:center}
 .topic-art svg{width:100%;height:100%;overflow:visible;filter:none}
@@ -247,7 +265,7 @@ def build():
 
     pages = []
     for i, t in enumerate(TITLES, 1):
-        pages.append(f"""<article class="prompt-page" id="page-{i}" aria-labelledby="title-{i}"><header><div class="heading-group"><div class="heading"><span class="number" aria-hidden="true">{i:02d}</span><h1 id="title-{i}">{esc(t)}</h1></div><div class="guide">{GUIDE}</div></div><div class="actions"><button class="copy" data-copy="{i-1}">{COPY_ICON}<span>프롬프트 복사</span></button></div></header><section class="conversation" aria-label="프롬프트"><pre class="prompt-text" tabindex="0" aria-label="프롬프트 전문">{esc(prompts[i-1])}</pre>{COMPOSER}</section></article>""")
+        pages.append(f"""<article class="prompt-page" id="page-{i}" aria-labelledby="title-{i}"><header><div class="heading-group"><div class="heading"><span class="number" aria-hidden="true">{i:02d}</span><h1 id="title-{i}">{esc(t)}</h1></div><div class="guide">{guide_for(i)}</div></div><div class="actions"><button class="copy" data-copy="{i-1}">{COPY_ICON}<span>프롬프트 복사</span></button></div></header><section class="conversation" aria-label="프롬프트"><pre class="prompt-text" tabindex="0" aria-label="프롬프트 전문">{esc(prompts[i-1])}</pre>{COMPOSER}</section></article>""")
     pages_html = "\n".join(pages)
 
     html = f"""<!doctype html>
@@ -256,7 +274,7 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>더콘텐츠스쿨 | 오현주 강사</title>
-<meta name="description" content="더콘텐츠스쿨 오현주 강사의 사진 연출 프롬프트 9개를 읽고 전문을 복사하는 강의 화면">
+<meta name="description" content="더콘텐츠스쿨 오현주 강사의 매장 대표사진·사진 연출 프롬프트 9개를 읽고 전문을 복사하는 강의 화면">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta name="theme-color" content="#061c4c">
@@ -273,7 +291,6 @@ def build():
 
 <div id="classroom">
 <a class="skip-link" href="#prompt-main">프롬프트로 건너뛰기</a>
-<div class="check-notice" role="note">2026-12-08 점검 중 — 01번 &lsquo;우리 매장 대표사진&rsquo;의 원본 프롬프트가 매장 사진이 아니라 메뉴 사진 기준이라, 매장 사진을 첨부하면 원하는 결과가 나오지 않습니다. 수정 전까지는 02~09번을 쓰세요.</div>
 <div class="app">
 {radios}
 <aside><div class="brand">더콘텐츠스쿨 | 오현주 강사</div><nav aria-label="프롬프트 목차">
