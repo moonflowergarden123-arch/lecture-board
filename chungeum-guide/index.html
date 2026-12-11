@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3D2B">
+<title>예비 초1 입학·적응 핵심 가이드 | 청음복지관 2026년 5차 부모교육</title>
+<style>
+/* ---------- 페이퍼로지 (Paperozi) ---------- */
+@font-face{font-family:"Paperozi";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Paperozi";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Paperozi";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Paperozi";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Paperozi";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+
+:root{
+  --green:#1F3D2B;
+  --green-dark:#0D2B22;
+  --cream:#FAF8F2;
+  --gold:#FFC24B;
+  --ink:#1B241F;
+  --muted:#5E6A63;
+  --line:#E3DED2;
+  --white:#FFFFFF;
+  --ok:#2E7D52;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"Paperozi",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  font-weight:400;
+  font-size:17px;
+  line-height:1.75;
+  word-break:keep-all;
+  -webkit-text-size-adjust:100%;
+}
+img,svg{max-width:100%}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 70px}
+
+/* ---------- 표지 ---------- */
+.hero{
+  margin:18px auto 0;
+  max-width:880px;
+  background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);
+  border-radius:26px;
+  padding:34px 26px 30px;
+  color:var(--cream);
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;
+  border-radius:50%;background:rgba(255,194,75,.12);
+}
+.kicker{
+  display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;
+  color:var(--gold);border:1px solid rgba(255,194,75,.45);
+  border-radius:999px;padding:6px 13px;margin-bottom:18px;
+}
+.hero h1{
+  margin:0 0 14px;font-size:31px;line-height:1.35;font-weight:800;letter-spacing:-.02em;
+}
+.hero p.lead{margin:0 0 18px;font-size:16.5px;color:#E8EEE7;line-height:1.7}
+.hero .meta{font-size:13.5px;color:#B9C9BC}
+.hero .meta b{color:var(--gold);font-weight:700}
+
+/* ---------- 인용 ---------- */
+.quote{
+  background:var(--white);border:1px solid var(--line);border-left:6px solid var(--gold);
+  border-radius:18px;padding:22px 22px;margin:22px 0 10px;
+}
+.quote .big{font-size:22px;font-weight:800;line-height:1.5;color:var(--green);margin:0 0 6px;letter-spacing:-.01em}
+.quote .small{margin:0;color:var(--muted);font-size:15.5px}
+
+/* ---------- 섹션 이동 ---------- */
+.navbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(250,248,242,.94);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  margin:16px 0 8px;
+}
+.navscroll{
+  display:flex;gap:8px;overflow-x:auto;padding:10px 2px;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.navscroll::-webkit-scrollbar{display:none}
+.navscroll a{
+  flex:0 0 auto;text-decoration:none;color:var(--green);
+  background:var(--white);border:1px solid var(--line);border-radius:999px;
+  padding:11px 16px;font-size:14.5px;font-weight:600;white-space:nowrap;
+  transition:transform .12s ease,background .2s ease;
+}
+.navscroll a:active{transform:scale(.95);background:#F1EDE3}
+.navscroll a.on{background:var(--green);color:var(--cream);border-color:var(--green)}
+
+/* ---------- 섹션 ---------- */
+section{margin:34px 0 0;scroll-margin-top:84px}
+.snum{
+  display:inline-block;background:var(--green);color:var(--gold);
+  font-size:13px;font-weight:800;border-radius:8px;padding:3px 9px;margin-bottom:10px;
+  letter-spacing:.04em;
+}
+h2{font-size:24px;font-weight:800;line-height:1.4;margin:0 0 8px;color:var(--green);letter-spacing:-.02em}
+.sub{margin:0 0 18px;color:var(--muted);font-size:15.5px}
+h3{font-size:19px;font-weight:700;margin:26px 0 10px;color:var(--green)}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:18px;
+  padding:20px 20px;margin:0 0 12px;
+}
+.card p{margin:0 0 10px}
+.card p:last-child{margin-bottom:0}
+
+/* ---------- 12년 큰 그림 ---------- */
+.years{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:8px}
+.year{
+  background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;
+  position:relative;
+}
+.year .n{
+  font-size:12px;font-weight:800;color:var(--gold);background:var(--green);
+  display:inline-block;border-radius:7px;padding:2px 8px;margin-bottom:10px;letter-spacing:.04em;
+}
+.year h4{margin:0 0 6px;font-size:18px;font-weight:800;color:var(--green);line-height:1.4}
+.year p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.65}
+.year.now{border:2px solid var(--gold);box-shadow:0 6px 20px rgba(31,61,43,.08)}
+
+/* ---------- 정서/감정 ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.half{border-radius:18px;padding:20px;border:1px solid var(--line);background:var(--white)}
+.half.mind{background:#F2F6F2;border-color:#D6E2D8}
+.half.heart{background:#FFF6E2;border-color:#F3E0B4}
+.half .tag{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--green);display:block;margin-bottom:6px}
+.half h4{margin:0 0 8px;font-size:20px;font-weight:800;color:var(--green)}
+.half p{margin:0 0 8px;font-size:15px}
+.half .say{background:var(--white);border-radius:12px;padding:10px 12px;font-size:15px;color:var(--green);border:1px dashed #CFDACF}
+.half.heart .say{border-color:#E7D3A7;color:#7A5A12}
+
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{
+  counter-increment:s;position:relative;padding:16px 18px 16px 58px;
+  background:var(--white);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;
+}
+ol.steps li::before{
+  content:counter(s);position:absolute;left:16px;top:16px;
+  width:30px;height:30px;border-radius:50%;background:var(--green);color:var(--gold);
+  font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;
+}
+ol.steps b{color:var(--green)}
+ol.steps .hint{display:block;color:var(--muted);font-size:14.5px;margin-top:4px;line-height:1.6}
+
+.qa{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin-bottom:12px}
+.q{position:relative;padding:12px 0 12px 26px;font-size:16.5px;font-weight:600;color:var(--green);border-bottom:1px solid #F0ECE3}
+.q:last-child{border-bottom:0}
+.q::before{content:"Q";position:absolute;left:0;top:12px;color:var(--gold);font-weight:800}
+.q.say::before{content:"\2665";font-size:14px;top:15px}
+
+.memo{background:#F2F6F2;border-radius:16px;padding:16px 18px;margin:12px 0;font-size:15.5px}
+.memo b{color:var(--green)}
+
+/* ---------- 아코디언 ---------- */
+details{
+  background:var(--white);border:1px solid var(--line);border-radius:16px;
+  margin-bottom:10px;overflow:hidden;
+}
+details[open]{border-color:#CBD8CD;box-shadow:0 4px 16px rgba(31,61,43,.06)}
+summary{
+  list-style:none;cursor:pointer;padding:18px 52px 18px 20px;position:relative;
+  font-size:16.5px;font-weight:700;color:var(--green);min-height:58px;display:flex;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;border-radius:50%;background:#F1EDE3;color:var(--green);
+  font-size:19px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  transition:transform .2s ease;
+}
+details[open] summary::after{content:"–";background:var(--green);color:var(--cream)}
+summary:active{background:#FBF9F4}
+.dbody{padding:0 20px 20px;font-size:15.5px;line-height:1.78}
+.dbody p{margin:0 0 10px}
+.dbody ul{margin:0 0 10px;padding-left:19px}
+.dbody li{margin-bottom:6px}
+
+/* ---------- 체크리스트 ---------- */
+.progress-card{
+  background:var(--green);color:var(--cream);border-radius:20px;padding:20px;
+  margin:0 0 16px;position:relative;overflow:hidden;
+}
+.progress-card .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.progress-card .label{font-size:14px;color:#C9D6CB}
+.progress-card .count{font-size:15px;font-weight:700;color:var(--gold)}
+.bar{height:12px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-card .done{margin:12px 0 0;font-size:14.5px;color:var(--gold);font-weight:700;display:none}
+.progress-card.complete .done{display:block}
+
+.month{
+  background:var(--white);border:1px solid var(--line);border-radius:18px;
+  padding:8px 16px 14px;margin-bottom:14px;
+}
+.month > h4{
+  display:flex;align-items:center;gap:10px;margin:12px 4px 6px;font-size:18px;font-weight:800;color:var(--green);
+}
+.month > h4 .m{
+  background:var(--gold);color:var(--green-dark);border-radius:9px;padding:2px 10px;
+  font-size:14px;font-weight:800;letter-spacing:.02em;
+}
+.check{
+  display:flex;align-items:flex-start;gap:13px;padding:14px 6px;border-radius:12px;
+  cursor:pointer;min-height:56px;transition:background .15s ease;
+}
+.check:active{background:#F7F4EC}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.check .box{
+  flex:0 0 auto;width:27px;height:27px;border-radius:9px;border:2px solid #C9CFC9;
+  background:var(--white);margin-top:2px;position:relative;transition:all .15s ease;
+}
+.check .box::after{
+  content:"";position:absolute;left:8px;top:3px;width:7px;height:13px;
+  border:solid var(--white);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);
+  transition:transform .15s ease;
+}
+.check .txt{font-size:16px;line-height:1.6;color:var(--ink)}
+.check .txt small{display:block;color:var(--muted);font-size:14px;line-height:1.55;margin-top:3px}
+.check input:checked + .box{background:var(--ok);border-color:var(--ok)}
+.check input:checked + .box::after{transform:rotate(45deg) scale(1)}
+.check input:checked ~ .txt{color:#8A938C;text-decoration:line-through;text-decoration-color:#C7CEC8}
+.check input:focus-visible + .box{outline:3px solid rgba(255,194,75,.8);outline-offset:2px}
+
+.reset{
+  display:block;width:100%;margin:4px 0 0;padding:14px;border-radius:14px;
+  background:var(--white);border:1px solid var(--line);color:var(--muted);
+  font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;min-height:52px;
+}
+.reset:active{background:#F1EDE3}
+
+/* ---------- 1학년 공부 ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.split .s{border-radius:18px;padding:20px;border:1px solid var(--line);background:var(--white)}
+.split .s.first{background:#F2F6F2;border-color:#D6E2D8}
+.split .s.second{background:#FFF6E2;border-color:#F3E0B4}
+.split .s .k{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.04em}
+.split .s h4{margin:4px 0 8px;font-size:21px;font-weight:800;color:var(--green)}
+.split .s p{margin:0;font-size:15px;color:#40514A}
+
+table.dodont{width:100%;border-collapse:collapse;background:var(--white);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+table.dodont th,table.dodont td{padding:13px 14px;text-align:left;border-bottom:1px solid #F0ECE3;font-size:15px;vertical-align:top}
+table.dodont th{background:#F2F6F2;font-weight:800;color:var(--green);width:50%}
+table.dodont tr:last-child td{border-bottom:0}
+table.dodont td.do{color:#22513A}
+table.dodont td.dont{color:#7B4A3C}
+
+.booklist{list-style:none;padding:0;margin:0}
+.booklist li{
+  background:var(--white);border:1px solid var(--line);border-radius:14px;
+  padding:14px 16px;margin-bottom:9px;font-size:15.5px;
+}
+.booklist b{color:var(--green);font-weight:700}
+.booklist span{display:block;color:var(--muted);font-size:14px;margin-top:3px}
+
+.source{
+  font-size:14px;color:var(--muted);background:#F2F6F2;border-radius:12px;
+  padding:12px 14px;margin-top:12px;line-height:1.65;
+}
+
+/* ---------- 하단 ---------- */
+.foot{
+  margin:42px 0 0;padding:24px 4px 0;border-top:1px solid var(--line);
+  color:var(--muted);font-size:13.5px;line-height:1.75;
+}
+.foot b{color:var(--green)}
+.goTop{
+  position:fixed;right:16px;bottom:18px;z-index:50;
+  width:52px;height:52px;border-radius:50%;border:0;
+  background:var(--green);color:var(--cream);font-size:20px;font-weight:800;
+  box-shadow:0 8px 22px rgba(13,43,34,.28);cursor:pointer;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .12s ease;
+  display:flex;align-items:center;justify-content:center;
+}
+.goTop.show{opacity:1;pointer-events:auto}
+.goTop:active{transform:scale(.93)}
+
+@media (max-width:620px){
+  body{font-size:16.5px}
+  .hero{padding:28px 20px 26px;border-radius:22px;margin-top:12px}
+  .hero h1{font-size:26px}
+  .hero p.lead{font-size:15.5px}
+  h2{font-size:21px}
+  .years{grid-template-columns:1fr}
+  .two,.split{grid-template-columns:1fr}
+  .quote .big{font-size:19px}
+  .card{padding:18px 16px}
+  .progress-card{padding:18px}
+  table.dodont th,table.dodont td{padding:11px 11px;font-size:14.5px}
+}
+@media print{
+  .navbar,.goTop,.reset{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .hero{color:#111;background:#fff;border:2px solid #1F3D2B}
+  .hero h1,.hero .meta,.kicker{color:#1F3D2B}
+  .progress-card{background:#fff;border:1px solid #1F3D2B;color:#1F3D2B}
+  details{border:1px solid #ccc}
+  details:not([open]) .dbody{display:none}
+  section{break-inside:auto}
+  .card,.month,details{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">청음복지관 2026년 5차 부모교육 · 예비 초1 학부모</span>
+  <h1>1학년, 12월부터<br>준비하는 순서</h1>
+  <p class="lead">오늘 강의에서 말씀드린 것을 집에서 하나씩 눌러 가며 쓰실 수 있게 담았습니다. 12월·1월·2월에 하실 일은 아래에서 체크하시면 됩니다.</p>
+  <p class="meta">2026. 12. 05. · <b>더콘텐츠스쿨 대표강사 오현주</b></p>
+</header>
+
+<div class="wrap">
+
+  <div class="quote">
+    <p class="big">"8년을 키우셨습니다. 축하드립니다."</p>
+    <p class="small">그리고 오늘부터는 12년 학부모입니다. <b>당당한 부모님이 당당한 아이를 키웁니다.</b></p>
+  </div>
+
+  <nav class="navbar" aria-label="차례">
+    <div class="navscroll">
+      <a href="#s1">12년 큰 그림</a>
+      <a href="#s2">마음 읽기</a>
+      <a href="#s3">12·1·2월 체크</a>
+      <a href="#s4">1학년 공부</a>
+      <a href="#s5">입학 세팅</a>
+      <a href="#s6">오늘 저녁</a>
+    </div>
+  </nav>
+
+  <!-- 1 -->
+  <section id="s1">
+    <span class="snum">01</span>
+    <h2>먼저 큰 그림부터 — 12년 학부모입니다</h2>
+    <p class="sub">1학년만 보고 시작하면 3월이 두렵습니다. 12년을 한 장에 놓고 보세요. 지금은 첫 칸만 채우면 됩니다.</p>
+
+    <div class="years">
+      <div class="year now">
+        <span class="n">유아</span>
+        <h4>자존감 쌓기</h4>
+        <p>"나는 존중받기에 충분한 사람"이라는 바탕을 깔아 주는 때입니다.</p>
+      </div>
+      <div class="year now">
+        <span class="n">초등 6년</span>
+        <h4>습관 잡기</h4>
+        <p>아침에 일어나서 잠들 때까지가 다 습관입니다. 변화가 가장 큰 6년이라 잡아 줄 것이 많습니다.</p>
+      </div>
+      <div class="year">
+        <span class="n">중등</span>
+        <h4>공부 방법 찾기</h4>
+        <p>남이 아니라 나에게 맞는 공부법을 찾는 시기입니다.</p>
+      </div>
+      <div class="year">
+        <span class="n">고등</span>
+        <h4>진로 방향</h4>
+        <p>대학을 갈지, 어느 계열로 갈지 방향을 정합니다.</p>
+      </div>
+    </div>
+
+    <details>
+      <summary>습관은 혼자 정하지 말고 아이와 의논하세요</summary>
+      <div class="dbody">
+        <p>아침에 몇 시에 일어나는지, 엄마가 깨워야 일어나는지, 일어나서 기분이 좋은지, 밥을 알아서 먹는지, 가방을 어디에 두는지 — 다 습관입니다.</p>
+        <p>그래서 이렇게 물어보세요. <b>"엄마의 좋은 습관은 뭐야?"</b> 아이가 엄마를 보는 눈이 생각보다 정확합니다. 같이 정하면 지키기도 쉽습니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <span class="snum">02</span>
+    <h2>정서는 안아주고, 감정에는 이름을 붙여 주세요</h2>
+    <p class="sub">오늘 꼭 가져가셨으면 하는 두 단어입니다. 이 둘만 구분해도 아이와 싸울 일이 확 줄어듭니다.</p>
+
+    <div class="two">
+      <div class="half mind">
+        <span class="tag">타고나는 것</span>
+        <h4>정서</h4>
+        <p>겁이 많은 아이, 눈물이 많은 아이는 그렇게 태어났습니다. <b>내가 조절할 수 없습니다.</b></p>
+        <p class="say">"놀랐구나"<br>"눈물이 나오는구나"<br><span style="font-size:13.5px;color:#7A5A12">→ 읽어만 주세요</span></p>
+      </div>
+      <div class="half heart">
+        <span class="tag">이름을 붙이는 것</span>
+        <h4>감정</h4>
+        <p>이름을 붙이면 다스려집니다. <b>이름 붙이기는 엄마 몫입니다.</b></p>
+        <p class="say">"가슴이 쿵 내려앉았어?"<br>"무서운 마음도 들었구나"<br><span style="font-size:13.5px;color:#7A5A12">→ "엄마랑 진정해 볼까?"</span></p>
+      </div>
+    </div>
+
+    <div class="memo">
+      <b>이 말은 쓰지 마세요.</b> "너는 왜 이렇게 겁이 많아", "왜 이렇게 눈물이 많아", "엄마는 네가 울면 미치겠어, 그만 울어."<br>
+      조절이 안 되는 것을 나무라면 아이는 자기 마음을 감추게 됩니다. 어른도 화라는 이름 하나로만 마음을 표현할 때가 있습니다. 엄마도 "내가 지금 화가 났는데, 창피해서 그런 거구나" 하고 한 번 들여다봐 주세요.
+    </div>
+
+    <h3>아이 마음 읽기, 다섯 걸음</h3>
+    <ol class="steps">
+      <li><b>알아차리기</b> — "얼굴이 달라 보이네?"<span class="hint">평소와 다르면 이 한마디로 시작합니다.</span></li>
+      <li><b>가만히 곁에 앉기</b> — 캐묻지도, 당황하지도 않기<span class="hint">준비가 안 된 아이를 다그치지 않습니다. 준비되면 아이가 꺼냅니다.</span></li>
+      <li><b>더 말해 줄래</b> — 장면을 그려 내게 하기<span class="hint">"요약해 봐, 결론이 뭐야"는 금지입니다. 하나하나 꺼낼 때 마음이 안정됩니다.</span></li>
+      <li><b>이름 붙여 주기</b> — "속상한 거야? 창피했던 거야? 부끄러웠던 거야?"<span class="hint">아이는 감정 이름을 모릅니다. 엄마가 아는 이름을 툭툭 건네 주세요.</span></li>
+      <li><b>감정은 받아주고, 행동은 용납하지 않기</b><span class="hint">화가 나는 건 괜찮습니다. 하지만 손으로 때리는 것, 물건을 던지는 것은 안 된다고 알려 주세요.</span></li>
+    </ol>
+
+    <h3>학교에서 생긴 일, 이렇게 물어보세요</h3>
+    <div class="qa">
+      <div class="q">너는 어떤 감정이었어?</div>
+      <div class="q">친구는 어떻게 했어? 너는 어떻게 했어?</div>
+      <div class="q">그때 친구는 어떤 기분일까?</div>
+      <div class="q">그렇게 하면 어떤 결과가 나올까?</div>
+      <div class="q">그럼 우리, 갈등을 다르게 풀어 볼까?</div>
+    </div>
+    <p class="sub" style="margin-top:-4px">동화책, 영화, 드라마를 같이 보면서 "쟤는 지금 화가 났네? 둘이 어떻게 풀었지? 너라면 어떻게 할래?" 하고 물어보세요. 생활 속 반복이 학교에서 아이를 지켜 줍니다.</p>
+
+    <div class="two">
+      <div class="half">
+        <h4 style="font-size:17px">"엄마, 배가 아파"</h4>
+        <p style="font-size:15px">학교 가기 싫다는 말을 못 하는 아이가 하는 말입니다. 진짜 아플 수도 있습니다. 그때는 이렇게 읽어 주세요. <b>"마음이 아픈 거구나."</b></p>
+      </div>
+      <div class="half">
+        <h4 style="font-size:17px">"우리 선생님 무서워"</h4>
+        <p style="font-size:15px">3월에는 일부러 무섭게 하는 선생님이 많습니다. 미리 겁을 주지는 마시고, 아이가 물을 때만 알려 주세요. <b>"사고를 미리 막으려고 그런대."</b></p>
+      </div>
+    </div>
+
+    <details>
+      <summary>학부모 생활에서 가장 잘한 일 — 감사일기</summary>
+      <div class="dbody">
+        <p>일기는 기록이 남습니다. 말로 하는 것과 다릅니다. 다이소 일기장 한 권에 <b>아빠 한 줄, 엄마 다섯 줄, 아이 세 줄</b> — 온 가족이 한 노트에 씁니다.</p>
+        <p>아이가 "감사할 게 하나도 없어, 어제랑 똑같아" 하면 이렇게 물어보세요. <b>"집이 있어서 좋다, 보일러가 따뜻하다, 전기가 있어서 환하구나. 맞아, 그게 감사한 거야. 밖에서도 찾아볼까?"</b> 신호등이 있어서 무사히 건넜다 — 그런 것도 감사입니다.</p>
+        <p>오래 하지 마시고 <b>한 달만, 매일</b> 해 보세요. 띄엄띄엄 하면 의미가 없습니다. 글씨를 몰라도 됩니다. 엄마가 받아 적어 주면 됩니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <span class="snum">03</span>
+    <h2>12월 · 1월 · 2월, 입학 전 체크리스트</h2>
+    <p class="sub">손가락으로 눌러 체크하세요. 한 번 체크한 것은 이 폰에 그대로 남아 있습니다. 인터넷이 없어도 됩니다.</p>
+
+    <div class="progress-card" id="progressCard">
+      <div class="top">
+        <span class="label">입학 준비 진행률</span>
+        <span class="count" id="countText">0 / 19</span>
+      </div>
+      <div class="bar"><span id="barFill"></span></div>
+      <p class="done" id="doneText">다 하셨습니다. 3월이 훨씬 가벼워집니다.</p>
+    </div>
+
+    <div class="month">
+      <h4><span class="m">12월</span> 서류와 전화</h4>
+
+      <label class="check"><input type="checkbox" data-id="d01"><span class="box"></span><span class="txt">정부24에서 취학통지서 확인하고 출력하기<small>요즘은 온라인 발급이 기본입니다. 미리 받아 두세요.</small></span></label>
+
+      <label class="check"><input type="checkbox" data-id="d02"><span class="box"></span><span class="txt">아이가 내년에 입학하기 어려운 사정이 있으면 12월 31일까지 입학 연기 신청하기<small>질병 등 사유가 있으면 기한이 있습니다. 복지관·교육청에 먼저 확인하세요.</small></span></label>
+
+      <label class="check"><input type="checkbox" data-id="d03"><span class="box"></span><span class="txt">특수교육대상자로 선정됐는지 확인하기<small>아직이라면 관할 교육지원청 특수교육지원센터에 문의해 보세요.</small></span></label>
+
+      <label class="check"><input type="checkbox" data-id="d04"><span class="box"></span><span class="txt">청각보조기기 대여 신청하기<small>시간이 걸립니다. 12월에 미리 넣어 두세요.</small></span></label>
+
+      <label class="check"><input type="checkbox" data-id="d05"><span class="box"></span><span class="txt">예비소집일 날짜를 스마트폰 알람에 넣기</span></label>
+
+      <label class="check"><input type="checkbox" data-id="d06"><span class="box"></span><span class="txt">예비소집일에 아이와 함께 가기<small>보호자 한 명이면 됩니다. 화장실, 1학년 교실, 급식 먹는 곳, 도서관까지 같이 걸어 보세요.</small></span></label>
+
+      <label class="check"><input type="checkbox" data-id="d07"><span class="box"></span><span class="txt">예비소집일 선생님께 물어볼 것 적어 가기<small>담임 배정 시기 / 사전 상담 가능 여부 / 통합학급·특수교사·지원인력 / 보청기·FM 절차 / 전자칠판 자막 / 돌봄·방과후 신청 방법 / 안내를 문서로 받을 수 있는지</small></span></label>
+    </div>
+
+    <div class="month">
+      <h4><span class="m">1월</span> 리듬 만들기</h4>
+
+      <label class="check"><input type="checkbox" data-id="d08"><span class="box"></span><span class="txt">방학이어도 기상·취침 시간 고정하기<small>방학이라고 마구잡이로 하면 3월에 무너집니다.</small></span></label>
+
+      <label class="check"><input type="checkbox" data-id="d09"><span class="box"></span><span class="txt">40분 앉고 10분 쉬는 놀이로 연습하기<small>아이들은 5교시까지 앉아 있습니다. 한 달에 걸쳐 조금씩.</small></span></label>
+
+      <label class="check"><input type="checkbox" data-id="d10"><span class="box"></span><span class="txt">혼자 하기 연습 — 화장실, 밥 먹기, 단추 잠그기<small>남자아이는 소변기 사용도 함께 연습시켜 주세요.</small></span></label>
+
+      <label class="check"><input type="checkbox" data-id="d11"><span class="box"></span><span class="txt">집에서 학교까지 길을 함께 걸어 보고, 혼자 등하교 시작할 달 정하기<small>아이와 함께 정하세요. 아이가 안정되면 늦춰도 됩니다.</small></span></label>
+
+      <label class="check"><input type="checkbox" data-id="d12"><span class="box"></span><span class="txt">보청기·인공와우 상태 점검, 분실 대비 이름과 연락처 표시하기</span></label>
+    </div>
+
+    <div class="month">
+      <h4><span class="m">2월</span> 학교와 연락하기</h4>
+
+      <label class="check"><input type="checkbox" data-id="d13"><span class="box"></span><span class="txt">학교 안내대로 홈페이지 가입하고 앱 설치하기<small>학교에서 "몇 월 며칠까지" 하고 알려 줍니다. 그대로 하시면 됩니다.</small></span></label>
+
+      <label class="check"><input type="checkbox" data-id="d14"><span class="box"></span><span class="txt">담임 선생님 배정 확인하고, 급할 때 연락하는 방법 알아 두기<small>요즘은 개인 번호를 잘 주지 않습니다. 학교 대표 번호인지, 앱인지 확인하세요.</small></span></label>
+
+      <label class="check"><input type="checkbox" data-id="d15"><span class="box"></span><span class="txt">'우리 아이 소개서' A4 한 장 만들어 두기<small>손으로 쓰지 말고 컴퓨터로 써서 출력하세요. 5번 항목에 적는 방법이 있습니다.</small></span></label>
+
+      <label class="check"><input type="checkbox" data-id="d16"><span class="box"></span><span class="txt">준비물 챙기고, "학교에서는 뛰지 않는다"를 매일 한 번씩 말해 주기<small>1학년이 6학년과 부딪히면 크게 다칩니다. 걸어만 다니면 크게 다칠 일이 없습니다.</small></span></label>
+    </div>
+
+    <div class="month">
+      <h4><span class="m">3월</span> 입학하고 나서</h4>
+
+      <label class="check"><input type="checkbox" data-id="d17"><span class="box"></span><span class="txt">아이 자리를 선생님께 부탁하기 — 2~3번째 줄 가운데, 햇빛 피해서 문 쪽<small>맨 앞줄은 아이가 부담스러워합니다.</small></span></label>
+
+      <label class="check"><input type="checkbox" data-id="d18"><span class="box"></span><span class="txt">영상 수업할 때 자막을 켜 주실 수 있는지 여쭤보기</span></label>
+
+      <label class="check"><input type="checkbox" data-id="d19"><span class="box"></span><span class="txt">3월 학부모 상담 주간에 담임 선생님과 면담하기<small>공개수업 날 함께 하면 한 번에 끝납니다.</small></span></label>
+    </div>
+
+    <button class="reset" id="resetBtn" type="button">체크한 것 모두 지우기</button>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <span class="snum">04</span>
+    <h2>1학년 1년, 실제로 이렇게 흘러갑니다</h2>
+    <p class="sub">1학기는 적응, 2학기는 자립. 이 한 줄만 기억하세요.</p>
+
+    <div class="split">
+      <div class="s first">
+        <span class="k">1학기 · 3~8월</span>
+        <h4>적응</h4>
+        <p>학교에, 담임 선생님에게, 우리 반 친구들에게 적응하는 것이 목표입니다. 공부 이야기는 3월에 꺼내지 않습니다. 앉아 있는 것만으로도 힘든 아이입니다.</p>
+      </div>
+      <div class="s second">
+        <span class="k">2학기 · 9~2월</span>
+        <h4>자립</h4>
+        <p>혼자 가고, 혼자 먹고, 혼자 올 수 있게. 아이가 너무 불안해하면 엄마가 정하는 겁니다. 남이 아니라 내가 기준이 되는 것이 자존감입니다.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p><b>1학기에는 학교가 이것을 시키지 않습니다.</b> 받아쓰기, 알림장, 일기 — 셋 다 1학기에는 하지 않습니다. 일기는 2학기에 그림일기로 시작합니다.</p>
+      <p>그래서 지금 무리하지 마세요. 대신 <b>선 긋기, 연필 바르게 잡기, 가위로 선 따라 오리기, 쇠젓가락</b>을 연습해 두면 됩니다. 연필을 한 번도 안 잡아 본 아이는 손에 땀이 나고 힘을 너무 줘서 손이 아프다고 합니다.</p>
+      <p style="margin-bottom:0"><b>에디슨 젓가락은 실제 젓가락과 호환이 안 됩니다.</b> 두꺼운 나무젓가락부터 시작해서 입학할 때쯤 쇠젓가락으로 넘어가세요.</p>
+    </div>
+
+    <details>
+      <summary>한글 — 학교가 가르칩니다. 그래도 매일 5~10분</summary>
+      <div class="dbody">
+        <p>1학년 국어에서 한글을 떼는 데만 <b>102차시</b>가 들어갑니다. 학교가 가르칩니다. 그런데 문제는 반 아이들 대부분이 한글을 알고 옵니다. 우리 아이만 모르는 상태가 되면 선생님도 진도에서 멈출 수가 없습니다.</p>
+        <p>그래서 미리 조금은 해 두세요. <b>매일 5~10분</b>입니다. 띄엄띄엄 하면 습득이 느립니다.</p>
+        <ul>
+          <li>3주쯤 지나면 "좀 달라졌네" 하는 느낌이 옵니다.</li>
+          <li>두 달이면 받침 글자만 빼고 거의 다 뗍니다.</li>
+          <li>하지 말 것 — 겹받침 같은 어려운 것, 하기 싫다는 감정이 들 만큼 시키는 것.</li>
+        </ul>
+        <p>아이가 "나는 학습이 빠른 아이구나", "나는 시간이 필요한 아이구나"를 엄마와 해 보면서 알게 하는 것이 목적입니다.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>수학 — 그림에서 시작하고, 수학은 암기 과목입니다</summary>
+      <div class="dbody">
+        <p>1학기 1단원은 숫자로 바로 들어가지 않습니다. 그림 읽기부터 시작해서 <b>1~9까지 세기, 가르기와 모으기, 50까지의 수</b>로 갑니다. 2학기에 100까지 나옵니다. 쉬워 보이지만 여기서 무너지면 수포자가 됩니다.</p>
+        <p><b>수학의 일상어.</b> "몇 층에 살아?" 하고 물으면 아이는 "네 층"이라고 합니다. 우리말은 하나·둘·셋과 일·이·삼이 섞여 있어서, 마흔여섯이 46이고 쉰다섯이 55라는 것을 1학년 내내 배웁니다. 마트에서 우유 200ml, 콩나물 500g, 유통기한 읽어 주기 — 그게 수학입니다.</p>
+        <p><b>연산은 외워야 합니다.</b> 초등 수학은 연산이 80%입니다. "더해서 10이 되는 수 다 말해 봐", "15가 되는 수", "18이 되는 수" — 이것이 빨리 안 나오면 나중에 문제가 생깁니다. 수학은 위계가 있어서 1학년 구멍은 2학년에 메울 수 없습니다.</p>
+        <p>플래시카드가 붙은 책 한 권을 추천했습니다. 학습지 대신 엄마와 생활 속에서 하면 "나 수학은 잘해"라는 자신감이 붙습니다.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>교과서, 1년에 한 번도 못 볼 수 있습니다</summary>
+      <div class="dbody">
+        <p>교과서를 학교에 두고 다니기 때문에 집에서 뭘 배우는지 모릅니다. 금요일마다 이렇게 말해 보세요. <b>"오늘은 국어 교과서만 가지고 와."</b> 함께 펴서 "이거 뭐야? 이걸 배웠구나" 하고 물어보세요. 다음 주에는 수학. 이것만 해도 1년이 다릅니다.</p>
+      </div>
+    </details>
+
+    <h3>집에서 할 것 / 하지 말 것</h3>
+    <table class="dodont">
+      <tr><th>이건 해 주세요</th><th>이건 하지 마세요</th></tr>
+      <tr>
+        <td class="do">자기 이름 읽고 쓰기</td>
+        <td class="dont">지나친 받아쓰기</td>
+      </tr>
+      <tr>
+        <td class="do">가위로 선 따라 오리기 (위험하다고 가위를 빼앗지 않기)</td>
+        <td class="dont">일기 쓰기 훈련</td>
+      </tr>
+      <tr>
+        <td class="do">선 긋기, 연필 잡기, 쇠젓가락</td>
+        <td class="dont">겹받침 같은 어려운 받침</td>
+      </tr>
+      <tr>
+        <td class="do">하루 5~10분, 매일</td>
+        <td class="dont">하기 싫다는 감정이 들 만큼</td>
+      </tr>
+    </table>
+
+    <h3>1학기 달력에 표시해 둘 것</h3>
+    <div class="card">
+      <p><b>3월</b> — 입학식, 셋째 주 학부모 상담 주간</p>
+      <p><b>공개수업</b> — 보통 3교시. 수업을 보시고, 아이들이 집으로 간 뒤 부모님이 아이 자리에 앉아 학교 설명을 듣습니다. <b>그날 담임 선생님과 면담까지 하세요.</b> 안 하면 나중에 또 와야 합니다.</p>
+      <p><b>봄~여름</b> — 현장 체험 학습, 건강 검진은 학교 안내에 맞춰서. 6~8월이면 아이가 "학교 괜찮고, 급식 괜찮고, 친구 괜찮아" 하며 편해지는 때가 옵니다.</p>
+      <p style="margin-bottom:0"><b>2학기</b> — 학예회, 운동회, 생활기록부, 겨울방학. 2월에는 새 학년 준비입니다. 지역에 따라 2월 봄방학이 없고 겨울방학이 긴 곳도 있으니 미리 확인해 두세요.</p>
+    </div>
+
+    <div class="source">
+      <b>책 출처</b> — 강미선, 『덧셈 비법』·『뺄셈 비법』 (뒤에 붙은 플래시카드 활용). 도서관이나 중고서점에서 구하실 수 있습니다.
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <span class="snum">05</span>
+    <h2>청각장애 아이, 입학 세팅은 이렇게</h2>
+    <p class="sub">1학년 때 한 번 세팅해 두면 2~3학년이 편합니다.</p>
+
+    <div class="card">
+      <p><b>1. 자리</b> — 맨 앞줄은 아이가 부담스럽습니다. 2~3번째 줄 가운데, 창가 햇빛은 피해서 문 쪽. 선생님께 이렇게 부탁하세요. "선생님 계신 곳에서 아이 얼굴이 잘 보이는 자리로 부탁드립니다."</p>
+      <p><b>2. 영상 자료</b> — 요즘은 전자칠판이 거의 다 있습니다. "영상 수업할 때 자막을 켜 주실 수 있을까요?" 하고 한 번 여쭤보세요. 한 번 켜 두면 계속 됩니다.</p>
+      <p style="margin-bottom:0"><b>3. 소통</b> — 담임 선생님과의 통화·면담 때 무엇을 지원받을 수 있는지 미리 확인하세요. 안내는 귀로 다 받기 어려우니 <b>"문자나 문서로도 받을 수 있을까요?"</b> 하고 부탁하시면 됩니다. 이것은 당연히 누리셔야 할 권리입니다.</p>
+    </div>
+
+    <h3>'우리 아이 소개서' — A4 한 장, 다섯 줄</h3>
+    <p class="sub">말로 하지 말고 종이로 주세요. 컴퓨터로 써서 출력하면 다음 학년에 고쳐 쓰기만 하면 됩니다.</p>
+    <ol class="steps">
+      <li><b>청력 정도와 들리는 방식</b><span class="hint">"조금 크게 말하면 들립니다", "오른쪽 귀가 더 안 들립니다"처럼 구체적으로.</span></li>
+      <li><b>이름을 부를 때</b><span class="hint">"앞에서 부르면 반응합니다. 뒤에서 부르면 못 듣습니다."</span></li>
+      <li><b>문제가 생겼을 때 연락할 번호와 방법</b><span class="hint">급할 때 어디로 연락하면 되는지 적어 주세요.</span></li>
+      <li><b>좋아하는 것, 잘하는 것</b><span class="hint">어려운 점만 나열하지 마세요. 이 칸이 선생님이 아이를 만나는 첫 장면이 됩니다.</span></li>
+      <li><b>선생님께 꼭 부탁하고 싶은 한 가지</b><span class="hint">한 가지만 고르세요. 많이 적으면 아무것도 안 남습니다.</span></li>
+    </ol>
+
+    <details>
+      <summary>개별화교육(지원팀 협의) 일정은 학교에 확인하세요</summary>
+      <div class="dbody">
+        <p>특수교육대상자라면 학년이 시작되고 2주 안에 지원팀 협의가 꾸려지고, 30일 안에 아이에게 맞춘 교육 계획이 만들어지는 것이 원칙입니다. 학교마다 진행 시기가 다르니 담임 선생님이나 특수교사 선생님께 "언제쯤 협의가 있는지" 미리 여쭤보세요.</p>
+        <p>협의 자리에는 꼭 참여하시고, 위의 소개서를 그대로 가져가시면 됩니다.</p>
+      </div>
+    </details>
+
+    <h3>아이에게 이 두 마디를 가르쳐서 보내세요</h3>
+    <div class="two">
+      <div class="half mind">
+        <h4 style="font-size:18px">"선생님, 다시 한 번 말씀해 주실래요? 제가 못 들었어요."</h4>
+        <p style="font-size:15px">자주 말하면 "내가 방해가 되는 건 아닐까" 싶습니다. 그래도 3월에 자주 말해야 선생님도 "이 정도는 한 번 더 해 줘야 하는구나"를 압니다.</p>
+      </div>
+      <div class="half heart">
+        <h4 style="font-size:18px">"도와줄까?"</h4>
+        <p style="font-size:15px">"도와줘"는 용감한 말입니다. 그보다 더 용감한 말은 "먼저 가서 도와줄까?"입니다. 우리 아이는 도움만 받는 아이가 아닙니다.</p>
+      </div>
+    </div>
+    <div class="memo">3월이 되기 전에 "선생님이 무서울 수 있어"라고 미리 겁을 주지는 마세요. 아이에게 일어날 일을 공포스럽게 전하는 것은 하지 말아야 할 일입니다.</div>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6">
+    <span class="snum">06</span>
+    <h2>오늘 저녁, 세 문장이면 시작됩니다</h2>
+    <p class="sub">오늘부터 하실 일은 거창하지 않습니다. 밥상에서 이 세 문장만 해 보세요.</p>
+
+    <div class="qa">
+      <div class="q">오늘 제일 좋았던 건 뭐야?</div>
+      <div class="q">그때 마음은 어땠어?</div>
+      <div class="q say">엄마는 네가 정말 고마웠어.</div>
+    </div>
+    <p class="sub" style="margin-top:-4px">좋은 것을 먼저, 나쁜 것은 나중에. 그리고 엄마 마음도 꼭 말해 주세요. 아이는 엄마 마음을 들으면서 자기 마음을 배웁니다.</p>
+
+    <h3>칭찬이 아니라 격려입니다</h3>
+    <table class="dodont">
+      <tr><th>이렇게 (과정)</th><th>이렇게 말고 (결과·평가)</th></tr>
+      <tr><td class="do">"끝까지 앉아 있었구나."</td><td class="dont">"잘했어!"</td></tr>
+      <tr><td class="do">"다시 물어봤구나. 용감했어."</td><td class="dont">"괜찮아, 다음에 잘 보면 돼."</td></tr>
+      <tr><td class="do">"네 마음대로 해. 굳이 남에게 착할 필요는 없어. 친절은 하지만."</td><td class="dont">"우리 ○○이 착하네."</td></tr>
+    </table>
+    <p class="sub" style="margin-top:-2px">"괜찮아"는 엄마가 대신 말하는 것입니다. 아이는 괜찮지 않은데요. 첫째나 외동은 엄마 눈치를 더 봅니다. "착하다"는 말로 마음과 다르게 행동하게 됩니다.</p>
+
+    <div class="quote" style="margin-top:18px">
+      <p class="big" style="font-size:20px">"작지만 너는 엄마 인생의 큰 변화를 만들었어."</p>
+      <p class="small">이 한마디로 아이의 자존감이 올라갑니다. 3월에 담임 선생님이 물어보십니다. <b>"어머님, 우리 아이는 어떤 아이입니까?"</b> 그때 이렇게 말해 주세요. <b>"자존감이 높은 아이입니다."</b> 자기가 어떤 마음인지 정확히 알고, 도와달라고도 하고, 도와줄까도 말할 줄 아는 아이. 부모가 아이를 그렇게 보면 아이도 그렇게 자랍니다.</p>
+    </div>
+
+    <p class="sub">사춘기는 빠르면 2~3학년에 옵니다. 지금 품에 안기는 것도 거의 끝나갑니다. 지금 많이 표현해 주세요.</p>
+
+    <h3>같이 읽으면 좋은 책</h3>
+    <ul class="booklist">
+      <li><b>아홉살 마음사전</b><span>교과서에도 실린 책. '기쁘다' 한 단어마다 엄마는 언제 기뻤는지, 너는 언제 기뻤는지 이야기해 보세요. 한 번 읽고 덮는 책이 아닙니다.</span></li>
+      <li><b>아름다운 가치 사전</b><span>마음의 이름을 익히는 책. 교과서에도 나옵니다.</span></li>
+      <li><b>소피가 화나면, 정말 정말 화나면</b><span>화가 머리끝까지 났을 때 아이가 스스로 마음을 다독이는 과정이 그대로 나옵니다.</span></li>
+      <li><b>소년과 두더지와 여우와 말</b><span>글은 조금 어렵습니다. 영상으로 먼저 보셔도 좋습니다. "네가 해 본 가장 용감한 말은 뭐야?" — 그 답은 "도와줘"입니다.</span></li>
+    </ul>
+  </section>
+
+  <div class="foot">
+    <p><b>이 자료는</b> 2026년 12월 5일 청음복지관 5차 부모교육 「초등 입학부터 학교 적응까지, 우리 아이 성장 준비」 강의 내용을 학부모님이 다시 보실 수 있도록 정리한 것입니다.</p>
+    <p>학교와 지역, 아이에 따라 안내가 다를 수 있습니다. 서류 기한과 지원 절차는 학교와 복지관 안내를 함께 확인해 주세요.</p>
+    <p><b>더콘텐츠스쿨 · 대표강사 오현주</b></p>
+  </div>
+</div>
+
+<button class="goTop" id="topBtn" type="button" aria-label="맨 위로">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var STORE_KEY = "cheongeum2026-guide-checks-v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.check input[type="checkbox"]'));
+  var barFill = document.getElementById('barFill');
+  var countText = document.getElementById('countText');
+  var card = document.getElementById('progressCard');
+
+  function load(){
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if(!raw) return;
+      var ids = JSON.parse(raw);
+      if(!Array.isArray(ids)) return;
+      boxes.forEach(function(b){
+        if(ids.indexOf(b.getAttribute('data-id')) > -1){ b.checked = true; }
+      });
+    }catch(e){}
+  }
+  function save(){
+    try{
+      var ids = boxes.filter(function(b){ return b.checked; })
+                     .map(function(b){ return b.getAttribute('data-id'); });
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(ids));
+    }catch(e){}
+  }
+  function render(){
+    var total = boxes.length;
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    var pct = total ? Math.round(done * 100 / total) : 0;
+    barFill.style.width = pct + '%';
+    countText.textContent = done + ' / ' + total;
+    if(done === total && total > 0){ card.classList.add('complete'); }
+    else{ card.classList.remove('complete'); }
+  }
+
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){ save(); render(); });
+  });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if(!window.confirm('체크한 것을 모두 지울까요?')) return;
+    boxes.forEach(function(b){ b.checked = false; });
+    save(); render();
+  });
+
+  load(); render();
+
+  /* 탭 표시 */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.navscroll a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var navRow = document.querySelector('.navscroll');
+  var lastIdx = -1;
+  function centerChip(a){
+    if(!navRow || !a){ return; }
+    var cr = navRow.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    var target = navRow.scrollLeft + (ar.left - cr.left) - (navRow.clientWidth - ar.width) / 2;
+    try{ navRow.scrollTo({left: Math.max(0, target), behavior:'smooth'}); }
+    catch(e){ navRow.scrollLeft = Math.max(0, target); }
+  }
+  function onScroll(){
+    var y = window.scrollY + 120;
+    var idx = 0;
+    sections.forEach(function(sec, i){ if(sec && sec.offsetTop <= y){ idx = i; } });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+    if(idx !== lastIdx){ lastIdx = idx; if(window.scrollY > 300){ centerChip(links[idx]); } }
+    document.getElementById('topBtn').classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  document.getElementById('topBtn').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

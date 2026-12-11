@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3D2B">
+<title>엄마와 아이가 함께 쓰는 AI 실습 노트 | 청음복지관 2026년 5차 부모교육</title>
+<style>
+/* ---------- 페이퍼로지 (Paperozi) ---------- */
+@font-face{font-family:"Paperozi";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Paperozi";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Paperozi";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Paperozi";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Paperozi";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+
+:root{
+  --green:#1F3D2B;
+  --green-dark:#0D2B22;
+  --cream:#FAF8F2;
+  --gold:#FFC24B;
+  --ink:#1B241F;
+  --muted:#5E6A63;
+  --line:#E3DED2;
+  --white:#FFFFFF;
+  --ok:#2E7D52;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:"Paperozi",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+  font-size:17px;line-height:1.75;word-break:keep-all;-webkit-text-size-adjust:100%;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px 80px}
+
+.hero{
+  margin:18px auto 0;max-width:880px;
+  background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);
+  border-radius:26px;padding:34px 26px 30px;color:var(--cream);position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-60px;bottom:-90px;width:230px;height:230px;
+  border-radius:50%;background:rgba(255,194,75,.10);
+}
+.kicker{
+  display:inline-block;font-size:13px;font-weight:700;color:var(--gold);
+  border:1px solid rgba(255,194,75,.45);border-radius:999px;padding:6px 13px;margin-bottom:18px;
+}
+.hero h1{margin:0 0 14px;font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.02em}
+.hero p.lead{margin:0 0 18px;font-size:16.5px;color:#E8EEE7;line-height:1.7}
+.hero .meta{font-size:13.5px;color:#B9C9BC}
+.hero .meta b{color:var(--gold);font-weight:700}
+.hero .need{
+  display:inline-flex;align-items:center;gap:8px;margin-top:6px;
+  background:rgba(255,255,255,.10);border-radius:12px;padding:10px 14px;font-size:14.5px;color:#E8EEE7;
+}
+.hero .need b{color:var(--gold)}
+
+.navbar{
+  position:sticky;top:0;z-index:40;background:rgba(250,248,242,.94);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);margin:16px 0 8px;
+}
+.navscroll{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;scrollbar-width:none}
+.navscroll::-webkit-scrollbar{display:none}
+.navscroll a{
+  flex:0 0 auto;text-decoration:none;color:var(--green);background:var(--white);
+  border:1px solid var(--line);border-radius:999px;padding:11px 16px;
+  font-size:14.5px;font-weight:600;white-space:nowrap;transition:transform .12s ease,background .2s ease;
+}
+.navscroll a:active{transform:scale(.95);background:#F1EDE3}
+.navscroll a.on{background:var(--green);color:var(--cream);border-color:var(--green)}
+
+section{margin:34px 0 0;scroll-margin-top:84px}
+.snum{
+  display:inline-block;background:var(--green);color:var(--gold);font-size:13px;font-weight:800;
+  border-radius:8px;padding:3px 9px;margin-bottom:10px;letter-spacing:.04em;
+}
+h2{font-size:24px;font-weight:800;line-height:1.4;margin:0 0 8px;color:var(--green);letter-spacing:-.02em}
+.sub{margin:0 0 18px;color:var(--muted);font-size:15.5px}
+h3{font-size:19px;font-weight:700;margin:26px 0 10px;color:var(--green)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 12px}
+.card p{margin:0 0 10px}
+.card p:last-child{margin-bottom:0}
+
+/* ---------- 시작하기 스텝 ---------- */
+.steps4{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps4 li{
+  counter-increment:s;position:relative;padding:16px 18px 16px 58px;
+  background:var(--white);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;
+}
+.steps4 li::before{
+  content:counter(s);position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;
+  background:var(--green);color:var(--gold);font-weight:800;font-size:15px;
+  display:flex;align-items:center;justify-content:center;
+}
+.steps4 b{color:var(--green)}
+.steps4 span.hint{display:block;color:var(--muted);font-size:14.5px;margin-top:4px;line-height:1.6}
+.tip{background:#F2F6F2;border-radius:16px;padding:16px 18px;font-size:15.5px;margin:12px 0}
+.tip b{color:var(--green)}
+
+/* ---------- 실습 카드 ---------- */
+.practice{
+  background:var(--white);border:1px solid var(--line);border-radius:22px;
+  padding:0;margin:0 0 18px;overflow:hidden;
+}
+.practice .head{
+  background:var(--green);color:var(--cream);padding:18px 20px;display:flex;gap:12px;align-items:flex-start;
+}
+.practice .head .num{
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--green-dark);
+  font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+.practice .head h3{margin:0;color:var(--cream);font-size:19px;line-height:1.45;font-weight:800}
+.practice .head .where{display:block;font-size:13px;color:#BFD0C2;margin-top:4px;font-weight:600}
+.practice .body{padding:18px 20px 20px}
+.practice .body p{margin:0 0 12px;font-size:15.5px}
+
+.steps3{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.steps3 span{
+  background:#F2F6F2;color:var(--green);border-radius:10px;padding:7px 11px;font-size:13.5px;font-weight:600;
+}
+
+.promptbox{
+  background:#0D2B22;border-radius:16px;padding:18px 16px 16px;position:relative;margin:0 0 12px;
+}
+.promptbox .plabel{
+  font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.06em;display:block;margin-bottom:8px;
+}
+.promptbox .ptext{
+  color:#FAF8F2;font-size:17px;line-height:1.65;margin:0 0 14px;font-weight:500;
+}
+.promptbox .ptext.short{font-size:17.5px}
+.copybtn{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  min-height:56px;padding:14px 16px;border:0;border-radius:14px;
+  background:var(--gold);color:var(--green-dark);font-family:inherit;
+  font-size:17px;font-weight:800;cursor:pointer;letter-spacing:-.01em;
+  transition:transform .12s ease,background .2s ease;
+}
+.copybtn:active{transform:scale(.97);background:#F0B336}
+.copybtn.copied{background:#2E7D52;color:#fff}
+.copybtn .ic{font-size:19px;line-height:1}
+
+.smallcopy{
+  display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px;
+}
+.smallcopy button{
+  font-family:inherit;font-size:14.5px;font-weight:600;color:var(--green);
+  background:#F6F3EA;border:1px solid var(--line);border-radius:999px;
+  padding:11px 14px;min-height:46px;cursor:pointer;text-align:left;line-height:1.45;
+  transition:transform .12s ease,background .2s ease;
+}
+.smallcopy button:active{transform:scale(.96);background:#EDE8DA}
+.smallcopy button.copied{background:#2E7D52;color:#fff;border-color:#2E7D52}
+
+.aftercopy{font-size:14px;color:var(--muted);margin:10px 0 0;line-height:1.65}
+details{background:#FBF9F4;border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+summary{
+  list-style:none;cursor:pointer;padding:15px 48px 15px 16px;position:relative;
+  font-size:15.5px;font-weight:700;color:var(--green);min-height:54px;display:flex;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";position:absolute;right:15px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border-radius:50%;background:#EFEADD;color:var(--green);
+  font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+details[open] summary::after{content:"–";background:var(--green);color:var(--cream)}
+.dbody{padding:0 16px 16px;font-size:15px;line-height:1.75}
+.dbody ol,.dbody ul{margin:0 0 8px;padding-left:19px}
+.dbody li{margin-bottom:6px}
+
+/* ---------- 아이디어 목록 ---------- */
+.ideas{list-style:none;padding:0;margin:0}
+.ideas li{
+  background:var(--white);border:1px solid var(--line);border-radius:16px;
+  padding:16px 18px;margin-bottom:10px;
+}
+.ideas b{display:block;color:var(--green);font-size:16.5px;margin-bottom:4px}
+.ideas span{color:#40514A;font-size:15px;line-height:1.65}
+.ideas em{
+  display:block;margin-top:8px;font-style:normal;color:var(--green);
+  background:#F2F6F2;border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.6;
+}
+
+/* ---------- 약속 ---------- */
+.promise{display:grid;gap:10px}
+.promise .p{
+  display:flex;gap:14px;align-items:flex-start;background:var(--white);
+  border:1px solid var(--line);border-radius:16px;padding:16px 18px;
+}
+.promise .p .ic{
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#FFF6E2;color:#7A5A12;
+  display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;
+}
+.promise .p div b{display:block;color:var(--green);font-size:16px;margin-bottom:3px}
+.promise .p div span{font-size:15px;color:#40514A;line-height:1.65}
+
+/* ---------- 실습 체크 ---------- */
+.progress-card{background:var(--green);color:var(--cream);border-radius:20px;padding:20px;margin:0 0 16px}
+.progress-card .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.progress-card .label{font-size:14px;color:#C9D6CB}
+.progress-card .count{font-size:15px;font-weight:700;color:var(--gold)}
+.bar{height:12px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .35s ease}
+.progress-card .done{margin:12px 0 0;font-size:14.5px;color:var(--gold);font-weight:700;display:none}
+.progress-card.complete .done{display:block}
+
+.checklist{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:8px 16px 12px;margin-bottom:12px}
+.check{
+  display:flex;align-items:flex-start;gap:13px;padding:14px 4px;border-radius:12px;
+  cursor:pointer;min-height:56px;transition:background .15s ease;
+}
+.check:active{background:#F7F4EC}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.check .box{
+  flex:0 0 auto;width:27px;height:27px;border-radius:9px;border:2px solid #C9CFC9;
+  background:var(--white);margin-top:2px;position:relative;transition:all .15s ease;
+}
+.check .box::after{
+  content:"";position:absolute;left:8px;top:3px;width:7px;height:13px;
+  border:solid var(--white);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);
+  transition:transform .15s ease;
+}
+.check .txt{font-size:16px;line-height:1.6}
+.check .txt small{display:block;color:var(--muted);font-size:14px;margin-top:3px;line-height:1.55}
+.check input:checked + .box{background:var(--ok);border-color:var(--ok)}
+.check input:checked + .box::after{transform:rotate(45deg) scale(1)}
+.check input:checked ~ .txt{color:#8A938C;text-decoration:line-through;text-decoration-color:#C7CEC8}
+.check input:focus-visible + .box{outline:3px solid rgba(255,194,75,.8);outline-offset:2px}
+
+.reset{
+  display:block;width:100%;margin:2px 0 0;padding:14px;border-radius:14px;background:var(--white);
+  border:1px solid var(--line);color:var(--muted);font-family:inherit;font-size:14.5px;font-weight:600;
+  cursor:pointer;min-height:52px;
+}
+.reset:active{background:#F1EDE3}
+
+/* ---------- 토스트 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:var(--green-dark);color:var(--cream);border:1px solid rgba(255,194,75,.5);
+  padding:13px 20px;border-radius:999px;font-size:15px;font-weight:700;white-space:nowrap;
+  box-shadow:0 10px 30px rgba(13,43,34,.35);z-index:90;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+  max-width:92vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast b{color:var(--gold)}
+
+.foot{
+  margin:42px 0 0;padding:24px 4px 0;border-top:1px solid var(--line);
+  color:var(--muted);font-size:13.5px;line-height:1.75;
+}
+.foot b{color:var(--green)}
+.goTop{
+  position:fixed;right:16px;bottom:18px;z-index:50;width:52px;height:52px;border-radius:50%;border:0;
+  background:var(--green);color:var(--cream);font-size:20px;font-weight:800;
+  box-shadow:0 8px 22px rgba(13,43,34,.28);cursor:pointer;opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .12s ease;display:flex;align-items:center;justify-content:center;
+}
+.goTop.show{opacity:1;pointer-events:auto}
+.goTop:active{transform:scale(.93)}
+
+@media (max-width:620px){
+  body{font-size:16.5px}
+  .hero{padding:28px 20px 26px;border-radius:22px;margin-top:12px}
+  .hero h1{font-size:25px}
+  .hero p.lead{font-size:15.5px}
+  h2{font-size:21px}
+  .practice .head{padding:16px}
+  .practice .body{padding:16px}
+  .promptbox{padding:16px 14px 14px}
+  .promptbox .ptext{font-size:16.5px}
+}
+@media print{
+  .navbar,.goTop,.copybtn,.reset,.toast{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .hero{background:#fff;color:#111;border:2px solid #1F3D2B}
+  .hero h1,.kicker,.hero .meta{color:#1F3D2B}
+  .practice{break-inside:avoid}
+  .promptbox{background:#fff;border:1.5px solid #1F3D2B}
+  .promptbox .ptext,.promptbox .plabel{color:#111}
+  details:not([open]) .dbody{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="kicker">청음복지관 2026년 5차 부모교육 · AI 활용</span>
+  <h1>엄마와 아이가<br>함께 쓰는 AI 실습 노트</h1>
+  <p class="lead">오늘 강의에서 만들어 본 것을 그대로 따라 하실 수 있게 담았습니다. 노란 버튼만 누르면 주문 문장이 복사됩니다. 붙여 넣고 보내기만 하세요.</p>
+  <p class="meta">2026. 12. 05. · <b>더콘텐츠스쿨 대표강사 오현주</b></p>
+  <p class="need">준비물은 <b>스마트폰 한 대</b>뿐입니다. 새로 결제하거나 가입하실 것은 없습니다.</p>
+</header>
+
+<div class="wrap">
+
+  <nav class="navbar" aria-label="차례">
+    <div class="navscroll">
+      <a href="#a1">시작하기</a>
+      <a href="#a2">따라 하기 3</a>
+      <a href="#a3">더 해 보기</a>
+      <a href="#a4">AI 비서</a>
+      <a href="#a5">세 가지 약속</a>
+      <a href="#a6">오늘 체크</a>
+    </div>
+  </nav>
+
+  <!-- 1 -->
+  <section id="a1">
+    <span class="snum">01</span>
+    <h2>제미나이, 3분이면 시작합니다</h2>
+    <p class="sub">무료 앱입니다. 이미 쓰고 계신 구글 계정으로 그대로 시작하시면 됩니다.</p>
+
+    <ol class="steps4">
+      <li><b>앱을 설치합니다</b><span class="hint">플레이스토어나 앱스토어에서 '제미나이'를 검색해 설치하세요. 무료입니다.</span></li>
+      <li><b>평소 쓰시는 구글 계정으로 들어갑니다</b><span class="hint">새로 가입하지 않으셔도 됩니다. 지메일 쓰실 때 그 계정 그대로입니다.</span></li>
+      <li><b>화면 아래 + 버튼을 누릅니다</b><span class="hint">그 위에 [이미지]와 [캔버스]가 나옵니다. 그림은 이미지, 앱이나 놀이는 캔버스입니다.</span></li>
+      <li><b>하고 싶은 말을 그대로 적고 보냅니다</b><span class="hint">어려운 말 필요 없습니다. "이거 만들어줘" 하면 됩니다.</span></li>
+    </ol>
+
+    <div class="tip">
+      <b>결과가 마음에 안 들면?</b> 그냥 말하시면 됩니다. "이거 마음에 안 들어. 글씨를 더 크게 해 줘." 이것을 몇 번 반복하면 원하는 모양이 나옵니다. 말로 고치는 것, 그게 전부입니다.
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="a2">
+    <span class="snum">02</span>
+    <h2>오늘 만든 세 가지, 그대로 따라 하기</h2>
+    <p class="sub">노란 버튼을 누르면 문장이 복사됩니다. 제미나이를 열고 붙여 넣은 뒤 보내기만 하세요.</p>
+
+    <!-- 1 -->
+    <div class="practice">
+      <div class="head">
+        <span class="num">1</span>
+        <div>
+          <h3>칠판 손글씨 인포그래픽</h3>
+          <span class="where">제미나이 → 아래 + 버튼 → 이미지</span>
+        </div>
+      </div>
+      <div class="body">
+        <p><b>인포그래픽</b>은 정보를 그림 한 장으로 정리한 것입니다. 알면 쉬운 말입니다. 아이가 배운 것을 한 장에 붙여 놓고 볼 수 있습니다.</p>
+
+        <div class="promptbox">
+          <span class="plabel">주문 문장</span>
+          <p class="ptext" id="p1">인포그래픽으로 정리해. 칠판 느낌의 손글씨로 만들어줘.</p>
+          <button class="copybtn" type="button" data-copy="p1"><span class="ic">📋</span> 주문 문장 복사하기</button>
+        </div>
+
+        <div class="steps3"><span>① + 버튼 누르기</span><span>② 이미지 고르기</span><span>③ 붙여 넣고 보내기</span></div>
+
+        <details>
+          <summary>이렇게 바꿔서도 말해 보세요</summary>
+          <div class="dbody">
+            <p style="margin:0 0 9px;color:#5E6A63;font-size:14px">문장을 누르면 그대로 복사됩니다.</p>
+            <div class="smallcopy">
+              <button type="button" data-copy="v1">초등 1학년 50까지의 수 연산을 인포그래픽으로 그려줘</button>
+              <button type="button" data-copy="v2">조선시대 역사를 칠판 손글씨 인포그래픽으로 정리해줘</button>
+              <button type="button" data-copy="v3">우리 아이가 배운 한글 모음을 인포그래픽으로 그려줘</button>
+            </div>
+            <p style="margin:10px 0 0;color:#5E6A63">글씨가 작게 나오면 "글씨를 더 크게, 아이가 볼 거야"라고 한마디 더 하세요.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="practice">
+      <div class="head">
+        <span class="num">2</span>
+        <div>
+          <h3>손가락 따라 그리는 놀이</h3>
+          <span class="where">제미나이 → 아래 + 버튼 → 캔버스</span>
+        </div>
+      </div>
+      <div class="body">
+        <p>카메라 앞에서 검지를 움직이면 화면에 선이 따라 그려집니다. 손가락을 따라가는 이 기능을 '핸드트래킹'이라고 부릅니다. 아이가 글씨도 쓰고 하트도 그립니다. 손가락 하나로 노는 놀이입니다.</p>
+
+        <div class="promptbox">
+          <span class="plabel">주문 문장</span>
+          <p class="ptext" id="p2">핸드트래킹으로 손가락을 따라 그리는 놀이를 만들어줘. 폰에서 바로 할 수 있게 해줘.</p>
+          <button class="copybtn" type="button" data-copy="p2"><span class="ic">📋</span> 주문 문장 복사하기</button>
+        </div>
+
+        <div class="steps3"><span>① + 버튼 누르기</span><span>② 캔버스 고르기</span><span>③ 붙여 넣고 보내기</span></div>
+
+        <details>
+          <summary>이렇게 바꿔서도 말해 보세요</summary>
+          <div class="dbody">
+            <p style="margin:0 0 9px;color:#5E6A63;font-size:14px">문장을 누르면 그대로 복사됩니다.</p>
+            <div class="smallcopy">
+              <button type="button" data-copy="v4">하트 모양도 그려지게 해줘</button>
+              <button type="button" data-copy="v5">선 굵기와 색을 고를 수 있게 해줘</button>
+              <button type="button" data-copy="v6">화면에 '지우기' 버튼을 크게 넣어줘</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="practice">
+      <div class="head">
+        <span class="num">3</span>
+        <div>
+          <h3>7살 아이 아침 미션 대시보드</h3>
+          <span class="where">제미나이 → 아래 + 버튼 → 캔버스</span>
+        </div>
+      </div>
+      <div class="body">
+        <p>아침에 할 일 네 가지를 하나씩 눌러 지우는 화면입니다. 이런 화면을 '대시보드'라고 부릅니다. 다 채우면 보너스 칸이 나옵니다. "가기 싫어" 하던 아침이 조금 가벼워집니다.</p>
+
+        <div class="promptbox">
+          <span class="plabel">주문 문장</span>
+          <p class="ptext" id="p3">7살 아이를 위해 아침 대시보드를 폰에서 사용할 수 있게 만들어줘.</p>
+          <button class="copybtn" type="button" data-copy="p3"><span class="ic">📋</span> 주문 문장 복사하기</button>
+        </div>
+
+        <div class="steps3"><span>① + 버튼 누르기</span><span>② 캔버스 고르기</span><span>③ 붙여 넣고 보내기</span></div>
+
+        <details>
+          <summary>이렇게 바꿔서도 말해 보세요</summary>
+          <div class="dbody">
+            <p style="margin:0 0 9px;color:#5E6A63;font-size:14px">문장을 누르면 그대로 복사됩니다.</p>
+            <div class="smallcopy">
+              <button type="button" data-copy="v7">해야 할 일을 네 가지로 바꿔줘. 양치, 옷 입기, 밥 먹기, 가방 메기</button>
+              <button type="button" data-copy="v8">모두 끝내면 보너스 선물 칸이 나오게 해줘</button>
+              <button type="button" data-copy="v9">오늘 날씨와 시간, 학교 갈 때까지 남은 시간을 넣어줘</button>
+            </div>
+            <p style="margin:10px 0 0;color:#5E6A63">한 번에 다 고치려 하지 말고, 하나씩 말해 보세요. 그게 더 잘 됩니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <p class="aftercopy">복사 버튼이 안 눌리면, 문장을 손가락으로 길게 눌러 직접 복사하셔도 됩니다.</p>
+  </section>
+
+  <!-- 3 -->
+  <section id="a3">
+    <span class="snum">03</span>
+    <h2>여유가 되면, 이것도 해 보세요</h2>
+    <p class="sub">오늘 시간이 모자라 다 못 보여 드린 두 가지입니다. 똑같이 캔버스에서 합니다.</p>
+
+    <div class="practice">
+      <div class="head">
+        <span class="num">4</span>
+        <div>
+          <h3>우리 아이 미니 악기</h3>
+          <span class="where">제미나이 → 아래 + 버튼 → 캔버스</span>
+        </div>
+      </div>
+      <div class="body">
+        <p>화면을 누르면 소리가 나는 악기입니다. 1학년에 배우는 타악기로 만들어 봤습니다.</p>
+        <div class="promptbox">
+          <span class="plabel">주문 문장</span>
+          <p class="ptext" id="p4">우리 아이가 태블릿이나 스마트폰에서 연주할 수 있는 미니 악기 앱을 만들어줘. 악기는 북, 탬버린, 실로폰을 넣어줘.</p>
+          <button class="copybtn" type="button" data-copy="p4"><span class="ic">📋</span> 주문 문장 복사하기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="practice">
+      <div class="head">
+        <span class="num">5</span>
+        <div>
+          <h3>환경 보호 게임</h3>
+          <span class="where">제미나이 → 아래 + 버튼 → 캔버스</span>
+        </div>
+      </div>
+      <div class="body">
+        <p>쓰레기를 잡으면 점수가 올라가고, 동식물을 잡으면 안 된다고 알려 줍니다. 소리가 나게 만들었더니 아이들이 더 좋아했습니다.</p>
+        <div class="promptbox">
+          <span class="plabel">주문 문장</span>
+          <p class="ptext" id="p5">환경 보호 게임을 만들어줘. 쓰레기를 잡으면 점수가 올라가고, 동식물을 잡으면 안 된다고 알려줘. 잡을 때 소리가 나게 해줘.</p>
+          <button class="copybtn" type="button" data-copy="p5"><span class="ic">📋</span> 주문 문장 복사하기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="a4">
+    <span class="snum">04</span>
+    <h2>AI 비서에게 맡겨 본 일들</h2>
+    <p class="sub">말로 시키면 알아서 해 주는 비서입니다. 학부모님이 실제로 이렇게 쓰고 있습니다.</p>
+
+    <ul class="ideas">
+      <li>
+        <b>비 오는 날 우산 알림</b>
+        <span>일기예보를 매번 보지 않아서 아이를 비 맞고 보내는 일이 많다면.</span>
+        <em>"오늘 비 소식이 있으면 아침 7시에 나한테 전화해서 우산 챙기라고 알려줘."</em>
+      </li>
+      <li>
+        <b>담임 선생님께 전화</b>
+        <span>직접 전화드리기 어려울 때 대신 걸어 줍니다. 아이 일로 급할 때 쓸 수 있습니다.</span>
+        <em>"선생님께 전화해서, 아이가 어제 몸이 안 좋아서 결석한다고 전해 줘."</em>
+      </li>
+      <li>
+        <b>영어·일본어 한 문장씩</b>
+        <span>매일 같은 시간에 전화를 걸어 오게 해 두면, 아이와 함께 한 문장씩 연습하게 됩니다.</span>
+        <em>"매일 저녁 9시에 나한테 전화해서 영어 한 문장, 일본어 한 문장 연습하자고 해 줘."</em>
+      </li>
+      <li>
+        <b>잊기 쉬운 것 챙기기</b>
+        <span>구독 해지, 카드값, 갱신일처럼 깜빡하기 쉬운 것들을 미리 알려 줍니다.</span>
+        <em>"이번 달 카드값 정리해서 알려주고, 안 쓰는 구독은 해지할 때가 되면 알려줘."</em>
+      </li>
+      <li>
+        <b>급할 때 길 찾기</b>
+        <span>낯선 곳에서 화장실이 급할 때도 물어보면 됩니다.</span>
+        <em>"지금 있는 곳에서 가장 가까운 화장실을 찾아서 지도에 표시해 줘."</em>
+      </li>
+    </ul>
+
+    <div class="tip">
+      <b>사용 방법과 링크는</b> 강의에서 안내드린 대로 따로 전달됩니다. 처음이시면 이렇게 물어보세요. "나 너 처음인데, 어떻게 쓰는 거야?" 하고 그대로 물어보시면 됩니다.
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="a5">
+    <span class="snum">05</span>
+    <h2>아이와 쓸 때 지킬 세 가지</h2>
+    <p class="sub">AI는 편하지만, 아이 이야기를 넣을 때는 한 번 더 생각해 주세요.</p>
+
+    <div class="promise">
+      <div class="p">
+        <span class="ic">1</span>
+        <div>
+          <b>아이 얼굴 사진, 이름, 학교와 반은 넣지 않기</b>
+          <span>필요하면 '우리 아이', '7살'처럼 적으면 됩니다. 결과는 똑같이 나옵니다.</span>
+        </div>
+      </div>
+      <div class="p">
+        <span class="ic">2</span>
+        <div>
+          <b>집 주소, 연락처, 비밀번호는 넣지 않기</b>
+          <span>가계부를 정리할 때도 카드 번호 전체는 넣지 마세요. 쓴 곳과 금액만으로 충분합니다.</span>
+        </div>
+      </div>
+      <div class="p">
+        <span class="ic">3</span>
+        <div>
+          <b>AI가 만든 것은 엄마가 한 번 더 보기</b>
+          <span>틀린 내용이 섞일 수 있습니다. 전화를 걸거나 돈이 나가는 일은 꼭 확인한 뒤에 시키세요.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="a6">
+    <span class="snum">06</span>
+    <h2>오늘 3분 실습 체크</h2>
+    <p class="sub">해 보신 것만 눌러 주세요. 이 폰에 그대로 남습니다.</p>
+
+    <div class="progress-card" id="progressCard">
+      <div class="top">
+        <span class="label">오늘의 실습</span>
+        <span class="count" id="countText">0 / 5</span>
+      </div>
+      <div class="bar"><span id="barFill"></span></div>
+      <p class="done" id="doneText">오늘 몫은 다 하셨습니다. 아이와 한 번 같이 해 보세요.</p>
+    </div>
+
+    <div class="checklist">
+      <label class="check"><input type="checkbox" data-id="a01"><span class="box"></span><span class="txt">제미나이를 설치했어요<small>앱스토어·플레이스토어에서 '제미나이' 검색</small></span></label>
+      <label class="check"><input type="checkbox" data-id="a02"><span class="box"></span><span class="txt">칠판 손글씨 인포그래픽을 만들어 봤어요<small>+ 버튼 → 이미지 → 주문 문장 복사해서 붙여 넣기</small></span></label>
+      <label class="check"><input type="checkbox" data-id="a03"><span class="box"></span><span class="txt">손가락 따라 그리는 놀이를 만들어 봤어요<small>+ 버튼 → 캔버스 → 주문 문장 복사해서 붙여 넣기</small></span></label>
+      <label class="check"><input type="checkbox" data-id="a04"><span class="box"></span><span class="txt">아침 미션 대시보드를 만들어 봤어요<small>+ 버튼 → 캔버스 → 주문 문장 복사해서 붙여 넣기</small></span></label>
+      <label class="check"><input type="checkbox" data-id="a05"><span class="box"></span><span class="txt">아이와 같이 한 번 해 봤어요<small>아이가 직접 눌러 보게 해 주세요. 그게 제일 오래 남습니다.</small></span></label>
+    </div>
+
+    <button class="reset" id="resetBtn" type="button">체크한 것 모두 지우기</button>
+  </section>
+
+  <div class="foot">
+    <p><b>이 자료는</b> 2026년 12월 5일 청음복지관 5차 부모교육 「초등 입학부터 학교 적응까지, 우리 아이 성장 준비」 중 AI 활용 시간을 학부모님이 다시 해 보실 수 있도록 정리한 것입니다.</p>
+    <p>앱 화면과 기능은 업데이트에 따라 달라질 수 있습니다. 버튼 이름이 다르면 비슷한 것을 눌러 보시고, 모르면 앱에게 그대로 물어보세요.</p>
+    <p><b>더콘텐츠스쿨 · 대표강사 오현주</b></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="goTop" id="topBtn" type="button" aria-label="맨 위로">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 주문 문장 데이터 ---------- */
+  var VARS = {
+    v1: "초등 1학년 50까지의 수 연산을 인포그래픽으로 그려줘",
+    v2: "조선시대 역사를 칠판 손글씨 인포그래픽으로 정리해줘",
+    v3: "우리 아이가 배운 한글 모음을 인포그래픽으로 그려줘",
+    v4: "하트 모양도 그려지게 해줘",
+    v5: "선 굵기와 색을 고를 수 있게 해줘",
+    v6: "화면에 '지우기' 버튼을 크게 넣어줘",
+    v7: "해야 할 일을 네 가지로 바꿔줘. 양치, 옷 입기, 밥 먹기, 가방 메기",
+    v8: "모두 끝내면 보너스 선물 칸이 나오게 해줘",
+    v9: "오늘 날씨와 시간, 학교 갈 때까지 남은 시간을 넣어줘"
+  };
+
+  /* ---------- 토스트 ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(html){
+    toast.innerHTML = html;
+    toast.classList.add('show');
+    if(toastTimer){ clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* ---------- 복사 ---------- */
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.width = '1px';
+    ta.style.height = '1px';
+    ta.style.padding = '0';
+    ta.style.border = 'none';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try{
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+    }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text, done){
+    if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ done(true); })
+        .catch(function(){ done(legacyCopy(text)); });
+    }else{
+      done(legacyCopy(text));
+    }
+  }
+
+  function getText(id){
+    if(VARS[id]){ return VARS[id]; }
+    var el = document.getElementById(id);
+    return el ? el.textContent.replace(/\s+/g,' ').trim() : '';
+  }
+
+  function markButton(btn, ok){
+    var original = btn.getAttribute('data-original') || btn.innerHTML;
+    btn.setAttribute('data-original', original);
+    if(ok){
+      btn.classList.add('copied');
+      if(btn.classList.contains('copybtn')){
+        btn.innerHTML = '<span class="ic">✓</span> 복사됐어요';
+      }else{
+        btn.textContent = '복사됐어요 ✓';
+      }
+      setTimeout(function(){
+        btn.classList.remove('copied');
+        btn.innerHTML = original;
+      }, 1800);
+    }
+  }
+
+  function bindCopy(btn){
+    btn.addEventListener('click', function(){
+      var text = getText(btn.getAttribute('data-copy'));
+      if(!text){ return; }
+      copyText(text, function(ok){
+        if(ok){
+          showToast('<b>복사됐어요!</b> 제미나이에 붙여 넣으세요.');
+          markButton(btn, true);
+        }else{
+          showToast('복사가 안 됐어요. 문장을 길게 눌러 직접 복사해 주세요.');
+        }
+      });
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-copy]')).forEach(bindCopy);
+
+  /* ---------- 체크리스트 ---------- */
+  var STORE_KEY = "cheongeum2026-ai-checks-v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.check input[type="checkbox"]'));
+  var barFill = document.getElementById('barFill');
+  var countText = document.getElementById('countText');
+  var card = document.getElementById('progressCard');
+
+  function load(){
+    try{
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if(!raw){ return; }
+      var ids = JSON.parse(raw);
+      if(!Array.isArray(ids)){ return; }
+      boxes.forEach(function(b){
+        if(ids.indexOf(b.getAttribute('data-id')) > -1){ b.checked = true; }
+      });
+    }catch(e){}
+  }
+  function save(){
+    try{
+      var ids = boxes.filter(function(b){ return b.checked; })
+                     .map(function(b){ return b.getAttribute('data-id'); });
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(ids));
+    }catch(e){}
+  }
+  function render(){
+    var total = boxes.length;
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    var pct = total ? Math.round(done * 100 / total) : 0;
+    barFill.style.width = pct + '%';
+    countText.textContent = done + ' / ' + total;
+    if(done === total && total > 0){ card.classList.add('complete'); }
+    else{ card.classList.remove('complete'); }
+  }
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){ save(); render(); });
+  });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    if(!window.confirm('체크한 것을 모두 지울까요?')){ return; }
+    boxes.forEach(function(b){ b.checked = false; });
+    save(); render();
+  });
+  load(); render();
+
+  /* ---------- 탭 표시 · 맨 위로 ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.navscroll a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var navRow = document.querySelector('.navscroll');
+  var lastIdx = -1;
+  function centerChip(a){
+    if(!navRow || !a){ return; }
+    var cr = navRow.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    var target = navRow.scrollLeft + (ar.left - cr.left) - (navRow.clientWidth - ar.width) / 2;
+    try{ navRow.scrollTo({left: Math.max(0, target), behavior:'smooth'}); }
+    catch(e){ navRow.scrollLeft = Math.max(0, target); }
+  }
+  function onScroll(){
+    var y = window.scrollY + 120;
+    var idx = 0;
+    sections.forEach(function(sec, i){ if(sec && sec.offsetTop <= y){ idx = i; } });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+    if(idx !== lastIdx){ lastIdx = idx; if(window.scrollY > 300){ centerChip(links[idx]); } }
+    document.getElementById('topBtn').classList.toggle('show', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  document.getElementById('topBtn').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
