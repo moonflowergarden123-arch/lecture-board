@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>누림 학습 도구함</title>
+<meta name="description" content="중학생·예비중1을 위한 8칸 학습 도구함 — 시간관리·공부법·EBS 중학·학교알리미·서술형·제미나이·독서·한자. 로그인 없이 스마트폰에서 바로.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🧰</text></svg>">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#FFFFFF;
+  --surface:#F8FAFC;
+  --surface-2:#F1F5F9;
+  --ink:#0F172A;
+  --ink-2:#475569;
+  --ink-3:#7C8AA0;
+  --line:#E5EAF2;
+  --accent:#2563EB;
+  --accent-soft:#EFF6FF;
+  --ok:#059669;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 26px -16px rgba(15,23,42,.22);
+  --font:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  font-size:15px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #93C5FD;outline-offset:2px;border-radius:10px}
+
+/* ── 레이아웃 ── */
+.wrap{max-width:600px;margin:0 auto;padding:0 16px 8px}
+.topbar{
+  position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .inner{max-width:600px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{
+  display:flex;align-items:center;gap:9px;background:none;border:0;padding:6px 4px;cursor:pointer;
+  border-radius:12px;flex:1;min-width:0;text-align:left;
+}
+.brand .mark{
+  width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(150deg,#2563EB,#1D4ED8);color:#fff;font-weight:800;font-size:15px;
+  box-shadow:0 6px 14px -6px rgba(37,99,235,.7)
+}
+.brand .tt{min-width:0}
+.brand b{display:block;font-size:15px;letter-spacing:-.3px;line-height:1.2}
+.brand small{display:block;font-size:11px;color:var(--ink-3);letter-spacing:-.2px}
+.topchip{
+  flex:none;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+  border:1px solid #DBEAFE;border-radius:999px;padding:5px 10px;letter-spacing:-.2px
+}
+
+main{padding-bottom:96px}
+.screen{display:none;animation:fade .22s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── 공통 조각 ── */
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);margin-top:14px;
+}
+.card.soft{background:var(--surface);box-shadow:none}
+.card-h{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.card-h h3{font-size:15.5px;letter-spacing:-.35px;font-weight:800}
+.card-h .tag{
+  margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:-.2px;
+  color:var(--c,#2563EB);background:var(--cs,#EFF6FF);border-radius:999px;padding:3px 9px;flex:none
+}
+.card p.lead{font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.sub{font-size:12.5px;color:var(--ink-3);line-height:1.5}
+.hr{height:1px;background:var(--line);margin:14px 0}
+.s-why{font-size:13.5px;color:var(--ink-2);margin-top:6px;letter-spacing:-.2px}
+.s-num{
+  display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--c,#2563EB);
+  border-radius:7px;padding:2px 7px;letter-spacing:.5px;margin-bottom:8px
+}
+.s-head{padding-top:18px}
+.s-head h2{font-size:22px;letter-spacing:-.6px;font-weight:800}
+.screen>.wrap:first-child>.s-head{border-top:0}
+
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;
+  border-radius:15px;border:1px solid var(--line);background:#fff;color:var(--ink);
+  font-size:15px;font-weight:800;letter-spacing:-.3px;cursor:pointer;padding:0 14px;
+  transition:transform .1s ease, background .15s ease;text-decoration:none
+}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--c,#2563EB);border-color:transparent;color:#fff;box-shadow:0 10px 22px -14px var(--c,#2563EB)}
+.btn.ghost{background:var(--surface);border-color:var(--line);color:var(--ink-2);min-height:46px;font-size:13.5px}
+.btn.sm{min-height:44px;font-size:13.5px;border-radius:12px}
+.row{display:flex;gap:8px}
+.row>.btn{flex:1}
+.ext::after{content:"↗";font-size:14px;opacity:.9}
+
+.chk{
+  display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:none;border:0;
+  padding:12px 2px;cursor:pointer;border-radius:12px
+}
+.chk .box{
+  flex:none;width:24px;height:24px;border-radius:8px;border:2px solid #CBD5E1;background:#fff;
+  display:grid;place-items:center;margin-top:1px;transition:.15s
+}
+.chk .box svg{width:14px;height:14px;opacity:0;transform:scale(.6);transition:.15s;stroke:#fff;stroke-width:3.2;fill:none}
+.chk[aria-pressed="true"] .box{background:var(--c,#2563EB);border-color:var(--c,#2563EB)}
+.chk[aria-pressed="true"] .box svg{opacity:1;transform:none}
+.chk[aria-pressed="true"] .chk-t{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1.5px}
+.chk-t{font-size:14px;font-weight:700;letter-spacing:-.3px;line-height:1.45}
+.chk-d{display:block;font-size:12.5px;font-weight:400;color:var(--ink-2);margin-top:2px;letter-spacing:-.2px}
+
+
+input[type=text],textarea{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px 14px;
+  font-size:15px;line-height:1.5;letter-spacing:-.2px;transition:border-color .15s
+}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--c,#2563EB);box-shadow:0 0 0 3px var(--cs,#EFF6FF)}
+textarea{resize:vertical;min-height:84px}
+::placeholder{color:#A8B3C4}
+.fieldlabel{font-size:12px;font-weight:800;color:var(--ink-3);letter-spacing:-.1px;margin:0 0 6px 2px}
+.saved{font-size:11.5px;font-weight:700;color:var(--ok);opacity:0;transition:opacity .2s;margin-left:6px}
+.saved.on{opacity:1}
+.count{font-size:11.5px;color:var(--ink-3);text-align:right;margin-top:4px}
+
+/* ── 홈 ── */
+.hero{padding:22px 0 4px}
+.hero h1{font-size:26px;letter-spacing:-1px;font-weight:800;line-height:1.3}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:13.5px;color:var(--ink-2);margin-top:8px;letter-spacing:-.2px}
+.stampbar{
+  display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:13px 15px;margin-top:16px
+}
+.stampbar .n{font-size:24px;font-weight:800;letter-spacing:-1px;line-height:1;color:var(--accent)}
+.stampbar .n small{font-size:13px;color:var(--ink-3);font-weight:700}
+.stampbar .t{font-size:12.5px;color:var(--ink-2);letter-spacing:-.2px;font-weight:700}
+.stampbar .dots{margin-left:auto;display:flex;gap:4px;flex:none}
+.stampbar .dots i{width:7px;height:7px;border-radius:50%;background:#DCE3EC;display:block}
+.stampbar .dots i.on{background:var(--accent)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.tile{
+  position:relative;text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:14px 13px 13px;cursor:pointer;box-shadow:var(--shadow);min-height:118px;display:flex;
+  flex-direction:column;gap:6px;transition:transform .12s ease
+}
+.tile:active{transform:scale(.98)}
+.tile .ico{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--cs);
+  color:var(--c);margin-bottom:2px
+}
+.tile .ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:14.5px;letter-spacing:-.4px;font-weight:800;line-height:1.25}
+.tile span{font-size:11.5px;color:var(--ink-3);letter-spacing:-.2px;line-height:1.35}
+.tile .num{position:absolute;top:12px;right:12px;font-size:10.5px;font-weight:800;color:#C3CDDB}
+.tile .stamp{
+  position:absolute;bottom:10px;right:10px;width:20px;height:20px;border-radius:50%;
+  background:var(--c);display:grid;place-items:center;opacity:0;transform:scale(.5);transition:.2s
+}
+.tile .stamp svg{width:12px;height:12px;stroke:#fff;stroke-width:3.4;fill:none}
+.tile[data-done="1"] .stamp{opacity:1;transform:none}
+.tile[data-done="1"]{border-color:var(--c)}
+
+.foot{margin:26px 0 6px;text-align:center;font-size:11.5px;color:var(--ink-3);line-height:1.7}
+.foot b{color:var(--ink-2)}
+
+/* ── 시간관리 ── */
+.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.blk{
+  position:relative;aspect-ratio:1/1.06;border-radius:11px;border:1.5px dashed #D8DFE9;background:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;
+  padding:0;transition:transform .1s ease
+}
+.blk:active{transform:scale(.94)}
+.blk i{font-size:9.5px;font-style:normal;color:var(--ink-3);font-weight:700;letter-spacing:-.2px}
+.blk s{font-size:8.5px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:-.2px;opacity:.95}
+.blk[data-v="1"]{background:#2563EB;border-color:#2563EB;border-style:solid}
+.blk[data-v="2"]{background:#10B981;border-color:#10B981;border-style:solid}
+.blk[data-v="3"]{background:#F59E0B;border-color:#F59E0B;border-style:solid}
+.blk[data-v="4"]{background:#F472B6;border-color:#F472B6;border-style:solid}
+.blk[data-v="1"] i,.blk[data-v="2"] i,.blk[data-v="3"] i,.blk[data-v="4"] i{color:#fff;opacity:.92}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-2);font-weight:700;letter-spacing:-.2px}
+.legend i{width:9px;height:9px;border-radius:3px;display:block}
+.totals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.totals b{
+  font-size:12px;font-weight:800;letter-spacing:-.2px;background:var(--surface);border:1px solid var(--line);
+  border-radius:9px;padding:5px 9px;color:var(--ink-2)
+}
+
+.todo{display:flex;align-items:center;gap:10px;margin-top:9px}
+.todo .box{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid #CBD5E1;background:#fff;cursor:pointer;display:grid;place-items:center}
+.todo .box svg{width:15px;height:15px;stroke:#fff;stroke-width:3.2;fill:none;opacity:0;transition:.15s}
+.todo[data-done="1"] .box{background:var(--c,#2563EB);border-color:var(--c,#2563EB)}
+.todo[data-done="1"] .box svg{opacity:1}
+.todo input{border:0;border-bottom:1.5px solid var(--line);border-radius:0;padding:8px 2px;background:none}
+.todo input:focus{box-shadow:none;border-color:var(--c,#2563EB)}
+.todo[data-done="1"] input{color:var(--ink-3);text-decoration:line-through}
+
+.pomo{display:flex;flex-direction:column;align-items:center;padding-top:6px}
+.ringwrap{position:relative;width:196px;height:196px;margin:6px auto 2px}
+.ringwrap svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--surface-2);stroke-width:12}
+.ring-fg{fill:none;stroke:var(--c,#2563EB);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .3s linear,stroke .2s}
+.ringlabel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ringlabel .time{font-size:40px;font-weight:800;letter-spacing:-1.6px;font-variant-numeric:tabular-nums;line-height:1}
+.ringlabel .mode{font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.1px}
+.modes{display:flex;gap:7px;margin:10px 0 12px}
+.mode-chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;
+  font-weight:800;letter-spacing:-.2px;color:var(--ink-2);cursor:pointer;min-height:38px
+}
+.mode-chip[aria-pressed="true"]{background:var(--cs,#EFF6FF);border-color:var(--c,#2563EB);color:var(--c,#2563EB)}
+.pomo .row{width:100%;max-width:320px}
+.sessionline{font-size:12px;color:var(--ink-3);margin-top:10px;font-weight:700}
+.sessionline b{color:var(--c,#2563EB)}
+
+/* ── 공부법 4단계 ── */
+.steps{display:flex;gap:6px;margin-top:12px}
+.steps button{
+  flex:1;border:0;background:var(--surface);border-radius:11px;padding:9px 2px;font-size:11.5px;font-weight:800;
+  color:var(--ink-3);cursor:pointer;letter-spacing:-.3px;min-height:44px;border:1.5px solid transparent
+}
+.steps button[aria-current="true"]{background:var(--cs,#F5F3FF);border-color:var(--c,#7C3AED);color:var(--c,#7C3AED)}
+.steps button[data-past="1"]{color:var(--c,#7C3AED)}
+.stepbody{
+  margin-top:12px;background:var(--cs,#F5F3FF);border-radius:15px;padding:15px;min-height:120px
+}
+.stepbody h4{font-size:16px;letter-spacing:-.5px;color:var(--c,#7C3AED);font-weight:800}
+.stepbody p{font-size:13.5px;color:var(--ink-2);margin-top:6px;letter-spacing:-.2px}
+.stepbody .do{font-size:13px;font-weight:800;color:var(--ink);margin-top:10px}
+.stepnav{display:flex;gap:8px;margin-top:12px}
+
+/* ── 서술형 ── */
+.principle{border-left:3px solid var(--c,#D97706);padding:2px 0 2px 13px;margin-top:16px}
+.principle:first-child{margin-top:6px}
+.principle h4{font-size:14.5px;font-weight:800;letter-spacing:-.4px}
+.principle h4 span{display:inline-block;font-size:10.5px;color:#fff;background:var(--c,#D97706);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.principle p{font-size:13px;color:var(--ink-2);margin-top:4px;letter-spacing:-.2px}
+.principle .eg{font-size:12.5px;color:var(--ink-3);margin-top:5px;display:flex;gap:6px}
+.principle .eg b{color:var(--ok);font-weight:800;flex:none}
+.principle .eg s{color:#DC2626;text-decoration:none;font-weight:800;flex:none}
+.qbox{background:#FFFBEB;border:1px solid #FDE68A;border-radius:15px;padding:14px;margin-top:10px}
+.qbox .qtag{font-size:10.5px;font-weight:800;color:#B45309;letter-spacing:.2px}
+.qbox p{font-size:14px;font-weight:700;letter-spacing:-.3px;margin-top:5px;line-height:1.5}
+.conds{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.conds span{font-size:11.5px;font-weight:800;color:#92400E;background:#FEF3C7;border-radius:8px;padding:4px 8px;letter-spacing:-.2px}
+
+/* ── 링크 카드 ── */
+.linkcard{
+  display:flex;align-items:center;gap:12px;background:var(--cs,#EFF6FF);border:1px solid var(--line);
+  border-radius:17px;padding:13px 14px;margin-top:12px;text-decoration:none
+}
+.linkcard .g{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none;color:var(--c);font-weight:800;font-size:13px;letter-spacing:-.4px;border:1px solid var(--line)}
+.linkcard b{display:block;font-size:14.5px;letter-spacing:-.4px}
+.linkcard small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.linkcard .go{margin-left:auto;flex:none;font-size:19px;color:var(--c);line-height:1}
+
+.guide{display:flex;gap:12px;padding:13px 0;border-top:1px dashed var(--line)}
+.guide:first-of-type{border-top:0}
+.guide .n{
+  flex:none;width:26px;height:26px;border-radius:9px;background:var(--cs);color:var(--c);
+  display:grid;place-items:center;font-size:12px;font-weight:800
+}
+.guide>div>b{font-size:14px;letter-spacing:-.3px;display:block}
+.guide p{font-size:12.5px;color:var(--ink-2);margin-top:3px;letter-spacing:-.2px}
+.tip{display:flex;gap:9px;background:var(--surface);border-radius:13px;padding:12px;margin-top:9px}
+.tip .e{flex:none;font-size:15px;line-height:1.4}
+.tip>div>b{font-size:13px;letter-spacing:-.2px}
+.tip p{font-size:12.5px;color:var(--ink-2);margin-top:2px;letter-spacing:-.2px}
+
+/* ── 프롬프트 복사 ── */
+.promptcard{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:11px;background:#fff}
+.promptcard .ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.promptcard .ph b{font-size:13.5px;letter-spacing:-.3px}
+.promptcard .ph .n{width:22px;height:22px;border-radius:7px;background:#EEF2FF;color:#4F46E5;display:grid;place-items:center;font-size:11.5px;font-weight:800;flex:none}
+.promptcard pre{
+  margin:0;white-space:pre-wrap;word-break:keep-all;font-family:inherit;font-size:13px;line-height:1.62;
+  color:var(--ink-2);background:var(--surface);border-radius:12px;padding:12px
+}
+.copybtn{
+  margin-top:9px;width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--c,#4F46E5);
+  background:#fff;color:var(--c,#4F46E5);font-size:13.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:7px
+}
+.copybtn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+
+/* ── 독서 ── */
+.readstep{display:flex;gap:11px;padding:12px 0;border-top:1px dashed var(--line)}
+.readstep:first-of-type{border-top:0}
+.readstep .n{flex:none;width:24px;height:24px;border-radius:8px;background:var(--cs,#FFF1F2);color:var(--c,#E11D48);display:grid;place-items:center;font-size:11.5px;font-weight:800}
+.readstep>div>b{font-size:13.5px;letter-spacing:-.3px;display:block}
+.readstep p{font-size:12.5px;color:var(--ink-2);margin-top:2px;letter-spacing:-.2px}
+.log{margin-top:10px}
+.logitem{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--line);align-items:flex-start}
+.logitem:first-child{border-top:0}
+.logitem .d{flex:none;font-size:10.5px;font-weight:800;color:var(--ink-3);width:44px;padding-top:2px;letter-spacing:-.3px}
+.logitem b{font-size:13.5px;letter-spacing:-.3px;display:block}
+.logitem p{font-size:12.5px;color:var(--ink-2);margin-top:2px;letter-spacing:-.2px}
+.logitem button{border:0;background:none;color:#CBD5E1;font-size:15px;cursor:pointer;flex:none;padding:2px 4px;min-height:32px}
+.empty{font-size:12.5px;color:var(--ink-3);text-align:center;padding:16px 0}
+
+/* ── 한자 카드 ── */
+.flash{perspective:1200px;margin-top:12px}
+.flip{
+  position:relative;width:100%;min-height:216px;cursor:pointer;border:0;background:none;padding:0;
+  transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.2,.2,1);display:block
+}
+.flip.on{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;
+  border:1px solid var(--line);box-shadow:var(--shadow)
+}
+.face.front{background:#fff}
+.face.front .han{font-size:52px;font-weight:700;letter-spacing:2px;line-height:1.1;font-family:'Noto Serif KR',serif;color:var(--ink)}
+.face.front .hint{font-size:11.5px;color:var(--ink-3);margin-top:12px;font-weight:700}
+.face.front .idx{position:absolute;top:12px;left:14px;font-size:11px;font-weight:800;color:#C3CDDB}
+.face.back{background:var(--cs,#F0FDFA);transform:rotateY(180deg);align-items:flex-start;justify-content:center;text-align:left}
+.face.back .eum{font-size:12px;font-weight:800;color:var(--c,#0D9488);letter-spacing:.5px}
+.face.back .mean{font-size:19px;font-weight:800;letter-spacing:-.6px;margin-top:4px}
+.face.back .word{font-size:13px;color:var(--ink-2);margin-top:9px;letter-spacing:-.2px}
+.face.back .bu{font-size:11.5px;color:var(--ink-3);margin-top:7px;font-weight:700}
+.flipnav{display:flex;gap:8px;align-items:center;margin-top:11px}
+.flipnav .idx{font-size:12.5px;font-weight:800;color:var(--ink-3);flex:none;min-width:46px;text-align:center;font-variant-numeric:tabular-nums}
+
+.quizopt{
+  display:flex;align-items:center;gap:10px;width:100%;min-height:50px;border:1.5px solid var(--line);background:#fff;
+  border-radius:13px;padding:10px 13px;margin-top:8px;cursor:pointer;font-size:14.5px;font-weight:700;letter-spacing:-.2px;text-align:left
+}
+.quizopt .k{flex:none;width:22px;height:22px;border-radius:7px;background:var(--surface);color:var(--ink-3);display:grid;place-items:center;font-size:11.5px;font-weight:800}
+.quizopt.right{border-color:var(--ok);background:#ECFDF5;color:#065F46}
+.quizopt.right .k{background:var(--ok);color:#fff}
+.quizopt.wrong{border-color:#FCA5A5;background:#FEF2F2;color:#991B1B}
+.quizopt.wrong .k{background:#DC2626;color:#fff}
+.quizopt[disabled]{cursor:default;opacity:.95}
+.qfb{font-size:12.5px;color:var(--ink-2);margin-top:9px;letter-spacing:-.2px;line-height:1.55}
+.qfb b{color:var(--ink)}
+
+/* ── 하단 탭 ── */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);
+  backdrop-filter:saturate(180%) blur(12px);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom)
+}
+.tabbar .inner{display:grid;grid-template-columns:repeat(8,1fr);max-width:600px;margin:0 auto}
+.tab{
+  border:0;background:none;padding:7px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  cursor:pointer;color:var(--ink-3);position:relative;min-width:0
+}
+.tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab span{font-size:9px;font-weight:800;letter-spacing:-.5px;white-space:nowrap}
+.tab[data-current="1"]{color:var(--c,#2563EB)}
+.tab[data-current="1"]::before{content:"";position:absolute;top:2px;width:18px;height:3px;border-radius:2px;background:var(--c,#2563EB)}
+
+/* ── 토스트 ── */
+.toast{
+  position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:#0F172A;color:#fff;font-size:13px;font-weight:700;letter-spacing:-.2px;padding:11px 18px;
+  border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:60;max-width:90vw;text-align:center;
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.5)
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:560px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .tile{min-height:132px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="inner">
+    <button class="brand" id="homeBtn" aria-label="홈으로">
+      <span class="mark">누</span>
+      <span class="tt">
+        <b>누림 학습 도구함</b>
+        <small>중등·예비중1 8칸 학습 앱</small>
+      </span>
+    </button>
+    <span class="topchip" id="topchip">8칸</span>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ══════════ 홈 ══════════ -->
+  <section class="screen active" id="home">
+    <div class="wrap">
+      <div class="hero">
+        <h1>오늘부터 <em>8칸</em>만<br>손에 잡으면 돼요</h1>
+        <p>중학생이 되는 순간, 갑자기 많아지는 것들 — 시간·공부법·시험·서술형. 오늘 이 8칸을 하나씩 눌러 보세요. 로그인 없이, 저장도 그냥 됩니다.</p>
+        <div class="stampbar">
+          <span class="n"><span id="visitN">0</span><small>/8</small></span>
+          <span class="t">오늘 열어 본 칸</span>
+          <span class="dots" id="visitDots"></span>
+        </div>
+      </div>
+
+      <div class="grid" id="tiles">
+        <button class="tile" data-go="m1" style="--c:#2563EB;--cs:#EFF6FF">
+          <span class="num">01</span>
+          <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2"/></svg></span>
+          <b>시간관리</b>
+          <span>하루 블록·할 일 3개·25분 타이머</span>
+          <span class="stamp"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        </button>
+        <button class="tile" data-go="m2" style="--c:#7C3AED;--cs:#F5F3FF">
+          <span class="num">02</span>
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4.2v4.2h-4.2"/></svg></span>
+          <b>공부법</b>
+          <span>계획→실행→점검→고치기</span>
+          <span class="stamp"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        </button>
+        <button class="tile" data-go="m3" style="--c:#0284C7;--cs:#E0F2FE">
+          <span class="num">03</span>
+          <span class="ico"><svg viewBox="0 0 24 24"><rect x="2.8" y="4.4" width="18.4" height="12.4" rx="2.2"/><path d="M10 9.2l4.2 2.6L10 14.4z" fill="currentColor" stroke="none"/><path d="M8.6 20h6.8"/></svg></span>
+          <b>EBS 중학</b>
+          <span>예습·복습·내신 특강 3단계</span>
+          <span class="stamp"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        </button>
+        <button class="tile" data-go="m4" style="--c:#059669;--cs:#ECFDF5">
+          <span class="num">04</span>
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20.5V8.6L12 4l8 4.6v11.9"/><path d="M9.4 20.5v-4.6h5.2v4.6"/><path d="M8.6 10.4h.01M12 10.4h.01M15.4 10.4h.01"/></svg></span>
+          <b>학교알리미</b>
+          <span>우리 학교, 꼭 볼 3가지</span>
+          <span class="stamp"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        </button>
+        <button class="tile" data-go="m5" style="--c:#D97706;--cs:#FFFBEB">
+          <span class="num">05</span>
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 20.2h3.6L18 9.8l-3.6-3.6L4 16.6z"/><path d="M13.6 7l3.6 3.6"/><path d="M15.4 5.2l1.4-1.4 3.4 3.4-1.4 1.4"/></svg></span>
+          <b>서술형 대비</b>
+          <span>점수 안 깎이는 3원칙</span>
+          <span class="stamp"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        </button>
+        <button class="tile" data-go="m6" style="--c:#4F46E5;--cs:#EEF2FF">
+          <span class="num">06</span>
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/><path d="M18.4 16.4l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8z"/></svg></span>
+          <b>제미나이</b>
+          <span>질문 3종 원클릭 복사</span>
+          <span class="stamp"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        </button>
+        <button class="tile" data-go="m7" style="--c:#E11D48;--cs:#FFF1F2">
+          <span class="num">07</span>
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 6.6C10.4 5.2 8.2 4.7 4.8 5v13.2c3.4-.3 5.6.2 7.2 1.6 1.6-1.4 3.8-1.9 7.2-1.6V5c-3.4-.3-5.6.2-7.2 1.6z"/><path d="M12 6.6v13.2"/></svg></span>
+          <b>독서·문해력</b>
+          <span>3단계로 읽고 1줄 기록</span>
+          <span class="stamp"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        </button>
+        <button class="tile" data-go="m8" style="--c:#0D9488;--cs:#F0FDFA">
+          <span class="num">08</span>
+          <span class="ico"><svg viewBox="0 0 24 24"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3"/><path d="M8 8h8M8 12h3.4M15 12h1M8 16h3.4M15 16h1"/></svg></span>
+          <b>한자 공부</b>
+          <span>핵심 한자어 플래시카드</span>
+          <span class="stamp"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+        </button>
+      </div>
+
+      <p class="foot">
+        화성 모두누림센터 「미리 보는 중학생활」 · <b>더콘텐츠스쿨 진학연구소</b><br>
+        오현주 강사 · 2026.12.12
+      </p>
+    </div>
+  </section>
+
+  <!-- ══════════ 01 시간관리 ══════════ -->
+  <section class="screen" id="m1" style="--c:#2563EB;--cs:#EFF6FF">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="s-num">01</span>
+        <h2>시간관리</h2>
+        <p class="s-why">계획이 없으면 숙제는 꼭 밤 11시에 시작돼요. 하루를 눈으로 먼저 깔아 보면, 노는 시간도 당당해집니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>방학·주말 하루 블록</h3><span class="tag">눌러서 색칠</span></div>
+        <p class="lead">시간 칸을 누를 때마다 <b>공부 → 휴식 → 운동 → 식사</b>로 바뀌어요. 다 채우면 내 하루가 한눈에 보입니다.</p>
+        <div class="daygrid" id="daygrid"></div>
+        <div class="legend">
+          <span><i style="background:#2563EB"></i>공부</span>
+          <span><i style="background:#10B981"></i>휴식</span>
+          <span><i style="background:#F59E0B"></i>운동·놀이</span>
+          <span><i style="background:#F472B6"></i>식사·기타</span>
+        </div>
+        <div class="totals" id="daytotals"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn ghost sm" id="dayExample">예시로 채우기</button>
+          <button class="btn ghost sm" id="dayClear">전부 지우기</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>오늘 꼭 할 일 3가지</h3><span class="tag">저장됨</span></div>
+        <p class="lead">3개만 적으세요. 10개 적으면 0개 합니다. 체크는 자동 저장돼요.</p>
+        <div id="todos"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>25분 집중 타이머</h3><span class="tag">포모도로</span></div>
+        <p class="lead">25분 집중하고 5분 쉬기. 시작을 눌러 두고 책상만 정리해도 공부가 시작됩니다.</p>
+        <div class="pomo">
+          <div class="modes">
+            <button class="mode-chip" id="modeFocus" aria-pressed="true">25분 집중</button>
+            <button class="mode-chip" id="modeBreak" aria-pressed="false">5분 휴식</button>
+          </div>
+          <div class="ringwrap">
+            <svg viewBox="0 0 120 120" width="196" height="196" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="ringlabel">
+              <span class="time" id="pomoTime">25:00</span>
+              <span class="mode" id="pomoMode">집중</span>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn primary" id="pomoStart">시작</button>
+            <button class="btn ghost" id="pomoReset" style="flex:0 0 92px">초기화</button>
+          </div>
+          <div class="sessionline">오늘 집중 <b id="pomoCount">0</b>세션 · 25분 × 1세션 = <b>1</b>번의 몰입</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 02 공부법 ══════════ -->
+  <section class="screen" id="m2" style="--c:#7C3AED;--cs:#F5F3FF">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="s-num">02</span>
+        <h2>공부법</h2>
+        <p class="s-why">공부는 오래 앉아 있는 게 아니라, 한 바퀴를 도는 거예요. 계획 → 실행 → 점검 → 고치기, 네 칸만 돌면 됩니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>4단계 순환</h3><span class="tag">한 칸씩</span></div>
+        <p class="lead">칸을 눌러 오늘 내가 어디쯤인지 확인해 보세요.</p>
+        <div class="steps" id="studySteps">
+          <button data-step="0" aria-current="true">계획</button>
+          <button data-step="1">실행</button>
+          <button data-step="2">점검</button>
+          <button data-step="3">고치기</button>
+        </div>
+        <div class="stepbody" id="stepBody"></div>
+        <div class="stepnav">
+          <button class="btn ghost sm" id="stepPrev">← 이전</button>
+          <button class="btn primary sm" id="stepNext">다음 단계 →</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>오늘의 복습 기보</h3><span class="tag">자동 저장</span></div>
+        <p class="lead">오늘 배운 것 중 <b>딱 하나만</b> 내 말로 한 줄. 이 한 줄이 시험 3일 전의 나를 살립니다.</p>
+        <textarea id="studyMemo" placeholder="예) 지구 온난화는 ‘온실 기체가 열을 붙잡아서’ 생긴다 — 내가 설명할 땐 ‘이불’에 비유하기"></textarea>
+        <div class="count"><span class="saved" id="memoSaved">저장됨 ✓</span><span id="memoCount">0자</span></div>
+      </div>
+
+      <div class="card soft">
+        <div class="card-h"><h3>복습은 3번이면 남아요</h3></div>
+        <div class="tip"><span class="e">🌙</span><div><b>배운 날 저녁</b><p>수업 끝나고 10분. 노트를 덮고 기억나는 것만 말해 보기.</p></div></div>
+        <div class="tip"><span class="e">☀️</span><div><b>다음 날 아침</b><p>3분. 어제 그 한 줄을 다시 읽기. 여기서 ‘어?’ 하는 부분이 진짜 시험에 나옵니다.</p></div></div>
+        <div class="tip"><span class="e">📅</span><div><b>일주일 뒤</b><p>문제집에서 그 단원 3문제만 풀기. 맞히면 끝, 틀리면 그 자리에서 다시.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 03 EBS 중학 ══════════ -->
+  <section class="screen" id="m3" style="--c:#0284C7;--cs:#E0F2FE">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="s-num">03</span>
+        <h2>EBS 중학 활용법</h2>
+        <p class="s-why">학교 수업만으로 부족할 때, 학원 없이도 되는 가장 싼 방법이 EBS 중학이에요. 중요한 건 ‘많이 보기’가 아니라 ‘필요한 것만 한 번 더’입니다.</p>
+      </div>
+
+      <a class="linkcard" href="https://mid.ebs.co.kr" target="_blank" rel="noopener">
+        <span class="g">EBS</span>
+        <span><b>EBS 중학 열기</b><small>mid.ebs.co.kr · 무료 강의</small></span>
+        <span class="go">↗</span>
+      </a>
+
+      <div class="card">
+        <div class="card-h"><h3>이렇게 3단계로만</h3><span class="tag">순서 중요</span></div>
+        <div class="guide">
+          <span class="n">1</span>
+          <div><b>예습 — 수업 전 10분</b>
+            <p>다음 시간에 배울 단원 강의 <b>하나만</b> 1.5배속으로 봅니다. 목표는 이해가 아니라 “아, 이런 말이 나오는구나”입니다. 수업이 두 배로 들려요.</p></div>
+        </div>
+        <div class="guide">
+          <span class="n">2</span>
+          <div><b>복습 — 수업 후 15분</b>
+            <p>오늘 배운 곳에서 <b>모르는 부분만</b> 다시 봅니다. 처음부터 끝까지 다시 보면 시간만 날아가요. 틀린 문제의 해설 강의가 가장 값어치 있습니다.</p></div>
+        </div>
+        <div class="guide">
+          <span class="n">3</span>
+          <div><b>내신 특강 — 시험 3주 전</b>
+            <p>우리 학교 <b>시험 범위</b>와 같은 단원의 ‘내신 대비’ 강의를 골라 듣습니다. 범위가 다르면 아무리 좋은 강의도 소용없어요.</p></div>
+        </div>
+      </div>
+
+      <div class="card soft">
+        <div class="card-h"><h3>선배들이 아는 두 가지 팁</h3></div>
+        <div class="tip"><span class="e">⏩</span><div><b>1.2배속은 두 번째부터</b><p>처음 볼 땐 1배속(또는 1.25배속)으로. 두 번째 볼 때 1.5~2배속으로 돌리면 복습이 5분에 끝납니다. 처음부터 배속하면 ‘들은 것’만 남아요.</p></div></div>
+        <div class="tip"><span class="e">📕</span><div><b>오답 노트는 ‘틀린 것만’</b><p>맞힌 문제는 다시 안 봅니다. 틀린 문제만 ①내가 쓴 답 ②정답 ③왜 틀렸는지 한 줄. 3일 뒤 그 한 줄만 읽으면 됩니다.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 04 학교알리미 ══════════ -->
+  <section class="screen" id="m4" style="--c:#059669;--cs:#ECFDF5">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="s-num">04</span>
+        <h2>학교알리미</h2>
+        <p class="s-why">중학교는 ‘어디를 가느냐’보다 ‘그 학교가 무엇을 가르치고 무엇을 남기느냐’가 중요해요. 공개된 자료로 3가지만 확인하면 됩니다.</p>
+      </div>
+
+      <a class="linkcard" href="https://www.schoolinfo.go.kr" target="_blank" rel="noopener">
+        <span class="g">학교</span>
+        <span><b>학교알리미 열기</b><small>schoolinfo.go.kr · 전국 학교 공시</small></span>
+        <span class="go">↗</span>
+      </a>
+
+      <div class="card">
+        <div class="card-h"><h3>검색은 이렇게</h3><span class="tag">2분</span></div>
+        <div class="guide"><span class="n">1</span><div><b>학교 이름 검색</b><p>“남양중학교”처럼 우리 학교(또는 갈 학교) 이름을 넣고 → 목록에서 우리 학교를 누릅니다.</p></div></div>
+        <div class="guide"><span class="n">2</span><div><b>항목은 왼쪽 메뉴에서</b><p>‘교육과정 편성표’, ‘방과후학교’, ‘학업성취도’ 같은 항목을 하나씩 눌러 봅니다. 작년 자료부터 보이면 작년 것도 같이 보세요. 흐름이 보입니다.</p></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>꼭 볼 3가지</h3><span class="tag">체크</span></div>
+        <button class="chk" data-chk="sch1" aria-pressed="false">
+          <span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span class="chk-t">① 교육과정 편성표
+            <span class="chk-d">우리 학교가 어떤 과목을 몇 시간 하는지. 시험 범위·수행평가의 뿌리가 여기 있어요. 1학년 편성표를 미리 보면 첫 시험이 덜 무섭습니다.</span>
+          </span>
+        </button>
+        <button class="chk" data-chk="sch2" aria-pressed="false">
+          <span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span class="chk-t">② 방과후·동아리
+            <span class="chk-d">내가 넣을 수 있는 활동 목록. 생기부에 남는 건 성적보다 ‘무엇을 꾸준히 했느냐’인 경우가 많아요. 1학기 시작 전에 미리 골라 두세요.</span>
+          </span>
+        </button>
+        <button class="chk" data-chk="sch3" aria-pressed="false">
+          <span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+          <span class="chk-t">③ 학업성취·진학 현황
+            <span class="chk-d">우리 학교 학생들이 어디로 가는지, 어느 정도 수준인지. 남과 비교하려는 게 아니라, 내 계획의 ‘현실적인 출발점’을 알기 위해서예요.</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="card soft">
+        <div class="tip"><span class="e">💡</span><div><b>고등학교도 같은 방법</b><p>갈 고등학교 후보 2~3곳도 똑같이 검색해 보세요. 3년 뒤 내 생활이 어떻게 생겼는지 미리 그려지는 순간, 공부가 남의 일이 아니게 됩니다.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 05 서술형 ══════════ -->
+  <section class="screen" id="m5" style="--c:#D97706;--cs:#FFFBEB">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="s-num">05</span>
+        <h2>서술형 평가 대비</h2>
+        <p class="s-why">아는 것과 점수는 달라요. 서술형은 ‘채점 기준’에 맞춰 쓴 사람이 점수를 받습니다. 오늘 3원칙만 몸에 붙이면 3점이 5점이 됩니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>점수 안 깎이는 3원칙</h3><span class="tag">외우기</span></div>
+
+        <div class="principle">
+          <h4><span>1</span>조건 먼저 밑줄</h4>
+          <p>답을 쓰기 전에 문제의 조건을 <b>동그라미</b>로 표시합니다. “두 가지”, “30자 이상”, “근거를 들어”, “~의 관점에서”.</p>
+          <div class="eg"><b>○</b> 조건 3개에 답 3개 → 만점</div>
+          <div class="eg"><s>✕</s> 조건 2개만 답함 → 절반</div>
+        </div>
+
+        <div class="principle">
+          <h4><span>2</span>핵심 키워드 포함</h4>
+          <p>선생님은 채점할 때 <b>찾는 낱말</b>이 따로 있어요. ‘원인’을 묻는 문제엔 “~때문에/~해서”, ‘방법’을 묻는 문제엔 “~(하)면”이 들어가야 합니다.</p>
+          <div class="eg"><b>○</b> “온실 기체가 늘어나서 지구 평균 기온이 올라간다.”</div>
+          <div class="eg"><s>✕</s> “환경이 나빠져서 문제가 심해진다.” (키워드 없음)</div>
+        </div>
+
+        <div class="principle">
+          <h4><span>3</span>단문으로 또박또박</h4>
+          <p>한 문장에 한 가지. 길게 늘어놓으면 채점자가 내 답을 못 찾습니다. 잘 모르면 <b>짧고 정확하게</b>가 이깁니다.</p>
+          <div class="eg"><b>○</b> 두 문장, 각각 한 가지 내용</div>
+          <div class="eg"><s>✕</s> 한 문장에 세 가지를 섞기 → 감점</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>연습 — 지금 써 보기</h3><span class="tag">자동 저장</span></div>
+        <div class="qbox">
+          <span class="qtag">예시 문항 · 사회/과학형</span>
+          <p>우리 학교 급식에서 음식물 쓰레기를 줄일 방법을 두 가지 쓰고, 그중 하나를 고른 이유를 서술하시오.</p>
+          <div class="conds"><span>① 방법 2가지</span><span>② 이유는 ‘~때문에’로</span><span>③ 30자 이상</span></div>
+        </div>
+        <p class="fieldlabel" style="margin-top:12px">내 답</p>
+        <textarea id="essayDraft" placeholder="① 남기지 않고 먹을 만큼만 받는다. ② 잔반을 줄이는 캠페인을 한다. 이 중 ①을 고른 이유는, 남기는 양 자체를 줄이면 뒤에서 버리는 일도 함께 줄기 때문에…"></textarea>
+        <div class="count"><span class="saved" id="essaySaved">저장됨 ✓</span><span id="essayCount">0자</span></div>
+
+        <div class="hr"></div>
+        <p class="fieldlabel">쓰고 나서 30초 점검</p>
+        <button class="chk" data-chk="es1" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="chk-t">조건을 다 지켰나? (개수·글자 수·표현)</span></button>
+        <button class="chk" data-chk="es2" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="chk-t">핵심 키워드가 문장 안에 있나?</span></button>
+        <button class="chk" data-chk="es3" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span class="chk-t">한 문장에 한 가지씩, 짧게 끊었나?</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 06 제미나이 ══════════ -->
+  <section class="screen" id="m6" style="--c:#4F46E5;--cs:#EEF2FF">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="s-num">06</span>
+        <h2>제미나이 노트북 사용하기</h2>
+        <p class="s-why">AI는 답을 대신 써 주는 기계가 아니라, 내가 이해했는지 확인해 주는 선생님이에요. 질문이 구체적일수록 대답이 쓸 만해집니다.</p>
+      </div>
+
+      <a class="linkcard" href="https://gemini.google.com" target="_blank" rel="noopener">
+        <span class="g">G</span>
+        <span><b>Gemini 열기</b><small>gemini.google.com · 구글 계정으로 로그인</small></span>
+        <span class="go">↗</span>
+      </a>
+
+      <div class="card">
+        <div class="card-h"><h3>질문 프롬프트 3종</h3><span class="tag">복사해서 붙이기</span></div>
+        <p class="lead">복사 버튼을 누르고 Gemini 입력창에 붙여넣으세요. <b class="sub">[ ] 안의 낱말만 내 것으로 바꾸면 됩니다.</b></p>
+
+        <div class="promptcard">
+          <div class="ph"><span class="n">1</span><b>개념을 눈높이 비유로</b></div>
+          <pre data-prompt="나는 중학교 1학년이야. ‘[광합성]’을 초등학교 5학년 동생도 알아듣게, 우리 집 부엌에 있는 물건에 비유해서 설명해 줘. 어려운 낱말은 괄호 안에 쉬운 말로 풀어 주고, 마지막에 내가 스스로 설명해 볼 수 있는 질문 1개를 내 줘.">나는 중학교 1학년이야. ‘[광합성]’을 초등학교 5학년 동생도 알아듣게, 우리 집 부엌에 있는 물건에 비유해서 설명해 줘. 어려운 낱말은 괄호 안에 쉬운 말로 풀어 주고, 마지막에 내가 스스로 설명해 볼 수 있는 질문 1개를 내 줘.</pre>
+          <button class="copybtn" data-copy>복사하기</button>
+        </div>
+
+        <div class="promptcard">
+          <div class="ph"><span class="n">2</span><b>내 요약에서 빠진 것 찾기</b></div>
+          <pre data-prompt="아래는 내가 [과학 3단원]을 공부하고 직접 쓴 요약이야. 내가 쓴 내용 중 틀린 부분과, 꼭 들어가야 하는데 빠진 핵심을 각각 번호로 짚어 줘. 대신 정답을 다 써 주지는 말고, 내가 다시 찾아볼 수 있게 힌트만 줘. --- (여기에 내 요약을 붙여넣기)">아래는 내가 [과학 3단원]을 공부하고 직접 쓴 요약이야. 내가 쓴 내용 중 틀린 부분과, 꼭 들어가야 하는데 빠진 핵심을 각각 번호로 짚어 줘. 대신 정답을 다 써 주지는 말고, 내가 다시 찾아볼 수 있게 힌트만 줘.
+
+--- (여기에 내 요약을 붙여넣기)</pre>
+          <button class="copybtn" data-copy>복사하기</button>
+        </div>
+
+        <div class="promptcard">
+          <div class="ph"><span class="n">3</span><b>서술형 예상 문제 뽑기</b></div>
+          <pre data-prompt="중학교 1학년 [과학] ‘[기권과 날씨]’ 단원에서 나올 서술형 예상 문제를 2개 만들어 줘. 조건은 ① 답을 2문장 이내로 쓰게 할 것 ② 채점 기준(핵심 키워드)을 함께 보여 줄 것 ③ 내가 답을 쓰면 채점해 줄 수 있게 할 것. 문제만 먼저 보여 주고, 내가 답을 쓰면 그때 채점해 줘.">중학교 1학년 [과학] ‘[기권과 날씨]’ 단원에서 나올 서술형 예상 문제를 2개 만들어 줘. 조건은 ① 답을 2문장 이내로 쓰게 할 것 ② 채점 기준(핵심 키워드)을 함께 보여 줄 것 ③ 내가 답을 쓰면 채점해 줄 수 있게 할 것. 문제만 먼저 보여 주고, 내가 답을 쓰면 그때 채점해 줘.</pre>
+          <button class="copybtn" data-copy>복사하기</button>
+        </div>
+      </div>
+
+      <div class="card soft">
+        <div class="card-h"><h3>안전하게 쓰는 3가지 약속</h3></div>
+        <div class="tip"><span class="e">✍️</span><div><b>숙제는 내 말로 다시 쓰기</b><p>AI가 쓴 문장을 그대로 내면 선생님은 금방 알아요. 설명을 듣고 책을 덮은 뒤 내 말로 쓰는 게 진짜 실력입니다.</p></div></div>
+        <div class="tip"><span class="e">🔍</span><div><b>틀릴 수 있다는 걸 기억하기</b><p>AI는 그럴듯하게 틀린 말도 합니다. 숫자·연도·인물은 교과서로 꼭 확인하세요.</p></div></div>
+        <div class="tip"><span class="e">🔒</span><div><b>개인정보는 넣지 않기</b><p>이름·학교·전화번호·집 주소·사진은 절대 넣지 않습니다. 필요하면 “중1 학생”처럼 익명으로.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 07 독서 ══════════ -->
+  <section class="screen" id="m7" style="--c:#E11D48;--cs:#FFF1F2">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="s-num">07</span>
+        <h2>독서와 문해력 높이기</h2>
+        <p class="s-why">문해력은 책을 많이 읽어서가 아니라, 읽은 것을 <b>한 줄로 바꿔 본 횟수</b>만큼 늘어요. 오늘 읽은 글 하나로 3분만 해 봅시다.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>읽기 3단계</h3><span class="tag">3분</span></div>
+        <div class="readstep"><span class="n">1</span><div><b>문단별 핵심어 찾기</b><p>문단마다 <b>가장 중요한 낱말 하나</b>에 동그라미. 교과서든 기사든 똑같이. 모르는 낱말은 뜻을 추측해서 옆에 적어 둡니다.</p></div></div>
+        <div class="readstep"><span class="n">2</span><div><b>한 줄 요약</b><p>핵심어를 이어 붙여 <b>한 문장</b>으로. “~에 대해 ~라고 말한다” 틀을 쓰면 쉽습니다. 길어지면 아직 못 읽은 거예요.</p></div></div>
+        <div class="readstep"><span class="n">3</span><div><b>내 생각 붙이기</b><p>“나는 ~라고 생각한다. 왜냐하면 ~” 한 줄. 이 한 줄이 수행평가·서술형·면접에서 그대로 나옵니다.</p></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>오늘 읽은 책·글 기록</h3><span class="tag">자동 저장</span></div>
+        <p class="lead">제목과 세 줄만 남겨도, 한 달 뒤 내 기록장이 됩니다.</p>
+        <p class="fieldlabel" style="margin-top:10px">제목</p>
+        <input type="text" id="readTitle" placeholder="예) 수학의 역사">
+        <p class="fieldlabel" style="margin-top:10px">핵심어 3개</p>
+        <input type="text" id="readKeys" placeholder="예) 유리수, 음수, 온도">
+        <p class="fieldlabel" style="margin-top:10px">한 줄 요약</p>
+        <textarea id="readSummary" style="min-height:66px" placeholder="예) 음수는 실제로 존재하는 수이고, 온도처럼 0보다 작은 것을 나타낼 때 쓴다."></textarea>
+        <p class="fieldlabel" style="margin-top:10px">내 생각 한 줄</p>
+        <input type="text" id="readThought" placeholder="예) 내가 아침에 ‘영하 3도’를 못 읽었구나 싶었다.">
+        <button class="btn primary" id="readSave" style="margin-top:14px">기록장에 저장</button>
+        <div class="hr"></div>
+        <p class="fieldlabel">내 기록장 <span class="sub" id="readCount2"></span></p>
+        <div class="log" id="readLog"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 08 한자 ══════════ -->
+  <section class="screen" id="m8" style="--c:#0D9488;--cs:#F0FDFA">
+    <div class="wrap">
+      <div class="s-head">
+        <span class="s-num">08</span>
+        <h2>한자 공부하기</h2>
+        <p class="s-why">중학교 교과서 어휘의 절반은 한자어예요. 뜻을 알면 처음 보는 낱말도 읽힙니다. 카드를 눌러 뒤집어 보세요.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>핵심 한자어 카드</h3><span class="tag">10장</span></div>
+        <p class="lead">카드를 누르면 뜻이 나옵니다. ‘외웠어요’를 누르면 아래 칸이 채워져요.</p>
+        <div class="flash">
+          <button class="flip" id="flip" aria-label="카드 뒤집기">
+            <div class="face front">
+              <span class="idx" id="cardIdx">1 / 10</span>
+              <span class="han" id="cardHan">復習</span>
+              <span class="hint">눌러서 뜻 보기</span>
+            </div>
+            <div class="face back">
+              <span class="eum" id="cardEum">복습</span>
+              <span class="mean" id="cardMean"></span>
+              <span class="word" id="cardWord"></span>
+              <span class="bu" id="cardBu"></span>
+            </div>
+          </button>
+        </div>
+        <div class="flipnav">
+          <button class="btn ghost sm" id="cardPrev" style="flex:0 0 56px">←</button>
+          <span class="idx" id="cardCount">1 / 10</span>
+          <button class="btn ghost sm" id="cardNext" style="flex:0 0 56px">→</button>
+          <button class="btn ghost sm" id="cardKnown" style="flex:1">외웠어요</button>
+        </div>
+        <div class="stampbar" style="margin-top:14px;background:var(--cs)">
+          <span class="n" id="knownN">0</span>
+          <span class="t">외운 카드</span>
+          <span class="dots" id="knownDots"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>부수 미니 퀴즈</h3><span class="tag" id="quizTag">5문항</span></div>
+        <div id="quizBody"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabbar" aria-label="8개 메뉴">
+  <div class="inner" id="tabs">
+    <button class="tab" data-go="m1" style="--c:#2563EB" data-current="1">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2"/></svg><span>시간</span>
+    </button>
+    <button class="tab" data-go="m2" style="--c:#7C3AED">
+      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4.2v4.2h-4.2"/></svg><span>공부법</span>
+    </button>
+    <button class="tab" data-go="m3" style="--c:#0284C7">
+      <svg viewBox="0 0 24 24"><rect x="2.8" y="4.4" width="18.4" height="12.4" rx="2.2"/><path d="M10 9.2l4.2 2.6L10 14.4z" fill="currentColor" stroke="none"/><path d="M8.6 20h6.8"/></svg><span>EBS</span>
+    </button>
+    <button class="tab" data-go="m4" style="--c:#059669">
+      <svg viewBox="0 0 24 24"><path d="M4 20.5V8.6L12 4l8 4.6v11.9"/><path d="M9.4 20.5v-4.6h5.2v4.6"/></svg><span>알리미</span>
+    </button>
+    <button class="tab" data-go="m5" style="--c:#D97706">
+      <svg viewBox="0 0 24 24"><path d="M4 20.2h3.6L18 9.8l-3.6-3.6L4 16.6z"/><path d="M13.6 7l3.6 3.6"/></svg><span>서술형</span>
+    </button>
+    <button class="tab" data-go="m6" style="--c:#4F46E5">
+      <svg viewBox="0 0 24 24"><path d="M12 3.2l1.9 5.1 5.1 1.9-5.1 1.9L12 17.2l-1.9-5.1L5 10.2l5.1-1.9z"/></svg><span>제미나이</span>
+    </button>
+    <button class="tab" data-go="m7" style="--c:#E11D48">
+      <svg viewBox="0 0 24 24"><path d="M12 6.6C10.4 5.2 8.2 4.7 4.8 5v13.2c3.4-.3 5.6.2 7.2 1.6 1.6-1.4 3.8-1.9 7.2-1.6V5c-3.4-.3-5.6.2-7.2 1.6z"/><path d="M12 6.6v13.2"/></svg><span>독서</span>
+    </button>
+    <button class="tab" data-go="m8" style="--c:#0D9488">
+      <svg viewBox="0 0 24 24"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3"/><path d="M8 8h8M8 12h3.4M15 12h1M8 16h3.4M15 16h1"/></svg><span>한자</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ───── 저장 도우미 ───── */
+var S = {
+  get: function(k, d){
+    try{
+      var v = localStorage.getItem(k);
+      if(v === null || v === undefined) return d;
+      try { return JSON.parse(v); } catch(e){ return v; }
+    }catch(e){ return d; }
+  },
+  set: function(k, v){
+    try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){}
+  }
+};
+function $(s, r){ return (r||document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+
+var toastEl = $('#toast'), toastT = 0;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ toastEl.classList.remove('on'); }, 2000);
+}
+function vibrate(ms){ try{ if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+
+/* ───── 화면 전환 ───── */
+var screens = $$('.screen');
+var tabs = $$('#tabs .tab');
+var visited = S.get('nurim_visited', []);
+if(!Array.isArray(visited)) visited = [];
+
+function paintVisited(){
+  $('#visitN').textContent = visited.length;
+  var dots = '';
+  for(var i=0;i<8;i++){ dots += '<i class="' + (i < visited.length ? 'on' : '') + '"></i>'; }
+  $('#visitDots').innerHTML = dots;
+  $$('#tiles .tile').forEach(function(t){
+    t.setAttribute('data-done', visited.indexOf(t.getAttribute('data-go')) > -1 ? '1' : '0');
+  });
+  $('#topchip').textContent = visited.length + '칸 / 8';
+}
+
+function go(id){
+  var found = false;
+  screens.forEach(function(s){
+    var on = (s.id === id);
+    s.classList.toggle('active', on);
+    if(on) found = true;
+  });
+  if(!found) id = 'home';
+  tabs.forEach(function(t){ t.setAttribute('data-current', t.getAttribute('data-go') === id ? '1' : '0'); });
+  if(id !== 'home' && visited.indexOf(id) === -1 && id.charAt(0) === 'm'){
+    visited.push(id); S.set('nurim_visited', visited); paintVisited();
+  }
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-go]');
+  if(b){ go(b.getAttribute('data-go')); }
+});
+$('#homeBtn').addEventListener('click', function(){ go('home'); });
+
+/* ───── 토스트: 저장 표시 ───── */
+function flashSaved(el){
+  if(!el) return;
+  el.classList.add('on');
+  clearTimeout(el._t);
+  el._t = setTimeout(function(){ el.classList.remove('on'); }, 1600);
+}
+function debounce(fn, ms){
+  var t; return function(){ var a = arguments, c = this; clearTimeout(t); t = setTimeout(function(){ fn.apply(c, a); }, ms); };
+}
+
+/* ═══════ 01 시간관리 — 하루 블록 ═══════ */
+var HOURS = [];
+for(var h=8; h<=21; h++){ HOURS.push(h); }
+var blockLabels = {1:'공부', 2:'휴식', 3:'운동', 4:'식사'};
+
+function renderDay(){
+  var g = $('#daygrid');
+  var html = '';
+  HOURS.forEach(function(hh){
+    var v = Number(S.get('nurim_day_' + hh, 0)) || 0;
+    if(v < 0 || v > 4) v = 0;
+    html += '<button class="blk" data-h="' + hh + '" data-v="' + v + '" aria-label="' + hh + '시 ' + (blockLabels[v] || '비어 있음') + '">'
+          + '<i>' + (hh < 10 ? '0' + hh : hh) + '</i>'
+          + (v ? '<s>' + blockLabels[v] + '</s>' : '<s style="opacity:.25;color:#94A3B8">＋</s>')
+          + '</button>';
+  });
+  g.innerHTML = html;
+  paintTotals();
+}
+function paintTotals(){
+  var c = {1:0,2:0,3:0,4:0,0:0};
+  HOURS.forEach(function(hh){
+    var v = Number(S.get('nurim_day_' + hh, 0)) || 0;
+    if(!c.hasOwnProperty(v)) v = 0;
+    c[v]++;
+  });
+  var parts = [];
+  parts.push('<b style="color:#2563EB">공부 ' + c[1] + '시간</b>');
+  parts.push('<b style="color:#059669">휴식 ' + c[2] + '시간</b>');
+  parts.push('<b style="color:#B45309">운동·놀이 ' + c[3] + '시간</b>');
+  parts.push('<b style="color:#BE185D">식사 ' + c[4] + '시간</b>');
+  if(c[0]) parts.push('<b>빈 칸 ' + c[0] + '개</b>');
+  if(c[1] >= 3) parts.push('<b style="border-color:#BFDBFE;background:#EFF6FF;color:#1D4ED8">이 정도면 충분해요 👍</b>');
+  $('#daytotals').innerHTML = parts.join('');
+}
+$('#daygrid').addEventListener('click', function(e){
+  var b = e.target.closest('.blk');
+  if(!b) return;
+  var hh = b.getAttribute('data-h');
+  var v = Number(b.getAttribute('data-v')) || 0;
+  v = (v + 1) % 5;
+  S.set('nurim_day_' + hh, v);
+  b.setAttribute('data-v', v);
+  b.setAttribute('aria-label', hh + '시 ' + (blockLabels[v] || '비어 있음'));
+  b.querySelector('s').textContent = v ? blockLabels[v] : '＋';
+  b.querySelector('s').style.opacity = v ? '' : '.25';
+  b.querySelector('s').style.color = v ? '#fff' : '#94A3B8';
+  paintTotals();
+});
+$('#dayExample').addEventListener('click', function(){
+  var plan = {8:4, 9:1, 10:1, 11:2, 12:4, 13:2, 14:1, 15:1, 16:3, 17:3, 18:4, 19:1, 20:2, 21:2};
+  HOURS.forEach(function(hh){ S.set('nurim_day_' + hh, plan[hh] || 0); });
+  renderDay();
+  toast('예시 하루를 채웠어요. 내 것으로 고쳐 보세요!');
+});
+$('#dayClear').addEventListener('click', function(){
+  HOURS.forEach(function(hh){ S.set('nurim_day_' + hh, 0); });
+  renderDay();
+  toast('전부 지웠어요');
+});
+
+/* ═══════ 01 — To-Do 3가지 ═══════ */
+function renderTodos(){
+  var box = $('#todos');
+  var html = '';
+  for(var i=1;i<=3;i++){
+    var txt = S.get('nurim_todo_' + i + '_text', '');
+    var done = S.get('nurim_todo_' + i + '_done', false) ? 1 : 0;
+    html += '<div class="todo" data-i="' + i + '" data-done="' + done + '">'
+          + '<button class="box" aria-label="' + i + '번째 할 일 완료" aria-pressed="' + (done ? 'true':'false') + '"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></button>'
+          + '<input type="text" data-i="' + i + '" value="' + String(txt).replace(/"/g,'&quot;') + '" placeholder="' + ['수학 숙제 p.32~35','영어 단어 20개','내일 가방 미리 싸기'][i-1] + '">'
+          + '</div>';
+  }
+  box.innerHTML = html;
+}
+$('#todos').addEventListener('click', function(e){
+  var box = e.target.closest('.todo .box');
+  if(!box) return;
+  var row = box.closest('.todo'), i = row.getAttribute('data-i');
+  var now = row.getAttribute('data-done') === '1';
+  row.setAttribute('data-done', now ? '0' : '1');
+  box.setAttribute('aria-pressed', now ? 'false' : 'true');
+  S.set('nurim_todo_' + i + '_done', !now);
+  if(!now) vibrate(12);
+});
+$('#todos').addEventListener('input', debounce(function(e){
+  var inp = e.target.closest('input[data-i]');
+  if(!inp) return;
+  S.set('nurim_todo_' + inp.getAttribute('data-i') + '_text', inp.value);
+}, 300));
+
+/* ═══════ 01 — 포모도로 ═══════ */
+var pomo = {
+  mode: 'focus',
+  total: 25 * 60,
+  left: 25 * 60,
+  running: false,
+  endAt: 0,
+  timer: null
+};
+var CIRC = 2 * Math.PI * 52;
+
+function pomoPaint(){
+  var m = Math.floor(pomo.left / 60), s = Math.round(pomo.left % 60);
+  if(s === 60){ s = 0; m += 1; }
+  $('#pomoTime').textContent = (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+  var p = pomo.total > 0 ? (pomo.total - pomo.left) / pomo.total : 0;
+  if(p < 0) p = 0; if(p > 1) p = 1;
+  var fg = $('#ringFg');
+  fg.style.strokeDasharray = CIRC;
+  fg.style.strokeDashoffset = CIRC * (1 - p);
+  $('#pomoMode').textContent = (pomo.mode === 'focus' ? '집중' : '휴식') + (pomo.running ? ' 중' : '');
+  $('#pomoStart').textContent = pomo.running ? '일시정지' : (pomo.left < pomo.total ? '계속' : '시작');
+  $('#ringFg').style.stroke = pomo.mode === 'focus' ? '#2563EB' : '#10B981';
+  $('#pomoCount').textContent = S.get('nurim_pomo_sessions', 0);
+}
+function pomoSetMode(mode){
+  pomo.running = false;
+  clearInterval(pomo.timer); pomo.timer = null;
+  pomo.mode = mode;
+  pomo.total = (mode === 'focus' ? 25 : 5) * 60;
+  pomo.left = pomo.total;
+  $('#modeFocus').setAttribute('aria-pressed', mode === 'focus' ? 'true' : 'false');
+  $('#modeBreak').setAttribute('aria-pressed', mode === 'break' ? 'true' : 'false');
+  pomoPaint();
+}
+function pomoStop(){
+  pomo.running = false;
+  clearInterval(pomo.timer); pomo.timer = null;
+  pomoPaint();
+}
+function pomoStart(){
+  if(pomo.running){ pomoStop(); return; }
+  if(pomo.left <= 0) pomo.left = pomo.total;
+  pomo.running = true;
+  pomo.endAt = Date.now() + pomo.left * 1000;
+  clearInterval(pomo.timer);
+  pomo.timer = setInterval(function(){
+    pomo.left = Math.max(0, (pomo.endAt - Date.now()) / 1000);
+    if(pomo.left <= 0){
+      clearInterval(pomo.timer); pomo.timer = null; pomo.running = false;
+      if(pomo.mode === 'focus'){
+        var n = Number(S.get('nurim_pomo_sessions', 0)) + 1;
+        S.set('nurim_pomo_sessions', n);
+        vibrate([80,60,80]);
+        toast('25분 완료! 이제 5분 쉬어요 🎉');
+        pomoSetMode('break');
+      } else {
+        vibrate([60,40,60]);
+        toast('휴식 끝! 다시 25분 시작해요 💪');
+        pomoSetMode('focus');
+      }
+      return;
+    }
+    pomoPaint();
+  }, 250);
+  pomoPaint();
+}
+$('#pomoStart').addEventListener('click', pomoStart);
+$('#pomoReset').addEventListener('click', function(){ pomoSetMode(pomo.mode); toast('타이머를 처음으로 돌렸어요'); });
+$('#modeFocus').addEventListener('click', function(){ pomoSetMode('focus'); });
+$('#modeBreak').addEventListener('click', function(){ pomoSetMode('break'); });
+
+/* ═══════ 02 공부법 4단계 ═══════ */
+var STEPS = [
+  {
+    t: '계획 — 오늘 뭘 할지 정하기',
+    p: '책상에 앉기 전에 30초. 오늘 할 것을 “교과서 3쪽 + 문제 5개”처럼 숫자로 적습니다. “열심히”는 계획이 아니에요.',
+    d: '한 줄로: 오늘 끝낼 것을 숫자로 적었나?'
+  },
+  {
+    t: '실행 — 타이머로 한 덩어리',
+    p: '25분 타이머를 켜고 한 과목만. 알림이 오면 일어나서 5분. 시작이 어렵다면 가장 쉬운 1문제부터 푸는 게 요령입니다.',
+    d: '한 줄로: 폰은 다른 방에 뒀나?'
+  },
+  {
+    t: '점검 — 맞았는지 확인',
+    p: '푼 문제는 바로 채점이 아니라, 조금 있다가 채점합니다. 틀린 이유를 “몰라서 / 헷갈려서 / 계산 실수”로 구분해 보세요.',
+    d: '한 줄로: 틀린 이유를 한 낱말로 정리했나?'
+  },
+  {
+    t: '고치기 — 다음에 바꿀 한 가지',
+    p: '여기가 가장 중요한 칸인데 대부분 건너뜁니다. “내일은 문제를 먼저 풀고 강의를 듣자.” 하나만 바꿔서 다시 계획으로.',
+    d: '한 줄로: 다음에 바꿀 것 한 가지만!'
+  }
+];
+function renderStep(i){
+  i = Number(i);
+  if(!(i >= 0 && i <= 3)) i = 0;
+  $$('#studySteps button').forEach(function(b){
+    var k = Number(b.getAttribute('data-step'));
+    b.setAttribute('aria-current', k === i ? 'true' : 'false');
+    if(k < i) b.setAttribute('data-past', '1'); else b.removeAttribute('data-past');
+  });
+  var s = STEPS[i];
+  $('#stepBody').innerHTML = '<h4>' + s.t + '</h4><p>' + s.p + '</p><p class="do">✔ ' + s.d + '</p>';
+  S.set('nurim_study_step', i);
+}
+$('#studySteps').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-step]');
+  if(b) renderStep(b.getAttribute('data-step'));
+});
+$('#stepNext').addEventListener('click', function(){
+  var cur = Number(S.get('nurim_study_step', 0)) || 0;
+  renderStep((cur + 1) % 4);
+});
+$('#stepPrev').addEventListener('click', function(){
+  var cur = Number(S.get('nurim_study_step', 0)) || 0;
+  renderStep((cur + 3) % 4);
+});
+
+/* 메모 자동 저장 */
+function bindMemo(sel, key, countSel, savedSel){
+  var el = $(sel);
+  el.value = S.get(key, '') || '';
+  function upCount(){ if(countSel) $(countSel).textContent = el.value.length + '자'; }
+  upCount();
+  el.addEventListener('input', debounce(function(){
+    S.set(key, el.value);
+    flashSaved($(savedSel));
+    upCount();
+  }, 350));
+}
+bindMemo('#studyMemo', 'nurim_study_memo', '#memoCount', '#memoSaved');
+bindMemo('#essayDraft', 'nurim_essay_draft', '#essayCount', '#essaySaved');
+
+/* ═══════ 체크 버튼 공통 (학교알리미·서술형) ═══════ */
+$$('.chk[data-chk]').forEach(function(b){
+  var k = 'nurim_chk_' + b.getAttribute('data-chk');
+  b.setAttribute('aria-pressed', S.get(k, false) ? 'true' : 'false');
+  b.addEventListener('click', function(){
+    var on = b.getAttribute('aria-pressed') === 'true';
+    b.setAttribute('aria-pressed', on ? 'false' : 'true');
+    S.set(k, !on);
+    if(!on) vibrate(10);
+  });
+});
+
+/* ═══════ 06 프롬프트 복사 ═══════ */
+function copyFallback(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly','');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  var ok = false;
+  try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+$$('.copybtn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var pre = btn.parentNode.querySelector('pre');
+    var text = (pre.getAttribute('data-prompt') || pre.textContent || '').trim();
+    function done(){
+      btn.classList.add('done');
+      btn.textContent = '복사됐어요 ✓';
+      toast('복사했어요. Gemini 입력창에 붙여넣으세요!');
+      vibrate(12);
+      setTimeout(function(){
+        btn.classList.remove('done');
+        btn.textContent = '복사하기';
+      }, 2200);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){
+        if(copyFallback(text)) done();
+        else toast('복사가 안 됐어요. 글자를 길게 눌러 복사해 주세요.');
+      });
+    } else {
+      if(copyFallback(text)) done();
+      else toast('복사가 안 됐어요. 글자를 길게 눌러 복사해 주세요.');
+    }
+  });
+});
+
+/* ═══════ 07 독서 기록 ═══════ */
+function todayStr(){
+  var d = new Date();
+  return (d.getMonth()+1) + '/' + d.getDate();
+}
+function renderLog(){
+  var log = S.get('nurim_read_log', []);
+  if(!Array.isArray(log)) log = [];
+  $('#readCount2').textContent = log.length ? '· ' + log.length + '개' : '';
+  if(!log.length){
+    $('#readLog').innerHTML = '<p class="empty">아직 기록이 없어요. 첫 번째 기록을 남겨 보세요.</p>';
+    return;
+  }
+  $('#readLog').innerHTML = log.map(function(it, i){
+    return '<div class="logitem">'
+      + '<span class="d">' + (it.date || '') + '</span>'
+      + '<div style="flex:1;min-width:0">'
+      +   '<b>' + esc(it.title || '제목 없음') + '</b>'
+      +   (it.summary ? '<p>' + esc(it.summary) + '</p>' : '')
+      +   (it.thought ? '<p style="color:#9F1239">💭 ' + esc(it.thought) + '</p>' : '')
+      + '</div>'
+      + '<button data-del="' + i + '" aria-label="기록 삭제">✕</button>'
+      + '</div>';
+  }).join('');
+}
+function esc(s){
+  return String(s).replace(/[&<>"]/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];
+  });
+}
+['readTitle','readKeys','readSummary','readThought'].forEach(function(id){
+  var key = {readTitle:'nurim_read_title', readKeys:'nurim_read_keys', readSummary:'nurim_read_summary', readThought:'nurim_read_thought'}[id];
+  var el = document.getElementById(id);
+  el.value = S.get(key, '') || '';
+  el.addEventListener('input', debounce(function(){ S.set(key, el.value); }, 350));
+});
+$('#readSave').addEventListener('click', function(){
+  var title = $('#readTitle').value.trim();
+  var summary = $('#readSummary').value.trim();
+  var thought = $('#readThought').value.trim();
+  var keys = $('#readKeys').value.trim();
+  if(!title && !summary){
+    toast('제목이나 한 줄 요약 중 하나는 적어 주세요');
+    return;
+  }
+  var log = S.get('nurim_read_log', []);
+  if(!Array.isArray(log)) log = [];
+  log.unshift({ date: todayStr(), title: title, keys: keys, summary: summary, thought: thought });
+  if(log.length > 30) log = log.slice(0, 30);
+  S.set('nurim_read_log', log);
+  ['readTitle','readKeys','readSummary','readThought'].forEach(function(id){
+    document.getElementById(id).value = '';
+    S.set({readTitle:'nurim_read_title', readKeys:'nurim_read_keys', readSummary:'nurim_read_summary', readThought:'nurim_read_thought'}[id], '');
+  });
+  renderLog();
+  toast('기록장에 저장했어요 📚');
+  vibrate(15);
+});
+$('#readLog').addEventListener('click', function(e){
+  var b = e.target.closest('[data-del]');
+  if(!b) return;
+  var i = Number(b.getAttribute('data-del'));
+  var log = S.get('nurim_read_log', []);
+  if(!Array.isArray(log)) return;
+  log.splice(i, 1);
+  S.set('nurim_read_log', log);
+  renderLog();
+  toast('지웠어요');
+});
+
+/* ═══════ 08 한자 카드 ═══════ */
+var DECK = [
+  { han:'復習', eum:'복습', mean:'배운 것을 다시 익힘', word:'예) 수업이 끝나면 복습 노트를 편다', bu:'復의 부수 彳(두인변) · 다시 되풀이한다는 뜻' },
+  { han:'計劃', eum:'계획', mean:'미리 헤아려 세운 일의 순서', word:'예) 주말 계획을 종이에 적었다', bu:'計의 부수 言(말씀 언) · 劃은 刀(칼 도)' },
+  { han:'集中', eum:'집중', mean:'한곳에 모아 쏟음', word:'예) 25분 동안 한 과목에 집중한다', bu:'集의 부수 隹(새 추) · 中은 丨(뚫을 곤)' },
+  { han:'理解', eum:'이해', mean:'사리를 깨달아 앎', word:'예) 비유로 들으니 이해가 됐다', bu:'理의 부수 玉(구슬 옥, 王변)' },
+  { han:'傾聽', eum:'경청', mean:'귀를 기울여 들음', word:'예) 친구 말을 경청하는 태도', bu:'聽의 부수 耳(귀 이) · 傾은 亻(사람 인)' },
+  { han:'讀書', eum:'독서', mean:'책을 읽음', word:'예) 하루 20분 독서를 한다', bu:'讀의 부수 言(말씀 언) · 書는 曰(가로 왈)' },
+  { han:'努力', eum:'노력', mean:'힘을 다해 애씀', word:'예) 꾸준한 노력이 성적을 바꾼다', bu:'努의 부수 力(힘 력)' },
+  { han:'誠實', eum:'성실', mean:'정성스럽고 참됨', word:'예) 성실하게 기록한 학생이 이긴다', bu:'誠의 부수 言(말씀 언)' },
+  { han:'目標', eum:'목표', mean:'이르려고 정한 곳', word:'예) 이번 달 목표는 수학 80점', bu:'目의 부수 目(눈 목) · 標는 木(나무 목)' },
+  { han:'習慣', eum:'습관', mean:'되풀이해 몸에 밴 버릇', word:'예) 아침 5분 스트레칭이 습관이 됐다', bu:'習의 부수 羽(깃 우)' }
+];
+var cardIdx = 0;
+var known = S.get('nurim_hanja_known', []);
+if(!Array.isArray(known)) known = [];
+
+function renderCard(){
+  var c = DECK[cardIdx];
+  $('#cardHan').textContent = c.han;
+  $('#cardEum').textContent = c.eum;
+  $('#cardMean').textContent = c.mean;
+  $('#cardWord').textContent = c.word;
+  $('#cardBu').textContent = c.bu;
+  $('#cardIdx').textContent = (cardIdx + 1) + ' / ' + DECK.length;
+  $('#cardCount').textContent = (cardIdx + 1) + ' / ' + DECK.length;
+  $('#cardKnown').textContent = known.indexOf(cardIdx) > -1 ? '외웠어요 ✓' : '외웠어요';
+  $('#cardKnown').style.background = known.indexOf(cardIdx) > -1 ? '#0D9488' : '#fff';
+  $('#cardKnown').style.color = known.indexOf(cardIdx) > -1 ? '#fff' : '';
+  $('#flip').classList.remove('on');
+  paintKnown();
+}
+function paintKnown(){
+  $('#knownN').textContent = known.length;
+  var dots = '';
+  for(var i=0;i<DECK.length;i++){ dots += '<i class="' + (known.indexOf(i) > -1 ? 'on' : '') + '" style="' + (known.indexOf(i) > -1 ? 'background:#0D9488' : '') + '"></i>'; }
+  $('#knownDots').innerHTML = dots;
+}
+$('#flip').addEventListener('click', function(){ this.classList.toggle('on'); });
+$('#cardNext').addEventListener('click', function(){ cardIdx = (cardIdx + 1) % DECK.length; renderCard(); });
+$('#cardPrev').addEventListener('click', function(){ cardIdx = (cardIdx - 1 + DECK.length) % DECK.length; renderCard(); });
+$('#cardKnown').addEventListener('click', function(){
+  var i = known.indexOf(cardIdx);
+  if(i > -1){ known.splice(i, 1); }
+  else { known.push(cardIdx); vibrate(12); }
+  S.set('nurim_hanja_known', known);
+  renderCard();
+  if(known.length === DECK.length) toast('10장 모두 외웠어요! 대단해요 🎉');
+});
+
+/* 한자 부수 퀴즈 */
+var QUIZ = [
+  { q:'‘復習(복습)’의 ‘復’ 부수는?', opts:['彳 (두인변)','言 (말씀 언)','心 (마음 심)'], a:0, why:'復은 彳 + 复. 彳은 ‘걸어간다’는 뜻을 담고 있어요. 길을 다시 걷는다 → 되풀이한다.' },
+  { q:'‘傾聽(경청)’의 ‘聽’ 부수는?', opts:['口 (입 구)','耳 (귀 이)','目 (눈 목)'], a:1, why:'들을 청(聽)은 귀 이(耳)가 부수예요. 귀와 관련된 한자: 聞(들을 문), 聰(귀밝을 총).' },
+  { q:'‘計劃(계획)’의 ‘計’ 부수는?', opts:['言 (말씀 언)','十 (열 십)','刀 (칼 도)'], a:0, why:'計는 言 + 十. 言 부수는 말·글과 관련된 한자(計·讀·誠·語)에 붙습니다.' },
+  { q:'‘努力(노력)’의 ‘努’ 부수는?', opts:['女 (계집 녀)','又 (또 우)','力 (힘 력)'], a:2, why:'힘쓸 노(努)는 힘 력(力)이 부수. 力이 들어가면 ‘힘을 쓴다’는 뜻이 많아요.' },
+  { q:'‘讀書(독서)’의 ‘讀’ 부수는?', opts:['言 (말씀 언)','士 (선비 사)','貝 (조개 패)'], a:0, why:'읽을 독(讀)도 言 부수. 글을 읽고 말하는 일은 모두 言과 이어져 있어요.' }
+];
+var quizState = { i: 0, score: 0, answered: false, wrongs: [] };
+function renderQuiz(){
+  var b = $('#quizBody');
+  if(quizState.i >= QUIZ.length){
+    var perfect = quizState.score === QUIZ.length;
+    b.innerHTML = '<div style="text-align:center;padding:10px 0 4px">'
+      + '<div style="font-size:34px;line-height:1">' + (perfect ? '🏆' : quizState.score >= 3 ? '👏' : '💪') + '</div>'
+      + '<p style="font-size:19px;font-weight:800;letter-spacing:-.6px;margin-top:6px">' + QUIZ.length + '문제 중 ' + quizState.score + '개 정답</p>'
+      + '<p class="sub" style="margin-top:6px">' + (perfect ? '부수까지 완벽해요! 내일은 카드 10장에 도전.' : quizState.score >= 3 ? '좋아요. 틀린 문제의 부수만 다시 보고 한 번 더!' : '괜찮아요. 부수는 한 번에 안 외워져요. 카드부터 다시 눌러 봐요.') + '</p>'
+      + '</div>'
+      + '<button class="btn primary" id="quizAgain" style="margin-top:12px">다시 풀기</button>';
+    $('#quizTag').textContent = quizState.score + '/' + QUIZ.length;
+    $('#quizAgain').addEventListener('click', function(){
+      quizState = { i: 0, score: 0, answered: false, wrongs: [] };
+      renderQuiz();
+    });
+    return;
+  }
+  var q = QUIZ[quizState.i];
+  $('#quizTag').textContent = (quizState.i + 1) + '/' + QUIZ.length;
+  var html = '<p class="lead" style="margin-bottom:2px;color:var(--ink-3);font-size:12px;font-weight:800">Q' + (quizState.i + 1) + '</p>'
+    + '<p style="font-size:15.5px;font-weight:800;letter-spacing:-.4px;margin-top:2px">' + q.q + '</p>';
+  q.opts.forEach(function(o, k){
+    html += '<button class="quizopt" data-k="' + k + '"><span class="k">' + 'ABC'.charAt(k) + '</span>' + o + '</button>';
+  });
+  html += '<div id="qfb"></div>';
+  b.innerHTML = html;
+  $$('.quizopt', b).forEach(function(btn){
+    btn.addEventListener('click', function(){ answerQuiz(Number(btn.getAttribute('data-k'))); });
+  });
+}
+function answerQuiz(k){
+  if(quizState.answered) return;
+  quizState.answered = true;
+  var q = QUIZ[quizState.i];
+  var opts = $$('#quizBody .quizopt');
+  opts.forEach(function(b, i){
+    b.disabled = true;
+    if(i === q.a) b.classList.add('right');
+    else if(i === k) b.classList.add('wrong');
+  });
+  if(k === q.a){ quizState.score++; vibrate(12); }
+  else { quizState.wrongs.push(quizState.i); vibrate([30,40,30]); }
+  $('#qfb').innerHTML = '<p class="qfb"><b>' + (k === q.a ? '정답!' : '아쉬워요, 정답은 ' + 'ABC'.charAt(q.a) + '.') + '</b> ' + q.why + '</p>'
+    + '<button class="btn primary sm" id="quizNext" style="margin-top:11px">' + (quizState.i + 1 < QUIZ.length ? '다음 문제 →' : '결과 보기 →') + '</button>';
+  $('#quizNext').addEventListener('click', function(){
+    quizState.i++; quizState.answered = false; renderQuiz();
+  });
+}
+
+/* ═══════ 시작 ═══════ */
+renderDay();
+renderTodos();
+renderStep(S.get('nurim_study_step', 0));
+renderLog();
+renderCard();
+renderQuiz();
+pomoSetMode('focus');
+paintVisited();
+
+/* 최초 방문이면 첫 칸으로 안내 */
+if(visited.length === 0){
+  setTimeout(function(){ toast('8칸 중 아무거나 눌러 보세요. 저장은 자동이에요!'); }, 700);
+}
+})();
+</script>
+</body>
+</html>
