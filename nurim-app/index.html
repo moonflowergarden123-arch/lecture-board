@@ -286,14 +286,17 @@ textarea{resize:vertical;min-height:84px}
 .promptcard .ph .n{width:22px;height:22px;border-radius:7px;background:#EEF2FF;color:#4F46E5;display:grid;place-items:center;font-size:11.5px;font-weight:800;flex:none}
 .promptcard pre{
   margin:0;white-space:pre-wrap;word-break:keep-all;font-family:inherit;font-size:13px;line-height:1.62;
-  color:var(--ink-2);background:var(--surface);border-radius:12px;padding:12px
+  color:var(--ink-2);background:var(--surface);border-radius:12px;padding:12px;
+  -webkit-user-select:text;user-select:text;-webkit-touch-callout:default
 }
+.promptcard pre::selection{background:#C7D2FE}
 .copybtn{
   margin-top:9px;width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--c,#4F46E5);
   background:#fff;color:var(--c,#4F46E5);font-size:13.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;gap:7px
 }
 .copybtn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.copybtn.nofail{border-style:dashed;color:var(--ink-2);border-color:#CBD5E1}
 
 /* ── 독서 ── */
 .readstep{display:flex;gap:11px;padding:12px 0;border-top:1px dashed var(--line)}
@@ -1223,7 +1226,9 @@ $$('.copybtn').forEach(function(btn){
   btn.addEventListener('click', function(){
     var pre = btn.parentNode.querySelector('pre');
     var text = (pre.getAttribute('data-prompt') || pre.textContent || '').trim();
+
     function done(){
+      btn.classList.remove('nofail');
       btn.classList.add('done');
       btn.textContent = '복사됐어요 ✓';
       toast('복사했어요. Gemini 입력창에 붙여넣으세요!');
@@ -1233,14 +1238,33 @@ $$('.copybtn').forEach(function(btn){
         btn.textContent = '복사하기';
       }, 2200);
     }
+    function selectIt(){
+      try{
+        var r = document.createRange();
+        r.selectNodeContents(pre);
+        var s = window.getSelection();
+        s.removeAllRanges(); s.addRange(r);
+      }catch(e){}
+    }
+    function fallbackOnly(){
+      btn.classList.add('nofail');
+      btn.textContent = '길게 눌러 복사';
+      selectIt();
+      toast('이 화면은 복사 버튼이 막혀 있어요. 위 글자를 길게 눌러 ‘복사’를 눌러 주세요.');
+      setTimeout(function(){
+        btn.classList.remove('nofail');
+        btn.textContent = '복사하기';
+      }, 3200);
+    }
+    function tryExec(){
+      if(copyFallback(text)){ done(); return; }
+      fallbackOnly();
+    }
+
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done).catch(function(){
-        if(copyFallback(text)) done();
-        else toast('복사가 안 됐어요. 글자를 길게 눌러 복사해 주세요.');
-      });
+      navigator.clipboard.writeText(text).then(done).catch(tryExec);
     } else {
-      if(copyFallback(text)) done();
-      else toast('복사가 안 됐어요. 글자를 길게 눌러 복사해 주세요.');
+      tryExec();
     }
   });
 });
