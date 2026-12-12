@@ -3,15 +3,21 @@
 <channel>
   <title>더콘텐츠스쿨 진학뉴스</title>
   <link>https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/</link>
-  <description>입시·진학·AI 공부의 친절한 안내 — 더콘텐츠스쿨 진학연구소 오현주 소장</description>
+  <description>학부모·선생님을 위한 입시·진학·AI 공부의 친절한 안내 — 더콘텐츠스쿨 진학연구소 오현주 소장</description>
   <language>ko</language>
-  <lastBuildDate>Sat, 12 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 16:23:09 +0900</lastBuildDate>
+  <image>
+    <url>https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/images/essay-eval.jpg</url>
+    <title>더콘텐츠스쿨 진학뉴스</title>
+    <link>https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/</link>
+  </image>
   <item>
     <title>서울 중·고교 서·논술형 30%→40% 확대… ‘찍는 시험’ 끝났다</title>
     <link>https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/#article=seoul-seononsul-40</link>
     <guid isPermaLink="true">https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/#article=seoul-seononsul-40</guid>
     <category>입시·정책</category>
     <description>서울 중·고교 내신에서 서·논술형 평가 비중을 40%까지 올리는 계획이 추진되고 있습니다. 2월 계획, 10월 국정감사, 11월 기자간담회까지 숫자가 어떻게 움직였는지 순서대로 정리했습니다.</description>
+    <enclosure url="https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/images/essay-eval.jpg" type="image/jpeg" length="88700"/>
   </item>
   <item>
     <title>2026학년도 서울 중랑구 중학교 14곳 졸업식·겨울방학 일정 한눈에</title>
@@ -19,6 +25,7 @@
     <guid isPermaLink="true">https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/#article=jungnang-middle-14</guid>
     <category>지역·학사</category>
     <description>나이스 학사일정에 올라온 중랑구 중학교 14곳의 졸업식과 겨울방학 일정을 한 표로 정리했습니다. 가장 빠른 곳은 12월 30일, 가장 늦은 곳은 2월 5일입니다.</description>
+    <enclosure url="https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/images/jungnang-grad.jpg" type="image/jpeg" length="106777"/>
   </item>
   <item>
     <title>교육부 AI 진로상담 ‘진로쌤’ 개통… 우리 아이 진로 탐색 어떻게 바뀔까</title>
@@ -26,6 +33,7 @@
     <guid isPermaLink="true">https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/#article=jinro-ssam</guid>
     <category>진로·AI</category>
     <description>12월 7일 교육부가 ‘진로쌤’을 열었습니다. 과목 선택과 진로 적합을 AI가 짚어 주는 상담 보조 도구입니다. 쓸모는 있지만, 문이 열린 시점과 학교 일정이 어긋난다는 것이 문제입니다.</description>
+    <enclosure url="https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/images/jinrossam-ai.jpg" type="image/jpeg" length="73400"/>
   </item>
   <item>
     <title>‘고교학점제 2년’ 경기도의회 전면 재검토 건의… 중·고등학생이 챙겨야 할 것</title>
@@ -33,6 +41,7 @@
     <guid isPermaLink="true">https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/#article=gyeonggi-hakjeomje-2nyeon</guid>
     <category>입시·정책</category>
     <description>경기도의원 15명이 고교학점제 전면 재검토를 요구하는 건의안을 냈습니다. 폐지도, 개편 확정도 아닙니다. 제도가 흔들릴 때 아이에게 실제로 남는 세 줄을 봐야 합니다.</description>
+    <enclosure url="https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/images/credit-system.jpg" type="image/jpeg" length="51439"/>
   </item>
   <item>
     <title>창간사: 뉴스는 쏟아지는데, 엄마가 읽을 시간은 없습니다</title>
@@ -40,6 +49,7 @@
     <guid isPermaLink="true">https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/#article=changgan</guid>
     <category>소장 칼럼</category>
     <description>더콘텐츠스쿨 진학연구소가 오늘 작은 신문을 하나 열었습니다. 입시 뉴스를 ‘확인할 것·지켜볼 것·준비할 것’으로 나눠 드리겠다는 약속입니다.</description>
+    <enclosure url="https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/images/column-intro.jpg" type="image/jpeg" length="101881"/>
   </item>
 </channel>
 </rss>
