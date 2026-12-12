@@ -38,9 +38,8 @@
 ```
 
 2. 맨 위 기사를 톱기사로 쓰려면 그 항목만 `"featured": true`로 두고 나머지는 `false`로 바꿉니다.
-3. `index.html` 안의 `<script type="application/json" id="fallback-data">` 부분은 예비 사본입니다. 기사를 여러 편 추가했다면 같은 JSON으로 바꿔 주면 오프라인에서도 최신 목록이 보입니다.
-4. `rss.xml`에 같은 기사 항목을 추가하고 `lastBuildDate`를 고칩니다.
-5. 커밋·푸시 후 공개 주소에서 새 기사가 보이는지 확인합니다.
+3. `python3 build.py`를 돌립니다. `index.html` 안의 예비 사본(`fallback-data`)과 `rss.xml`이 articles.json을 보고 함께 갱신됩니다.
+4. 커밋·푸시 후 공개 주소에서 새 기사가 보이는지 확인합니다.
 
 ## 규칙
 
