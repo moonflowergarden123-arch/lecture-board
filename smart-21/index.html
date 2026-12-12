@@ -1539,7 +1539,7 @@ $$('.copybtn').forEach(function(btn){
       setTimeout(function(){
         btn.classList.remove('nofail');
         btn.textContent = '복사하기';
-      }, 3200);
+      }, 8000);
     }
     function tryExec(){
       if(copyFallback(text)){ done(); return; }
@@ -2160,7 +2160,7 @@ function undoDay(d, btn){
     undoArm[d] = true;
     btn.textContent = '한 번 더 누르면 지워요';
     btn.style.color = '#DC2626';
-    setTimeout(function(){ undoArm[d] = false; btn.textContent = '이 Day 도장 지우기'; btn.style.color = ''; }, 3200);
+    setTimeout(function(){ undoArm[d] = false; btn.textContent = '이 Day 도장 지우기'; btn.style.color = ''; }, 8000);
     return;
   }
   undoArm[d] = false;
