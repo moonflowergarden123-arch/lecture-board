@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>더콘텐츠스쿨 · 예비중학 21일 스마트 클래스</title>
-<meta name="description" content="하루 15분, 3월 첫 달이 흔들리지 않는 준비 — 예비중학 21일 스마트 클래스. 21칸 도장판과 하루 미션, 시간관리·공부법·EBS 중학·학교알리미·서술형·AI·독서·한자 8칸 도구. 로그인 없이 스마트폰에서 바로.">
+<meta name="description" content="「청소년을 위한 어른 학교」 · 예비중학 21일 스마트 클래스 — 시키는 공부만 따라가던 공장형 공부는 끝, 하루 15분으로 내 공부와 시간을 스스로 설계하는 21일. 21칸 도장판과 하루 미션, 시간관리·공부법·EBS 중학·학교알리미·서술형·AI·독서·한자 8칸 도구. 로그인 없이 스마트폰에서 바로.">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🧰</text></svg>">
@@ -137,6 +137,23 @@ textarea{resize:vertical;min-height:84px}
 .hero h1{font-size:26px;letter-spacing:-1px;font-weight:800;line-height:1.3}
 .hero h1 em{font-style:normal;color:var(--accent)}
 .hero p{font-size:13.5px;color:var(--ink-2);margin-top:8px;letter-spacing:-.2px}
+.concept-pill{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:-.2px;color:#1D4ED8;
+  background:#EFF6FF;border:1px solid #DBEAFE;border-radius:999px;padding:5px 11px;margin-bottom:12px
+}
+.concept{
+  margin-top:15px;border-radius:20px;padding:15px 16px 14px;
+  background:linear-gradient(160deg,#0F172A,#1E293B);color:#EDF2FA;
+  box-shadow:0 16px 32px -22px rgba(15,23,42,.9)
+}
+.concept .k{font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#93C5FD}
+.concept .k b{color:#fff;letter-spacing:-.2px}
+.concept p.ln{font-size:13px;line-height:1.62;margin-top:9px;letter-spacing:-.2px}
+.concept p.ln b{color:#fff;font-weight:800}
+.concept p.ln em{
+  font-style:normal;display:inline-block;font-size:10px;font-weight:800;color:#0F172A;background:#BFDBFE;
+  border-radius:999px;padding:2px 8px;margin-right:6px;vertical-align:1px;letter-spacing:-.1px
+}
 .stampbar{
   display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);
   border-radius:18px;padding:13px 15px;margin-top:16px
@@ -430,6 +447,17 @@ textarea{resize:vertical;min-height:84px}
 .ch-hero h1{font-size:26px;line-height:1.3;letter-spacing:-1px;font-weight:800;margin-top:12px}
 .ch-hero h1 em{font-style:normal;color:var(--accent)}
 .ch-hero p{font-size:13.5px;color:var(--ink-2);margin-top:8px;letter-spacing:-.2px}
+.ch-note{
+  margin-top:11px;font-size:12.5px;font-weight:700;color:#1D4ED8;background:#F2F7FF;border:1px solid #DCE7FB;
+  border-radius:13px;padding:9px 11px;letter-spacing:-.2px;line-height:1.5
+}
+.ch-note b{font-weight:800}
+.decl{background:#fff;border:1px solid var(--line);border-left:3px solid var(--wc,#2563EB);border-radius:12px;padding:11px 12px;margin-top:10px}
+.decl .dl{font-size:10.5px;font-weight:800;color:var(--wc,#2563EB);letter-spacing:-.1px}
+.decl ol{margin:7px 0 0;padding:0;list-style:none;counter-reset:dc}
+.decl ol li{position:relative;padding:4px 0 4px 21px;font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.25px;line-height:1.5}
+.decl ol li::before{counter-increment:dc;content:counter(dc);position:absolute;left:0;top:5px;width:15px;height:15px;border-radius:50%;background:var(--wcs,#EFF6FF);color:var(--wc,#2563EB);font-size:9.5px;font-weight:800;display:grid;place-items:center}
+.decl .ds{font-size:11.5px;color:var(--ink-3);margin-top:7px;letter-spacing:-.2px;line-height:1.5}
 
 .stampcard{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 14px 14px;box-shadow:var(--shadow);margin-top:16px}
 .stampcard::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#2563EB,#93C5FD,#2563EB)}
@@ -536,8 +564,8 @@ textarea{resize:vertical;min-height:84px}
     <button class="brand" id="homeBtn" aria-label="홈으로">
       <span class="mark">21</span>
       <span class="tt">
-        <b>예비중학 21일 스마트 클래스</b>
-        <small>더콘텐츠스쿨 · 하루 15분</small>
+        <b>청소년을 위한 어른 학교</b>
+        <small>예비중학 21일 스마트 클래스 · 하루 15분</small>
       </span>
     </button>
     <span class="topchip" id="topchip">8칸</span>
@@ -550,8 +578,14 @@ textarea{resize:vertical;min-height:84px}
   <section class="screen" id="home">
     <div class="wrap">
       <div class="hero">
+        <span class="concept-pill">「청소년을 위한 어른 학교」 · 예비중학 21일 스마트 클래스</span>
         <h1>3월 전에 <em>21일</em>만<br>준비하면 돼요</h1>
         <p>중학생이 되는 순간, 갑자기 많아지는 것들 — 시간·공부법·시험·서술형. 오늘의 15분 미션 하나, 그리고 8칸 도구. 로그인 없이, 저장도 그냥 됩니다.</p>
+        <div class="concept">
+          <p class="k">🏫 <b>어른 학교</b> · 21일의 이유</p>
+          <p class="ln"><em>왜</em>시키는 대로만 따라가던 <b>공장형 공부는 끝</b>. 하루 15분, 내 공부와 내 시간을 내가 설계하는 연습을 시작해요.</p>
+          <p class="ln"><em>끝나면</em>3월 첫 주를 혼자서 열 수 있는 <b>내 시간표 · 내 공부 습관 · 8칸 도구</b>가 손에 남습니다.</p>
+        </div>
         <div class="stampbar">
           <span class="n"><span id="visitN">0</span><small>/8</small></span>
           <span class="t">오늘 열어 본 칸</span>
@@ -625,8 +659,8 @@ textarea{resize:vertical;min-height:84px}
       </div>
 
       <p class="foot">
-        <b>더콘텐츠스쿨 진학연구소</b> · 예비중학 21일 스마트 클래스<br>
-        오현주 강사 · 2026.12.12
+        <b>더콘텐츠스쿨 진학연구소</b> · 「청소년을 위한 어른 학교」<br>
+        예비중학 21일 스마트 클래스 · 오현주 강사 · 2026.12.12
       </p>
     </div>
   </section>
@@ -635,9 +669,10 @@ textarea{resize:vertical;min-height:84px}
   <section class="screen active" id="challenge" style="--c:#2563EB;--cs:#EFF6FF">
     <div class="wrap">
       <div class="ch-hero">
-        <span class="kicker">더콘텐츠스쿨 · 예비중학 21일 스마트 클래스</span>
+        <span class="kicker">「청소년을 위한 어른 학교」 · 예비중학 21일 스마트 클래스</span>
         <h1>21일이면<br><em>3월 첫 달</em>이<br>흔들리지 않아요</h1>
         <p>하루 15분, 3월 첫 달이 흔들리지 않는 준비. 오늘 Day 하나만 누르면 됩니다. 도장은 자동으로 쌓이고, 미션은 8칸 도구와 바로 이어져요.</p>
+        <p class="ch-note">시키는 대로만 하던 <b>공장형 공부는 끝</b> — <b>Day 1, 내 시간표를 내가 짜는 날</b>부터 시작해요.</p>
       </div>
 
       <div class="stampcard">
@@ -664,8 +699,8 @@ textarea{resize:vertical;min-height:84px}
 
       <button class="btn ghost" data-go="home" style="margin-top:16px">8칸 학습 도구 진열장 보기 →</button>
       <p class="foot">
-        <b>더콘텐츠스쿨 진학연구소</b> · 예비중학 21일 스마트 클래스<br>
-        오현주 강사 · 2026.12.12
+        <b>더콘텐츠스쿨 진학연구소</b> · 「청소년을 위한 어른 학교」<br>
+        예비중학 21일 스마트 클래스 · 오현주 강사 · 2026.12.12
       </p>
     </div>
   </section>
@@ -1855,10 +1890,11 @@ var WEEK = {
 };
 
 var DAYS = [
-  { d:1, w:1, title:'나는 어떤 방식으로 공부할까', menu:'성향 체크', start:'시간관리', min:15, go:'m1', tool:'disc',
-    why:'<b>같은 15분도</b> 나에게 맞는 방식으로 쓰면 두 배가 됩니다. 먼저 나를 아는 3분으로 21일을 시작해요.',
-    steps:['아래 네 문장 중 <b>요즘의 나</b>와 가장 가까운 것 하나를 고릅니다.','결과에 나온 팁을 읽고, 오늘 바로 해 볼 것 하나를 정합니다.','시간관리 탭에서 오늘 공부 시작 시간을 정해 둡니다.'],
-    ph:'예) 나는 설명하면서 정리할 때 오래 기억한다' },
+  { d:1, w:1, title:'어른 선언 — 내 시간표 내가 짜기', menu:'어른 선언', start:'시간관리', min:15, go:'m1', tool:'disc',
+    why:'<b>어른 학교 첫날</b>입니다. 공장처럼 시키는 대로만 하던 공부는 오늘로 끝. 내 시간표를 내가 짜는 순간부터, 스스로 서는 어른이 시작돼요.',
+    declare:['나는 내 시간표를, 남이 아니라 내가 짠다.','나는 오늘 15분을, 내가 고른 공부에 쓴다.','나는 안 된 날도 나를 탓하지 않고, 다시 짠다.'],
+    steps:['아래 <b>3분 체크</b>로 내가 어떤 방식으로 공부할 때 잘 되는지 먼저 봅니다.','시간관리 탭에서 내일 하루를 열고, <b>내가 지키고 싶은 시간 한 칸</b>을 직접 칠합니다.','선언 셋 중 <b>오늘 지킬 한 줄</b>을 골라, 아래 기록 칸에 내 말로 적습니다.'],
+    ph:'예) 밤 10시엔 폰 내려놓기 — 내가 정했으니까' },
   { d:2, w:1, title:'하루를 색으로 깔아 보기', menu:'시간관리', min:15, go:'m1',
     why:'계획이 없으면 숙제는 꼭 <b>밤 11시</b>에 시작됩니다. 하루를 눈으로 먼저 깔면 노는 시간도 당당해져요.',
     steps:['시간관리 탭에서 방학·주말 하루(8시~21시)를 엽니다.','공부·휴식·자유 색으로 칠해 봅니다.','공부가 <b>3시간 이상</b>인지 확인하고, 부족하면 한 칸만 옮겨 봅니다.'],
@@ -1956,8 +1992,8 @@ var DISC = [
   { k:'C', name:'신중형', line:'정확해야 마음이 놓인다. 계획을 세부까지 세운다.', tip:'체크리스트는 <b>3개까지만</b>. 완벽하게 하려다 시작을 놓치지 않게, 오늘은 ‘끝냄’을 목표로.' }
 ];
 
-function copyMsg(d){ return '[예비중학 21일 클래스] Day ' + d + ' 완료! 오늘 미션 끝 ✨'; }
-var FINAL_MSG = '[예비중학 21일 클래스] 21일 완주! 3월 준비 끝 🎉';
+function copyMsg(d){ return '[어른 학교 · 예비중학 21일 클래스] Day ' + d + ' 완료! 오늘 미션 끝 ✨'; }
+var FINAL_MSG = '[어른 학교 · 예비중학 21일 클래스] 21일 완주! 3월 준비 끝 🎉';
 function dayDone(d){ return !!S.get('sc21_dayDone_' + d, false); }
 function dayCount(){ var n = 0; for(var i = 1; i <= 21; i++){ if(dayDone(i)) n++; } return n; }
 function todayDay(){ for(var i = 1; i <= 21; i++){ if(!dayDone(i)) return i; } return 0; }
@@ -1995,6 +2031,12 @@ function discHTML(){
   return h;
 }
 
+function declareHTML(x){
+  return '<div class="decl"><p class="dl">오늘의 어른 선언</p><ol>'
+    + x.declare.map(function(s){ return '<li>' + s + '</li>'; }).join('')
+    + '</ol><p class="ds">셋 다 못 지켜도 괜찮아요. 하나만 골라 오늘 지켜 보세요.</p></div>';
+}
+
 function reviewHTML(x){
   var r = x.review, h = '<div class="review"><p class="fieldlabel">줌 라이브 전 3문장 체크</p>';
   r.prompts.forEach(function(p, i){
@@ -2016,6 +2058,7 @@ function renderDayList(){
       + '</button>'
       + '<div class="dbody">'
       +   '<p class="why">' + x.why + '</p>'
+      +   (x.declare ? declareHTML(x) : '')
       +   '<ol class="dsteps">' + x.steps.map(function(s){ return '<li>' + s + '</li>'; }).join('') + '</ol>'
       +   (x.tool === 'disc' ? discHTML() : '')
       +   (x.review ? reviewHTML(x) : '')
