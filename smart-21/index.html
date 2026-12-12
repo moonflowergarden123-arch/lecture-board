@@ -242,7 +242,7 @@ textarea{resize:vertical;min-height:84px}
 /* 타이머 시간 고르기 */
 .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;margin:10px 0 4px}
 .presets button{
-  min-height:48px;border-radius:13px;border:1.5px solid var(--line);background:#fff;cursor:pointer;
+  min-height:54px;border-radius:13px;border:1.5px solid var(--line);background:#fff;cursor:pointer;
   font-size:12px;font-weight:800;letter-spacing:-.5px;color:var(--ink-2);padding:4px 0;line-height:1.2;
   transition:transform .1s ease;touch-action:manipulation
 }
@@ -502,7 +502,7 @@ textarea{resize:vertical;min-height:84px}
 .dact{display:flex;gap:7px;margin-top:9px}
 .dact .btn{flex:1;min-height:48px;font-size:13.5px}
 .dact .btn[disabled]{opacity:.45;box-shadow:none}
-.undo{border:0;background:none;color:#B4BFCE;font-size:11.5px;font-weight:700;text-decoration:underline;margin:11px auto 0;display:block;padding:6px;cursor:pointer}
+.undo{border:0;background:none;color:#8A99AD;font-size:11.5px;font-weight:700;text-decoration:underline;margin:11px auto 0;display:block;padding:6px;cursor:pointer}
 
 .discopts{display:grid;gap:7px;margin-top:8px}
 .discopt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:10px 12px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:-.2px;color:var(--ink-2);min-height:48px}
@@ -1854,7 +1854,7 @@ var WEEK = {
 };
 
 var DAYS = [
-  { d:1, w:1, title:'나는 어떤 방식으로 공부할까', menu:'성향 체크', min:15, go:'m1', tool:'disc',
+  { d:1, w:1, title:'나는 어떤 방식으로 공부할까', menu:'성향 체크', start:'시간관리', min:15, go:'m1', tool:'disc',
     why:'<b>같은 15분도</b> 나에게 맞는 방식으로 쓰면 두 배가 됩니다. 먼저 나를 아는 3분으로 21일을 시작해요.',
     steps:['아래 네 문장 중 <b>요즘의 나</b>와 가장 가까운 것 하나를 고릅니다.','결과에 나온 팁을 읽고, 오늘 바로 해 볼 것 하나를 정합니다.','시간관리 탭에서 오늘 공부 시작 시간을 정해 둡니다.'],
     ph:'예) 나는 설명하면서 정리할 때 오래 기억한다' },
@@ -2022,7 +2022,7 @@ function renderDayList(){
       +     '<button class="btn primary sm" data-complete="' + x.d + '">완료! 도장 찍기</button>'
       +     '<button class="btn ghost sm" data-copy-day="' + x.d + '">인증 문구 복사</button>'
       +   '</div>'
-      +   (x.go ? '<button class="btn ghost sm" data-start-day="' + x.d + '" style="margin-top:7px">바로 시작하기 · ' + x.menu + ' →</button>' : '')
+      +   (x.go ? '<button class="btn ghost sm" data-start-day="' + x.d + '" style="margin-top:7px">바로 시작하기 · ' + (x.start || x.menu) + ' →</button>' : '')
       +   '<button class="undo" data-undo="' + x.d + '">이 Day 도장 지우기</button>'
       + '</div></article>';
   });
@@ -2234,7 +2234,9 @@ initChallenge();
 
 /* 최초 방문이면 첫 칸으로 안내 */
 if(visited.length === 0){
-  setTimeout(function(){ toast('오늘 할 Day 1부터 시작해 보세요. 도장은 자동으로 저장돼요!'); }, 900);
+  setTimeout(function(){
+    toast(dayCount() === 0 ? '오늘 할 Day 1부터 시작해 보세요. 도장은 자동으로 저장돼요!' : 'Day ' + (todayDay() || 21) + ' 이어서 하면 돼요. 도장은 자동 저장!' );
+  }, 900);
 }
 })();
 </script>
