@@ -212,6 +212,14 @@ footer .fb span{color:var(--navy)}
 footer a{color:var(--navy);font-weight:600}
 footer a:hover{text-decoration:underline}
 footer .fl{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:430px){
+  .topbar .wrap{font-size:11.5px;padding:6px 0}
+  .topbar .hide-s{display:none}
+  .mast{padding:15px 0 12px}
+  .mast-r{margin-top:4px;font-size:12px}
+  .brand .p2{font-size:30px}
+  .tagline{margin-top:8px;font-size:12.5px}
+}
 @media(max-width:680px){
   .nav .wrap{flex-direction:column;align-items:stretch;gap:0;padding-bottom:10px}
   .search{flex:1 1 auto;margin-bottom:2px}
@@ -227,7 +235,7 @@ footer .fl{display:flex;gap:14px;flex-wrap:wrap}
 
 <div class="topbar">
   <div class="wrap">
-    <div class="l"><b>더콘텐츠스쿨 진학연구소</b><span>·</span><span>오현주 소장</span></div>
+    <div class="l"><b>더콘텐츠스쿨 진학연구소</b><span class="hide-s">·</span><span class="hide-s">오현주 소장</span></div>
     <div class="r"><span id="topIssue">창간호</span><span>·</span><span>무료 공개</span></div>
   </div>
 </div>
