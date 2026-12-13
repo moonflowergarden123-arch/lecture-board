@@ -153,13 +153,25 @@ h1.q:empty::before{content:attr(data-ph);color:var(--ink3)}
   background:var(--blue-s);color:var(--blue-d);
   font-size:10.5px;font-weight:800;letter-spacing:.12em;
 }
+.hdright{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}
+.hdright .live{margin-left:0}
+.focusbtn{
+  display:inline-flex;align-items:center;gap:6px;height:29px;padding:0 11px;border-radius:999px;flex:none;
+  border:1px solid var(--blue-b);background:#fff;color:var(--blue-d);
+  font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:var(--sh-sm);
+  transition:background .16s ease,border-color .16s ease,color .16s ease,opacity .2s ease;
+}
+.focusbtn:hover{background:var(--blue-s);border-color:#BFDBFE}
+.focusbtn .em{font-size:13px;line-height:1}
+.focusbtn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .live i{width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(37,99,235,.55);animation:pulse 2.2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,99,235,.5)}70%{box-shadow:0 0 0 7px rgba(37,99,235,0)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}}
 
 .cloud-wrap{position:relative;flex:1;min-height:120px;z-index:1}
 #cloud{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .w{transition:transform .62s cubic-bezier(.2,.75,.2,1)}
-.w .wt{transition:fill .25s ease,stroke-width .2s ease;cursor:pointer;paint-order:stroke}
+.w .wt{transition:font-size .5s cubic-bezier(.2,.75,.2,1),fill .25s ease,stroke-width .2s ease;cursor:pointer;paint-order:stroke}
 .w .wt:hover{stroke:rgba(15,23,42,.07);stroke-width:.16em}
 .w.pop .wt{animation:pop .62s cubic-bezier(.18,.9,.28,1.25) both}
 @keyframes pop{0%{opacity:0;transform:scale(.55)}55%{opacity:1;transform:scale(1.09)}100%{opacity:1;transform:scale(1)}}
@@ -398,6 +410,34 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
   .add .lbl{display:none}
   .add{width:50px;padding:0;justify-content:center}
 }
+/* ─────────── 구름만 크게 (focus) ─────────── */
+body.focus-mode .topbar{display:none}
+body.focus-mode main.split{
+  display:flex;flex-direction:column;max-width:none;
+  padding:clamp(10px,1.1vw,18px) clamp(14px,2vw,30px) calc(clamp(10px,1.1vw,18px) + env(safe-area-inset-bottom));
+  gap:clamp(8px,1vw,15px);
+}
+body.focus-mode .col{flex:1;min-height:0;display:flex;flex-direction:column;gap:clamp(8px,1vw,15px)}
+body.focus-mode .panel,
+body.focus-mode .inputbar,
+body.focus-mode .chipcard,
+body.focus-mode .footnote,
+body.focus-mode .presets{display:none}
+body.focus-mode .qblock{flex:none}
+body.focus-mode .qhead{margin-bottom:4px}
+body.focus-mode .qhint{display:none}
+body.focus-mode h1.q{
+  font-size:clamp(24px,3.05vw,54px);line-height:1.22;cursor:default;
+  padding:2px 0;margin:0;background:none;box-shadow:none;
+}
+body.focus-mode h1.q:hover{background:none}
+body.focus-mode h1.q:focus{background:none;box-shadow:none}
+body.focus-mode .stage{margin-top:0;flex:1;min-height:0;border-radius:clamp(18px,2vw,28px)}
+body.focus-mode .cloud-wrap{flex:1 1 auto;height:auto;min-height:150px}
+body.focus-mode .stage-hd{padding-top:10px}
+body.focus-mode .focusbtn{background:var(--blue-s);border-color:#BFDBFE}
+body.focus-mode .focusbtn .em{font-size:12.5px}
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
@@ -456,7 +496,13 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
   <section class="stage" aria-label="단어 구름">
     <div class="stage-hd">
       <div class="stat">총 <b id="statVotes">0</b>표 <span class="sep">·</span> 단어 <b id="statWords">0</b>개</div>
-      <div class="live"><i></i>LIVE</div>
+      <div class="hdright">
+        <div class="live"><i></i>LIVE</div>
+        <button class="focusbtn" id="btnFocus" type="button" aria-pressed="false" title="질문과 구름 글자만 화면 가득 크게 봅니다 (Esc로 돌아오기)">
+          <span class="em" id="focusEmoji" aria-hidden="true">🖥️</span>
+          <span id="focusLbl">구름만 크게</span>
+        </button>
+      </div>
     </div>
     <div class="cloud-wrap" id="cloudWrap">
       <svg id="cloud" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
@@ -732,8 +778,9 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
 
   // enlarge a sparse cloud (positions + type together, so nothing collides)
   // until it nearly fills the board — keeps 3 words from looking like a list
-  function growToFill(items, W, H, maxS){
+  function growToFill(items, W, H, maxS, maxSize){
     if (!items.length) return items;
+    const cap = maxSize || 170;
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     items.forEach(function(it){
       minX = Math.min(minX, it.x - it.w / 2); maxX = Math.max(maxX, it.x + it.w / 2);
@@ -746,7 +793,7 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
     if (!isFinite(s) || s <= 1.04) return items;
     const bcx = (minX + maxX) / 2, bcy = (minY + maxY) / 2;
     return items.map(function(it){
-      const size = Math.min(170, it.size * s);
+      const size = Math.min(cap, it.size * s);
       const real = size / it.size;
       return {
         text: it.text, count: it.count, weight: it.weight,
@@ -758,15 +805,15 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
     });
   }
 
-  function fitLayout(entries, W, H, kBase, maxGrow){
+  function fitLayout(entries, W, H, kBase, maxGrow, maxSize){
     let s = 1;
     for (let i = 0; i < 18; i++){
       const res = tryLayout(entries, W, H, kBase * s);
-      if (res){ return growToFill(res, W, H, maxGrow || 1.55); }
+      if (res){ return growToFill(res, W, H, maxGrow || 1.55, maxSize); }
       s *= 0.92;
     }
     const last = tryLayout(entries, W, H, kBase * s) || [];
-    return last.length ? growToFill(last, W, H, maxGrow || 1.55) : [];
+    return last.length ? growToFill(last, W, H, maxGrow || 1.55, maxSize) : [];
   }
 
   function sortedEntries(){
@@ -807,7 +854,7 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
     }
     emptyEl.classList.add('hide');
 
-    const placed = fitLayout(entries, W, H, kFor(W, H));
+    const placed = fitLayout(entries, W, H, kFor(W, H), focusOn ? 3.4 : 1.55, focusOn ? 300 : 170);
     posMap.clear();
     const keep = new Set();
 
@@ -1121,6 +1168,32 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
       toast('전체화면을 켤 수 없어요.');
     }
   });
+
+  /* ─────────── 구름만 크게 (focus) ─────────── */
+  const btnFocus = $('#btnFocus');
+  const focusLbl = $('#focusLbl');
+  const focusEmoji = $('#focusEmoji');
+  let focusOn = false;
+
+  function applyFocus(on){
+    focusOn = !!on;
+    document.body.classList.toggle('focus-mode', focusOn);
+    if (btnFocus){
+      btnFocus.setAttribute('aria-pressed', focusOn ? 'true' : 'false');
+      btnFocus.title = focusOn
+        ? '원래 발표 화면으로 돌아갑니다 (Esc)'
+        : '질문과 구름 글자만 화면 가득 크게 봅니다 (Esc로 돌아오기)';
+    }
+    if (focusLbl) focusLbl.textContent = focusOn ? '원래대로' : '구름만 크게';
+    if (focusEmoji) focusEmoji.textContent = focusOn ? '↩️' : '🖥️';
+    if (focusOn){ try { window.scrollTo(0, 0); } catch(e){} }
+    // 카드가 커진 뒤 바로 다시 배치 — transform·font-size 전환으로 부드럽게 자리 잡기
+    const refit = function(){ render(); if (activeText) showTip(activeText, true); };
+    requestAnimationFrame(function(){ requestAnimationFrame(refit); });
+    setTimeout(refit, 340);
+  }
+  function toggleFocus(){ applyFocus(!focusOn); }
+  if (btnFocus) btnFocus.addEventListener('click', toggleFocus);
 
   /* ─────────── PNG export ─────────── */
   function drawWrap(ctx, text, maxW){
@@ -1797,7 +1870,13 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
     if (mc) mc.addEventListener('click', closeQrModal);
     const modal = $('#qrModal');
     if (modal) modal.addEventListener('click', function(ev){ if (ev.target === modal) closeQrModal(); });
-    document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeQrModal(); });
+    document.addEventListener('keydown', function(ev){
+      if (ev.key !== 'Escape') return;
+      if (ev.target === qEl) return;              // 질문 고치다 Esc → 그냥 입력만 끗남
+      const m = $('#qrModal');
+      if (m && m.classList.contains('on')){ closeQrModal(); return; }
+      if (focusOn){ ev.preventDefault(); applyFocus(false); }
+    });
 
     const doCopy = function(){
       if (!ROOM) return;
@@ -2030,6 +2109,7 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
       addWords: addWords, render: render, words: words, clear: clearAll,
       room: function(){ return ROOM; }, conn: function(){ return connState; },
       people: function(){ return people.size; }, joinUrl: function(){ return joinUrlFor(ROOM); },
+      focus: function(){ return focusOn; }, toggleFocus: toggleFocus,
       qr: function(){ try { return QR.make(joinUrlFor(ROOM), 'M'); } catch(e){ return null; } }
     };
   }
