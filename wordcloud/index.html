@@ -932,7 +932,7 @@ body.focus-mode .focusbtn .em{font-size:12.5px}
   }
 
   function bindWord(g, text){
-    g.addEventListener('pointerenter', function(){ if (!activeText) showTip(text, false); });
+    g.addEventListener('pointerenter', function(){ if (Date.now() < hoverMutedUntil) return; if (!activeText) showTip(text, false); });
     g.addEventListener('pointerleave', function(){ if (!activeText) tipEl.classList.remove('on'); });
     g.addEventListener('click', function(ev){
       ev.stopPropagation();
@@ -1177,9 +1177,13 @@ body.focus-mode .focusbtn .em{font-size:12.5px}
   const EMPTY_HINT = '오른쪽 QR을 찍어 휴대폰으로 참여하거나, 아래에 단어를 넣고 Enter를 누르세요.';
   const EMPTY_HINT_FOCUS = '원래대로 돌아가 QR을 띄우거나 단어를 넣으면 여기에 구름이 자랍니다.';
   let focusOn = false;
+  let hoverMutedUntil = 0;   // 화면이 바뀌는 동안 글자가 마우스 밑을 지나며 말풍선이 붙는 것 방지
 
   function applyFocus(on){
     focusOn = !!on;
+    hoverMutedUntil = Date.now() + 900;
+    if (activeText) setActive(null);
+    tipEl.classList.remove('on');
     document.body.classList.toggle('focus-mode', focusOn);
     if (btnFocus){
       btnFocus.setAttribute('aria-pressed', focusOn ? 'true' : 'false');
