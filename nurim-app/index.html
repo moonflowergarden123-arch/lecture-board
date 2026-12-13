@@ -2063,8 +2063,8 @@ function renderCard(){
   var c = chars[cardIdx];
   var isKnown = getKnown(curLv).indexOf(c[0]) > -1;
   $('#cardHan').textContent = c[0];
-  $('#cardEum').textContent = c[1] + ' ' + c[2] + (c[4] ? ' (또 ' + c[4] + ')' : '');
-  $('#cardMean').textContent = curLv + '급 · ' + c[1] + ' ' + c[2];
+  $('#cardEum').textContent = curLv + '급' + (c[4] ? ' · 또 ' + c[4] : '');
+  $('#cardMean').textContent = c[1] + ' ' + c[2];
   $('#cardWord').textContent = c[3] ? '대표 어휘 · ' + c[3] : '대표 어휘는 준비 중';
   $('#cardBu').textContent = '부수 ' + (c[5] || '—') + ' · 총 ' + (c[6] || '—') + '획';
   $('#cardIdx').textContent = (cardIdx + 1) + ' / ' + chars.length;
