@@ -510,7 +510,7 @@ body.focus-mode .focusbtn .em{font-size:12.5px}
       <div class="empty" id="empty">
         <svg viewBox="0 0 120 76" aria-hidden="true"><g fill="none" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M31 58h54a17 17 0 0 0 1.9-33.9A27 27 0 0 0 33 28.4 18 18 0 0 0 31 58Z" fill="#F8FAFC"/></g></svg>
         <b>아직 단어가 없어요</b>
-        <span>오른쪽 QR을 찍어 휴대폰으로 참여하거나, 아래에 단어를 넣고 Enter를 누르세요.</span>
+        <span id="emptyHint">오른쪽 QR을 찍어 휴대폰으로 참여하거나, 아래에 단어를 넣고 Enter를 누르세요.</span>
       </div>
     </div>
   </section>
@@ -1173,6 +1173,9 @@ body.focus-mode .focusbtn .em{font-size:12.5px}
   const btnFocus = $('#btnFocus');
   const focusLbl = $('#focusLbl');
   const focusEmoji = $('#focusEmoji');
+  const emptyHint = $('#emptyHint');
+  const EMPTY_HINT = '오른쪽 QR을 찍어 휴대폰으로 참여하거나, 아래에 단어를 넣고 Enter를 누르세요.';
+  const EMPTY_HINT_FOCUS = '원래대로 돌아가 QR을 띄우거나 단어를 넣으면 여기에 구름이 자랍니다.';
   let focusOn = false;
 
   function applyFocus(on){
@@ -1186,6 +1189,7 @@ body.focus-mode .focusbtn .em{font-size:12.5px}
     }
     if (focusLbl) focusLbl.textContent = focusOn ? '원래대로' : '구름만 크게';
     if (focusEmoji) focusEmoji.textContent = focusOn ? '↩️' : '🖥️';
+    if (emptyHint) emptyHint.textContent = focusOn ? EMPTY_HINT_FOCUS : EMPTY_HINT;
     if (focusOn){ try { window.scrollTo(0, 0); } catch(e){} }
     // 카드가 커진 뒤 바로 다시 배치 — transform·font-size 전환으로 부드럽게 자리 잡기
     const refit = function(){ render(); if (activeText) showTip(activeText, true); };
