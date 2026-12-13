@@ -257,9 +257,116 @@ h1.q:empty::before{content:attr(data-ph);color:var(--ink3)}
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ─────────── 참여 QR 패널 · 모달 ─────────── */
+main.split{flex-direction:row;align-items:stretch}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(10px,1.3vw,16px)}
+.panel{
+  flex:none;width:clamp(264px,20vw,302px);
+  display:flex;flex-direction:column;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--sh);padding:14px 14px 12px;
+}
+body.panel-off .panel{display:none}
+.panel-hd{display:flex;align-items:center;gap:8px}
+.panel-hd .eyebrow{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--blue)}
+.panel-hd .x{margin-left:auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:var(--ink3);border:1px solid transparent;transition:background .15s,color .15s}
+.panel-hd .x:hover{background:#F1F5F9;color:var(--ink)}
+.panel-hd .x svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.panel h2{margin:4px 0 0;font-size:16.5px;font-weight:800;letter-spacing:-.04em;line-height:1.28}
+.panel .psub{margin:4px 0 0;font-size:11.5px;font-weight:500;color:var(--ink3);line-height:1.45}
+.qrbox{margin-top:11px;padding:8px;border-radius:15px;border:1px solid var(--line);background:#fff;box-shadow:var(--sh-sm)}
+.qrbox svg{width:100%;height:auto;display:block}
+.coderow{display:flex;align-items:center;gap:7px;margin-top:9px;padding:7px 11px;border-radius:11px;background:var(--blue-s);border:1px solid var(--blue-b)}
+.coderow span{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#3B82F6}
+.coderow b{margin-left:auto;font-size:14.5px;font-weight:800;letter-spacing:.16em;color:var(--blue-d);font-variant-numeric:tabular-nums;text-transform:uppercase}
+.pacts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.pacts .wide{grid-column:span 2}
+.pbtn{height:34px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:700;color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;gap:5px;box-shadow:var(--sh-sm);transition:background .15s,border-color .15s,color .15s}
+.pbtn:hover{background:#F8FAFC;border-color:#CBD5E1;color:var(--ink)}
+.pbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pbtn.blue{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 12px 24px -16px rgba(37,99,235,.9)}
+.pbtn.blue:hover{background:var(--blue-d);border-color:var(--blue-d);color:#fff}
+.pbtn.arm{background:#FFF1F2;border-color:#FECDD3;color:var(--rose)}
+.pstat{margin-top:11px;padding-top:0;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--ink2)}
+.pstat i{width:7px;height:7px;border-radius:50%;background:#CBD5E1;flex:none}
+.pstat.live i{background:var(--green);animation:pulse2 2.4s infinite}
+.pstat.poll i{background:var(--amber)}
+.pstat.off i{background:#94A3B8}
+.pfoot{margin:auto 0 0;padding-top:12px;font-size:10.5px;font-weight:500;color:#A9B7C9;text-align:center;line-height:1.5}
+.pstat b{margin-left:auto;font-size:11px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(16,185,129,.45)}70%{box-shadow:0 0 0 6px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal.on{display:flex}
+.modal .sheet{background:#fff;border-radius:24px;padding:20px 20px 18px;width:100%;max-width:min(94vw,480px);text-align:center;box-shadow:0 34px 80px -30px rgba(15,23,42,.65)}
+.modal h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.modal .sub{margin:5px 0 0;font-size:12.5px;font-weight:600;color:var(--ink3)}
+.modal .sub b{color:var(--blue-d);letter-spacing:.14em;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.modal .bigqr{margin:14px auto 12px;width:min(62vh,340px);max-width:100%;aspect-ratio:1;padding:9px;border-radius:16px;border:1px solid var(--line)}
+.modal .bigqr svg{width:100%;height:100%;display:block}
+.modal .macts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modal .macts .pbtn{height:40px;font-size:13px}
+
+/* ─────────── 참여자 모바일 화면 ─────────── */
+.join{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg,#EFF6FF 0%,#F8FAFC 30%,#FFFFFF 100%)}
+body.join-mode .join{display:flex}
+body.join-mode .topbar,body.join-mode main,body.join-mode .modal{display:none !important}
+.jhd{flex:none;display:flex;align-items:center;gap:8px;padding:calc(14px + env(safe-area-inset-top)) 18px 4px}
+.jbrand{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.jbrand .mk{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:14px;background:linear-gradient(145deg,#60A5FA,#2563EB 65%,#1D4ED8);box-shadow:0 8px 18px -10px rgba(37,99,235,.95)}
+.jpill{margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:10.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.jpill i{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.jpill.live i{background:var(--green)}
+.jpill.off i{background:#94A3B8}
+.jmain{flex:1;display:flex;flex-direction:column;gap:13px;width:100%;max-width:560px;margin:0 auto;padding:10px 18px calc(26px + env(safe-area-inset-bottom))}
+.jqcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 16px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 20px 44px -36px rgba(15,23,42,.5)}
+.jlbl{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--blue)}
+.jlbl::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.jq{margin:7px 0 0;font-size:19px;line-height:1.38;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.jform{display:flex;flex-direction:column;gap:8px}
+.jta{width:100%;min-height:clamp(104px,20vh,170px);resize:none;display:block;padding:14px 15px;border-radius:16px;border:1.5px solid var(--line);background:#fff;
+  font-size:17px;font-weight:600;line-height:1.5;color:var(--ink);outline:none;box-shadow:var(--sh-sm);transition:border-color .15s,box-shadow .15s}
+.jta::placeholder{color:#A9B7C9;font-weight:500}
+.jta:focus{border-color:#93C5FD;box-shadow:0 0 0 4px rgba(37,99,235,.1)}
+.jrow{display:flex;align-items:center;padding:0 3px;font-size:11.5px;font-weight:600;color:var(--ink3)}
+.jrow .cnt{margin-left:auto;font-variant-numeric:tabular-nums}
+.jsend{height:58px;border-radius:16px;background:var(--blue);color:#fff;font-size:17px;font-weight:800;letter-spacing:-.01em;
+  display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 18px 34px -18px rgba(37,99,235,.95);transition:opacity .15s,transform .12s,background .15s}
+.jsend:hover{background:var(--blue-d)}
+.jsend:active{transform:translateY(1px)}
+.jsend[disabled]{opacity:.62}
+.jok{display:none;align-items:center;gap:10px;padding:13px 15px;border-radius:16px;background:#ECFDF5;border:1px solid #A7F3D0;color:#047857}
+.jok.on{display:flex;animation:jokIn .34s cubic-bezier(.2,.8,.2,1.1) both}
+@keyframes jokIn{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
+.jok .ic{width:30px;height:30px;flex:none;border-radius:50%;background:#10B981;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
+.jok b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+.jok small{display:block;margin-top:1px;font-size:12px;font-weight:600;color:#059669}
+.jerr{display:none;padding:11px 14px;border-radius:14px;background:#FFF1F2;border:1px solid #FECDD3;color:#BE123C;font-size:12.5px;font-weight:700}
+.jerr.on{display:block}
+.jmine{display:flex;flex-wrap:wrap;gap:6px}
+.jmine:empty{display:none}
+.jmine .cap{width:100%;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--ink3)}
+.jchip{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink2)}
+.jnote{margin:auto 0 0;padding-top:6px;font-size:11.5px;font-weight:500;color:var(--ink3);text-align:center;line-height:1.55}
+.jgate{display:none;flex-direction:column;gap:8px;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+body.join-noroom .jgate{display:flex}
+body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-noroom .jmine{display:none}
+.jgate p{margin:0;font-size:13px;font-weight:700;color:var(--ink2)}
+.jgate input{height:54px;border-radius:13px;border:1.5px solid var(--line);padding:0 14px;background:#fff;outline:none;
+  font-size:18px;font-weight:800;letter-spacing:.2em;text-align:center;text-transform:uppercase;color:var(--ink)}
+.jgate input:focus{border-color:#93C5FD;box-shadow:0 0 0 4px rgba(37,99,235,.1);text-transform:uppercase}
+.jgate .jsend{height:52px;font-size:15px}
+
+@media (max-width:959px){
+  main.split{display:block}
+  .panel{display:none}
+}
+
 /* ── mobile ── */
 @media (max-width:860px){
   body{height:auto}
+  .col{display:block}
   main{display:block;padding-top:10px}
   .topbar .in{gap:8px}
   .brand b{font-size:14.5px}
@@ -309,6 +416,10 @@ h1.q:empty::before{content:attr(data-ph);color:var(--ink3)}
       </div>
     </div>
     <div class="actions">
+      <button class="btn" id="btnQrTop" type="button" title="참여 QR 보기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6" rx="1.4"/><rect x="14.5" y="3.5" width="6" height="6" rx="1.4"/><rect x="3.5" y="14.5" width="6" height="6" rx="1.4"/><path d="M14.5 14.5h2.2v2.2h-2.2z"/><path d="M20.5 14.5v2.2"/><path d="M14.5 18.7v1.8h1.8"/><path d="M18.3 20.5h2.2v-2.2"/></svg>
+        <span class="lbl">참여 QR</span>
+      </button>
       <button class="btn demo" id="btnDemo" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9Z"/><path d="M18 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z"/></svg>
         <span class="lbl" id="demoLbl">8명 동시 참여 시연</span>
@@ -328,7 +439,8 @@ h1.q:empty::before{content:attr(data-ph);color:var(--ink3)}
   </div>
 </header>
 
-<main>
+<main id="presenter" class="split">
+  <div class="col">
   <section class="qblock" aria-label="질문">
     <div class="qhead">
       <span class="qlabel">질문</span>
@@ -351,7 +463,7 @@ h1.q:empty::before{content:attr(data-ph);color:var(--ink3)}
       <div class="empty" id="empty">
         <svg viewBox="0 0 120 76" aria-hidden="true"><g fill="none" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M31 58h54a17 17 0 0 0 1.9-33.9A27 27 0 0 0 33 28.4 18 18 0 0 0 31 58Z" fill="#F8FAFC"/></g></svg>
         <b>아직 단어가 없어요</b>
-        <span>아래 입력창에 단어를 넣고 Enter — 또는 <b>8명 동시 참여 시연</b>을 눌러 보세요.</span>
+        <span>오른쪽 QR을 찍어 휴대폰으로 참여하거나, 아래에 단어를 넣고 Enter를 누르세요.</span>
       </div>
     </div>
   </section>
@@ -378,7 +490,81 @@ h1.q:empty::before{content:attr(data-ph);color:var(--ink3)}
   </section>
 
   <p class="footnote">새로 고쳐도 입력한 단어는 이 기기에 저장됩니다 · 더콘텐츠스쿨</p>
+  </div>
+
+  <aside class="panel" id="joinPanel" aria-label="휴대폰 참여">
+    <div class="panel-hd">
+      <span class="eyebrow">참여</span>
+      <button class="x" id="btnPanelClose" type="button" title="접어 두기" aria-label="참여 패널 접기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <h2>휴대폰으로<br>참여하세요</h2>
+    <p class="psub">카메라로 QR을 찍으면 바로 입력 화면이 열려요.</p>
+    <div class="qrbox"><svg id="qrSvg" role="img" aria-label="참여 QR 코드"></svg></div>
+    <div class="coderow"><span>방 코드</span><b id="roomCode">------</b></div>
+    <div class="pacts">
+      <button class="pbtn" id="btnCopyLink" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11.5" height="11.5" rx="2.6"/><path d="M15 5.6A2.6 2.6 0 0 0 12.4 3H6.6A2.6 2.6 0 0 0 4 5.6v5.8A2.6 2.6 0 0 0 6.6 14"/></svg>
+        링크 복사
+      </button>
+      <button class="pbtn" id="btnQrBig" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9"/><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9"/><path d="M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg>
+        QR 크게
+      </button>
+      <button class="pbtn blue wide" id="btnNewRoom" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span id="newRoomLbl">새 방 만들기</span>
+      </button>
+    </div>
+    <div class="pstat" id="pStat"><i></i><span id="pStatText">연결 중…</span><b id="pPeople">0명</b></div>
+    <p class="pfoot">방을 새로 만들면 이전 응답은 지워져요</p>
+  </aside>
 </main>
+
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-label="참여 QR 크게 보기">
+  <div class="sheet">
+    <h3>휴대폰 카메라로 찍어 주세요</h3>
+    <p class="sub">방 코드 <b id="roomCodeBig">------</b></p>
+    <div class="bigqr"><svg id="qrSvgBig" role="img" aria-label="참여 QR 코드"></svg></div>
+    <div class="macts">
+      <button class="pbtn" id="btnCopyLink2" type="button">링크 복사</button>
+      <button class="pbtn blue" id="btnModalClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="join" id="joinApp">
+  <header class="jhd">
+    <span class="jbrand"><span class="mk" aria-hidden="true">☁️</span>더콘텐츠스쿨</span>
+    <span class="jpill" id="jPill"><i></i><span id="jPillText">연결 중</span></span>
+  </header>
+  <div class="jmain">
+    <div class="jqcard">
+      <span class="jlbl">질문</span>
+      <p class="jq" id="jQuestion">선생님이 질문을 준비하고 있어요</p>
+    </div>
+    <form class="jform" id="jForm" novalidate>
+      <textarea class="jta" id="jInput" rows="3" maxlength="60" enterkeyhint="send" autocomplete="off"
+                placeholder="단어나 짧은 문장을 입력하세요" aria-label="보낼 단어"></textarea>
+      <div class="jrow"><span>여러 개는 쉼표( , )로</span><span class="cnt" id="jCount">0/60</span></div>
+      <button class="jsend" id="jSend" type="submit">보내기</button>
+    </form>
+    <div class="jgate" id="jGate">
+      <p>방 코드 6자리를 입력해 주세요</p>
+      <input id="jCode" type="text" inputmode="text" maxlength="6" autocomplete="off" autocapitalize="characters"
+             spellcheck="false" placeholder="ABC123" aria-label="방 코드">
+      <button class="jsend" id="jCodeGo" type="button">참여하기</button>
+    </div>
+    <div class="jok" id="jOk" role="status" aria-live="polite">
+      <span class="ic" aria-hidden="true">✓</span>
+      <div><b>전송 완료!</b><small>화면을 확인해 보세요</small></div>
+    </div>
+    <div class="jerr" id="jErr" role="status" aria-live="polite"></div>
+    <div class="jmine" id="jMine"></div>
+    <p class="jnote">보낸 말은 선생님 화면의 단어 구름에 바로 나타나요.</p>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -451,7 +637,7 @@ h1.q:empty::before{content:attr(data-ph);color:var(--ink3)}
   }
 
   function saveWords(){ lsSet(LS_W, JSON.stringify(Object.fromEntries(words))); }
-  function saveQuestion(){ lsSet(LS_Q, qEl.textContent.trim() || DEFAULT_Q); }
+  function saveQuestion(){ lsSet(LS_Q, qEl.textContent.trim() || DEFAULT_Q); publishQuestion(); }
 
   /* ─────────── helpers ─────────── */
   function normalize(t){
@@ -1100,19 +1286,740 @@ h1.q:empty::before{content:attr(data-ph);color:var(--ink3)}
     ro.observe(wrap);
   }
 
-  /* ─────────── boot ─────────── */
-  loadSaved();
-  syncPresets();
-  render();
-  if (document.fonts && document.fonts.ready){
-    document.fonts.ready.then(function(){ render(); }).catch(function(){});
-  }
-  document.addEventListener('click', function(ev){
-    if (activeText && !ev.target.closest('.w') && !ev.target.closest('.chip')) setActive(null);
-  });
+  /* ═══════════════════════════════════════════════════════════
+     참여 — 방 코드 · QR · 실시간 중계(ntfy.sh)
+     ═══════════════════════════════════════════════════════════ */
+  const LIVE_BASE = 'https://moonflowergarden123-arch.github.io/lecture-board/wordcloud/';
+  const RELAY = 'https://ntfy.sh/';
+  const LS_PANEL = 'wordcloud_panel';
+  const ROOM_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
+  const params = new URLSearchParams(location.search);
+  const isJoin = params.get('join') === '1';
 
-  // small debug/automation hook (harmless)
-  window.__wc = { addWords: addWords, render: render, words: words, clear: clearAll };
+  function randRoom(){
+    let s = '';
+    const buf = new Uint32Array(6);
+    try { if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(buf); } catch(e){}
+    for (let i = 0; i < 6; i++){
+      const n = buf[i] ? buf[i] : Math.floor(Math.random() * 4294967296);
+      s += ROOM_ALPHABET.charAt(n % ROOM_ALPHABET.length);
+    }
+    return s;
+  }
+
+  let ROOM = String(params.get('room') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
+  function topicName(){ return 'pickle-wc-' + ROOM; }
+
+  function joinUrlFor(room){
+    const onLive = /(^|\.)github\.io$/i.test(location.hostname || '');
+    const base = onLive ? (location.origin + location.pathname) : LIVE_BASE;
+    return base + '?room=' + room + '&join=1';
+  }
+
+  /* ── QR: 순수 JS 인코더 (바이트 모드 · ECC M · 버전 1~10) ── */
+  const QR = (function(){
+    const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+    (function(){
+      let x = 1;
+      for (let i = 0; i < 255; i++){ EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    })();
+    function mul(a, b){ return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+    function genPoly(n){
+      let g = [1];
+      for (let i = 0; i < n; i++){
+        const ng = new Array(g.length + 1).fill(0);
+        for (let k = 0; k < g.length; k++){ ng[k] ^= mul(g[k], EXP[i]); ng[k + 1] ^= g[k]; }
+        g = ng;
+      }
+      return g;
+    }
+    function rsEcc(data, n){
+      const g = genPoly(n);
+      const res = new Array(data.length + n).fill(0);
+      for (let i = 0; i < data.length; i++) res[i] = data[i];
+      for (let i = 0; i < data.length; i++){
+        const f = res[i];
+        if (f) for (let j = 0; j < g.length; j++) res[i + n - j] ^= mul(g[j], f);
+      }
+      return res.slice(data.length);
+    }
+    // [ecc codewords per block, group1 blocks, group1 data, group2 blocks, group2 data]
+    const BLOCKS = {
+      1:[10,1,16], 2:[16,1,28], 3:[26,1,44], 4:[18,2,32], 5:[24,2,43],
+      6:[16,4,27], 7:[18,4,31], 8:[22,2,38,2,39], 9:[22,3,36,2,37], 10:[26,4,43,1,44]
+    };
+    const ALIGN = {1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+    const EC_BITS = { L:1, M:0, Q:3, H:2 };
+
+    function dataCodewords(v){
+      const s = BLOCKS[v];
+      let n = 0;
+      for (let i = 1; i < s.length; i += 2) n += s[i] * s[i + 1];
+      return n;
+    }
+    function utf8(str){
+      if (window.TextEncoder) return Array.from(new TextEncoder().encode(str));
+      const s = unescape(encodeURIComponent(str));
+      const out = [];
+      for (let i = 0; i < s.length; i++) out.push(s.charCodeAt(i) & 0xFF);
+      return out;
+    }
+    function formatBits(level, mask){
+      const b = ((EC_BITS[level] & 3) << 3) | (mask & 7);
+      let v = b << 10;
+      for (let i = 14; i >= 10; i--) if ((v >> i) & 1) v ^= 0x537 << (i - 10);
+      return ((b << 10) | (v & 0x3FF)) ^ 0x5412;
+    }
+    function versionBits(v){
+      let r = v << 12;
+      for (let i = 17; i >= 12; i--) if ((r >> i) & 1) r ^= 0x1F25 << (i - 12);
+      return (v << 12) | (r & 0xFFF);
+    }
+    function maskAt(m, x, y){
+      switch (m){
+        case 0: return (x + y) % 2 === 0;
+        case 1: return y % 2 === 0;
+        case 2: return x % 3 === 0;
+        case 3: return (x + y) % 3 === 0;
+        case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0;
+        case 5: return (x * y) % 2 + (x * y) % 3 === 0;
+        case 6: return ((x * y) % 2 + (x * y) % 3) % 2 === 0;
+        default: return ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+      }
+    }
+    function penalty(mod, size){
+      let p = 0, dark = 0;
+      for (let y = 0; y < size; y++){
+        let run = 1;
+        for (let x = 1; x < size; x++){
+          if (mod[y][x] === mod[y][x - 1]) run++;
+          else { if (run >= 5) p += 3 + (run - 5); run = 1; }
+        }
+        if (run >= 5) p += 3 + (run - 5);
+      }
+      for (let x = 0; x < size; x++){
+        let run = 1;
+        for (let y = 1; y < size; y++){
+          if (mod[y][x] === mod[y - 1][x]) run++;
+          else { if (run >= 5) p += 3 + (run - 5); run = 1; }
+        }
+        if (run >= 5) p += 3 + (run - 5);
+      }
+      for (let y = 0; y < size - 1; y++){
+        for (let x = 0; x < size - 1; x++){
+          const v = mod[y][x];
+          if (v === mod[y][x + 1] && v === mod[y + 1][x] && v === mod[y + 1][x + 1]) p += 3;
+        }
+      }
+      const pat1 = '10111010000', pat2 = '00001011101';
+      for (let y = 0; y < size; y++){
+        let rowS = '', colS = '';
+        for (let x = 0; x < size; x++){ rowS += mod[y][x] ? '1' : '0'; colS += mod[x][y] ? '1' : '0'; }
+        for (let i = 0; i + 10 < size; i++){
+          const r = rowS.substr(i, 11), c = colS.substr(i, 11);
+          if (r === pat1 || r === pat2) p += 40;
+          if (c === pat1 || c === pat2) p += 40;
+        }
+      }
+      for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) dark += mod[y][x];
+      p += 10 * Math.floor(Math.abs(dark * 100 / (size * size) - 50) / 5);
+      return p;
+    }
+
+    function make(text, level){
+      level = level || 'M';
+      const bytes = utf8(text);
+      let version = 0;
+      for (let v = 1; v <= 10; v++){
+        const cap = dataCodewords(v) - (v < 10 ? 2 : 3);
+        if (bytes.length <= cap){ version = v; break; }
+      }
+      if (!version) throw new Error('QR: text too long');
+
+      const dc = dataCodewords(version);
+      const bits = [];
+      const push = function(val, n){ for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      push(4, 4);
+      push(bytes.length, version < 10 ? 8 : 16);
+      for (let i = 0; i < bytes.length; i++) push(bytes[i], 8);
+      const totalBits = dc * 8;
+      for (let i = 0; i < 4 && bits.length < totalBits; i++) bits.push(0);
+      while (bits.length % 8) bits.push(0);
+      const data = [];
+      for (let i = 0; i < bits.length; i += 8){
+        let b = 0;
+        for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+        data.push(b);
+      }
+      const padBytes = [0xEC, 0x11];
+      let pi = 0;
+      while (data.length < dc) data.push(padBytes[pi++ % 2]);
+
+      const spec = BLOCKS[version];
+      const ecLen = spec[0];
+      const blocks = [];
+      let off = 0;
+      for (let i = 1; i < spec.length; i += 2){
+        const count = spec[i], len = spec[i + 1];
+        for (let k = 0; k < count; k++){ blocks.push({ d: data.slice(off, off + len), e: [] }); off += len; }
+      }
+      for (let i = 0; i < blocks.length; i++) blocks[i].e = rsEcc(blocks[i].d, ecLen);
+      const out = [];
+      const maxD = Math.max.apply(null, blocks.map(function(b){ return b.d.length; }));
+      for (let i = 0; i < maxD; i++) for (let k = 0; k < blocks.length; k++) if (i < blocks[k].d.length) out.push(blocks[k].d[i]);
+      for (let i = 0; i < ecLen; i++) for (let k = 0; k < blocks.length; k++) out.push(blocks[k].e[i]);
+
+      const size = version * 4 + 17;
+      const base = [], isFn = [];
+      for (let y = 0; y < size; y++){
+        base.push(new Array(size).fill(0));
+        isFn.push(new Array(size).fill(false));
+      }
+      function setF(x, y, v){ if (x < 0 || y < 0 || x >= size || y >= size) return; base[y][x] = v ? 1 : 0; isFn[y][x] = true; }
+
+      function drawFinder(cx, cy){
+        for (let dy = -1; dy <= 7; dy++) for (let dx = -1; dx <= 7; dx++){
+          const d = Math.max(Math.abs(dx - 3), Math.abs(dy - 3));
+          setF(cx + dx, cy + dy, d !== 2 && d !== 4);
+        }
+      }
+      drawFinder(0, 0); drawFinder(size - 7, 0); drawFinder(0, size - 7);
+
+      for (let i = 8; i < size - 8; i++){
+        setF(i, 6, i % 2 === 0);
+        setF(6, i, i % 2 === 0);
+      }
+      const ap = ALIGN[version];
+      for (let a = 0; a < ap.length; a++) for (let b = 0; b < ap.length; b++){
+        const cx = ap[b], cy = ap[a];
+        if ((cx === 6 && cy === 6) || (cx === 6 && cy === size - 7) || (cx === size - 7 && cy === 6)) continue;
+        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++){
+          const d = Math.max(Math.abs(dx), Math.abs(dy));
+          setF(cx + dx, cy + dy, d !== 1);
+        }
+      }
+
+      function formatCells(m){
+        const f = formatBits(level, m);
+        const cells = [];
+        const add = function(x, y, bit){ cells.push([x, y, bit]); };
+        for (let i = 0; i <= 5; i++) add(8, i, (f >> i) & 1);
+        add(8, 7, (f >> 6) & 1); add(8, 8, (f >> 7) & 1); add(7, 8, (f >> 8) & 1);
+        for (let i = 9; i < 15; i++) add(14 - i, 8, (f >> i) & 1);
+        for (let i = 0; i < 8; i++) add(size - 1 - i, 8, (f >> i) & 1);
+        for (let i = 8; i < 15; i++) add(8, size - 15 + i, (f >> i) & 1);
+        add(8, size - 8, 1);
+        return cells;
+      }
+      formatCells(0).forEach(function(c){ setF(c[0], c[1], c[2]); });
+
+      if (version >= 7){
+        const vb = versionBits(version);
+        for (let i = 0; i < 18; i++){
+          const bit = (vb >> i) & 1;
+          setF(size - 11 + (i % 3), Math.floor(i / 3), bit);
+          setF(Math.floor(i / 3), size - 11 + (i % 3), bit);
+        }
+      }
+
+      let bi = 0;
+      const total = out.length * 8;
+      for (let right = size - 1; right >= 1; right -= 2){
+        if (right === 6) right = 5;
+        for (let vert = 0; vert < size; vert++){
+          for (let j = 0; j < 2; j++){
+            const x = right - j;
+            const upward = ((right + 1) & 2) === 0;
+            const y = upward ? size - 1 - vert : vert;
+            if (!isFn[y][x] && bi < total){
+              base[y][x] = (out[bi >> 3] >> (7 - (bi & 7))) & 1;
+              bi++;
+            }
+          }
+        }
+      }
+
+      let best = null, bestScore = Infinity, bestMask = 0;
+      for (let m = 0; m < 8; m++){
+        const mod = base.map(function(row){ return row.slice(); });
+        for (let y = 0; y < size; y++) for (let x = 0; x < size; x++){
+          if (!isFn[y][x] && maskAt(m, x, y)) mod[y][x] ^= 1;
+        }
+        formatCells(m).forEach(function(c){ mod[c[1]][c[0]] = c[2]; });
+        const sc = penalty(mod, size);
+        if (sc < bestScore){ bestScore = sc; best = mod; bestMask = m; }
+      }
+      return { size: size, modules: best, version: version, mask: bestMask, level: level };
+    }
+    return { make: make };
+  })();
+
+  function drawQr(svgEl, text){
+    if (!svgEl) return;
+    let qr = null;
+    try { qr = QR.make(text, 'M'); } catch(e){ qr = null; }
+    if (!qr){ svgEl.innerHTML = ''; return; }
+    const quiet = 4;
+    const n = qr.size + quiet * 2;
+    let d = '';
+    for (let y = 0; y < qr.size; y++){
+      const row = qr.modules[y];
+      let x = 0;
+      while (x < qr.size){
+        if (!row[x]){ x++; continue; }
+        let w = 1;
+        while (x + w < qr.size && row[x + w]) w++;
+        d += 'M' + (x + quiet) + ' ' + (y + quiet) + 'h' + w + 'v1h-' + w + 'z';
+        x += w;
+      }
+    }
+    svgEl.setAttribute('viewBox', '0 0 ' + n + ' ' + n);
+    svgEl.setAttribute('shape-rendering', 'crispEdges');
+    svgEl.innerHTML = '<rect width="' + n + '" height="' + n + '" fill="#FFFFFF"/>' +
+      '<path d="' + d + '" fill="#0F172A"/>';
+  }
+
+  /* ── 중계(ntfy.sh): 발행 · 구독 ── */
+  function publish(payload){
+    if (!ROOM) return Promise.reject(new Error('no room'));
+    return fetch(RELAY + topicName(), {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return true;
+    });
+  }
+  function delay(ms){ return new Promise(function(res){ setTimeout(res, ms); }); }
+
+  let lastPublishedQ = null;
+  function publishQuestion(){
+    const q = (qEl.textContent || '').trim();
+    if (!q || q === lastPublishedQ) return;
+    lastPublishedQ = q;
+    publish({ k: 'q', t: q }).catch(function(){});
+  }
+
+  /* ── 진행자: 실시간 연결 ── */
+  let es = null, pollTimer = null, pollFails = 0, retryTimer = null, lastMsgId = '', connState = 'idle';
+  const seenMsg = new Set();
+  const people = new Set();
+  let liveToastAt = 0;
+
+  function setConn(state){
+    connState = state;
+    const el = $('#pStat');
+    if (!el) return;
+    el.className = 'pstat' + (state === 'live' ? ' live' : state === 'poll' ? ' poll' : state === 'off' ? ' off' : '');
+    const t = $('#pStatText');
+    if (t) t.textContent = state === 'live' ? '실시간 연결됨'
+      : state === 'poll' ? '연결 확인 중…'
+      : state === 'off' ? '오프라인 · 시연 모드'
+      : '연결 중…';
+  }
+
+  function updatePeople(){
+    const el = $('#pPeople');
+    if (el) el.textContent = people.size + '명';
+  }
+
+  function stopSync(){
+    if (es){ try { es.close(); } catch(e){} es = null; }
+    if (pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+    if (retryTimer){ clearTimeout(retryTimer); retryTimer = null; }
+  }
+
+  function startSync(){
+    if (!ROOM) return;
+    stopSync();
+    lastMsgId = '';
+    if (!window.EventSource){ startPoll(); return; }
+    try { es = new EventSource(RELAY + topicName() + '/sse'); }
+    catch(e){ startPoll(); return; }
+    es.onopen = function(){
+      setConn('live');
+      lastPublishedQ = null;
+      publishQuestion();
+    };
+    es.onmessage = function(ev){ handleRaw(ev.data); };
+    es.onerror = function(){
+      if (es){ try { es.close(); } catch(e){} es = null; }
+      if (connState !== 'live') setConn('poll');
+      startPoll();
+    };
+  }
+
+  function startPoll(){
+    if (pollTimer || !ROOM) return;
+    pollFails = 0;
+    const tick = function(){
+      const since = lastMsgId || '5m';
+      fetch(RELAY + topicName() + '/json?poll=1&since=' + since, { cache: 'no-store' })
+        .then(function(r){ return r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status)); })
+        .then(function(txt){
+          pollFails = 0;
+          if (connState !== 'live') setConn('poll');
+          txt.split('\n').forEach(function(line){ if (line.trim()) handleRaw(line); });
+        })
+        .catch(function(){
+          pollFails++;
+          if (pollFails >= 3 || (!lastMsgId && connState !== 'live')){
+            if (pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+            setConn('off');
+            retryTimer = setTimeout(startSync, 45000);
+          }
+        });
+    };
+    tick();
+    pollTimer = setInterval(tick, 9000);
+    retryTimer = setTimeout(function(){
+      if (pollTimer){ clearInterval(pollTimer); pollTimer = null; }
+      startSync();
+    }, 60000);
+  }
+
+  function handleRaw(txt){
+    let o;
+    try { o = JSON.parse(txt); } catch(e){ return; }
+    if (!o || o.event !== 'message') return;
+    if (o.id){
+      if (seenMsg.has(o.id)) return;
+      seenMsg.add(o.id);
+      if (seenMsg.size > 800){ seenMsg.clear(); seenMsg.add(o.id); }
+      lastMsgId = o.id;
+    }
+    let p = null;
+    try { p = JSON.parse(o.message); } catch(e){ return; }
+    onRemote(p);
+  }
+
+  function onRemote(p){
+    if (!p || typeof p !== 'object') return;
+    if (p.k === 'w' && p.t){
+      const t = normalize(p.t);
+      if (!t) return;
+      addWords(t);
+      if (p.c && !people.has(p.c)){ people.add(p.c); updatePeople(); }
+      const now = Date.now();
+      if (now - liveToastAt > 1300){
+        liveToastAt = now;
+        toast('📱 ' + (t.length > 13 ? t.slice(0, 13) + '…' : t) + ' 도착');
+      }
+    }
+  }
+
+  /* ── 진행자: 패널 · QR · 방 ── */
+  function renderRoomUI(){
+    const code = (ROOM || '').toUpperCase();
+    const rc = $('#roomCode'); if (rc) rc.textContent = code || '------';
+    const rcb = $('#roomCodeBig'); if (rcb) rcb.textContent = code || '------';
+    if (!ROOM) return;
+    const url = joinUrlFor(ROOM);
+    drawQr($('#qrSvg'), url);
+    drawQr($('#qrSvgBig'), url);
+  }
+
+  function copyText(txt){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt);
+    }
+    return new Promise(function(res, rej){
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        if (ok) res(); else rej(new Error('copy failed'));
+      } catch(e){ rej(e); }
+    });
+  }
+
+  function openQrModal(){ const m = $('#qrModal'); if (m) m.classList.add('on'); }
+  function closeQrModal(){ const m = $('#qrModal'); if (m) m.classList.remove('on'); }
+
+  function setPanel(on){
+    document.body.classList.toggle('panel-off', !on);
+    lsSet(LS_PANEL, on ? '1' : '0');
+    setTimeout(render, 180);
+  }
+
+  let roomArmed = false, roomTimer = null;
+  function disarmRoom(){
+    roomArmed = false;
+    clearTimeout(roomTimer);
+    const b = $('#btnNewRoom'), l = $('#newRoomLbl');
+    if (b) b.classList.remove('arm');
+    if (l) l.textContent = '새 방 만들기';
+  }
+
+  function newRoomStart(){
+    ROOM = randRoom();
+    try { history.replaceState(null, '', location.pathname + '?room=' + ROOM); } catch(e){}
+    people.clear(); seenMsg.clear(); updatePeople();
+    lastPublishedQ = null;
+    renderRoomUI();
+    startSync();
+    clearAll();
+    toast('새 방을 열었어요. 화면의 QR을 다시 찍어 주세요.');
+  }
+
+  function wirePanel(){
+    const top = $('#btnQrTop');
+    if (top) top.addEventListener('click', function(){
+      if (window.innerWidth >= 960){
+        lsSet(LS_PANEL, document.body.classList.contains('panel-off') ? '1' : '0');
+        setPanel(document.body.classList.contains('panel-off'));
+      } else {
+        openQrModal();
+      }
+    });
+    const cls = $('#btnPanelClose');
+    if (cls) cls.addEventListener('click', function(){ setPanel(false); });
+    const big = $('#btnQrBig');
+    if (big) big.addEventListener('click', openQrModal);
+    const mc = $('#btnModalClose');
+    if (mc) mc.addEventListener('click', closeQrModal);
+    const modal = $('#qrModal');
+    if (modal) modal.addEventListener('click', function(ev){ if (ev.target === modal) closeQrModal(); });
+    document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeQrModal(); });
+
+    const doCopy = function(){
+      if (!ROOM) return;
+      copyText(joinUrlFor(ROOM)).then(function(){
+        toast('참여 링크를 복사했어요.');
+      }).catch(function(){
+        toast('복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요.');
+      });
+    };
+    const c1 = $('#btnCopyLink'); if (c1) c1.addEventListener('click', doCopy);
+    const c2 = $('#btnCopyLink2'); if (c2) c2.addEventListener('click', doCopy);
+
+    const nr = $('#btnNewRoom');
+    if (nr) nr.addEventListener('click', function(){
+      if (!roomArmed){
+        roomArmed = true;
+        nr.classList.add('arm');
+        const l = $('#newRoomLbl'); if (l) l.textContent = '한 번 더 누르면 새 방';
+        roomTimer = setTimeout(disarmRoom, 3800);
+        return;
+      }
+      disarmRoom();
+      newRoomStart();
+    });
+  }
+
+  /* ── 참여자 화면 ── */
+  const CLIENT_ID = (function(){
+    try {
+      let c = sessionStorage.getItem('wc_cid');
+      if (!c){ c = randRoom(); sessionStorage.setItem('wc_cid', c); }
+      return c;
+    } catch(e){ return randRoom(); }
+  })();
+
+  function setJoinPill(state){
+    const pill = $('#jPill'), txt = $('#jPillText');
+    if (!pill) return;
+    pill.className = 'jpill' + (state === 'live' ? ' live' : state === 'off' ? ' off' : '');
+    if (txt) txt.textContent = state === 'live' ? '참여 중' : state === 'off' ? '연결 안 됨' : '연결 중';
+  }
+
+  function setJoinQuestion(q){
+    const t = String(q || '').trim();
+    const el = $('#jQuestion');
+    if (t && el) el.textContent = t;
+  }
+
+  function countUpdate(){
+    const i = $('#jInput'), c = $('#jCount');
+    if (i && c) c.textContent = i.value.length + '/60';
+  }
+
+  function showOk(){
+    const ok = $('#jOk');
+    if (!ok) return;
+    ok.classList.add('on');
+    clearTimeout(showOk.timer);
+    showOk.timer = setTimeout(function(){ ok.classList.remove('on'); }, 3800);
+  }
+
+  function showErr(msg){
+    const e = $('#jErr');
+    if (!e) return;
+    e.textContent = msg;
+    e.classList.add('on');
+    clearTimeout(showErr.timer);
+    showErr.timer = setTimeout(function(){ e.classList.remove('on'); }, 4200);
+  }
+
+  const mineWords = [];
+  function addMine(txt){
+    const box = $('#jMine');
+    if (!box) return;
+    mineWords.unshift(txt);
+    if (mineWords.length > 3) mineWords.pop();
+    box.innerHTML = '';
+    const cap = document.createElement('span');
+    cap.className = 'cap';
+    cap.textContent = '내가 보낸 말';
+    box.appendChild(cap);
+    mineWords.forEach(function(t){
+      const c = document.createElement('span');
+      c.className = 'jchip';
+      c.textContent = t;
+      box.appendChild(c);
+    });
+  }
+
+  let askedOnce = false;
+  function fetchQuestion(tries){
+    if (!ROOM) return;
+    tries = tries || 0;
+    fetch(RELAY + topicName() + '/json?poll=1&since=6h', { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status)); })
+      .then(function(txt){
+        let q = '';
+        txt.split('\n').forEach(function(line){
+          if (!line.trim()) return;
+          try {
+            const o = JSON.parse(line);
+            if (o.event !== 'message') return;
+            const p = JSON.parse(o.message);
+            if (p.k === 'q' && p.t) q = p.t;
+          } catch(e){}
+        });
+        if (q){ setJoinQuestion(q); askedOnce = true; }
+        setJoinPill('live');
+        // 첫 적재 직후엔 아직 방금 올라온 질문이 안 보일 수 있어 한 번 더 확인
+        if (!q && !askedOnce && tries < 2) setTimeout(function(){ fetchQuestion(tries + 1); }, 2600);
+      })
+      .catch(function(){ setJoinPill('off'); });
+  }
+
+  function publishWord(text){
+    const body = JSON.stringify({ k: 'w', t: text, c: CLIENT_ID });
+    const attempt = function(n){
+      return fetch(RELAY + topicName(), {
+        method: 'POST',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: body
+      }).then(function(r){
+        if (r.ok) return true;
+        if (r.status === 429 && n < 2) return delay(1900).then(function(){ return attempt(n + 1); });
+        throw new Error('HTTP ' + r.status);
+      }).catch(function(e){
+        const msg = String((e && e.message) || e);
+        if (n < 2 && !/^HTTP 4/.test(msg)) return delay(1100).then(function(){ return attempt(n + 1); });
+        throw e;
+      });
+    };
+    return attempt(0);
+  }
+
+  function joinSubmit(){
+    const input = $('#jInput'), btn = $('#jSend');
+    if (!input || !btn) return;
+    const raw = (input.value || '').trim();
+    if (!raw){ showErr('보낼 단어를 먼저 적어 주세요.'); input.focus(); return; }
+    if (!ROOM){ showErr('방 코드를 먼저 입력해 주세요.'); return; }
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = '보내는 중…';
+    publishWord(raw).then(function(){
+      input.value = '';
+      countUpdate();
+      showOk();
+      addMine(raw);
+      setJoinPill('live');
+      const e = $('#jErr'); if (e) e.classList.remove('on');
+    }).catch(function(){
+      setJoinPill('off');
+      showErr('전송이 안 됐어요. 잠시 뒤 다시 눌러 주세요.');
+    }).then(function(){
+      btn.disabled = false;
+      btn.textContent = '보내기';
+    });
+  }
+
+  function initJoin(){
+    document.body.classList.add('join-mode');
+    const input = $('#jInput'), form = $('#jForm');
+
+    if (!ROOM){ document.body.classList.add('join-noroom'); }
+
+    const go = $('#jCodeGo');
+    if (go) go.addEventListener('click', function(){
+      const raw = ($('#jCode') && $('#jCode').value) || '';
+      const v = raw.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 6);
+      if (v.length < 4){ showErr('방 코드를 확인해 주세요.'); return; }
+      ROOM = v;
+      document.body.classList.remove('join-noroom');
+      try { history.replaceState(null, '', location.pathname + '?room=' + ROOM + '&join=1'); } catch(e){}
+      setJoinPill('poll');
+      fetchQuestion();
+    });
+
+    if (ROOM){ setJoinPill('poll'); fetchQuestion(); }
+    else setJoinPill('off');
+
+    if (input){
+      input.addEventListener('input', countUpdate);
+      input.addEventListener('keydown', function(ev){
+        if (ev.key === 'Enter' && !ev.shiftKey){
+          if (ev.isComposing || ev.keyCode === 229) return;
+          ev.preventDefault();
+          joinSubmit();
+        }
+      });
+    }
+    if (form) form.addEventListener('submit', function(ev){ ev.preventDefault(); joinSubmit(); });
+    countUpdate();
+
+    document.addEventListener('visibilitychange', function(){
+      if (!document.hidden && ROOM) fetchQuestion();
+    });
+  }
+
+  /* ─────────── boot ─────────── */
+  if (isJoin){
+    initJoin();
+    window.__wc = { join: true, room: function(){ return ROOM; }, send: joinSubmit };
+  } else {
+    if (!ROOM) ROOM = randRoom();
+    if (!params.get('room')){
+      try { history.replaceState(null, '', location.pathname + '?room=' + ROOM); } catch(e){}
+    }
+    wirePanel();
+    loadSaved();
+    syncPresets();
+    render();
+    if (document.fonts && document.fonts.ready){
+      document.fonts.ready.then(function(){ render(); }).catch(function(){});
+    }
+    document.addEventListener('click', function(ev){
+      if (activeText && !ev.target.closest('.w') && !ev.target.closest('.chip')) setActive(null);
+    });
+    renderRoomUI();
+    if (lsGet(LS_PANEL) === '0') document.body.classList.add('panel-off');
+    updatePeople();
+    startSync();
+    // small debug/automation hook (harmless)
+    window.__wc = {
+      addWords: addWords, render: render, words: words, clear: clearAll,
+      room: function(){ return ROOM; }, conn: function(){ return connState; },
+      people: function(){ return people.size; }, joinUrl: function(){ return joinUrlFor(ROOM); },
+      qr: function(){ try { return QR.make(joinUrlFor(ROOM), 'M'); } catch(e){ return null; } }
+    };
+  }
 })();
 </script>
 </body>
