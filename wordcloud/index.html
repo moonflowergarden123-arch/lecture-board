@@ -10,11 +10,11 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%232563EB'/><text x='50' y='72' font-size='56' text-anchor='middle'>☁️</text></svg>">
 <style>
 /* ── Paperlogy ── */
-@font-face{font-family:'Paperlogy';font-weight:400;font-style:normal;font-display:swap;src:url('Paperlogy-4Regular.woff2') format('woff2'),url('Paperlogy-4Regular.woff') format('woff')}
-@font-face{font-family:'Paperlogy';font-weight:500;font-style:normal;font-display:swap;src:url('Paperlogy-5Medium.woff2') format('woff2'),url('Paperlogy-5Medium.woff') format('woff')}
-@font-face{font-family:'Paperlogy';font-weight:600;font-style:normal;font-display:swap;src:url('Paperlogy-6SemiBold.woff2') format('woff2'),url('Paperlogy-6SemiBold.woff') format('woff')}
-@font-face{font-family:'Paperlogy';font-weight:700;font-style:normal;font-display:swap;src:url('Paperlogy-7Bold.woff2') format('woff2'),url('Paperlogy-7Bold.woff') format('woff')}
-@font-face{font-family:'Paperlogy';font-weight:800;font-style:normal;font-display:swap;src:url('Paperlogy-8ExtraBold.woff2') format('woff2'),url('Paperlogy-8ExtraBold.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:400;font-style:normal;font-display:swap;src:url('Paperlogy-4Regular.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:500;font-style:normal;font-display:swap;src:url('Paperlogy-5Medium.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:600;font-style:normal;font-display:swap;src:url('Paperlogy-6SemiBold.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:700;font-style:normal;font-display:swap;src:url('Paperlogy-7Bold.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:800;font-style:normal;font-display:swap;src:url('Paperlogy-8ExtraBold.woff') format('woff')}
 
 :root{
   color-scheme:light;
@@ -1064,8 +1064,7 @@ h1.q:empty::before{content:attr(data-ph);color:var(--ink3)}
       setTimeout(function(){ a.remove(); }, 1500);
       toast('PNG 이미지를 저장했어요.');
     } catch(e){
-      const w = window.open(url, '_blank');
-      if (!w) toast('이미지를 저장하지 못했어요.');
+      toast('이미지를 저장하지 못했어요. 브라우저에서 열어 저장해 주세요.');
     }
   }
   function exportPng(){
