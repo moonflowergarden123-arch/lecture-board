@@ -1978,7 +1978,11 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
     });
 
     if (ROOM){ setJoinPill('poll'); fetchQuestion(); }
-    else setJoinPill('off');
+    else {
+      setJoinPill('off');
+      const t = $('#jPillText');
+      if (t) t.textContent = '방 코드 필요';
+    }
 
     if (input){
       input.addEventListener('input', countUpdate);
