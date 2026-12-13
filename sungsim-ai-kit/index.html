@@ -562,7 +562,8 @@
 
   .pick-row{
     display:flex;
-    gap:8px;
+    flex-direction:column;
+    gap:2px;
     align-items:flex-start;
     padding:9px 11px;
     border-radius:11px;
@@ -572,11 +573,10 @@
   }
   .pick-row .k{
     flex:0 0 auto;
-    font-size:11.5px;
+    font-size:11px;
     font-weight:700;
     color:#94A3B8;
-    letter-spacing:0;
-    padding-top:2px;
+    letter-spacing:.01em;
     white-space:nowrap;
   }
   .pick-row .v{display:block;min-width:0;}
@@ -626,13 +626,54 @@
     white-space:nowrap;
   }
   @media (max-width:420px){ .say-head .sh-hint{display:none;} }
+
+  /* ---------- 2단계 안내 ---------- */
+  .flow{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:5px 7px;
+    padding:8px 12px;
+    background:#F5FAFF;
+    border-bottom:1px solid var(--line2);
+    font-size:11.8px;
+    line-height:1.45;
+    color:var(--ink2);
+    letter-spacing:-0.01em;
+  }
+  .flow .st{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+  .flow .n{
+    flex:0 0 auto;
+    width:15px;height:15px;
+    border-radius:50%;
+    background:var(--blue);
+    color:#fff;
+    font-size:9.5px;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    font-variant-numeric:tabular-nums;
+  }
+  .flow b{font-weight:700;color:var(--ink);}
+  .flow .ar{color:#A9BCD8;font-weight:700;}
+  .flow kbd{
+    font-family:inherit;
+    font-size:10.4px;
+    font-weight:700;
+    background:#fff;
+    border:1px solid var(--line);
+    border-bottom-width:2px;
+    border-radius:4px;
+    padding:0 4px;
+    color:var(--ink2);
+    white-space:nowrap;
+  }
   pre.ptext{
     margin:0;
     padding:12px 13px;
     background:#fff;
     font-family:inherit;
     font-size:13px;
-    line-height:1.72;
+    line-height:1.62;
     letter-spacing:-0.01em;
     color:var(--ink);
     white-space:pre-wrap;
@@ -649,11 +690,51 @@
   .say-foot{
     display:flex;
     align-items:center;
-    gap:9px;
+    flex-wrap:wrap;
+    gap:8px;
     padding:9px 11px;
     border-top:1px solid var(--line2);
     background:#FCFDFF;
   }
+  .open-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    font-family:inherit;
+    font-size:12.8px;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    color:var(--blue-deep);
+    background:#fff;
+    border:1px solid var(--blue-line);
+    border-radius:10px;
+    padding:9px 13px;
+    text-decoration:none;
+    white-space:nowrap;
+    flex:0 0 auto;
+  }
+  .open-btn:active{background:var(--blue-soft);}
+  .open-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  .alt-links{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-left:auto;
+    font-size:11.6px;
+    color:#94A3B8;
+  }
+  .alt-links .alt-t{white-space:nowrap;}
+  .alt-links a{
+    color:var(--muted);
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1px;
+    white-space:nowrap;
+  }
+  .alt-links a:hover{color:var(--blue-deep);border-color:var(--blue-line);}
+  @media (max-width:430px){ .alt-links{margin-left:0;} }
   .copy-btn{
     appearance:none;
     font-family:inherit;
@@ -744,6 +825,18 @@
     font-weight:700;
     color:#5B8AE0;
   }
+
+  .tool-link{margin-top:9px;font-size:12.4px;font-weight:600;}
+  .tool-link a{
+    color:var(--blue-deep);
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    border-bottom:1px solid var(--blue-line);
+    padding-bottom:1px;
+  }
+  @media print{ .tool-link{display:none;} }
 
   .check-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
   .check-list li{
@@ -923,11 +1016,58 @@
     *{transition:none !important;animation:none !important;}
   }
 
+  /* ---------- qr ---------- */
+  .qr-card{
+    display:flex;
+    gap:16px;
+    align-items:center;
+    margin-top:14px;
+    padding:16px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+  }
+  .qr-card .qr{
+    flex:0 0 auto;
+    width:124px;
+    height:124px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:5px;
+  }
+  .qr-card .qb{min-width:0;}
+  .qr-card .qt{
+    font-size:14.5px;
+    font-weight:800;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+    margin:0 0 4px;
+  }
+  .qr-card .qd{
+    font-size:12.6px;
+    line-height:1.6;
+    color:var(--muted);
+    word-break:keep-all;
+    margin:0;
+  }
+  .qr-card .qu{
+    display:block;
+    margin-top:6px;
+    font-size:11.4px;
+    color:#94A3B8;
+    word-break:break-all;
+    letter-spacing:0;
+  }
+  @media (max-width:368px){
+    .qr-card{flex-direction:column;align-items:flex-start;gap:12px;}
+  }
+
   /* ---------- print ---------- */
   @media print{
     body{background:#fff;}
     .wrap{max-width:none;padding:0;}
-    nav.tabs,.toast,.copy-btn,.copy-hint,.link-btn,.confirm-box,.danger-zone,.badge,.dayline,.dayline-cap{display:none !important;}
+    nav.tabs,.toast,.copy-btn,.copy-hint,.link-btn,.confirm-box,.danger-zone,.badge,.dayline,.dayline-cap,.progress-head,.bar{display:none !important;}
     header.hero{box-shadow:none;border-radius:0;border:0;border-bottom:2px solid #0F172A;padding:0 0 10px;}
     section.panel[hidden]{display:block !important;}
     section.panel{page-break-inside:auto;}
@@ -998,14 +1138,16 @@
           <p class="mini-h">폰에 이미 있는 '제미나이' 앱 <span class="tag-ai">무료</span></p>
           <p class="body-txt">구글 계정으로 로그인하면 끝이에요. 새로 사거나 설치할 게 없습니다. <b>말로 물어보면 되고</b>, 사진을 찍어 올리면 글자를 읽어 줍니다.</p>
           <div class="say" style="margin-top:11px;">
-            <div class="say-head"><span class="sh-ico" aria-hidden="true">💬</span>이렇게 말로 부탁해 보세요<span class="sh-hint">복사해서 그대로 붙여 넣기</span></div>
+            <div class="say-head"><span class="sh-ico" aria-hidden="true">💬</span>이렇게 말로 부탁해 보세요<span class="sh-hint">1 복사 → 2 열기 → 3 붙여넣기</span></div>
+            <div class="flow"><span class="st"><span class="n">1</span><b>복사</b></span><span class="ar">→</span><span class="st"><span class="n">2</span><b>제미나이 바로 열기</b></span><span class="ar">→</span><span class="st"><span class="n">3</span>대화창에 붙여 넣기</span><kbd>Ctrl</kbd><span class="ar">+</span><kbd>V</kbd></div>
             <pre class="ptext" data-prompt="p-g1">이번 주 내 구글 캘린더 일정을 봐 주세요.
 수업·회의·행사로 나눠서 요일별로 정리해 주세요.
 준비물이 필요한 일은 따로 표시해 주세요.
 (처음 한 번은 캘린더를 볼 수 있게 '허용'을 눌러 주세요)</pre>
             <div class="say-foot">
+<button type="button" class="copy-btn" data-copy="p-g1">📋 복사하기</button>
+              <a class="open-btn" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" aria-label="제미나이 새 창에서 열기">🔗 제미나이 바로 열기</a>
               <button type="button" class="copy-btn" data-copy="p-g1">📋 복사하기</button>
-              <span class="copy-hint">안 되면 글을 길게 눌러 직접 복사하세요.</span>
             </div>
           </div>
         </div>
@@ -1014,13 +1156,15 @@
           <p class="mini-h">내 자료만 모아 묻는 노트, 'NotebookLM' <span class="tag-ai">무료</span></p>
           <p class="body-txt">교과서 PDF, 학급 안내, 연수 자료를 <b>올려 두고</b> 묻는 노트예요. 올린 자료 안에서만 답해서, 없는 말을 지어내는 일이 적습니다. <b>notebooklm.google.com</b>에서 구글 계정으로 바로 열려요.</p>
           <div class="say" style="margin-top:11px;">
-            <div class="say-head"><span class="sh-ico" aria-hidden="true">💬</span>이렇게 말로 부탁해 보세요<span class="sh-hint">복사해서 그대로 붙여 넣기</span></div>
+            <div class="say-head"><span class="sh-ico" aria-hidden="true">💬</span>이렇게 말로 부탁해 보세요<span class="sh-hint">1 복사 → 2 열기 → 3 붙여넣기</span></div>
+            <div class="flow"><span class="st"><span class="n">1</span><b>복사</b></span><span class="ar">→</span><span class="st"><span class="n">2</span><b>NotebookLM 바로 열기</b></span><span class="ar">→</span><span class="st"><span class="n">3</span>대화창에 붙여 넣기</span><kbd>Ctrl</kbd><span class="ar">+</span><kbd>V</kbd></div>
             <pre class="ptext" data-prompt="p-g2">제가 올린 우리 반 안내 자료에서 '현장학습 준비물'과 '귀가 시간'만 찾아 표로 정리해 주세요.
 자료에 없는 내용은 지어내지 말고 '자료에 없음'이라고 써 주세요.
 마지막에 학부모님이 물어보실 만한 질문 2개를 만들어 주세요.</pre>
             <div class="say-foot">
+<button type="button" class="copy-btn" data-copy="p-g2">📋 복사하기</button>
+              <a class="open-btn" href="https://notebooklm.google.com" target="_blank" rel="noopener noreferrer" aria-label="NotebookLM 새 창에서 열기">🔗 NotebookLM 바로 열기</a>
               <button type="button" class="copy-btn" data-copy="p-g2">📋 복사하기</button>
-              <span class="copy-hint">안 되면 글을 길게 눌러 직접 복사하세요.</span>
             </div>
           </div>
         </div>
@@ -1068,7 +1212,8 @@
         </ol>
 
         <div class="say">
-          <div class="say-head"><span class="sh-ico" aria-hidden="true">💬</span>이렇게 말로 부탁해 보세요<span class="sh-hint">복사해서 그대로 붙여 넣기</span></div>
+          <div class="say-head"><span class="sh-ico" aria-hidden="true">💬</span>이렇게 말로 부탁해 보세요<span class="sh-hint">1 복사 → 2 열기 → 3 붙여넣기</span></div>
+          <div class="flow"><span class="st"><span class="n">1</span><b>복사</b></span><span class="ar">→</span><span class="st"><span class="n">2</span><b>클로드 바로 열기</b></span><span class="ar">→</span><span class="st"><span class="n">3</span>대화창에 붙여 넣기</span><kbd>Ctrl</kbd><span class="ar">+</span><kbd>V</kbd></div>
           <pre class="ptext" data-prompt="p-g3">크롬 확장 프로그램을 하나 만들어 주고 싶어요. 저는 개발을 전혀 모릅니다.
 
 - 하고 싶은 일: 「유튜브나 인터넷 강의 화면 위에 '이제 시작 / 이제 끝' 큰 글씨 타이머를 띄우기」
@@ -1077,14 +1222,24 @@
 - 컴퓨터를 잘 모르는 사람도 따라 할 수 있게, 순서대로 하나씩 설명해 주세요
 - 중간에 제가 고쳐야 하는 부분은 「이렇게 바꾸세요」로 알려 주세요</pre>
           <div class="say-foot">
+<button type="button" class="copy-btn" data-copy="p-g3">📋 복사하기</button>
+            <a class="open-btn" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기">🔗 클로드 바로 열기</a>
             <button type="button" class="copy-btn" data-copy="p-g3">📋 복사하기</button>
-            <span class="copy-hint">안 되면 글을 길게 눌러 직접 복사하세요.</span>
           </div>
         </div>
 
         <div class="caution">
           <span class="ci" aria-hidden="true">⚠️</span>
           <span>'개발자 모드'를 켜야 해서, <b>학교·회사 계정에서는 막혀 있을 수 있어요.</b> 집 컴퓨터·개인 크롬에서는 됩니다. 오늘은 '이런 것도 된다'를 같이 보는 시간이에요. 한 번 만들면 우리 반에서 계속 씁니다.</span>
+        </div>
+      </div>
+
+      <div class="qr-card">
+        <svg class="qr" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="이 화면 주소 QR 코드" shape-rendering="crispEdges"><rect width="41" height="41" fill="#FFFFFF"/><path d="M2 2h7v1H2zM10 2h4v1H10zM16 2h2v1H16zM21 2h2v1H21zM25 2h3v1H25zM29 2h2v1H29zM32 2h7v1H32zM2 3h1v1H2zM8 3h1v1H8zM11 3h2v1H11zM15 3h5v1H15zM21 3h1v1H21zM30 3h1v1H30zM32 3h1v1H32zM38 3h1v1H38zM2 4h1v1H2zM4 4h3v1H4zM8 4h1v1H8zM11 4h1v1H11zM13 4h8v1H13zM23 4h1v1H23zM25 4h1v1H25zM28 4h1v1H28zM30 4h1v1H30zM32 4h1v1H32zM34 4h3v1H34zM38 4h1v1H38zM2 5h1v1H2zM4 5h3v1H4zM8 5h1v1H8zM10 5h3v1H10zM14 5h1v1H14zM17 5h1v1H17zM20 5h1v1H20zM24 5h1v1H24zM26 5h4v1H26zM32 5h1v1H32zM34 5h3v1H34zM38 5h1v1H38zM2 6h1v1H2zM4 6h3v1H4zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h2v1H14zM17 6h1v1H17zM19 6h2v1H19zM23 6h8v1H23zM32 6h1v1H32zM34 6h3v1H34zM38 6h1v1H38zM2 7h1v1H2zM8 7h1v1H8zM10 7h3v1H10zM15 7h1v1H15zM17 7h1v1H17zM19 7h1v1H19zM21 7h2v1H21zM24 7h1v1H24zM26 7h2v1H26zM30 7h1v1H30zM32 7h1v1H32zM38 7h1v1H38zM2 8h7v1H2zM10 8h1v1H10zM12 8h1v1H12zM14 8h1v1H14zM16 8h1v1H16zM18 8h1v1H18zM20 8h1v1H20zM22 8h1v1H22zM24 8h1v1H24zM26 8h1v1H26zM28 8h1v1H28zM30 8h1v1H30zM32 8h7v1H32zM10 9h5v1H10zM17 9h2v1H17zM21 9h3v1H21zM26 9h1v1H26zM28 9h1v1H28zM2 10h1v1H2zM6 10h1v1H6zM8 10h3v1H8zM13 10h1v1H13zM15 10h1v1H15zM17 10h2v1H17zM22 10h5v1H22zM29 10h7v1H29zM38 10h1v1H38zM6 11h1v1H6zM9 11h2v1H9zM13 11h2v1H13zM16 11h1v1H16zM19 11h3v1H19zM25 11h1v1H25zM27 11h4v1H27zM34 11h2v1H34zM37 11h1v1H37zM4 12h5v1H4zM11 12h1v1H11zM13 12h2v1H13zM16 12h2v1H16zM19 12h1v1H19zM21 12h1v1H21zM24 12h3v1H24zM28 12h2v1H28zM32 12h2v1H32zM36 12h1v1H36zM3 13h2v1H3zM6 13h1v1H6zM9 13h1v1H9zM12 13h1v1H12zM14 13h2v1H14zM17 13h9v1H17zM28 13h1v1H28zM33 13h2v1H33zM36 13h2v1H36zM3 14h2v1H3zM6 14h5v1H6zM14 14h1v1H14zM19 14h1v1H19zM22 14h2v1H22zM26 14h1v1H26zM29 14h1v1H29zM31 14h3v1H31zM36 14h3v1H36zM2 15h2v1H2zM7 15h1v1H7zM9 15h3v1H9zM15 15h4v1H15zM22 15h4v1H22zM29 15h2v1H29zM34 15h2v1H34zM5 16h1v1H5zM7 16h2v1H7zM10 16h2v1H10zM16 16h2v1H16zM19 16h1v1H19zM24 16h8v1H24zM33 16h4v1H33zM2 17h1v1H2zM5 17h2v1H5zM9 17h4v1H9zM16 17h5v1H16zM23 17h1v1H23zM25 17h2v1H25zM29 17h1v1H29zM31 17h4v1H31zM36 17h2v1H36zM3 18h2v1H3zM7 18h3v1H7zM17 18h1v1H17zM20 18h1v1H20zM23 18h2v1H23zM26 18h1v1H26zM29 18h1v1H29zM31 18h3v1H31zM35 18h3v1H35zM2 19h1v1H2zM5 19h2v1H5zM11 19h1v1H11zM13 19h3v1H13zM18 19h1v1H18zM21 19h2v1H21zM25 19h1v1H25zM27 19h3v1H27zM33 19h2v1H33zM37 19h1v1H37zM2 20h4v1H2zM7 20h2v1H7zM12 20h1v1H12zM14 20h1v1H14zM18 20h3v1H18zM22 20h1v1H22zM24 20h4v1H24zM29 20h2v1H29zM32 20h2v1H32zM3 21h1v1H3zM6 21h2v1H6zM9 21h1v1H9zM15 21h1v1H15zM19 21h1v1H19zM23 21h1v1H23zM25 21h2v1H25zM29 21h1v1H29zM32 21h2v1H32zM36 21h2v1H36zM4 22h1v1H4zM7 22h2v1H7zM10 22h1v1H10zM13 22h1v1H13zM16 22h2v1H16zM19 22h1v1H19zM21 22h3v1H21zM25 22h2v1H25zM31 22h3v1H31zM35 22h2v1H35zM2 23h1v1H2zM4 23h1v1H4zM7 23h1v1H7zM12 23h2v1H12zM15 23h6v1H15zM23 23h1v1H23zM25 23h1v1H25zM27 23h4v1H27zM33 23h2v1H33zM3 24h1v1H3zM6 24h1v1H6zM8 24h3v1H8zM12 24h2v1H12zM16 24h3v1H16zM20 24h1v1H20zM22 24h4v1H22zM27 24h4v1H27zM32 24h5v1H32zM4 25h3v1H4zM11 25h1v1H11zM14 25h1v1H14zM16 25h1v1H16zM21 25h1v1H21zM23 25h1v1H23zM25 25h2v1H25zM28 25h1v1H28zM32 25h3v1H32zM36 25h1v1H36zM38 25h1v1H38zM2 26h3v1H2zM7 26h5v1H7zM13 26h6v1H13zM21 26h4v1H21zM26 26h1v1H26zM31 26h3v1H31zM35 26h3v1H35zM2 27h2v1H2zM5 27h1v1H5zM7 27h1v1H7zM10 27h1v1H10zM12 27h2v1H12zM15 27h2v1H15zM19 27h3v1H19zM23 27h5v1H23zM29 27h2v1H29zM34 27h2v1H34zM4 28h1v1H4zM7 28h2v1H7zM11 28h2v1H11zM14 28h4v1H14zM19 28h1v1H19zM21 28h1v1H21zM23 28h1v1H23zM25 28h6v1H25zM32 28h1v1H32zM34 28h3v1H34zM5 29h2v1H5zM11 29h1v1H11zM14 29h1v1H14zM17 29h3v1H17zM21 29h3v1H21zM25 29h2v1H25zM28 29h1v1H28zM30 29h1v1H30zM32 29h1v1H32zM36 29h2v1H36zM2 30h4v1H2zM7 30h4v1H7zM13 30h1v1H13zM19 30h1v1H19zM22 30h5v1H22zM30 30h7v1H30zM10 31h1v1H10zM12 31h4v1H12zM17 31h1v1H17zM25 31h1v1H25zM27 31h2v1H27zM30 31h1v1H30zM34 31h1v1H34zM2 32h7v1H2zM10 32h2v1H10zM14 32h1v1H14zM17 32h3v1H17zM23 32h1v1H23zM25 32h1v1H25zM27 32h1v1H27zM30 32h1v1H30zM32 32h1v1H32zM34 32h1v1H34zM37 32h1v1H37zM2 33h1v1H2zM8 33h1v1H8zM11 33h1v1H11zM13 33h1v1H13zM18 33h4v1H18zM23 33h2v1H23zM28 33h1v1H28zM30 33h1v1H30zM34 33h3v1H34zM38 33h1v1H38zM2 34h1v1H2zM4 34h3v1H4zM8 34h1v1H8zM10 34h4v1H10zM20 34h4v1H20zM26 34h1v1H26zM30 34h8v1H30zM2 35h1v1H2zM4 35h3v1H4zM8 35h1v1H8zM13 35h1v1H13zM15 35h2v1H15zM18 35h1v1H18zM21 35h2v1H21zM25 35h1v1H25zM27 35h2v1H27zM30 35h4v1H30zM35 35h1v1H35zM38 35h1v1H38zM2 36h1v1H2zM4 36h3v1H4zM8 36h1v1H8zM12 36h1v1H12zM14 36h2v1H14zM18 36h3v1H18zM22 36h5v1H22zM31 36h2v1H31zM36 36h1v1H36zM2 37h1v1H2zM8 37h1v1H8zM12 37h1v1H12zM19 37h5v1H19zM25 37h1v1H25zM28 37h1v1H28zM31 37h1v1H31zM34 37h1v1H34zM36 37h2v1H36zM2 38h7v1H2zM10 38h1v1H10zM17 38h1v1H17zM19 38h1v1H19zM23 38h3v1H23zM29 38h1v1H29zM31 38h3v1H31zM35 38h4v1H35z" fill="#0F172A"/></svg>
+        <div class="qb">
+          <p class="qt">이 화면, 폰이나 노트북으로 같이 열기</p>
+          <p class="qd">칠판에 이 QR을 띄워 두면 선생님들이 각자 폰 카메라로 찍어 바로 열 수 있어요. 노트북에서는 아래 주소를 주소창에 넣으시면 됩니다.</p>
+          <span class="qu">moonflowergarden123-arch.github.io/lecture-board/sungsim-ai-kit/</span>
         </div>
       </div>
 
@@ -1099,7 +1254,7 @@
           <span class="ps">아침에 눈뜨는 순간부터 밤에 불을 끄는 순간까지, 매일 되풀이되는 다섯 가지</span>
         </span>
       </div>
-      <p class="sec-desc">각 카드의 <b>「」</b> 안만 우리 반으로 바꾸고, 복사해서 AI 창에 그대로 붙여 넣으세요. 옆의 '해볼래요'에 체크하면 위쪽에 몇 개 골랐는지 쌓입니다.</p>
+      <p class="sec-desc">각 카드의 <b>「」</b> 안만 우리 반으로 바꾸고, <b>① 복사 → ② 바로 열기 → ③ 대화창에 붙여넣기</b> 순서로 쓰세요. '해볼래요'에 체크하면 위쪽에 몇 개 골랐는지 쌓입니다.</p>
       <div class="day" id="listDay"></div>
     </section>
 
@@ -1125,16 +1280,19 @@
           <p class="tn">제미나이 <span>Gemini · 구글</span></p>
           <p class="td">구글 계정으로 바로 열립니다. 폰 앱도 있어요. 오늘 날짜·일정처럼 <b>최신 정보</b>를 찾는 데 강합니다.</p>
           <p class="tw">오늘 일정·공지 정리, 수업 자료 찾기, 사진 읽기</p>
+          <p class="tool-link"><a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">제미나이 바로 열기 ↗</a></p>
         </div>
         <div class="tool">
           <p class="tn">챗GPT <span>ChatGPT · 오픈AI</span></p>
           <p class="td">무엇이든 무난하게 답해 줍니다. 말로 물어보기 편하고, <b>사진을 찍어 올리면</b> 글자를 읽어 줍니다.</p>
           <p class="tw">안내문·문자 초안, 학부모님께 보낼 글</p>
+          <p class="tool-link"><a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">챗GPT 바로 열기 ↗</a></p>
         </div>
         <div class="tool">
           <p class="tn">클로드 <span>Claude</span></p>
           <p class="td">긴 글을 나누고, 표로 바꾸고, <b>화면 파일까지 만들어</b> 줍니다. 문장이 자연스러워요.</p>
           <p class="tw">긴 글 → 짧은 문장·표·카드, 놀이 화면 만들기</p>
+          <p class="tool-link"><a href="https://claude.ai" target="_blank" rel="noopener noreferrer">클로드 바로 열기 ↗</a></p>
         </div>
       </div>
 
@@ -1182,7 +1340,7 @@
       </div>
 
       <div class="note" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <button type="button" class="link-btn" id="printBtn">🖨 인쇄하거나 PDF로 저장</button>
+        <button type="button" class="link-btn" id="printBtn">인쇄하거나 PDF로 저장</button>
         <span>브라우저 메뉴의 '인쇄'로도 됩니다. 네 탭의 카드 9개와 부탁 문장이 모두 한 번에 나와요.</span>
       </div>
     </section>
@@ -1468,6 +1626,39 @@
   }
 
   /* ---------------- 카드 그리기 ---------------- */
+  var TOOL_INFO = {
+    gemini:  { name: "제미나이", url: "https://gemini.google.com" },
+    chatgpt: { name: "챗GPT",   url: "https://chatgpt.com" },
+    claude:  { name: "클로드",   url: "https://claude.ai" }
+  };
+  var TASK_TOOLS = {
+    1: ["gemini"], 2: ["claude", "chatgpt"], 3: ["claude"], 4: ["claude"],
+    5: ["claude", "gemini"], 6: ["gemini"], 7: ["claude"], 8: ["claude"], 9: ["chatgpt", "claude"]
+  };
+
+  function flowStrip(primaryName) {
+    var f = el("div", "flow");
+    var s1 = el("span", "st");
+    s1.appendChild(el("span", "n", "1"));
+    s1.appendChild(el("b", "", "복사"));
+    f.appendChild(s1);
+    f.appendChild(el("span", "ar", "→"));
+    var s2 = el("span", "st");
+    s2.appendChild(el("span", "n", "2"));
+    s2.appendChild(el("b", "", primaryName + " 바로 열기"));
+    f.appendChild(s2);
+    f.appendChild(el("span", "ar", "→"));
+    var s3 = el("span", "st");
+    s3.appendChild(el("span", "n", "3"));
+    s3.appendChild(document.createTextNode("대화창에 붙여 넣기"));
+    f.appendChild(s3);
+    var k1 = el("kbd", "", "Ctrl");
+    var k2 = el("kbd", "", "V");
+    var k3 = el("span", "ar", "+");
+    f.appendChild(k1); f.appendChild(k3); f.appendChild(k2);
+    return f;
+  }
+
   var listDay = $("listDay");
   var listClass = $("listClass");
   var taskChecks = {};
@@ -1514,6 +1705,9 @@
     sh.appendChild(el("span", "sh-hint", "「」만 우리 반으로 바꾸기"));
     say.appendChild(sh);
 
+    var tools = TASK_TOOLS[t.id] || ["gemini"];
+    say.appendChild(flowStrip(TOOL_INFO[tools[0]].name));
+
     var pre = el("pre", "ptext");
     pre.textContent = t.prompt;
     say.appendChild(pre);
@@ -1524,7 +1718,27 @@
     btn.setAttribute("aria-label", t.title + " 부탁 문장 복사");
     btn.addEventListener("click", function () { handleCopy(t.prompt, btn, pre); });
     foot.appendChild(btn);
-    foot.appendChild(el("span", "copy-hint", "복사해서 AI 창에 그대로 붙여 넣으세요."));
+
+    var main = TOOL_INFO[tools[0]];
+    var open = el("a", "open-btn", "🔗 " + main.name + " 바로 열기");
+    open.href = main.url;
+    open.target = "_blank";
+    open.rel = "noopener noreferrer";
+    open.setAttribute("aria-label", main.name + " 새 창에서 열기");
+    foot.appendChild(open);
+
+    if (tools.length > 1) {
+      var alts = el("div", "alt-links");
+      alts.appendChild(el("span", "alt-t", "또는"));
+      tools.slice(1).forEach(function (k) {
+        var a = el("a", "", TOOL_INFO[k].name + " 열기 ↗");
+        a.href = TOOL_INFO[k].url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        alts.appendChild(a);
+      });
+      foot.appendChild(alts);
+    }
     say.appendChild(foot);
     art.appendChild(say);
 
