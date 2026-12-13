@@ -645,6 +645,7 @@ textarea::placeholder{color:#94A3B8}
         showToast("문장을 길게 눌러 복사해 주세요.");
       }
     };
+    if (legacyCopy(text)) { done(); return; }
     if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, fallback);
     } else {
