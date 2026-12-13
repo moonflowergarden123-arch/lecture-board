@@ -76,7 +76,7 @@ h1:focus{outline:none}
 .flow .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:800}
 .flow .ar{color:#94A3B8;font-size:17px}
 
-.prompt{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:24px 26px;border:1px solid var(--line);border-radius:18px;background:var(--paper);font-family:inherit;font-size:17.5px;line-height:1.86;color:#1E293B}
+.prompt{white-space:pre-wrap;word-break:keep-all;overflow-wrap:break-word;margin:0;padding:24px 26px;border:1px solid var(--line);border-radius:18px;background:var(--paper);font-family:inherit;font-size:17.5px;line-height:1.86;color:#1E293B}
 .prompt.sm{margin-top:16px;padding:18px 20px;font-size:16px;line-height:1.8;border-radius:14px}
 .prompt::selection{background:#DBEAFE}
 
@@ -96,7 +96,8 @@ h1:focus{outline:none}
 .gain b{color:var(--blue-deep);margin-right:8px}
 
 .note{margin-top:26px;padding:18px 20px;border:1px dashed #CBD5E1;border-radius:16px;background:var(--paper);font-size:15.5px;line-height:1.75;color:var(--ink2);word-break:keep-all}
-.caution{display:flex;gap:10px;margin-top:14px;padding:14px 16px;border:1px solid #FDE68A;border-radius:14px;background:#FFFBEB;font-size:15px;line-height:1.7;color:#78350F;word-break:keep-all}
+.caution{display:block;margin-top:14px;padding:14px 16px;border:1px solid #FDE68A;border-radius:14px;background:#FFFBEB;font-size:15px;line-height:1.7;color:#78350F;word-break:keep-all}
+.caution>span{margin-right:7px}
 
 /* 책상 */
 .desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
@@ -226,7 +227,7 @@ textarea::placeholder{color:#94A3B8}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 @media print{
-  .topbar,.sidebar,.scrim,.pager,.actions,.flow,.pick,.alt,.label::after,.print-row,.reset-row,.toast,.memo-foot{display:none!important}
+  .topbar,.sidebar,.scrim,.pager,.actions,.flow,.pick,.alt,.label::after,.print-row,.reset-row,.toast,.memo-foot,.role a{display:none!important}
   body{background:#fff;font-size:10.5pt;color:#111}
   .app{display:block}
   main{padding:0}
@@ -242,6 +243,19 @@ textarea::placeholder{color:#94A3B8}
   .gain{background:#F1F5F9;font-size:9.5pt;margin-top:4mm}
   .tile,.desk-item,.box,.memo-box,.qr-card,.role,.steps li,.ext-list li{break-inside:avoid}
   textarea{min-height:45mm;background:#fff;border:1px solid #CBD5E1}
+  .p-head{grid-template-columns:auto minmax(0,1fr);gap:6mm}
+  .desk{grid-template-columns:repeat(5,minmax(0,1fr));gap:3mm}
+  .desk-item{padding:3mm}
+  .desk-item b{font-size:11pt}
+  .desk-item span{font-size:8pt}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}
+  .tile{padding:4mm}
+  .tile h2{font-size:14pt}
+  .tile-d{font-size:9pt}
+  .two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps,.steps.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .role{flex-direction:row;align-items:center}
+  .qr-card{flex-direction:row;align-items:center;gap:6mm}
   .qr{width:34mm;height:34mm}
 }
 </style>
@@ -481,7 +495,7 @@ textarea::placeholder{color:#94A3B8}
 
   <div class="print-row">
     <button type="button" class="golink as-btn" id="printBtn">🖨 인쇄하거나 PDF로 저장</button>
-    <p>인쇄하면 <b>12장이 모두</b> 나옵니다. 부탁 문장 9개도 그대로 인쇄돼요. 브라우저 메뉴의 '인쇄'로도 됩니다.</p>
+    <p>인쇄하면 <b>12개 주제가 모두</b> 나옵니다. 부탁 문장 9개도 그대로 인쇄돼요. 브라우저 메뉴의 '인쇄'로도 됩니다.</p>
   </div>
 
   <div class="reset-row">
