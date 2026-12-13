@@ -304,6 +304,7 @@ body.panel-off .panel{display:none}
 .modal .sub b{color:var(--blue-d);letter-spacing:.14em;font-variant-numeric:tabular-nums;text-transform:uppercase}
 .modal .bigqr{margin:14px auto 12px;width:min(62vh,340px);max-width:100%;aspect-ratio:1;padding:9px;border-radius:16px;border:1px solid var(--line)}
 .modal .bigqr svg{width:100%;height:100%;display:block}
+.modal .urlbox{margin:0 0 12px;padding:9px 11px;border-radius:11px;background:#F8FAFC;border:1px solid var(--line);font-size:11px;font-weight:500;line-height:1.5;color:var(--ink2);word-break:break-all;text-align:left;-webkit-user-select:text;user-select:text}
 .modal .macts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .modal .macts .pbtn{height:40px;font-size:13px}
 
@@ -527,6 +528,7 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
     <h3>휴대폰 카메라로 찍어 주세요</h3>
     <p class="sub">방 코드 <b id="roomCodeBig">------</b></p>
     <div class="bigqr"><svg id="qrSvgBig" role="img" aria-label="참여 QR 코드"></svg></div>
+    <p class="urlbox" id="joinUrlText"></p>
     <div class="macts">
       <button class="pbtn" id="btnCopyLink2" type="button">링크 복사</button>
       <button class="pbtn blue" id="btnModalClose" type="button">닫기</button>
@@ -1720,12 +1722,11 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
     const url = joinUrlFor(ROOM);
     drawQr($('#qrSvg'), url);
     drawQr($('#qrSvgBig'), url);
+    const ut = $('#joinUrlText');
+    if (ut) ut.textContent = url;
   }
 
-  function copyText(txt){
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      return navigator.clipboard.writeText(txt);
-    }
+  function legacyCopy(txt){
     return new Promise(function(res, rej){
       try {
         const ta = document.createElement('textarea');
@@ -1740,6 +1741,13 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
         if (ok) res(); else rej(new Error('copy failed'));
       } catch(e){ rej(e); }
     });
+  }
+
+  function copyText(txt){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt).catch(function(){ return legacyCopy(txt); });
+    }
+    return legacyCopy(txt);
   }
 
   function openQrModal(){ const m = $('#qrModal'); if (m) m.classList.add('on'); }
@@ -1796,7 +1804,8 @@ body.join-noroom .jform,body.join-noroom .jnote,body.join-noroom .jok,body.join-
       copyText(joinUrlFor(ROOM)).then(function(){
         toast('참여 링크를 복사했어요.');
       }).catch(function(){
-        toast('복사가 안 됐어요. 주소를 길게 눌러 복사해 주세요.');
+        openQrModal();
+        toast('복사가 안 되면 아래 주소를 길게 눌러 복사해 주세요.');
       });
     };
     const c1 = $('#btnCopyLink'); if (c1) c1.addEventListener('click', doCopy);
