@@ -437,8 +437,9 @@ body.focus-mode .cloud-wrap{flex:1 1 auto;height:auto;min-height:150px}
 body.focus-mode .stage-hd{padding-top:10px}
 body.focus-mode .focusbtn{background:var(--blue-s);border-color:#BFDBFE}
 body.focus-mode .focusbtn .em{font-size:12.5px}
-/* 배치가 바뀌는 동안 글자가 마우스 밑을 지나가도 호버 테두리가 붙지 않게 */
+/* 배치가 바뀌는 동안·직후 글자가 마우스 밑에 있어도 호버 테두리·말풍선이 붙지 않게 */
 body.hover-lock .w .wt{pointer-events:none}
+body.hover-off .w .wt:hover{stroke:none}
 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms !important;transition-duration:.01ms !important}
@@ -934,7 +935,7 @@ body.hover-lock .w .wt{pointer-events:none}
   }
 
   function bindWord(g, text){
-    g.addEventListener('pointerenter', function(){ if (Date.now() < hoverMutedUntil) return; if (!activeText) showTip(text, false); });
+    g.addEventListener('pointerenter', function(){ if (hoverSuppressed || Date.now() < hoverMutedUntil) return; if (!activeText) showTip(text, false); });
     g.addEventListener('pointerleave', function(){ if (!activeText) tipEl.classList.remove('on'); });
     g.addEventListener('click', function(ev){
       ev.stopPropagation();
@@ -1180,6 +1181,7 @@ body.hover-lock .w .wt{pointer-events:none}
   const EMPTY_HINT_FOCUS = '원래대로 돌아가 QR을 띄우거나 단어를 넣으면 여기에 구름이 자랍니다.';
   let focusOn = false;
   let hoverMutedUntil = 0;   // 화면이 바뀌는 동안 글자가 마우스 밑을 지나며 말풍선이 붙는 것 방지
+  let hoverSuppressed = false;
 
   function applyFocus(on){
     focusOn = !!on;
@@ -1197,7 +1199,8 @@ body.hover-lock .w .wt{pointer-events:none}
     if (focusEmoji) focusEmoji.textContent = focusOn ? '↩️' : '🖥️';
     if (emptyHint) emptyHint.textContent = focusOn ? EMPTY_HINT_FOCUS : EMPTY_HINT;
     if (focusOn){ try { window.scrollTo(0, 0); } catch(e){} }
-    document.body.classList.add('hover-lock');
+    document.body.classList.add('hover-lock', 'hover-off');
+    hoverSuppressed = true;
     clearTimeout(applyFocus.hoverTimer);
     applyFocus.hoverTimer = setTimeout(function(){ document.body.classList.remove('hover-lock'); }, 1000);
     // 카드가 커진 뒤 바로 다시 배치 — transform·font-size 전환으로 부드럽게 자리 잡기
@@ -1207,6 +1210,15 @@ body.hover-lock .w .wt{pointer-events:none}
   }
   function toggleFocus(){ applyFocus(!focusOn); }
   if (btnFocus) btnFocus.addEventListener('click', toggleFocus);
+
+  // 마우스·손가락을 움직인 뒤에만 호버 안내가 다시 나오게
+  function releaseHover(){
+    if (!hoverSuppressed) return;
+    hoverSuppressed = false;
+    document.body.classList.remove('hover-lock', 'hover-off');
+  }
+  document.addEventListener('pointermove', releaseHover, { passive: true });
+  document.addEventListener('pointerdown', releaseHover, { passive: true });
 
   /* ─────────── PNG export ─────────── */
   function drawWrap(ctx, text, maxW){
