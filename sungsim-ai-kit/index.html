@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>AI 전문가 되기 · 충주성심학교</title>
+<style>
+  @font-face{
+    font-family:'Paperlogy';
+    src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-4Regular.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Paperlogy';
+    src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-5Medium.woff2') format('woff2');
+    font-weight:500; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Paperlogy';
+    src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2');
+    font-weight:600; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Paperlogy';
+    src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
+    font-weight:700; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Paperlogy';
+    src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
+    font-weight:800; font-style:normal; font-display:swap;
+  }
+
+  :root{
+    --bg:#FFFFFF;
+    --paper:#F8FAFC;
+    --ink:#0F172A;
+    --ink2:#334155;
+    --muted:#64748B;
+    --line:#E2E8F0;
+    --line2:#EDF2F7;
+    --blue:#2563EB;
+    --blue-deep:#1D4ED8;
+    --blue-soft:#EFF6FF;
+    --blue-line:#BFDBFE;
+    --sun:#F59E0B;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(15,23,42,.05), 0 14px 30px -22px rgba(15,23,42,.4);
+    color-scheme:light;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Paperlogy','Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic',sans-serif;
+    font-size:16px;
+    line-height:1.68;
+    letter-spacing:-0.012em;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:14px 14px calc(34px + env(safe-area-inset-bottom));
+  }
+  @media (min-width:640px){
+    .wrap{padding:22px 24px calc(44px + env(safe-area-inset-bottom));}
+  }
+  p{margin:0;}
+  b,strong{font-weight:700;}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:22px 18px 20px;
+    background:
+      radial-gradient(120% 90% at 100% 0%, #EAF2FF 0%, rgba(234,242,255,0) 58%),
+      radial-gradient(90% 70% at 0% 100%, #F4F8FF 0%, rgba(244,248,255,0) 60%),
+      #FFFFFF;
+    box-shadow:var(--shadow);
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:12px;
+    font-weight:600;
+    color:var(--blue-deep);
+    background:var(--blue-soft);
+    border:1px solid var(--blue-line);
+    border-radius:999px;
+    padding:5px 12px;
+    margin-bottom:12px;
+  }
+  header.hero h1{
+    margin:0;
+    font-size:25px;
+    line-height:1.26;
+    letter-spacing:-0.035em;
+    font-weight:800;
+    color:var(--ink);
+  }
+  header.hero h1 .dot{color:var(--blue);}
+  header.hero .sub{
+    margin:8px 0 0;
+    font-size:12.8px;
+    font-weight:500;
+    color:var(--muted);
+    letter-spacing:-0.005em;
+    word-break:keep-all;
+  }
+  header.hero .lead{
+    margin:12px 0 0;
+    font-size:14.5px;
+    line-height:1.62;
+    color:var(--ink2);
+    word-break:keep-all;
+    max-width:36em;
+  }
+  header.hero .lead b{color:var(--ink);}
+  .dayline{
+    display:block;
+    width:100%;
+    max-width:320px;
+    height:auto;
+    margin:14px auto 2px;
+  }
+  .dayline-cap{
+    display:flex;
+    justify-content:space-between;
+    max-width:300px;
+    margin:0 auto;
+    font-size:11px;
+    font-weight:600;
+    color:#94A3B8;
+    letter-spacing:.02em;
+  }
+  .progress-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:10px;
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--muted);
+    margin:16px 0 7px;
+  }
+  .progress-head strong{
+    color:var(--blue-deep);
+    font-size:13.5px;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  .bar{
+    height:9px;
+    border-radius:999px;
+    background:#EDF2F8;
+    overflow:hidden;
+    border:1px solid #E6EDF6;
+  }
+  .bar > i{
+    display:block;
+    height:100%;
+    width:0%;
+    border-radius:999px;
+    background:linear-gradient(90deg,#60A5FA,var(--blue));
+    transition:width .35s ease;
+  }
+  @media (min-width:640px){
+    header.hero{padding:28px 30px 24px;}
+    header.hero h1{font-size:31px;}
+    header.hero .lead{font-size:15.5px;}
+  }
+
+  /* ---------- tabs ---------- */
+  nav.tabs{
+    position:sticky;
+    top:0;
+    z-index:30;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:5px;
+    margin:12px 0 16px;
+    padding:5px;
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    border:1px solid var(--line);
+    border-radius:15px;
+    box-shadow:0 6px 20px -18px rgba(15,23,42,.5);
+  }
+  nav.tabs button{
+    appearance:none;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    font-family:inherit;
+    font-size:12.6px;
+    font-weight:600;
+    letter-spacing:-0.02em;
+    padding:9px 3px;
+    border-radius:11px;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+    line-height:1.2;
+    transition:background .18s ease,color .18s ease;
+    min-width:0;
+  }
+  nav.tabs button .t-ico{font-size:16px;line-height:1.1;}
+  nav.tabs button .t-txt{white-space:nowrap;}
+  nav.tabs button[aria-selected="true"]{
+    background:var(--blue);
+    color:#fff;
+    box-shadow:0 6px 14px -8px rgba(37,99,235,.7);
+  }
+  nav.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  @media (min-width:640px){
+    nav.tabs button{flex-direction:row;gap:6px;font-size:14px;padding:11px 8px;}
+    nav.tabs button .t-ico{font-size:16px;}
+  }
+
+  /* ---------- panels ---------- */
+  section.panel[hidden]{display:none;}
+  [hidden]{display:none !important;}
+
+  h2.sec{
+    margin:22px 0 4px;
+    font-size:19.5px;
+    letter-spacing:-0.03em;
+    font-weight:800;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    gap:9px;
+    line-height:1.35;
+  }
+  h2.sec:first-child{margin-top:2px;}
+  h2.sec .num{
+    flex:0 0 auto;
+    width:26px;height:26px;
+    border-radius:9px;
+    background:var(--blue);
+    color:#fff;
+    font-size:13px;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    font-variant-numeric:tabular-nums;
+  }
+  .sec-desc{
+    margin:6px 0 15px;
+    font-size:13.8px;
+    line-height:1.65;
+    color:var(--muted);
+    word-break:keep-all;
+    max-width:44em;
+  }
+  .sec-desc b{color:var(--ink2);font-weight:600;}
+
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:17px 16px;
+    box-shadow:var(--shadow);
+  }
+  .card.soft{background:var(--paper);box-shadow:none;}
+  .grid{display:grid;gap:12px;grid-template-columns:1fr;min-width:0;}
+  @media (min-width:860px){
+    .grid.two{grid-template-columns:1fr 1fr;}
+    .grid.three{grid-template-columns:repeat(3,1fr);}
+    .grid.span2 > .span-2{grid-column:1 / -1;}
+  }
+
+  /* ---------- desk (google) ---------- */
+  .desk{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-bottom:6px;
+  }
+  .desk-item:last-child{grid-column:1 / -1;}
+  @media (min-width:720px){
+    .desk{grid-template-columns:repeat(5,1fr);}
+    .desk-item:last-child{grid-column:auto;}
+  }
+  .desk-item{
+    background:var(--paper);
+    border:1px solid var(--line2);
+    border-radius:13px;
+    padding:11px 11px 10px;
+    min-width:0;
+  }
+  .desk-item .dn{
+    display:block;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:-0.02em;
+  }
+  .desk-item .dd{
+    display:block;
+    font-size:11.6px;
+    color:var(--muted);
+    line-height:1.5;
+    margin-top:2px;
+    word-break:keep-all;
+  }
+
+  .mini-h{
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    color:var(--ink);
+    margin:0 0 5px;
+    display:flex;
+    align-items:baseline;
+    gap:7px;
+    flex-wrap:wrap;
+  }
+  .mini-h .tag-ai{
+    font-size:11px;
+    font-weight:700;
+    color:var(--blue-deep);
+    background:var(--blue-soft);
+    border:1px solid var(--blue-line);
+    border-radius:999px;
+    padding:1px 8px;
+    letter-spacing:0;
+  }
+  .body-txt{
+    font-size:13.8px;
+    line-height:1.66;
+    color:var(--ink2);
+    word-break:keep-all;
+  }
+  .body-txt + .body-txt{margin-top:7px;}
+
+  /* ---------- steps ---------- */
+  ol.steps{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:grid;
+    gap:9px;
+  }
+  ol.steps li{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    font-size:13.6px;
+    line-height:1.6;
+    color:var(--ink2);
+    word-break:keep-all;
+  }
+  ol.steps li .sn{
+    flex:0 0 auto;
+    width:22px;height:22px;
+    border-radius:7px;
+    background:var(--blue-soft);
+    color:var(--blue-deep);
+    border:1px solid var(--blue-line);
+    font-size:11.5px;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:1px;
+    font-variant-numeric:tabular-nums;
+  }
+  ol.steps li b{color:var(--ink);font-weight:700;}
+
+  /* ---------- extension list ---------- */
+  .ext-list{display:grid;gap:9px;margin:0;padding:0;list-style:none;}
+  .ext{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    padding:11px 12px;
+    background:var(--paper);
+    border:1px solid var(--line2);
+    border-radius:12px;
+  }
+  .ext .ek{
+    flex:0 0 auto;
+    font-size:15px;
+    line-height:1.5;
+  }
+  .ext .eb{min-width:0;}
+  .ext .en{
+    display:block;
+    font-size:13.6px;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:-0.02em;
+  }
+  .ext .ed{
+    display:block;
+    font-size:12.5px;
+    color:var(--muted);
+    line-height:1.55;
+    margin-top:1px;
+    word-break:keep-all;
+  }
+
+  .caution{
+    display:flex;
+    gap:9px;
+    margin-top:12px;
+    padding:11px 13px;
+    background:#FFFBEB;
+    border:1px solid #FDE68A;
+    border-radius:12px;
+    font-size:12.6px;
+    line-height:1.6;
+    color:#78350F;
+    word-break:keep-all;
+  }
+  .caution .ci{flex:0 0 auto;}
+  .caution b{font-weight:700;}
+
+  .note{
+    margin-top:12px;
+    padding:12px 13px;
+    background:var(--paper);
+    border:1px dashed var(--line);
+    border-radius:12px;
+    font-size:12.8px;
+    line-height:1.65;
+    color:var(--muted);
+    word-break:keep-all;
+  }
+  .note b{color:var(--ink2);font-weight:700;}
+
+  /* ---------- day timeline ---------- */
+  .part-head{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 14px;
+    padding:12px 14px;
+    border-radius:14px;
+    background:linear-gradient(100deg,#F1F6FF,#FFFFFF 70%);
+    border:1px solid var(--line);
+  }
+  .part-head .pi{font-size:19px;line-height:1;flex:0 0 auto;}
+  .part-head .pt{
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:-0.03em;
+    color:var(--ink);
+    line-height:1.35;
+  }
+  .part-head .ps{
+    display:block;
+    font-size:12.4px;
+    font-weight:500;
+    color:var(--muted);
+    letter-spacing:-0.005em;
+    margin-top:1px;
+  }
+
+  .day{display:grid;gap:12px;min-width:0;}
+  @media (min-width:900px){
+    #panel-day, #panel-class{max-width:820px;margin:0 auto;}
+  }
+  article.task{
+    position:relative;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:15px 15px 14px 16px;
+    box-shadow:var(--shadow);
+    min-width:0;
+  }
+  article.task::before{
+    content:"";
+    position:absolute;
+    left:0; top:20px;
+    width:3px; height:26px;
+    border-radius:0 3px 3px 0;
+    background:var(--blue);
+    opacity:.85;
+  }
+  .task-head{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:6px;
+  }
+  .when{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    color:var(--blue-deep);
+    background:var(--blue-soft);
+    border:1px solid var(--blue-line);
+    border-radius:999px;
+    padding:3px 10px;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .when .wplace{
+    font-weight:500;
+    color:#3B6FD4;
+    letter-spacing:0;
+    opacity:.9;
+  }
+  .pick{
+    margin-left:auto;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:12px;
+    font-weight:600;
+    color:var(--muted);
+    cursor:pointer;
+    padding:4px 8px 4px 6px;
+    border-radius:999px;
+    border:1px solid transparent;
+    transition:background .15s ease,color .15s ease,border-color .15s ease;
+    white-space:nowrap;
+  }
+  .pick input{
+    appearance:auto;
+    width:17px;height:17px;
+    margin:0;
+    accent-color:var(--blue);
+    cursor:pointer;
+  }
+  .pick:has(input:checked){
+    color:var(--blue-deep);
+    background:var(--blue-soft);
+    border-color:var(--blue-line);
+  }
+  article.task h3{
+    margin:0 0 6px;
+    font-size:16.5px;
+    font-weight:800;
+    letter-spacing:-0.03em;
+    color:var(--ink);
+    line-height:1.38;
+    word-break:keep-all;
+  }
+  .pain{
+    font-size:13.6px;
+    line-height:1.62;
+    color:var(--muted);
+    word-break:keep-all;
+    margin:0 0 11px;
+  }
+
+  .pick-row{
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+    padding:9px 11px;
+    border-radius:11px;
+    background:var(--paper);
+    border:1px solid var(--line2);
+    margin-bottom:11px;
+  }
+  .pick-row .k{
+    flex:0 0 auto;
+    font-size:11.5px;
+    font-weight:700;
+    color:#94A3B8;
+    letter-spacing:0;
+    padding-top:2px;
+    white-space:nowrap;
+  }
+  .pick-row .v{display:block;min-width:0;}
+  .pick-row .vname{
+    display:inline-block;
+    font-size:13.4px;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:-0.02em;
+    margin-right:6px;
+    vertical-align:1px;
+  }
+  .pick-row .vwhy{
+    display:block;
+    margin-top:1px;
+    font-size:12.5px;
+    line-height:1.55;
+    color:var(--muted);
+    word-break:keep-all;
+  }
+
+  .say{
+    border:1px solid var(--line);
+    border-radius:13px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .say-head{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:9px 12px 8px;
+    background:var(--blue-soft);
+    border-bottom:1px solid var(--blue-line);
+    font-size:12.4px;
+    font-weight:700;
+    color:var(--blue-deep);
+    letter-spacing:-0.01em;
+  }
+  .say-head .sh-ico{font-size:13px;}
+  .say-head .sh-hint{
+    margin-left:auto;
+    font-size:11px;
+    font-weight:500;
+    color:#5B8AE0;
+    letter-spacing:0;
+    white-space:nowrap;
+  }
+  @media (max-width:420px){ .say-head .sh-hint{display:none;} }
+  pre.ptext{
+    margin:0;
+    padding:12px 13px;
+    background:#fff;
+    font-family:inherit;
+    font-size:13px;
+    line-height:1.72;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+    white-space:pre-wrap;
+    word-break:break-word;
+    max-height:420px;
+    overflow:auto;
+    -webkit-overflow-scrolling:touch;
+    -webkit-user-select:text;
+    user-select:text;
+    -webkit-touch-callout:default;
+  }
+  pre.ptext::selection,
+  pre.ptext *::selection{background:rgba(37,99,235,.2);}
+  .say-foot{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:9px 11px;
+    border-top:1px solid var(--line2);
+    background:#FCFDFF;
+  }
+  .copy-btn{
+    appearance:none;
+    font-family:inherit;
+    font-size:12.8px;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    color:#fff;
+    background:var(--blue);
+    border:0;
+    border-radius:10px;
+    padding:9px 14px;
+    cursor:pointer;
+    white-space:nowrap;
+    flex:0 0 auto;
+    transition:background .15s ease,transform .1s ease;
+  }
+  .copy-btn:active{transform:scale(.97);}
+  .copy-btn.is-done{background:#0F9D58;}
+  .copy-btn:focus-visible{outline:2px solid var(--blue-deep);outline-offset:2px;}
+  .copy-hint{
+    font-size:11.6px;
+    line-height:1.45;
+    color:var(--muted);
+    min-width:0;
+    word-break:keep-all;
+  }
+
+  .gain{
+    margin:10px 0 0;
+    font-size:13px;
+    line-height:1.62;
+    color:var(--ink2);
+    word-break:keep-all;
+    padding-left:11px;
+    border-left:2px solid #DCE7F6;
+  }
+  .gain b{
+    color:var(--blue-deep);
+    font-weight:700;
+    margin-right:5px;
+  }
+
+  /* ---------- tools / prep ---------- */
+  .tool{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px 13px;
+    box-shadow:var(--shadow);
+    min-width:0;
+  }
+  .tool .tn{
+    font-size:15px;
+    font-weight:800;
+    letter-spacing:-0.03em;
+    color:var(--ink);
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+    flex-wrap:wrap;
+  }
+  .tool .tn span{
+    font-size:11px;
+    font-weight:600;
+    color:var(--muted);
+    letter-spacing:0;
+  }
+  .tool .td{
+    font-size:13px;
+    line-height:1.6;
+    color:var(--ink2);
+    margin-top:6px;
+    word-break:keep-all;
+  }
+  .tool .tw{
+    margin-top:7px;
+    font-size:12.3px;
+    line-height:1.55;
+    color:var(--blue-deep);
+    background:var(--blue-soft);
+    border:1px solid var(--blue-line);
+    border-radius:9px;
+    padding:6px 9px;
+    word-break:keep-all;
+  }
+  .tool .tw::before{
+    content:"이럴 때 ";
+    font-weight:700;
+    color:#5B8AE0;
+  }
+
+  .check-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+  .check-list li{
+    display:flex;
+    gap:9px;
+    align-items:flex-start;
+    font-size:13.6px;
+    line-height:1.6;
+    color:var(--ink2);
+    word-break:keep-all;
+  }
+  .check-list li .ck{
+    flex:0 0 auto;
+    width:20px;height:20px;
+    border-radius:50%;
+    background:var(--blue-soft);
+    color:var(--blue-deep);
+    border:1px solid var(--blue-line);
+    font-size:11px;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:2px;
+  }
+
+  .memo-box{
+    background:linear-gradient(160deg,#F8FBFF,#FFFFFF);
+    border:1px solid var(--blue-line);
+    border-radius:var(--radius);
+    padding:16px 14px;
+  }
+  .memo-box h3{
+    margin:0 0 3px;
+    font-size:15.5px;
+    font-weight:800;
+    letter-spacing:-0.03em;
+    color:var(--ink);
+  }
+  .memo-box .hint{
+    margin:0 0 11px;
+    font-size:12.4px;
+    color:var(--muted);
+    line-height:1.55;
+    word-break:keep-all;
+  }
+  textarea#memo{
+    width:100%;
+    min-height:88px;
+    resize:vertical;
+    font-family:inherit;
+    font-size:14.5px;
+    line-height:1.65;
+    color:var(--ink);
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:11px 12px;
+    letter-spacing:-0.01em;
+  }
+  textarea#memo:focus{
+    outline:none;
+    border-color:var(--blue-line);
+    box-shadow:0 0 0 3px rgba(37,99,235,.1);
+  }
+  .memo-foot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:8px;
+    font-size:11.8px;
+    color:var(--muted);
+    flex-wrap:wrap;
+  }
+  .save-state{font-weight:700;color:#0F9D58;opacity:0;transition:opacity .25s ease;}
+  .save-state.on{opacity:1;}
+
+  .danger-zone{
+    margin-top:14px;
+    padding-top:13px;
+    border-top:1px dashed var(--line);
+  }
+  .link-btn{
+    appearance:none;
+    font-family:inherit;
+    font-size:12.4px;
+    font-weight:600;
+    color:var(--muted);
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:7px 12px;
+    cursor:pointer;
+  }
+  .link-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  .confirm-box{
+    margin-top:10px;
+    background:#FFF7F5;
+    border:1px solid #F5CFC6;
+    border-radius:12px;
+    padding:12px 13px;
+  }
+  .confirm-box p{
+    font-size:12.6px;
+    color:#8A3F2E;
+    line-height:1.55;
+    margin:0 0 10px;
+    word-break:keep-all;
+  }
+  .confirm-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .btn-ghost{
+    appearance:none;
+    font-family:inherit;
+    font-size:12.6px;
+    font-weight:700;
+    background:#fff;
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:8px 14px;
+    cursor:pointer;
+  }
+  .btn-danger{
+    appearance:none;
+    font-family:inherit;
+    font-size:12.6px;
+    font-weight:700;
+    background:#B4432F;
+    color:#fff;
+    border:0;
+    border-radius:9px;
+    padding:9px 14px;
+    cursor:pointer;
+  }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(26px + env(safe-area-inset-bottom));
+    transform:translate(-50%,16px);
+    background:#0F172A;
+    color:#fff;
+    font-size:13px;
+    font-weight:600;
+    padding:10px 18px;
+    border-radius:999px;
+    box-shadow:0 12px 30px -12px rgba(15,23,42,.7);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .22s ease,transform .22s ease;
+    z-index:60;
+    max-width:calc(100vw - 40px);
+    text-align:center;
+    word-break:keep-all;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0);}
+
+  footer.foot{
+    margin-top:28px;
+    text-align:center;
+    font-size:11.6px;
+    color:#94A3B8;
+    line-height:1.8;
+    word-break:keep-all;
+  }
+  footer.foot strong{color:#64748B;font-weight:600;}
+  footer.foot .url{
+    display:inline-block;
+    margin-top:4px;
+    font-size:11px;
+    color:#94A3B8;
+    letter-spacing:.01em;
+    word-break:break-all;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;animation:none !important;}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    body{background:#fff;}
+    .wrap{max-width:none;padding:0;}
+    nav.tabs,.toast,.copy-btn,.copy-hint,.link-btn,.confirm-box,.danger-zone,.badge,.dayline,.dayline-cap{display:none !important;}
+    header.hero{box-shadow:none;border-radius:0;border:0;border-bottom:2px solid #0F172A;padding:0 0 10px;}
+    section.panel[hidden]{display:block !important;}
+    section.panel{page-break-inside:auto;}
+    article.task,.card,.tool,.memo-box{box-shadow:none;page-break-inside:avoid;}
+    pre.ptext{max-height:none;overflow:visible;font-size:10.5px;background:#FAFAFA;}
+    a[href]::after{content:"";}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">더콘텐츠스쿨 · 오현주 강사</span>
+    <h1>AI 전문가 되기 <span class="dot">·</span> 충주성심학교</h1>
+    <p class="sub">2026. 12. 14.(월) 14:00~16:00 · 청주파견학급 2-1반 교실 · 선생님 8명</p>
+    <p class="lead">소리 대신 <b>화면과 버튼</b>으로. 아침부터 저녁까지 되풀이되는 일은 AI에게 맡기고, 아이들 수업 자료는 <b>눈으로 바로 보이게</b> 만드는 두 시간입니다.</p>
+
+    <svg class="dayline" viewBox="0 0 300 46" fill="none" aria-hidden="true">
+      <path d="M16 38 Q150 0 284 38" stroke="#C9DCFF" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+      <circle cx="16" cy="38" r="6.5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.6"/>
+      <circle cx="150" cy="16" r="3" fill="#93C5FD"/>
+      <path d="M286 29.5a9 9 0 1 0 0 17 7.5 7.5 0 0 1 0-17z" fill="#CBD5E1"/>
+    </svg>
+    <div class="dayline-cap"><span>아침</span><span>하루</span><span>저녁</span></div>
+
+    <div class="progress-head">
+      <span>해보고 싶은 것 골라 두기</span>
+      <strong id="totalLabel">0 / 9</strong>
+    </div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="해볼 것 고른 수" id="totalProgress">
+      <i id="totalBar"></i>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="메뉴">
+    <button type="button" role="tab" id="tab-google" aria-selected="true" aria-controls="panel-google" data-tab="google">
+      <span class="t-ico" aria-hidden="true">🧩</span><span class="t-txt">구글 책상</span>
+    </button>
+    <button type="button" role="tab" id="tab-day" aria-selected="false" aria-controls="panel-day" data-tab="day" tabindex="-1">
+      <span class="t-ico" aria-hidden="true">🌅</span><span class="t-txt">하루</span>
+    </button>
+    <button type="button" role="tab" id="tab-class" aria-selected="false" aria-controls="panel-class" data-tab="class" tabindex="-1">
+      <span class="t-ico" aria-hidden="true">🏫</span><span class="t-txt">수업</span>
+    </button>
+    <button type="button" role="tab" id="tab-ready" aria-selected="false" aria-controls="panel-ready" data-tab="ready" tabindex="-1">
+      <span class="t-ico" aria-hidden="true">🎒</span><span class="t-txt">준비</span>
+    </button>
+  </nav>
+
+  <main>
+    <!-- ================= 1. 구글 책상 ================= -->
+    <section class="panel" id="panel-google" role="tabpanel" aria-labelledby="tab-google">
+
+      <h2 class="sec"><span class="num">1</span>구글이라는 '디지털 책상'</h2>
+      <p class="sec-desc">AI에게 "오늘 일정 정리해 줘"라고 부탁하려면, 내 일정과 자료가 <b>한곳에 모여</b> 있어야 해요. 그 한곳이 구글입니다. 네이버 메일·캘린더로 시작하셨어도 괜찮아요. 지금 쓰는 것과 함께, 구글에도 조금씩 모아 두면 AI가 훨씬 똑똑해집니다.</p>
+
+      <div class="desk">
+        <div class="desk-item"><span class="dn">지메일</span><span class="dd">편지함 · 학교·학부모 메일</span></div>
+        <div class="desk-item"><span class="dn">캘린더</span><span class="dd">달력 · 수업·행사·회의</span></div>
+        <div class="desk-item"><span class="dn">드라이브</span><span class="dd">서류함 · 교안·학습지·사진</span></div>
+        <div class="desk-item"><span class="dn">문서</span><span class="dd">공책 · 계획서·안내문</span></div>
+        <div class="desk-item"><span class="dn">시트</span><span class="dd">표 · 명단·출석·점수</span></div>
+      </div>
+
+      <div class="grid two" style="margin-top:14px;">
+        <div class="card">
+          <p class="mini-h">폰에 이미 있는 '제미나이' 앱 <span class="tag-ai">무료</span></p>
+          <p class="body-txt">구글 계정으로 로그인하면 끝이에요. 새로 사거나 설치할 게 없습니다. <b>말로 물어보면 되고</b>, 사진을 찍어 올리면 글자를 읽어 줍니다.</p>
+          <div class="say" style="margin-top:11px;">
+            <div class="say-head"><span class="sh-ico" aria-hidden="true">💬</span>이렇게 말로 부탁해 보세요<span class="sh-hint">복사해서 그대로 붙여 넣기</span></div>
+            <pre class="ptext" data-prompt="p-g1">이번 주 내 구글 캘린더 일정을 봐 주세요.
+수업·회의·행사로 나눠서 요일별로 정리해 주세요.
+준비물이 필요한 일은 따로 표시해 주세요.
+(처음 한 번은 캘린더를 볼 수 있게 '허용'을 눌러 주세요)</pre>
+            <div class="say-foot">
+              <button type="button" class="copy-btn" data-copy="p-g1">📋 복사하기</button>
+              <span class="copy-hint">안 되면 글을 길게 눌러 직접 복사하세요.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="mini-h">내 자료만 모아 묻는 노트, 'NotebookLM' <span class="tag-ai">무료</span></p>
+          <p class="body-txt">교과서 PDF, 학급 안내, 연수 자료를 <b>올려 두고</b> 묻는 노트예요. 올린 자료 안에서만 답해서, 없는 말을 지어내는 일이 적습니다. <b>notebooklm.google.com</b>에서 구글 계정으로 바로 열려요.</p>
+          <div class="say" style="margin-top:11px;">
+            <div class="say-head"><span class="sh-ico" aria-hidden="true">💬</span>이렇게 말로 부탁해 보세요<span class="sh-hint">복사해서 그대로 붙여 넣기</span></div>
+            <pre class="ptext" data-prompt="p-g2">제가 올린 우리 반 안내 자료에서 '현장학습 준비물'과 '귀가 시간'만 찾아 표로 정리해 주세요.
+자료에 없는 내용은 지어내지 말고 '자료에 없음'이라고 써 주세요.
+마지막에 학부모님이 물어보실 만한 질문 2개를 만들어 주세요.</pre>
+            <div class="say-foot">
+              <button type="button" class="copy-btn" data-copy="p-g2">📋 복사하기</button>
+              <span class="copy-hint">안 되면 글을 길게 눌러 직접 복사하세요.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="note"><b>네이버를 계속 쓰셔도 됩니다.</b> 지금 쓰는 메일·캘린더는 그대로 두고, <b>학교 일정과 수업 자료만</b> 구글에 한 번 옮겨 두세요. AI에게 일을 맡길 수 있는 곳은 '내 자료가 있는 곳'이니까요.</p>
+
+      <h2 class="sec"><span class="num">2</span>크롬 오른쪽 위, '확장 프로그램'</h2>
+      <p class="sec-desc">크롬 창 오른쪽 위에 <b>퍼즐 조각 모양</b> 아이콘이 있어요. 여기에 작은 프로그램을 달아 두면 구글과 크롬이 훨씬 편해집니다. 설치도 클릭 몇 번이면 끝납니다.</p>
+
+      <div class="grid two">
+        <div class="card">
+          <p class="mini-h">다는 방법은 네 걸음</p>
+          <ol class="steps">
+            <li><span class="sn">1</span><span>크롬 오른쪽 위 <b>퍼즐 조각 🧩</b>을 누릅니다.</span></li>
+            <li><span class="sn">2</span><span>목록 맨 아래 <b>'Chrome 웹 스토어'</b>를 누릅니다.</span></li>
+            <li><span class="sn">3</span><span>쓰고 싶은 것을 골라 <b>'Chrome에 추가'</b>를 누릅니다.</span></li>
+            <li><span class="sn">4</span><span>다시 퍼즐을 눌러, 자주 쓰는 것은 <b>압정(📌)</b>으로 고정해 둡니다.</span></li>
+          </ol>
+          <div class="caution">
+            <span class="ci" aria-hidden="true">⚠️</span>
+            <span>확장 프로그램은 <b>내 크롬에만</b> 달립니다. 다른 컴퓨터에서는 따로 달아야 해요. 설치 전에 별점·설치 수·'액세스 권한'을 한 번 보세요. 학교 계정으로 로그인되어 있으면 관리자가 막아 둔 것도 있습니다.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="mini-h">선생님께 먼저 권하는 네 가지</p>
+          <ul class="ext-list">
+            <li class="ext"><span class="ek" aria-hidden="true">🌐</span><span class="eb"><span class="en">Google 번역</span><span class="ed">외국 사이트·영어 자료를 한국어로. 해외 논문·자료를 볼 때</span></span></li>
+            <li class="ext"><span class="ek" aria-hidden="true">📥</span><span class="eb"><span class="en">Save to Google Drive</span><span class="ed">웹에서 본 그림·PDF를 드라이브로 바로 저장. 수업 자료 모을 때</span></span></li>
+            <li class="ext"><span class="ek" aria-hidden="true">🧹</span><span class="eb"><span class="en">uBlock Origin</span><span class="ed">광고·팝업을 없애 화면을 깔끔하게. 전자칠판에 띄울 때 특히 좋아요</span></span></li>
+            <li class="ext"><span class="ek" aria-hidden="true">📝</span><span class="eb"><span class="en">Google Keep</span><span class="ed">메모·체크리스트를 크롬 어디서나. 상담 메모 바로 남길 때</span></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="sec"><span class="num">3</span>우리 반에 딱 맞는 확장 프로그램, 부탁해서 만들기</h2>
+      <p class="sec-desc">세상에 없는 기능이 필요하면 <b>AI에게 말로 부탁해서 직접 만들 수</b> 있어요. 코드는 AI가 다 씁니다. 선생님은 '무엇을 하고 싶은지'만 말하면 됩니다.</p>
+
+      <div class="card">
+        <ol class="steps" style="margin-bottom:14px;">
+          <li><span class="sn">1</span><span><b>AI에게 부탁하기</b> — 아래 문장을 복사해 그대로 붙여 넣습니다.</span></li>
+          <li><span class="sn">2</span><span><b>파일 서너 개 받기</b> — 컴퓨터의 새 폴더 하나에 모두 넣습니다.</span></li>
+          <li><span class="sn">3</span><span><b>크롬에 달기</b> — 퍼즐 🧩 → '개발자 모드' 켜기 → '압축해제된 확장 프로그램을 로드' → 그 폴더 고르기.</span></li>
+        </ol>
+
+        <div class="say">
+          <div class="say-head"><span class="sh-ico" aria-hidden="true">💬</span>이렇게 말로 부탁해 보세요<span class="sh-hint">복사해서 그대로 붙여 넣기</span></div>
+          <pre class="ptext" data-prompt="p-g3">크롬 확장 프로그램을 하나 만들어 주고 싶어요. 저는 개발을 전혀 모릅니다.
+
+- 하고 싶은 일: 「유튜브나 인터넷 강의 화면 위에 '이제 시작 / 이제 끝' 큰 글씨 타이머를 띄우기」
+- 필요한 파일을 모두 만들어 주세요 (manifest.json, 화면 파일, 아이콘)
+- 저는 크롬 오른쪽 위 퍼즐 → '개발자 모드' → '압축해제된 확장 프로그램을 로드'로 달 거예요
+- 컴퓨터를 잘 모르는 사람도 따라 할 수 있게, 순서대로 하나씩 설명해 주세요
+- 중간에 제가 고쳐야 하는 부분은 「이렇게 바꾸세요」로 알려 주세요</pre>
+          <div class="say-foot">
+            <button type="button" class="copy-btn" data-copy="p-g3">📋 복사하기</button>
+            <span class="copy-hint">안 되면 글을 길게 눌러 직접 복사하세요.</span>
+          </div>
+        </div>
+
+        <div class="caution">
+          <span class="ci" aria-hidden="true">⚠️</span>
+          <span>'개발자 모드'를 켜야 해서, <b>학교·회사 계정에서는 막혀 있을 수 있어요.</b> 집 컴퓨터·개인 크롬에서는 됩니다. 오늘은 '이런 것도 된다'를 같이 보는 시간이에요. 한 번 만들면 우리 반에서 계속 씁니다.</span>
+        </div>
+      </div>
+
+      <p class="note"><b>오늘의 순서</b> — ① 구글 책상에 자료 모으기 → ② 아침부터 저녁까지 반복 업무 줄이기 → ③ 아이들 수업 자료 눈으로 보이게 만들기 → ④ 내일 바로 쓸 준비. 다음 탭부터는 <b>그대로 복사해 쓰는 부탁 문장 9개</b>가 기다리고 있어요.</p>
+    </section>
+
+    <!-- ================= 2. 하루 ================= -->
+    <section class="panel" id="panel-day" role="tabpanel" aria-labelledby="tab-day" hidden>
+      <div class="part-head">
+        <span class="pi" aria-hidden="true">🌅</span>
+        <span class="pt">선생님의 하루를 편하게 하는 일
+          <span class="ps">아침에 눈뜨는 순간부터 밤에 불을 끄는 순간까지, 매일 되풀이되는 다섯 가지</span>
+        </span>
+      </div>
+      <p class="sec-desc">각 카드의 <b>「」</b> 안만 우리 반으로 바꾸고, 복사해서 AI 창에 그대로 붙여 넣으세요. 옆의 '해볼래요'에 체크하면 위쪽에 몇 개 골랐는지 쌓입니다.</p>
+      <div class="day" id="listDay"></div>
+    </section>
+
+    <!-- ================= 3. 수업 ================= -->
+    <section class="panel" id="panel-class" role="tabpanel" aria-labelledby="tab-class" hidden>
+      <div class="part-head">
+        <span class="pi" aria-hidden="true">🏫</span>
+        <span class="pt">아이들 수업을 도와주는 일
+          <span class="ps">우리 반 눈높이로 찾고, 눈으로 보이게 만들고, 같이 놀고, 집으로 보내는 네 가지</span>
+        </span>
+      </div>
+      <p class="sec-desc">소리로 설명하는 대신 <b>화면에 띄워 바로 보여 주는</b> 자료를 만드는 데 집중합니다. 만든 파일은 그대로 인쇄하거나, 화면에 띄워 수업에 쓰세요.</p>
+      <div class="day" id="listClass"></div>
+    </section>
+
+    <!-- ================= 4. 준비 ================= -->
+    <section class="panel" id="panel-ready" role="tabpanel" aria-labelledby="tab-ready" hidden>
+      <h2 class="sec">오늘 쓸 AI는 딱 세 가지</h2>
+      <p class="sec-desc">이름을 외우지 않으셔도 됩니다. <b>무엇을 하고 싶을 때 어디로 가는지</b>만 기억하세요. 셋 다 무료로 오늘 수업이 다 됩니다.</p>
+
+      <div class="grid three">
+        <div class="tool">
+          <p class="tn">제미나이 <span>Gemini · 구글</span></p>
+          <p class="td">구글 계정으로 바로 열립니다. 폰 앱도 있어요. 오늘 날짜·일정처럼 <b>최신 정보</b>를 찾는 데 강합니다.</p>
+          <p class="tw">오늘 일정·공지 정리, 수업 자료 찾기, 사진 읽기</p>
+        </div>
+        <div class="tool">
+          <p class="tn">챗GPT <span>ChatGPT · 오픈AI</span></p>
+          <p class="td">무엇이든 무난하게 답해 줍니다. 말로 물어보기 편하고, <b>사진을 찍어 올리면</b> 글자를 읽어 줍니다.</p>
+          <p class="tw">안내문·문자 초안, 학부모님께 보낼 글</p>
+        </div>
+        <div class="tool">
+          <p class="tn">클로드 <span>Claude</span></p>
+          <p class="td">긴 글을 나누고, 표로 바꾸고, <b>화면 파일까지 만들어</b> 줍니다. 문장이 자연스러워요.</p>
+          <p class="tw">긴 글 → 짧은 문장·표·카드, 놀이 화면 만들기</p>
+        </div>
+      </div>
+
+      <p class="note"><b>새로 결제하지 않으셔도 됩니다.</b> 무료로 오늘 수업이 다 됩니다. 어느 AI든 '유료로 바꾸시겠어요?' 창이 뜨면 닫으세요. 잘 나온 답은 화면을 찍어 두거나 문서에 붙여 저장해 두면, 다음 학기에 그대로 씁니다.</p>
+
+      <div class="grid two" style="margin-top:16px;">
+        <div class="card">
+          <p class="mini-h">수업 전, 딱 세 가지</p>
+          <ul class="check-list">
+            <li><span class="ck" aria-hidden="true">1</span><span><b>노트북과 충전기</b> — 크롬이 열리는지 미리 확인</span></li>
+            <li><span class="ck" aria-hidden="true">2</span><span><b>구글 계정 로그인</b> — 크롬 오른쪽 위에 내 얼굴이 보이면 준비 끝</span></li>
+            <li><span class="ck" aria-hidden="true">3</span><span><b>휴대폰 카메라</b> — 화면의 QR을 찍어 자료를 받을 때 씁니다</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <p class="mini-h">조심할 것 세 가지</p>
+          <ul class="check-list">
+            <li><span class="ck" aria-hidden="true">1</span><span><b>학생 이름·얼굴 사진·상담 내용</b>은 넣지 않기 — 필요하면 '중1 남학생'처럼 바꿔서</span></li>
+            <li><span class="ck" aria-hidden="true">2</span><span><b>AI 답은 한 번 읽어 보기</b> — 숫자·날짜·이름은 꼭 확인하고 쓰기</span></li>
+            <li><span class="ck" aria-hidden="true">3</span><span><b>한 번에 다 시키지 않기</b> — '이것만 먼저' 하고 나눠서 부탁하면 결과가 훨씬 좋아요</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="memo-box" style="margin-top:16px;">
+        <h3>오늘 돌아가서 딱 하나만</h3>
+        <p class="hint">거창하게 쓰지 마세요. 내일 아침에 이 화면을 다시 열어 확인해 보시면 됩니다. 입력하면 이 기기에 저장돼요.</p>
+        <label for="memo" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">오늘 해볼 것</label>
+        <textarea id="memo" placeholder="예) 내일 아침, 2반 아이들 낱말로 퀴즈 화면 하나 만들어서 3교시에 써 보기"></textarea>
+        <div class="memo-foot">
+          <span>입력하면 이 기기에 자동 저장돼요.</span>
+          <span class="save-state" id="saveState" aria-live="polite">저장했어요 ✓</span>
+        </div>
+        <div class="danger-zone">
+          <button type="button" class="link-btn" id="resetStart">체크·다짐 전체 지우기</button>
+          <div class="confirm-box" id="confirmBox" hidden>
+            <p>체크한 것과 다짐이 <strong>모두 지워집니다.</strong> 되돌릴 수 없어요.</p>
+            <div class="confirm-actions">
+              <button type="button" class="btn-ghost" id="resetCancel">취소</button>
+              <button type="button" class="btn-danger" id="resetGo">정말 지우기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="note" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="link-btn" id="printBtn">🖨 인쇄하거나 PDF로 저장</button>
+        <span>브라우저 메뉴의 '인쇄'로도 됩니다. 네 탭의 카드 9개와 부탁 문장이 모두 한 번에 나와요.</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    체크한 것과 다짐은 이 기기에만 저장됩니다.<br>
+    <strong>더콘텐츠스쿨 · 오현주 강사 · 충주성심학교 청주파견학급</strong>
+    <span class="url">moonflowergarden123-arch.github.io/lecture-board/sungsim-ai-kit/</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요!</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- 저장소 ---------------- */
+  var store = {
+    get: function (k, fb) {
+      try { var v = window.localStorage.getItem(k); return v === null ? fb : v; }
+      catch (e) { return fb; }
+    },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} },
+    remove: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  };
+  var TASK_KEY = function (n) { return "sungsim_ai_task_" + n; };
+  var MEMO_KEY = "sungsim_ai_memo";
+  var TAB_KEY = "sungsim_ai_tab";
+
+  /* ---------------- 9가지 부탁 ---------------- */
+  var TASKS = [
+    {
+      id: 1, part: "day",
+      when: "아침 7:30", place: "집을 나서기 전",
+      title: "오늘 챙길 일, 한눈에 정리",
+      pain: "공지가 메일·문자·종이·단톡방에 흩어져 있어서, 아침마다 어디를 봐야 할지 모르겠어요.",
+      ai: "제미나이",
+      why: "구글 캘린더·지메일과 바로 이어져요. 오늘 날짜 일정을 함께 봅니다.",
+      prompt:
+"오늘 아침에 온 공지와 이번 주 학사일정을 아래에 붙여 넣을게요.\n" +
+"\n" +
+"우리 반: 「청주파견학급 중1-2반, 학생 6명」\n" +
+"\n" +
+"- 오늘 꼭 챙겨야 할 일을 시간 순서대로 5줄로 정리해 주세요.\n" +
+"- 놓치면 안 되는 일은 맨 앞에 ★ 를 붙여 주세요.\n" +
+"- '학생에게 알려 줄 것'과 '선생님만 챙길 것'을 나눠 주세요.\n" +
+"- 마지막에 '지금 바로 할 일 1가지'를 알려 주세요.\n" +
+"\n" +
+"[공지·일정 붙여 넣기]",
+      gain: "아침 20분이 3분으로. 오늘 뭐부터 할지 고민하는 시간이 사라져요."
+    },
+    {
+      id: 2, part: "day",
+      when: "아침 9:00", place: "교무실",
+      title: "반복되는 안내 문자·가정통신문 초안",
+      pain: "매주 비슷한 안내문을 처음부터 다시 쓰느라 30분씩 써요.",
+      ai: "클로드 (또는 챗GPT)",
+      why: "문장을 자연스럽게 다듬고, 확인할 것만 따로 모아 줘요.",
+      prompt:
+"학부모님께 보낼 안내 문자와 가정통신문 초안을 써 주세요.\n" +
+"\n" +
+"- 우리 반: 「중1-2반, 청각장애 학생」\n" +
+"- 알릴 내용: 「12월 18일 현장학습 — 집합 9시, 준비물 도시락과 물, 귀가 15시」\n" +
+"- 문자는 3줄 이내, 어려운 말 없이\n" +
+"- 가정통신문은 짧은 문장으로, 꼭 확인할 것 3가지를 따로 모아 주세요\n" +
+"- 학부모님이 가장 궁금해하실 질문 2개를 마지막에 뽑아 주세요\n" +
+"- 그림이 들어갈 자리는 [그림]으로 표시해 주세요",
+      gain: "초안 1분, 다듬는 데 5분. 지난 안내문을 함께 붙이면 우리 반 말투 그대로 나와요."
+    },
+    {
+      id: 3, part: "day",
+      when: "오후 2:00", place: "점심 지나",
+      title: "회의·학부모 상담 기록, 3줄로 남기기",
+      pain: "상담하고 나면 메모만 남아서, 나중에 다시 읽어도 핵심이 안 보여요.",
+      ai: "클로드",
+      why: "길게 적은 메모를 짧게 나누고, 할 일만 뽑아 주는 데 편해요.",
+      prompt:
+"아래는 오늘 학부모 상담(또는 회의)에서 적은 메모예요. 정리해 주세요.\n" +
+"\n" +
+"1) 중요한 내용 3줄 (한 줄에 25자 안으로)\n" +
+"2) 학부모님이 걱정하신 것\n" +
+"3) 다음에 제가 할 일 (누가 · 무엇을 · 언제까지)\n" +
+"4) 다시 연락드릴 시기 추천\n" +
+"\n" +
+"- 메모에 없는 내용은 지어내지 말고 '메모에 없음'이라고 써 주세요.\n" +
+"- 학생 이름은 빼고 '학생'이라고만 써 주세요.\n" +
+"\n" +
+"[메모 붙여 넣기]",
+      gain: "상담 직후 3분이면 끝. 다음 상담 때 그대로 다시 꺼내 볼 수 있어요."
+    },
+    {
+      id: 4, part: "day",
+      when: "오후 4:00", place: "행정 시간",
+      title: "보고서·공문 초안, 뼈대부터 잡기",
+      pain: "빈 화면 앞에서 '추진 배경'부터 막혀서 한 시간이 그냥 가요.",
+      ai: "클로드",
+      why: "형식과 표를 잡아 주고, 빈칸은 그대로 남겨 둬요.",
+      prompt:
+"학교에 낼 「12월 AI 활용 교사 연수 결과 보고」 초안을 잡아 주세요.\n" +
+"\n" +
+"- 보고 목적: 「연수 내용과 선생님들 반응, 앞으로 계획 정리」\n" +
+"- 꼭 들어갈 내용: 「12월 14일, 대상 교사 8명, 주제 '수업과 행정을 돕는 AI'」\n" +
+"- 형식: ① 제목 ② 추진 배경(2줄) ③ 운영 내용(표) ④ 기대 효과(2줄) ⑤ 앞으로 계획(2줄)\n" +
+"- 너무 딱딱하지 않은 공문 말투로\n" +
+"- 제가 채워야 할 빈칸은 「」로 남겨 주세요",
+      gain: "뼈대 5분, 숫자만 채우면 끝. 다음 보고서부터는 이 형식 그대로 쓰면 돼요."
+    },
+    {
+      id: 5, part: "day",
+      when: "저녁 8:00", place: "퇴근 후, 집에서",
+      title: "내일 수업 준비, 10분 컷",
+      pain: "집에 와서도 내일 수업 생각에 노트북을 다시 열게 돼요.",
+      ai: "클로드 또는 제미나이",
+      why: "수업 순서를 짜고, 미리 챙길 것까지 정리해 줘요.",
+      prompt:
+"내일 「1교시 국어」 수업 준비를 도와주세요.\n" +
+"\n" +
+"- 학년·반: 「청주파견학급 중1-2반, 청각장애 학생 6명」\n" +
+"- 배울 내용: 「교과서 123쪽, 설명하는 글」\n" +
+"- 45분을 ① 도입 10분 ② 활동 25분 ③ 정리 10분으로 짜 주세요\n" +
+"- 각 단계마다 화면에 띄울 자료 1가지, 선생님이 할 말 2줄씩\n" +
+"- 소리 설명 없이 눈으로 보고 바로 알 수 있는 활동으로\n" +
+"- 마지막에 '내일 아침에 미리 챙길 것 3가지'를 알려 주세요",
+      gain: "10분이면 내일 수업 순서가 손에 잡혀요. 저장해 두면 다음 학기 자료가 됩니다."
+    },
+    {
+      id: 6, part: "class",
+      when: "수업 3일 전", place: "정보 찾기",
+      title: "우리 반 눈높이 설명·예시·활동 찾기",
+      pain: "교과서에는 어려운 말이 많고, 아이들 수준에 맞는 예시를 매번 새로 찾아야 해요.",
+      ai: "제미나이",
+      why: "자료를 찾아 주고, 어디서 찾았는지 출처까지 보여 줘요.",
+      prompt:
+"「초등 3학년 수학 '분수의 크기 비교'」를 청각장애 학생에게 가르치려고 해요.\n" +
+"\n" +
+"- 소리 설명 없이 그림과 예시로 이해할 수 있는 방법 3가지\n" +
+"- 생활 속 예시 (급식, 간식 나누어 먹기 같은 것)\n" +
+"- 5분짜리 활동 아이디어 2가지\n" +
+"- 학생이 헷갈리기 쉬운 부분과, 그걸 풀어 주는 한마디\n" +
+"- 찾은 자료의 출처도 함께 알려 주세요",
+      gain: "3분이면 바로 쓸 아이디어 3개. 출처가 있으니 틀린 자료에 속지 않아요."
+    },
+    {
+      id: 7, part: "class",
+      when: "수업 전날", place: "눈으로 보는 자료",
+      title: "어려운 글 → 짧은 문장·표·카드",
+      pain: "안내문이나 교과서 글을 읽어 주면 아이들이 두 줄 만에 지쳐요.",
+      ai: "클로드",
+      why: "긴 글을 짧게 나누고 표·카드로 바꾸는 데 가장 편해요.",
+      prompt:
+"아래 글을 청각장애 학생이 화면으로 바로 이해할 수 있게 바꿔 주세요.\n" +
+"\n" +
+"- 문장은 15자 안으로 짧게 끊어 주세요\n" +
+"- 어려운 낱말은 쉬운 말로 바꾸고, 괄호에 원래 낱말을 같이 써 주세요\n" +
+"- 표로 정리할 수 있는 것은 표로\n" +
+"- 카드 한 장에 한 가지씩, 모두 6장 분량으로\n" +
+"- 마지막에 '꼭 익혀야 할 낱말 3개'와 '그림으로 그리면 좋을 장면 2개'\n" +
+"\n" +
+"[교과서·안내문 붙여 넣기]",
+      gain: "읽어 주지 않아도 화면만으로 통하는 자료가 돼요. 그대로 인쇄해 나눠 줄 수도 있어요."
+    },
+    {
+      id: 8, part: "class",
+      when: "쉬는 시간·수업 중", place: "즐거운 활동",
+      title: "퀴즈·카드 뽑기·큰 시계 화면 만들기",
+      pain: "놀이 자료를 찾아 헤매다가 쉬는 시간이 다 지나요.",
+      ai: "클로드",
+      why: "말로 부탁하면 화면 파일 한 개로 만들어 줘요. 그대로 열면 끝.",
+      prompt:
+"수업 중에 화면으로 같이 할 놀이를 만들어 주세요.\n" +
+"\n" +
+"- 주제: 「오늘 배운 낱말 10개」\n" +
+"- ① 낱말 카드 뽑기 ② 4지선다 퀴즈 ③ 1분 타이머(이제 시작 / 이제 끝)\n" +
+"- 정답을 맞히면 칭찬 문구가 크게 뜨게\n" +
+"- 소리 없이 화면만으로 진행되게 (자막·그림·색으로 알려 주기)\n" +
+"- 노트북에서 바로 열리는 파일 한 개로 만들어 주세요 (.html 파일 하나)\n" +
+"- 흰 바탕에 파란 글씨, 글씨는 크게, 버튼은 손가락으로 누르기 쉽게",
+      gain: "10분이면 우리 반 낱말로 놀이 하나 완성. 파일 하나라 인터넷 없이도 열려요."
+    },
+    {
+      id: 9, part: "class",
+      when: "수업 끝나고", place: "가정 연계",
+      title: "오늘 배운 것 + 내일 준비물, 한 장 안내문",
+      pain: "아이가 집에 가서 \"오늘 뭐 배웠어?\" 물으면 설명을 못 해요.",
+      ai: "챗GPT 또는 클로드",
+      why: "짧은 문장으로 정리하고, 집에서 할 놀이까지 붙여 줘요.",
+      prompt:
+"학부모님께 보낼 '한 장 안내문'을 만들어 주세요.\n" +
+"\n" +
+"- 오늘 배운 것: 「낱말 10개 — 급식, 간식, 운동장, 도서관, 화장실 …」\n" +
+"- 내일 준비물: 「체육복, 물통」\n" +
+"- 집에서 같이 해볼 놀이 1가지 (5분, 준비물 없이, 손짓과 그림으로)\n" +
+"- 문장은 짧게, 그림이 들어갈 자리는 [그림]으로 표시\n" +
+"- A4 한 장에 담기게, 위에서 아래로 읽기 쉽게\n" +
+"- 학부모님이 답장으로 물어보실 만한 질문 2개",
+      gain: "아이가 집에서도 한 장으로 설명할 수 있어요. 사진 한 장 찍어 보내면 끝."
+    }
+  ];
+
+  /* ---------------- 유틸 ---------------- */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (typeof text === "string") n.textContent = text;
+    return n;
+  }
+
+  var toast = $("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 2400);
+  }
+
+  /* ---------------- 복사 (여러 방법 차례로) ---------------- */
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.padding = "0";
+    ta.style.border = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function selectNode(node) {
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(node);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function handleCopy(text, btn, pre) {
+    var done = function () {
+      btn.classList.add("is-done");
+      btn.textContent = "✅ 복사했어요";
+      showToast("복사했어요! AI 창에 붙여 넣으세요.");
+      setTimeout(function () {
+        btn.classList.remove("is-done");
+        btn.textContent = "📋 복사하기";
+      }, 2000);
+    };
+    var fallback = function () {
+      if (legacyCopy(text)) { done(); return; }
+      if (selectNode(pre)) {
+        btn.textContent = "✋ 직접 복사";
+        showToast("문장이 선택됐어요. 길게 눌러 '복사'를 누르세요.");
+      } else {
+        btn.textContent = "✋ 직접 복사";
+        showToast("문장을 길게 눌러 복사해 주세요.");
+      }
+      setTimeout(function () { btn.textContent = "📋 복사하기"; }, 3500);
+    };
+
+    if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------------- 카드 그리기 ---------------- */
+  var listDay = $("listDay");
+  var listClass = $("listClass");
+  var taskChecks = {};
+
+  TASKS.forEach(function (t) {
+    var art = el("article", "task");
+
+    var head = el("div", "task-head");
+    var when = el("span", "when");
+    when.appendChild(document.createTextNode(t.when));
+    when.appendChild(el("span", "wplace", "· " + t.place));
+    head.appendChild(when);
+
+    var lab = el("label", "pick");
+    var box = document.createElement("input");
+    box.type = "checkbox";
+    box.setAttribute("data-id", String(t.id));
+    box.checked = store.get(TASK_KEY(t.id), "0") === "1";
+    box.addEventListener("change", function () {
+      store.set(TASK_KEY(t.id), box.checked ? "1" : "0");
+      updateProgress();
+    });
+    taskChecks[t.id] = box;
+    lab.appendChild(box);
+    lab.appendChild(document.createTextNode("해볼래요"));
+    head.appendChild(lab);
+    art.appendChild(head);
+
+    art.appendChild(el("h3", "", t.title));
+    art.appendChild(el("p", "pain", t.pain));
+
+    var pr = el("div", "pick-row");
+    pr.appendChild(el("span", "k", "어떤 AI에게?"));
+    var v = el("span", "v");
+    v.appendChild(el("span", "vname", t.ai));
+    v.appendChild(el("span", "vwhy", t.why));
+    pr.appendChild(v);
+    art.appendChild(pr);
+
+    var say = el("div", "say");
+    var sh = el("div", "say-head");
+    sh.appendChild(el("span", "sh-ico", "💬"));
+    sh.appendChild(document.createTextNode("이렇게 말로 부탁해 보세요"));
+    sh.appendChild(el("span", "sh-hint", "「」만 우리 반으로 바꾸기"));
+    say.appendChild(sh);
+
+    var pre = el("pre", "ptext");
+    pre.textContent = t.prompt;
+    say.appendChild(pre);
+
+    var foot = el("div", "say-foot");
+    var btn = el("button", "copy-btn", "📋 복사하기");
+    btn.type = "button";
+    btn.setAttribute("aria-label", t.title + " 부탁 문장 복사");
+    btn.addEventListener("click", function () { handleCopy(t.prompt, btn, pre); });
+    foot.appendChild(btn);
+    foot.appendChild(el("span", "copy-hint", "복사해서 AI 창에 그대로 붙여 넣으세요."));
+    say.appendChild(foot);
+    art.appendChild(say);
+
+    var g = el("p", "gain");
+    g.appendChild(el("b", "", "이렇게 되면"));
+    g.appendChild(document.createTextNode(t.gain));
+    art.appendChild(g);
+
+    (t.part === "day" ? listDay : listClass).appendChild(art);
+  });
+
+  /* ---------------- 진행률 ---------------- */
+  function updateProgress() {
+    var done = 0;
+    TASKS.forEach(function (t) { if (taskChecks[t.id] && taskChecks[t.id].checked) done++; });
+    $("totalLabel").textContent = done + " / " + TASKS.length;
+    $("totalBar").style.width = (done / TASKS.length * 100).toFixed(1) + "%";
+    $("totalProgress").setAttribute("aria-valuenow", String(done));
+  }
+
+  /* ---------------- 탭 ---------------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll("nav.tabs button"));
+  var panels = {
+    google: $("panel-google"),
+    day: $("panel-day"),
+    class: $("panel-class"),
+    ready: $("panel-ready")
+  };
+
+  function showTab(name, focus) {
+    if (!panels[name]) name = "google";
+    tabs.forEach(function (btn) {
+      var on = btn.getAttribute("data-tab") === name;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+      if (on && focus) btn.focus();
+    });
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = (k !== name); });
+    try { window.sessionStorage.setItem(TAB_KEY, name); } catch (e) {}
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  tabs.forEach(function (btn, i) {
+    btn.addEventListener("click", function () { showTab(btn.getAttribute("data-tab"), false); });
+    btn.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : (e.key === "ArrowLeft" ? -1 : 0);
+      if (!d) return;
+      e.preventDefault();
+      showTab(tabs[(i + d + tabs.length) % tabs.length].getAttribute("data-tab"), true);
+    });
+  });
+
+  /* ---------------- 구글 책상 복사 버튼 ---------------- */
+  Array.prototype.slice.call(document.querySelectorAll(".copy-btn[data-copy]")).forEach(function (btn) {
+    var key = btn.getAttribute("data-copy");
+    var pre = document.querySelector('pre[data-prompt="' + key + '"]');
+    btn.addEventListener("click", function () {
+      handleCopy(pre ? pre.textContent : "", btn, pre);
+    });
+  });
+
+  /* ---------------- 다짐 ---------------- */
+  var memo = $("memo");
+  var saveState = $("saveState");
+  var saveTimer = null;
+  memo.value = store.get(MEMO_KEY, "");
+  memo.addEventListener("input", function () {
+    store.set(MEMO_KEY, memo.value);
+    saveState.classList.add("on");
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { saveState.classList.remove("on"); }, 1600);
+  });
+
+  /* ---------------- 지우기 ---------------- */
+  var resetStart = $("resetStart");
+  var confirmBox = $("confirmBox");
+  resetStart.addEventListener("click", function () {
+    confirmBox.hidden = false;
+    resetStart.hidden = true;
+    $("resetGo").focus();
+  });
+  $("resetCancel").addEventListener("click", function () {
+    confirmBox.hidden = true;
+    resetStart.hidden = false;
+    resetStart.focus();
+  });
+  $("resetGo").addEventListener("click", function () {
+    TASKS.forEach(function (t) {
+      store.remove(TASK_KEY(t.id));
+      if (taskChecks[t.id]) taskChecks[t.id].checked = false;
+    });
+    store.remove(MEMO_KEY);
+    memo.value = "";
+    updateProgress();
+    confirmBox.hidden = true;
+    resetStart.hidden = false;
+    resetStart.focus();
+    showToast("처음 상태로 되돌렸어요.");
+  });
+
+  /* ---------------- 시작 ---------------- */
+  var printBtn = $("printBtn");
+  if (printBtn) {
+    printBtn.addEventListener("click", function () {
+      try { window.print(); } catch (e) { showToast("브라우저 메뉴의 '인쇄'를 눌러 주세요."); }
+    });
+  }
+
+  updateProgress();
+  var saved = null;
+  try { saved = window.sessionStorage.getItem(TAB_KEY); } catch (e) {}
+  if (saved && panels[saved]) showTab(saved, false);
+})();
+</script>
+</body>
+</html>
