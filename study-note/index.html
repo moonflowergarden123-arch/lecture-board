@@ -416,7 +416,9 @@ function tokensOf(text){
   var out = [];
   String(text).split(/[^0-9A-Za-z가-힣]+/).forEach(function(raw){
     var w = normalizeWord(stripParticle(String(raw).trim()));
-    if(w.length >= 2 && !/^\d+$/.test(w) && !STOP[w] && !VERBY[w]) out.push(w);
+    if(w.length < 2 || /^\d+$/.test(w) || STOP[w] || VERBY[w]) return;
+    if(/(을지|는지|던지|을까|ㄹ까|을수록|으려고|려고|도록|지만|는데)$/.test(w)) return;
+    out.push(w);
   });
   return out;
 }
@@ -472,6 +474,7 @@ function pickKeyword(text, allItems, sectionTitle, used){
     if(/\d/.test(t)) score *= 1.25;
     if(idx === 0) score *= 1.2;
     if(sectionTitle && sectionTitle.indexOf(t) >= 0) score *= 0.55;
+    if(t.length <= 3 && /[을를이가은는의에도와과로만]$/.test(t)) score *= 0.5;
     if(used && used[t]) score *= 0.3;
     if(score > bestScore){ bestScore = score; best = t; }
   });
@@ -639,7 +642,6 @@ function noteFromAnalysis(res){
 }
 
 /* ---------- 공유 링크 ---------- */
-function utf8Bytes(s){ return new TextEncoder().encode(s); }
 function b64enc(bytes){
   var s = '';
   for(var i=0;i<bytes.length;i+=0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i+0x8000));
@@ -652,15 +654,15 @@ function b64dec(str){
   for(var i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
   return out;
 }
-function lzwCompress(bytes){
+function lzwCompress(str){
   var dict = {}, next = 256, out = [], w = '';
   for(var i=0;i<256;i++) dict[String.fromCharCode(i)] = i;
-  for(var j=0;j<bytes.length;j++){
-    var c = String.fromCharCode(bytes[j]);
+  for(var j=0;j<str.length;j++){
+    var c = str.charAt(j);
     var wc = w + c;
     if(dict[wc] !== undefined){ w = wc; }
     else{
-      out.push(dict[w]);
+      if(w !== '') out.push(dict[w]);
       if(next < 65536) dict[wc] = next++;
       w = c;
     }
@@ -671,21 +673,19 @@ function lzwCompress(bytes){
   return packed;
 }
 function lzwDecompress(bytes){
-  var dict = [], out = [], codeSize = 256, w = null;
+  var dict = [], out = [], size = 256, w = '';
   for(var i=0;i<256;i++) dict[i] = String.fromCharCode(i);
   for(var j=0;j<bytes.length;j+=2){
     var code = (bytes[j] << 8) | bytes[j+1];
     var entry;
     if(code < dict.length && dict[code] !== undefined) entry = dict[code];
-    else if(code === codeSize && w !== null) entry = w + w[0];
+    else if(code === size && w !== '') entry = w + w.charAt(0);
     else break;
     out.push(entry);
-    if(w !== null && codeSize < 65536) dict[codeSize++] = w + entry[0];
+    if(w !== '' && size < 65536) dict[size++] = w + entry.charAt(0);
     w = entry;
   }
-  var s = out.join(''), arr = new Uint8Array(s.length);
-  for(var m=0;m<s.length;m++) arr[m] = s.charCodeAt(m);
-  return arr;
+  return out.join('');
 }
 function makeShareURL(n){
   var payload = {
@@ -694,14 +694,14 @@ function makeShareURL(n){
       return { t: s.title, o: s.open === false ? 0 : 1, i: s.items.map(function(it){ return [it.text, it.kw || '', it.mark || '']; }) };
     })
   };
-  var packed = lzwCompress(utf8Bytes(JSON.stringify(payload)));
+  var packed = lzwCompress(JSON.stringify(payload));
   return location.origin + location.pathname + location.search + '#n=' + b64enc(packed);
 }
 function readShare(){
   var h = location.hash || '';
   if(h.indexOf('#n=') !== 0) return null;
   try{
-    var p = JSON.parse(new TextDecoder().decode(lzwDecompress(b64dec(h.slice(3)))));
+    var p = JSON.parse(lzwDecompress(b64dec(h.slice(3))));
     if(!p || !Array.isArray(p.s)) return null;
     return p;
   }catch(e){ return null; }
@@ -1047,10 +1047,16 @@ function buildQuiz(n){
 }
 function josa(word, pair){
   var w = String(word || '').replace(/[()\[\]"'’”·\s]/g, '');
-  if(!w) return pair.split('/')[0];
-  var code = w.charCodeAt(w.length - 1);
-  var batchim = (code >= 0xAC00 && code <= 0xD7A3) ? ((code - 0xAC00) % 28 !== 0) : true;
   var p = pair.split('/');
+  if(!w) return p[0];
+  var code = w.charCodeAt(w.length - 1);
+  var batchim;
+  if(code >= 0xAC00 && code <= 0xD7A3){ batchim = ((code - 0xAC00) % 28 !== 0); }
+  else if(code >= 48 && code <= 57){
+    batchim = ('13678'.indexOf(String.fromCharCode(code)) >= 0);
+  } else {
+    batchim = false;
+  }
   return batchim ? p[0] : p[1];
 }
 function makeBlankQ(item, pool, idx){
