@@ -418,6 +418,8 @@ function tokensOf(text){
     var w = normalizeWord(stripParticle(String(raw).trim()));
     if(w.length < 2 || /^\d+$/.test(w) || STOP[w] || VERBY[w]) return;
     if(/(을지|는지|던지|을까|ㄹ까|을수록|으려고|려고|도록|지만|는데)$/.test(w)) return;
+    if(w.length >= 3 && /다$/.test(w)) return;
+    if(w.length >= 3 && /하$/.test(w)) return;
     out.push(w);
   });
   return out;
@@ -486,8 +488,9 @@ function titleFromItems(items){
     uniq(tokensOf(it.text)).forEach(function(t){ cnt[t] = (cnt[t]||0) + 1; });
   });
   var arr = Object.keys(cnt).sort(function(a,b){ return (cnt[b]-cnt[a]) || (b.length-a.length); });
-  var pick = arr.slice(0,2);
-  if(!pick.length) return '주제';
+  if(!arr.length) return '주제';
+  var pick = [arr[0]];
+  if(arr[1] && cnt[arr[1]] >= 2 && arr[1] !== arr[0]) pick.push(arr[1]);
   return pick.join(' · ');
 }
 function splitIntoGroups(items, k){
@@ -500,10 +503,11 @@ function splitIntoGroups(items, k){
     var remainN = n - start;
     var size = clamp(Math.round(remainN / remain), 1, remainN - (remain - 1));
     var best = size, bestScore = Infinity;
-    var lo = Math.max(1, size - 2), hi = Math.min(remainN - (remain - 1), size + 2);
+    var lo = Math.max(1, size - 1), hi = Math.min(remainN - (remain - 1), size + 1);
     for(var cut=lo; cut<=hi; cut++){
       var A = sets[start + cut - 1] || [], B = sets[start + cut] || [], sc = 0;
       A.forEach(function(t){ if(B.indexOf(t) >= 0) sc++; });
+      sc += Math.abs(cut - size) * 0.9;
       if(sc < bestScore){ bestScore = sc; best = cut; }
     }
     out.push(items.slice(start, start + best));
