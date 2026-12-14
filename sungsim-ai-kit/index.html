@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>AI 전문가 되기 · 충주성심학교</title>
+<title>AI와 함께하는 교실 · 충주성심학교</title>
+<meta name="description" content="충주성심학교 교사 연수 — 나를 위한 AI와 교사로서의 AI, 만나기 전·만나서·만난 후 6가지 부탁 문장과 워크숍 실습">
 <style>
 @font-face{font-family:'Paperlogy';src:url('fonts/Paperlogy-4Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Paperlogy';src:url('fonts/Paperlogy-6SemiBold.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}
@@ -36,7 +37,7 @@ a{color:inherit}
 .brand span{display:block;margin-top:7px;font-size:12.5px;color:var(--muted);letter-spacing:.01em}
 nav.toc{padding:10px 12px 18px;overflow-y:auto;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:#CBD5E1 transparent}
 .nav-sep{font-size:11.5px;font-weight:700;letter-spacing:.14em;color:#94A3B8;padding:12px 14px 4px}
-.nav-item{display:flex;gap:12px;align-items:flex-start;padding:10px 13px;border-radius:12px;border:1px solid transparent;text-decoration:none;color:#475569;font-size:16px;line-height:1.45;word-break:keep-all;transition:background .15s,color .15s}
+.nav-item{display:flex;gap:12px;align-items:flex-start;padding:10px 13px;border-radius:12px;border:1px solid transparent;text-decoration:none;color:#475569;font-size:15.5px;line-height:1.45;word-break:keep-all;transition:background .15s,color .15s}
 .nav-item .n{flex:0 0 auto;font-weight:700;font-variant-numeric:tabular-nums;color:#94A3B8}
 .nav-item:hover{background:#fff;color:var(--ink)}
 .nav-item.on{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.05)}
@@ -98,8 +99,7 @@ h1:focus{outline:none}
 .aipill.rec{border-color:var(--blue-line);background:var(--blue-soft);color:var(--blue-deep)}
 .aipill.rec .ar2{color:var(--blue-deep)}
 .ar2{font-size:17px}
-.alt{margin-top:12px;font-size:15.5px;color:var(--muted)}
-.alt a{color:var(--blue-deep);text-decoration:underline;text-underline-offset:3px}
+.and-hint{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muted);word-break:keep-all}
 
 .gain{margin-top:26px;padding:16px 20px;border-left:4px solid var(--blue);border-radius:0 14px 14px 0;background:var(--blue-soft);font-size:16.5px;line-height:1.7;color:var(--ink2);word-break:keep-all}
 .gain b{color:var(--blue-deep);margin-right:8px}
@@ -107,65 +107,93 @@ h1:focus{outline:none}
 .note{margin-top:26px;padding:18px 20px;border:1px dashed #CBD5E1;border-radius:16px;background:var(--paper);font-size:15.5px;line-height:1.75;color:var(--ink2);word-break:keep-all}
 .caution{display:block;margin-top:14px;padding:14px 16px;border:1px solid #FDE68A;border-radius:14px;background:#FFFBEB;font-size:15px;line-height:1.7;color:#78350F;word-break:keep-all}
 .caution>span{margin-right:7px}
+.warn-box{margin-top:24px;padding:20px;border:1.5px solid #FCA5A5;border-radius:18px;background:#FEF2F2}
+.warn-box .wh{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:-.02em;color:#991B1B}
+.warn-box p{margin-top:8px;font-size:15.5px;line-height:1.72;color:#7F1D1D;word-break:keep-all}
+.warn-box .ex{margin-top:12px;padding:12px 14px;border-radius:12px;background:#fff;font-size:15px;line-height:1.7;color:var(--ink2)}
+.warn-box .ex b{color:#991B1B}
 
-/* 책상 */
-.desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.desk-item{padding:18px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
-.desk-item b{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em}
-.desk-item span{display:block;margin-top:3px;font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+/* 오늘의 지도 */
+.goals{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.goals li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.goals .gn{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:15px;margin-top:2px}
+.goals b{display:block;font-size:17.5px;font-weight:800;letter-spacing:-.02em;line-height:1.45;word-break:keep-all}
+.goals em{display:block;margin-top:4px;font-style:normal;font-size:14.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
+.map2{display:grid;gap:14px;margin-top:14px}
+@media(min-width:960px){.map2{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.map-card{padding:20px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04),0 18px 40px -34px rgba(15,23,42,.5);min-width:0}
+.map-card.self{background:linear-gradient(180deg,#F5F9FF,#fff)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chips span{padding:6px 12px;border-radius:999px;border:1px solid var(--blue-line);background:#fff;color:var(--blue-deep);font-size:13.5px;font-weight:700;white-space:nowrap}
+.map-k{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--blue-deep)}
+.map-card h2{margin:6px 0 6px;font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.map-card p.d{font-size:14.5px;line-height:1.65;color:var(--ink2);word-break:keep-all}
+.map-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--blue-line);background:var(--blue-soft);color:var(--blue-deep);font-weight:700;font-size:15px;text-decoration:none}
+.map-grid{display:grid;grid-template-columns:58px repeat(2,minmax(0,1fr));gap:6px;margin-top:14px}
+.map-h{font-size:12px;font-weight:800;color:var(--muted);text-align:center;padding-bottom:2px}
+.map-r{display:flex;align-items:center;justify-content:flex-end;padding-right:2px;font-size:11.5px;font-weight:800;color:var(--ink2);line-height:1.25;text-align:right;word-break:keep-all}
+.map-cell{display:block;padding:8px 6px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none;text-align:center;min-width:0;transition:background .15s,border-color .15s}
+.map-cell:hover{background:var(--blue-soft);border-color:var(--blue-line)}
+.map-cell b{display:block;font-size:15px;font-weight:800;color:var(--blue);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.map-cell span{display:block;margin-top:1px;font-size:11px;color:var(--ink2);line-height:1.35;word-break:keep-all}
 
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.tile{padding:24px 22px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04),0 18px 40px -34px rgba(15,23,42,.5)}
-.tile-k{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--blue-deep);letter-spacing:.02em}
-.tile h2{margin:0 0 10px;font-size:26px;font-weight:800;letter-spacing:-.04em}
-.tile-d{font-size:15.5px;line-height:1.72;color:var(--ink2);word-break:keep-all}
-.tile .actions{margin-top:16px}
-.tile .copy,.tile .golink{flex:1 1 100%;min-height:54px;font-size:17px}
-.tile .aigrp{gap:7px}
-.tile .aipill{min-height:46px;padding:9px 4px;font-size:14px;gap:4px}
-.tile .aipill .ar2{font-size:12px}
+/* 연구 근거 */
+.study{margin-top:8px;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--paper)}
+.study .cite{font-size:13px;color:var(--muted);line-height:1.6;word-break:keep-all}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:10px;margin-top:16px}
+.stat{padding:14px 15px;border:1px solid var(--line);border-radius:14px;background:#fff;min-width:0}
+.stat b{display:block;font-size:25px;font-weight:800;letter-spacing:-.03em;color:var(--blue-deep);line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:5px;font-size:13px;color:var(--ink2);line-height:1.5;word-break:keep-all}
+.quote{margin-top:14px;padding:14px 16px;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;background:#fff;font-size:15px;line-height:1.72;color:var(--ink2);word-break:keep-all}
+.dlrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dlrow .golink{flex:1 1 220px;min-height:56px;font-size:16.5px;padding:12px 18px}
+.dlrow .ghost{flex:1 1 180px;min-height:56px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border:1px solid var(--line);border-radius:16px;background:#fff;color:var(--ink2);font-size:16px;font-weight:700;text-decoration:none}
 
-/* QR */
-.qr-card{display:flex;gap:22px;align-items:center;margin-top:34px;padding:22px;border:1px solid var(--line);border-radius:20px;background:#fff}
-.qr{width:150px;height:150px;flex:0 0 auto;display:block}
-.qb{min-width:0}
-.qt{font-size:17px;font-weight:800;letter-spacing:-.02em}
-.qd{margin-top:6px;font-size:14.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
-.qu{display:block;margin-top:10px;font-size:13px;color:var(--blue-deep);word-break:break-all}
-
-/* 2페이지 */
+/* 단계 카드 */
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .steps li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
 .steps .sn{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--blue-deep);font-weight:800;font-size:15px}
-.steps b{font-weight:700}
-.steps em{display:block;margin-top:2px;font-style:normal;font-size:14px;color:var(--muted);line-height:1.55}
+.steps b{font-weight:700;font-size:17px}
+.steps em{display:block;margin-top:3px;font-style:normal;font-size:14.5px;color:var(--muted);line-height:1.6;word-break:keep-all}
 @media(min-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.ext-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.ext-list li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
-.ext-list .ek{font-size:22px;line-height:1.3;flex:0 0 auto}
-.ext-list b{font-weight:700;font-size:17px}
-.ext-list em{display:block;margin-top:2px;font-style:normal;font-size:14px;color:var(--muted);line-height:1.55;word-break:keep-all}
 
-/* 12페이지 */
+/* 칸 설명 */
+.desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.desk-item{padding:18px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.desk-item b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em}
+.desk-item span{display:block;margin-top:3px;font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+
+/* 도구 */
 .roles{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .role{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
-.role b{font-size:19px;font-weight:800;letter-spacing:-.03em}
+.role b{font-size:18px;font-weight:800;letter-spacing:-.03em}
 .role em{margin-left:8px;font-style:normal;font-size:13px;color:var(--muted)}
 .role p{margin-top:3px;font-size:14.5px;color:var(--ink2);line-height:1.6;word-break:keep-all}
 .role a{flex:0 0 auto;padding:9px 14px;border-radius:12px;border:1.5px solid var(--blue-line);background:var(--blue-soft);color:var(--blue-deep);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap}
-.two-col{display:grid;gap:14px;margin-top:26px}
+.two-col{display:grid;gap:14px;margin-top:26px;align-items:start}
 @media(min-width:900px){.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.box{padding:20px 20px 18px;border:1px solid var(--line);border-radius:18px;background:var(--paper)}
+.two-col>*{min-width:0}
+.box{padding:20px 20px 18px;border:1px solid var(--line);border-radius:18px;background:var(--paper);min-width:0}
+.prompt.formula{word-break:break-all;overflow-wrap:anywhere;font-size:14.5px;line-height:1.75}
+.actions{min-width:0}
+.copy{min-width:0}
 .box.warn{background:#FFFBEB;border-color:#FDE68A}
-.box-h{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.box-h{font-size:17px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
 .check-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
 .check-list li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.65;color:var(--ink2);word-break:keep-all}
 .check-list .ck{flex:0 0 auto;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--muted);margin-top:2px}
+
+/* 워크숍 칸 */
+.fields{display:grid;gap:14px;margin-top:8px}
+.field{padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.field h3{margin:0;display:flex;gap:10px;align-items:center;font-size:17.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;word-break:keep-all}
+.field .fn{flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;font-weight:800}
+.field p.hint{margin-top:5px;font-size:14px;color:var(--muted);line-height:1.6;word-break:keep-all}
 .memo-box{margin-top:26px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff}
 .hint{margin-top:6px;font-size:14px;color:var(--muted);line-height:1.6;word-break:keep-all}
-textarea{display:block;width:100%;min-height:130px;margin-top:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-family:inherit;font-size:16.5px;line-height:1.7;color:var(--ink);resize:vertical}
+textarea{display:block;width:100%;min-height:96px;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-family:inherit;font-size:16.5px;line-height:1.7;color:var(--ink);resize:vertical}
 textarea::placeholder{color:#94A3B8}
-.memo-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.memo-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px;font-size:13.5px;color:var(--muted)}
 .save-state{color:var(--blue-deep);opacity:0;transition:opacity .2s}
 .save-state.on{opacity:1}
 .print-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px}
@@ -178,11 +206,18 @@ textarea::placeholder{color:#94A3B8}
 .btn-ghost,.btn-danger{padding:10px 18px;border-radius:12px;font-size:15px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink2)}
 .btn-danger{background:#DC2626;border-color:#B91C1C;color:#fff}
 
+/* QR */
+.qr-card{display:flex;gap:22px;align-items:center;margin-top:34px;padding:22px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.qr{width:150px;height:150px;flex:0 0 auto;display:block}
+.qb{min-width:0}
+.qt{font-size:17px;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+.qd{margin-top:6px;font-size:14.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
+.qu{display:block;margin-top:10px;font-size:13px;color:var(--blue-deep);word-break:break-all}
+
 /* 토스트 */
 .toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:60;max-width:calc(100vw - 32px);padding:13px 20px;border-radius:14px;background:#0F172A;color:#fff;font-size:15.5px;line-height:1.5;box-shadow:0 16px 40px -18px rgba(15,23,42,.8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
-/* 페이지 넘기기(모바일) */
 .pager{display:none}
 
 @media(max-width:1180px){
@@ -203,7 +238,7 @@ textarea::placeholder{color:#94A3B8}
   .p-head{grid-template-columns:1fr;gap:8px}
   .pnum{font-size:38px;letter-spacing:-.04em}
   .kicker{font-size:13.5px;margin-bottom:4px}
-  h1{font-size:28px;line-height:1.28}
+  h1{font-size:27px;line-height:1.28}
   .guide{margin-top:10px;font-size:16.5px}
   .meta-row{margin-top:18px}
   .ai-why{flex:1 1 100%;font-size:14.5px}
@@ -215,17 +250,16 @@ textarea::placeholder{color:#94A3B8}
   .copy,.golink{flex:1 1 100%;min-height:58px;font-size:17.5px;border-radius:14px}
   .aipill{min-height:52px;padding:10px 6px;font-size:16px}
   .aipill .ar2{font-size:14px}
-  .tile .aipill{min-height:48px;font-size:15px;padding:10px 4px}
   .desk{grid-template-columns:repeat(2,minmax(0,1fr))}
   .desk-item{padding:14px 13px}
   .desk-item b{font-size:17px}
   .desk-item span{font-size:12.5px}
-  .tiles{grid-template-columns:1fr;gap:14px}
-  .tile{padding:20px 16px}
-  .tile h2{font-size:23px}
   .qr-card{flex-direction:column;align-items:flex-start;gap:16px;padding:18px}
   .qr{width:132px;height:132px}
   .label{margin:26px 0 10px}
+  .map-card{padding:18px 16px}
+  .map-card h2{font-size:20px}
+  .study{padding:16px}
   .pager{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;gap:8px;align-items:center;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
   .pager button{flex:1 1 0;min-width:0;min-height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px;font-weight:700;color:var(--ink2)}
   .pager button:disabled{opacity:.4}
@@ -238,17 +272,19 @@ textarea::placeholder{color:#94A3B8}
   .pnum{font-size:32px}
   h1{font-size:25px}
   .desk{grid-template-columns:1fr}
+  .map-grid{grid-template-columns:52px repeat(2,minmax(0,1fr))}
+  .map-cell span{font-size:10.5px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 @media print{
-  .topbar,.sidebar,.scrim,.pager,.actions,.aigrp,.flow,.pick,.alt,.label::after,.print-row,.reset-row,.toast,.memo-foot,.role a{display:none!important}
+  .topbar,.sidebar,.scrim,.pager,.actions,.aigrp,.and-hint,.flow,.pick,.label::after,.print-row,.reset-row,.toast,.memo-foot,.role a{display:none!important}
   body{background:#fff;font-size:10.5pt;color:#111}
   .app{display:block}
   main{padding:0}
   .page{display:block!important;max-width:none;margin:0 0 8mm;break-after:page}
   .page:last-of-type{break-after:auto}
-  .p-head{gap:14px}
+  .p-head{gap:14px;grid-template-columns:auto minmax(0,1fr)}
   .pnum{font-size:28pt;color:#2563EB}
   h1{font-size:19pt}
   .guide{font-size:11pt}
@@ -256,17 +292,10 @@ textarea::placeholder{color:#94A3B8}
   .prompt{background:#fff;border:1px solid #CBD5E1;font-size:9.5pt;line-height:1.6;padding:4mm;break-inside:avoid}
   .prompt.sm{font-size:9pt}
   .gain{background:#F1F5F9;font-size:9.5pt;margin-top:4mm}
-  .tile,.desk-item,.box,.memo-box,.qr-card,.role,.steps li,.ext-list li{break-inside:avoid}
-  textarea{min-height:45mm;background:#fff;border:1px solid #CBD5E1}
-  .p-head{grid-template-columns:auto minmax(0,1fr);gap:6mm}
-  .desk{grid-template-columns:repeat(5,minmax(0,1fr));gap:3mm}
-  .desk-item{padding:3mm}
-  .desk-item b{font-size:11pt}
-  .desk-item span{font-size:8pt}
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}
-  .tile{padding:4mm}
-  .tile h2{font-size:14pt}
-  .tile-d{font-size:9pt}
+  .map-card,.study,.stat,.box,.memo-box,.qr-card,.role,.steps li,.field,.desk-item{break-inside:avoid}
+  .map2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  textarea{min-height:32mm;background:#fff;border:1px solid #CBD5E1}
+  .desk{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
   .two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps,.steps.three{grid-template-columns:repeat(2,minmax(0,1fr))}
   .role{flex-direction:row;align-items:center}
@@ -279,244 +308,466 @@ textarea::placeholder{color:#94A3B8}
 
 <header class="topbar">
   <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar"><span aria-hidden="true">☰</span> 목차</button>
-  <span class="topbar-title">AI 전문가 되기 · 충주성심학교</span>
-  <span class="topbar-count" id="topCount">01 / 12</span>
+  <span class="topbar-title">충주성심학교 · AI와 함께하는 교실</span>
+  <span class="topbar-count" id="topCount">01 / 10</span>
 </header>
 
 <div class="app">
   <aside class="sidebar" id="sidebar" aria-label="목차">
     <div class="brand">
-      <b>AI 전문가 되기<br>충주성심학교</b>
+      <b>AI와 함께하는 교실<br>충주성심학교</b>
       <span>더콘텐츠스쿨 · 오현주 강사</span>
     </div>
     <nav class="toc" aria-label="주제 목록">
-      <a class="nav-item" href="#" data-page="1"><span class="n">01</span><span>구글 책상 &amp; AI 열기</span></a>
-      <a class="nav-item" href="#" data-page="2"><span class="n">02</span><span>크롬 확장 프로그램 &amp; 만들기</span></a>
-      <p class="nav-sep">선생님의 하루</p>
-      <a class="nav-item" href="#" data-page="3"><span class="n">03</span><span>아침 7:30 · 오늘 챙길 일</span></a>
-      <a class="nav-item" href="#" data-page="4"><span class="n">04</span><span>오전 9:00 · 안내 문자·가정통신문</span></a>
-      <a class="nav-item" href="#" data-page="5"><span class="n">05</span><span>오후 2:00 · 회의·상담 3줄 요약</span></a>
-      <a class="nav-item" href="#" data-page="6"><span class="n">06</span><span>오후 4:00 · 보고서·공문 뼈대</span></a>
-      <a class="nav-item" href="#" data-page="7"><span class="n">07</span><span>저녁 8:00 · 내일 수업 10분 컷</span></a>
-      <p class="nav-sep">아이들 수업</p>
-      <a class="nav-item" href="#" data-page="8"><span class="n">08</span><span>수업 · 눈높이 설명·예시</span></a>
-      <a class="nav-item" href="#" data-page="9"><span class="n">09</span><span>수업 · 어려운 글 → 짧은 문장·표</span></a>
-      <a class="nav-item" href="#" data-page="10"><span class="n">10</span><span>수업 · 퀴즈·카드·큰 시계</span></a>
-      <a class="nav-item" href="#" data-page="11"><span class="n">11</span><span>수업 · 오늘 배운 것 한 장</span></a>
-      <p class="nav-sep">마무리</p>
-      <a class="nav-item" href="#" data-page="12"><span class="n">12</span><span>AI 역할 나누기 &amp; 다짐</span></a>
+      <a class="nav-item" href="#" data-page="1"><span class="n">01</span><span>오늘의 지도 · 연구 근거</span></a>
+      <p class="nav-sep">나를 위한 AI</p>
+      <a class="nav-item" href="#" data-page="2"><span class="n">02</span><span>나만의 대시보드 구상</span></a>
+      <p class="nav-sep">만나기 전</p>
+      <a class="nav-item" href="#" data-page="3"><span class="n">03</span><span>학생 · 지문 3단계 변환</span></a>
+      <a class="nav-item" href="#" data-page="4"><span class="n">04</span><span>학부모 · 아침 공지·준비물</span></a>
+      <p class="nav-sep">만나서</p>
+      <a class="nav-item" href="#" data-page="5"><span class="n">05</span><span>학생 · 카드 &amp; 디지털 놀이</span></a>
+      <a class="nav-item" href="#" data-page="6"><span class="n">06</span><span>학부모 · 수업 한 줄 핵심</span></a>
+      <p class="nav-sep">만난 후</p>
+      <a class="nav-item" href="#" data-page="7"><span class="n">07</span><span>학생 · 관찰 → IEP·노션</span></a>
+      <a class="nav-item" href="#" data-page="8"><span class="n">08</span><span>학부모 · 한 장 &amp; 상담 답변</span></a>
+      <p class="nav-sep">워크숍 마무리</p>
+      <a class="nav-item" href="#" data-page="9"><span class="n">09</span><span>내 AI 지도 그리기</span></a>
+      <a class="nav-item" href="#" data-page="10"><span class="n">10</span><span>AI 도구 5종 · 자료 수집</span></a>
     </nav>
     <div class="side-foot">
-      <div class="prog"><span>해볼래요</span><b id="totalLabel">0 / 9</b></div>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" aria-label="해볼래요 고른 수"><i id="totalBar"></i></div>
+      <div class="prog"><span>해볼래요</span><b id="totalLabel">0 / 7</b></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-label="해볼래요 고른 수"><i id="totalBar"></i></div>
     </div>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
 
   <main>
 
+<!-- ═════════ 01 ═════════ -->
 <article class="page" id="page-1" data-page="1" aria-labelledby="h-1">
   <header class="p-head"><div class="pnum" aria-hidden="true">01</div>
     <div class="p-body">
-      <p class="kicker">시작 · 두 시간의 첫 단추</p>
-      <h1 id="h-1" tabindex="-1">구글 책상 &amp; AI 열기</h1>
-      <p class="guide">AI에게 "오늘 일정 정리해 줘"라고 부탁하려면, 내 일정과 자료가 <b>한곳에 모여</b> 있어야 해요. 그 한곳이 구글 책상입니다. 책상부터 차리고, AI 문을 열어 봅니다.</p>
+      <p class="kicker">여는 시간 · 오늘의 지도</p>
+      <h1 id="h-1" tabindex="-1">오늘의 지도 — 나를 위한 AI, 교사를 위한 AI</h1>
+      <p class="guide">오늘의 강의는 일방적인 전달이 아니라, <b>강사가 바깥의 변화(정책·연구·AI 도구)를 전해드리면 선생님들이 교실 안의 실제 문제점을 직접 꺼내어 함께 해법을 만들어 가는 워크숍</b>입니다.</p>
     </div>
   </header>
 
-  <p class="label">구글 책상 — 다섯 칸 서랍</p>
-  <div class="desk"><div class="desk-item"><b>지메일</b><span>편지함 · 학교·학부모 메일</span></div><div class="desk-item"><b>캘린더</b><span>달력 · 수업·행사·회의</span></div><div class="desk-item"><b>드라이브</b><span>서류함 · 교안·학습지·사진</span></div><div class="desk-item"><b>문서</b><span>공책 · 계획서·안내문</span></div><div class="desk-item"><b>시트</b><span>표 · 명단·출석·점수</span></div></div>
+  <p class="label">오늘 워크숍, 세 가지 목표</p>
+  <ol class="goals">
+    <li><span class="gn" aria-hidden="true">1</span><span><b>나의 일상과 교사로서의 삶을 점검합니다</b><em>만나기 전 · 만나서 · 만난 후 — 내 하루가 어디에서 막히는지 먼저 찾습니다.</em></span></li>
+    <li><span class="gn" aria-hidden="true">2</span><span><b>AI의 도움을 어떻게 받을지 구상합니다</b><em>막연한 'AI 쓰기'가 아니라, 내 일 하나를 골라 부탁 문장으로 바꿉니다.</em></span></li>
+    <li><span class="gn" aria-hidden="true">3</span><span><b>함께 바이브 코딩으로 우리 반 작품을 만듭니다</b><em>코드를 몰라도 말로 시켜서 우리 반 디지털 놀이·수업 도구를 직접 만듭니다.</em></span></li>
+  </ol>
+  <p class="note"><b>두 시간 뒤 선생님 손에 남는 것</b> — ① 내 AI 활용 지도 한 장 ② 오늘 바로 복사해 쓸 부탁 문장 9개 ③ 우리 반에서 바로 열리는 화면 하나.</p>
 
-  <p class="label">책상 위에서 바로 여는 AI 두 가지</p>
-  <div class="tiles">
-    <section class="tile">
-      <p class="tile-k">무료 · 폰 앱도 있음</p>
-      <h2>제미나이</h2>
-      <p class="tile-d">구글 계정으로 로그인하면 끝이에요. 새로 사거나 설치할 게 없습니다. <b>말로 물어보면 되고</b>, 사진을 찍어 올리면 글자를 읽어 줍니다.</p>
-      <pre class="prompt sm" id="p-g1">이번 주 내 구글 캘린더 일정을 봐 주세요.
-수업·회의·행사로 나눠서 요일별로 정리해 주세요.
-준비물이 필요한 일은 따로 표시해 주세요.
-(처음 한 번은 캘린더를 볼 수 있게 '허용'을 눌러 주세요)</pre>
-      <div class="actions"><button type="button" class="copy" data-copy="p-g1" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill rec" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" aria-label="제미나이 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기">클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div>
+  <p class="label">두 개의 축 — 오늘 우리가 그릴 지도</p>
+  <div class="map2">
+    <section class="map-card self">
+      <p class="map-k">[1] 사람으로서의 나</p>
+      <h2>나를 위한 AI</h2>
+      <p class="d">수업 잘하는 선생님 이전에, 잘 살아가는 한 사람. 연수·연구·취미·생활 정보가 한 화면에 모이는 <b>나만의 대시보드</b>를 만듭니다.</p>
+      <div class="chips"><span>매일 보는 것</span><span>모으는 것</span><span>결정하는 것</span></div>
+      <a class="map-link" href="#" data-goto="2">02 · 나만의 대시보드 구상하기 <span class="ar2" aria-hidden="true">→</span></a>
     </section>
-    <section class="tile">
-      <p class="tile-k">무료 · 내 자료만</p>
-      <h2>NotebookLM</h2>
-      <p class="tile-d">교과서 PDF, 학급 안내, 연수 자료를 <b>올려 두고</b> 묻는 노트예요. 올린 자료 안에서만 답해서, 없는 말을 지어내는 일이 적습니다.</p>
-      <pre class="prompt sm" id="p-g2">제가 올린 우리 반 안내 자료에서 '현장학습 준비물'과 '귀가 시간'만 찾아 표로 정리해 주세요.
-자료에 없는 내용은 지어내지 말고 '자료에 없음'이라고 써 주세요.
-마지막에 학부모님이 물어보실 만한 질문 2개를 만들어 주세요.</pre>
-      <div class="actions"><button type="button" class="copy" data-copy="p-g2" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><a class="golink" href="https://notebooklm.google.com" target="_blank" rel="noopener noreferrer" aria-label="NotebookLM 새 창에서 열기">NotebookLM 바로 열기 <span class="ar2" aria-hidden="true">↗</span></a><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" aria-label="제미나이 새 창에서 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기">클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div>
+    <section class="map-card">
+      <p class="map-k">[2] 교사로서의 나</p>
+      <h2>만나기 전 · 만나서 · 만난 후</h2>
+      <div class="map-grid" role="table" aria-label="교사로서의 나 — 세 시기 곱하기 학생·학부모">
+        <div class="map-r" aria-hidden="true"></div>
+        <div class="map-h">학생</div>
+        <div class="map-h">학부모</div>
+        <div class="map-r">만나기 전</div>
+        <a class="map-cell" href="#" data-goto="3"><b>03</b><span>지문 3단계</span></a>
+        <a class="map-cell" href="#" data-goto="4"><b>04</b><span>아침 공지</span></a>
+        <div class="map-r">만나서</div>
+        <a class="map-cell" href="#" data-goto="5"><b>05</b><span>카드·놀이</span></a>
+        <a class="map-cell" href="#" data-goto="6"><b>06</b><span>수업 한 줄</span></a>
+        <div class="map-r">만난 후</div>
+        <a class="map-cell" href="#" data-goto="7"><b>07</b><span>관찰·IEP</span></a>
+        <a class="map-cell" href="#" data-goto="8"><b>08</b><span>한 장·상담</span></a>
+      </div>
     </section>
   </div>
 
-  <p class="note"><b>네이버를 계속 쓰셔도 됩니다.</b> 지금 쓰는 메일·캘린더는 그대로 두고, <b>학교 일정과 수업 자료만</b> 구글에 한 번 옮겨 두세요. AI에게 일을 맡길 수 있는 곳은 '내 자료가 있는 곳'이니까요.</p>
+  <p class="label">왜 '한 화면에 한 주제, 큰 버튼'인가 — 논문 한 편</p>
+  <section class="study">
+    <p class="cite">이화여대 연구팀이 서울의 청각장애 특수학교(초4~6)에서 AI 디지털 교과서를 써 보게 했습니다.<br>
+    학생 6명 + 교사 4명, 과제 5개 · ACM IDC 2025 (2025년 6월 발표)</p>
+    <div class="stats">
+      <div class="stat"><b>6 / 6</b><span>지문 읽고 문제 풀기 — 6명 모두 '완료'</span></div>
+      <div class="stat"><b>5 명</b><span>그런데 그중 5명은 지문을 이해하지 못하고 답을 찍었습니다</span></div>
+      <div class="stat"><b>4 명</b><span>버튼에 적힌 글자를 못 읽어 그 칸을 못 찾았습니다</span></div>
+      <div class="stat"><b>4 / 4</b><span>교사도 AI 도우미 자리를 못 찾았습니다</span></div>
+    </div>
+    <p class="quote">"완료"와 "이해"는 다릅니다. 그리고 화면에 <b>글로만 적힌 버튼</b>은, 그 글을 읽는 것이 어려운 아이에게는 <b>없는 버튼</b>입니다.<br>
+    → 그래서 오늘 만드는 모든 화면은 <b>한 화면에 한 가지, 큰 버튼, 그림과 색으로</b> 안내합니다.</p>
+    <div class="dlrow">
+      <a class="golink" href="https://dl.acm.org/doi/pdf/10.1145/3713043.3731489" target="_blank" rel="noopener noreferrer">논문 PDF 바로 받기 <span class="ar2" aria-hidden="true">↗</span></a>
+      <a class="ghost" href="https://dl.acm.org/doi/10.1145/3713043.3731489" target="_blank" rel="noopener noreferrer">논문 페이지(초록) <span class="ar2" aria-hidden="true">↗</span></a>
+    </div>
+    <p class="cite" style="margin-top:10px">Lee, Na, Kim &amp; So (2025). <i>Bridging Literacy with AI: AI-Integrated Digital Textbook for Deaf and Hard-of-Hearing Students.</i> IDC '25, pp. 821–825.</p>
+  </section>
+
+  <p class="label">정책은 이미 이쪽으로 와 있습니다</p>
+  <div class="two-col" style="margin-top:0">
+    <section class="box">
+      <p class="box-h">교육부 『제6차 특수교육발전 5개년 계획(2023~2027)』</p>
+      <p class="hint" style="margin-top:10px">"디지털 혁신기술을 적용한 교육환경을 조성"하고 <b>"AI 교육 선도 특수학교"를 지정·운영</b>한다고 밝혔습니다. 장애유형·정도를 고려한 <b>개별 맞춤형 특수교육</b>이 5년의 큰 축입니다. <span style="color:var(--muted)">(교육부, 2022. 11. 28 발표)</span></p>
+      <div class="dlrow" style="margin-top:12px"><a class="ghost" href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=93184&lev=0&m=020402&opType=N&s=moe&statusYN=W" target="_blank" rel="noopener noreferrer">교육부 보도자료 보기 <span class="ar2" aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="box">
+      <p class="box-h">그리고 충주성심학교는 이미 하고 있습니다</p>
+      <p class="hint" style="margin-top:10px">특색교육활동으로 <b>AI 코스웨어(AI 튜터 '아침 20분 맞춤 클래스')</b>, <b>디지털 교과서 활용 수업 모델</b>, 에듀테크 창의융합 수업을 운영하고 있습니다. 오늘은 새 도구를 알려 드리는 시간이 아니라, <b>이미 있는 도구를 선생님 손에 쥐여 드리는 시간</b>입니다.</p>
+      <div class="dlrow" style="margin-top:12px"><a class="ghost" href="https://school.cbe.go.kr/sungsim-s/MABBACD/" target="_blank" rel="noopener noreferrer">충주성심학교 특색교육활동 <span class="ar2" aria-hidden="true">↗</span></a></div>
+    </section>
+  </div>
 
   <section class="qr-card">
-    <svg class="qr" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="이 화면 주소 QR 코드" shape-rendering="crispEdges"><rect width="41" height="41" fill="#FFFFFF"/><path d="M2 2h7v1H2zM10 2h4v1H10zM16 2h2v1H16zM21 2h2v1H21zM25 2h3v1H25zM29 2h2v1H29zM32 2h7v1H32zM2 3h1v1H2zM8 3h1v1H8zM11 3h2v1H11zM15 3h5v1H15zM21 3h1v1H21zM30 3h1v1H30zM32 3h1v1H32zM38 3h1v1H38zM2 4h1v1H2zM4 4h3v1H4zM8 4h1v1H8zM11 4h1v1H11zM13 4h8v1H13zM23 4h1v1H23zM25 4h1v1H25zM28 4h1v1H28zM30 4h1v1H30zM32 4h1v1H32zM34 4h3v1H34zM38 4h1v1H38zM2 5h1v1H2zM4 5h3v1H4zM8 5h1v1H8zM10 5h3v1H10zM14 5h1v1H14zM17 5h1v1H17zM20 5h1v1H20zM24 5h1v1H24zM26 5h4v1H26zM32 5h1v1H32zM34 5h3v1H34zM38 5h1v1H38zM2 6h1v1H2zM4 6h3v1H4zM8 6h1v1H8zM10 6h1v1H10zM12 6h1v1H12zM14 6h2v1H14zM17 6h1v1H17zM19 6h2v1H19zM23 6h8v1H23zM32 6h1v1H32zM34 6h3v1H34zM38 6h1v1H38zM2 7h1v1H2zM8 7h1v1H8zM10 7h3v1H10zM15 7h1v1H15zM17 7h1v1H17zM19 7h1v1H19zM21 7h2v1H21zM24 7h1v1H24zM26 7h2v1H26zM30 7h1v1H30zM32 7h1v1H32zM38 7h1v1H38zM2 8h7v1H2zM10 8h1v1H10zM12 8h1v1H12zM14 8h1v1H14zM16 8h1v1H16zM18 8h1v1H18zM20 8h1v1H20zM22 8h1v1H22zM24 8h1v1H24zM26 8h1v1H26zM28 8h1v1H28zM30 8h1v1H30zM32 8h7v1H32zM10 9h5v1H10zM17 9h2v1H17zM21 9h3v1H21zM26 9h1v1H26zM28 9h1v1H28zM2 10h1v1H2zM6 10h1v1H6zM8 10h3v1H8zM13 10h1v1H13zM15 10h1v1H15zM17 10h2v1H17zM22 10h5v1H22zM29 10h7v1H29zM38 10h1v1H38zM6 11h1v1H6zM9 11h2v1H9zM13 11h2v1H13zM16 11h1v1H16zM19 11h3v1H19zM25 11h1v1H25zM27 11h4v1H27zM34 11h2v1H34zM37 11h1v1H37zM4 12h5v1H4zM11 12h1v1H11zM13 12h2v1H13zM16 12h2v1H16zM19 12h1v1H19zM21 12h1v1H21zM24 12h3v1H24zM28 12h2v1H28zM32 12h2v1H32zM36 12h1v1H36zM3 13h2v1H3zM6 13h1v1H6zM9 13h1v1H9zM12 13h1v1H12zM14 13h2v1H14zM17 13h9v1H17zM28 13h1v1H28zM33 13h2v1H33zM36 13h2v1H36zM3 14h2v1H3zM6 14h5v1H6zM14 14h1v1H14zM19 14h1v1H19zM22 14h2v1H22zM26 14h1v1H26zM29 14h1v1H29zM31 14h3v1H31zM36 14h3v1H36zM2 15h2v1H2zM7 15h1v1H7zM9 15h3v1H9zM15 15h4v1H15zM22 15h4v1H22zM29 15h2v1H29zM34 15h2v1H34zM5 16h1v1H5zM7 16h2v1H7zM10 16h2v1H10zM16 16h2v1H16zM19 16h1v1H19zM24 16h8v1H24zM33 16h4v1H33zM2 17h1v1H2zM5 17h2v1H5zM9 17h4v1H9zM16 17h5v1H16zM23 17h1v1H23zM25 17h2v1H25zM29 17h1v1H29zM31 17h4v1H31zM36 17h2v1H36zM3 18h2v1H3zM7 18h3v1H7zM17 18h1v1H17zM20 18h1v1H20zM23 18h2v1H23zM26 18h1v1H26zM29 18h1v1H29zM31 18h3v1H31zM35 18h3v1H35zM2 19h1v1H2zM5 19h2v1H5zM11 19h1v1H11zM13 19h3v1H13zM18 19h1v1H18zM21 19h2v1H21zM25 19h1v1H25zM27 19h3v1H27zM33 19h2v1H33zM37 19h1v1H37zM2 20h4v1H2zM7 20h2v1H7zM12 20h1v1H12zM14 20h1v1H14zM18 20h3v1H18zM22 20h1v1H22zM24 20h4v1H24zM29 20h2v1H29zM32 20h2v1H32zM3 21h1v1H3zM6 21h2v1H6zM9 21h1v1H9zM15 21h1v1H15zM19 21h1v1H19zM23 21h1v1H23zM25 21h2v1H25zM29 21h1v1H29zM32 21h2v1H32zM36 21h2v1H36zM4 22h1v1H4zM7 22h2v1H7zM10 22h1v1H10zM13 22h1v1H13zM16 22h2v1H16zM19 22h1v1H19zM21 22h3v1H21zM25 22h2v1H25zM31 22h3v1H31zM35 22h2v1H35zM2 23h1v1H2zM4 23h1v1H4zM7 23h1v1H7zM12 23h2v1H12zM15 23h6v1H15zM23 23h1v1H23zM25 23h1v1H25zM27 23h4v1H27zM33 23h2v1H33zM3 24h1v1H3zM6 24h1v1H6zM8 24h3v1H8zM12 24h2v1H12zM16 24h3v1H16zM20 24h1v1H20zM22 24h4v1H22zM27 24h4v1H27zM32 24h5v1H32zM4 25h3v1H4zM11 25h1v1H11zM14 25h1v1H14zM16 25h1v1H16zM21 25h1v1H21zM23 25h1v1H23zM25 25h2v1H25zM28 25h1v1H28zM32 25h3v1H32zM36 25h1v1H36zM38 25h1v1H38zM2 26h3v1H2zM7 26h5v1H7zM13 26h6v1H13zM21 26h4v1H21zM26 26h1v1H26zM31 26h3v1H31zM35 26h3v1H35zM2 27h2v1H2zM5 27h1v1H5zM7 27h1v1H7zM10 27h1v1H10zM12 27h2v1H12zM15 27h2v1H15zM19 27h3v1H19zM23 27h5v1H23zM29 27h2v1H29zM34 27h2v1H34zM4 28h1v1H4zM7 28h2v1H7zM11 28h2v1H11zM14 28h4v1H14zM19 28h1v1H19zM21 28h1v1H21zM23 28h1v1H23zM25 28h6v1H25zM32 28h1v1H32zM34 28h3v1H34zM5 29h2v1H5zM11 29h1v1H11zM14 29h1v1H14zM17 29h3v1H17zM21 29h3v1H21zM25 29h2v1H25zM28 29h1v1H28zM30 29h1v1H30zM32 29h1v1H32zM36 29h2v1H36zM2 30h4v1H2zM7 30h4v1H7zM13 30h1v1H13zM19 30h1v1H19zM22 30h5v1H22zM30 30h7v1H30zM10 31h1v1H10zM12 31h4v1H12zM17 31h1v1H17zM25 31h1v1H25zM27 31h2v1H27zM30 31h1v1H30zM34 31h1v1H34zM2 32h7v1H2zM10 32h2v1H10zM14 32h1v1H14zM17 32h3v1H17zM23 32h1v1H23zM25 32h1v1H25zM27 32h1v1H27zM30 32h1v1H30zM32 32h1v1H32zM34 32h1v1H34zM37 32h1v1H37zM2 33h1v1H2zM8 33h1v1H8zM11 33h1v1H11zM13 33h1v1H13zM18 33h4v1H18zM23 33h2v1H23zM28 33h1v1H28zM30 33h1v1H30zM34 33h3v1H34zM38 33h1v1H38zM2 34h1v1H2zM4 34h3v1H4zM8 34h1v1H8zM10 34h4v1H10zM20 34h4v1H20zM26 34h1v1H26zM30 34h8v1H30zM2 35h1v1H2zM4 35h3v1H4zM8 35h1v1H8zM13 35h1v1H13zM15 35h2v1H15zM18 35h1v1H18zM21 35h2v1H21zM25 35h1v1H25zM27 35h2v1H27zM30 35h4v1H30zM35 35h1v1H35zM38 35h1v1H38zM2 36h1v1H2zM4 36h3v1H4zM8 36h1v1H8zM12 36h1v1H12zM14 36h2v1H14zM18 36h3v1H18zM22 36h5v1H22zM31 36h2v1H31zM36 36h1v1H36zM2 37h1v1H2zM8 37h1v1H8zM12 37h1v1H12zM19 37h5v1H19zM25 37h1v1H25zM28 37h1v1H28zM31 37h1v1H31zM34 37h1v1H34zM36 37h2v1H36zM2 38h7v1H2zM10 38h1v1H10zM17 38h1v1H17zM19 38h1v1H19zM23 38h3v1H23zM29 38h1v1H29zM31 38h3v1H31zM35 38h4v1H35z" fill="#0F172A"/></svg>
+    <svg class="qr" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="이 화면 주소 QR 코드" shape-rendering="crispEdges"><rect width="41" height="41" fill="#FFFFFF"/><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM10,2H11V3H10zM11,2H12V3H11zM12,2H13V3H12zM13,2H14V3H13zM16,2H17V3H16zM17,2H18V3H17zM21,2H22V3H21zM22,2H23V3H22zM25,2H26V3H25zM26,2H27V3H26zM27,2H28V3H27zM29,2H30V3H29zM30,2H31V3H30zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM35,2H36V3H35zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM2,3H3V4H2zM8,3H9V4H8zM11,3H12V4H11zM12,3H13V4H12zM15,3H16V4H15zM16,3H17V4H16zM17,3H18V4H17zM18,3H19V4H18zM19,3H20V4H19zM21,3H22V4H21zM30,3H31V4H30zM32,3H33V4H32zM38,3H39V4H38zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM11,4H12V5H11zM13,4H14V5H13zM14,4H15V5H14zM15,4H16V5H15zM16,4H17V5H16zM17,4H18V5H17zM18,4H19V5H18zM19,4H20V5H19zM20,4H21V5H20zM23,4H24V5H23zM25,4H26V5H25zM28,4H29V5H28zM30,4H31V5H30zM32,4H33V5H32zM34,4H35V5H34zM35,4H36V5H35zM36,4H37V5H36zM38,4H39V5H38zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM10,5H11V6H10zM11,5H12V6H11zM12,5H13V6H12zM14,5H15V6H14zM17,5H18V6H17zM20,5H21V6H20zM24,5H25V6H24zM26,5H27V6H26zM27,5H28V6H27zM28,5H29V6H28zM29,5H30V6H29zM32,5H33V6H32zM34,5H35V6H34zM35,5H36V6H35zM36,5H37V6H36zM38,5H39V6H38zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM15,6H16V7H15zM17,6H18V7H17zM19,6H20V7H19zM20,6H21V7H20zM23,6H24V7H23zM24,6H25V7H24zM25,6H26V7H25zM26,6H27V7H26zM27,6H28V7H27zM28,6H29V7H28zM29,6H30V7H29zM30,6H31V7H30zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM38,6H39V7H38zM2,7H3V8H2zM8,7H9V8H8zM10,7H11V8H10zM11,7H12V8H11zM12,7H13V8H12zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM22,7H23V8H22zM24,7H25V8H24zM26,7H27V8H26zM27,7H28V8H27zM30,7H31V8H30zM32,7H33V8H32zM38,7H39V8H38zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM35,8H36V9H35zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM10,9H11V10H10zM11,9H12V10H11zM12,9H13V10H12zM13,9H14V10H13zM14,9H15V10H14zM17,9H18V10H17zM18,9H19V10H18zM21,9H22V10H21zM22,9H23V10H22zM23,9H24V10H23zM26,9H27V10H26zM28,9H29V10H28zM2,10H3V11H2zM6,10H7V11H6zM8,10H9V11H8zM9,10H10V11H9zM10,10H11V11H10zM13,10H14V11H13zM15,10H16V11H15zM17,10H18V11H17zM18,10H19V11H18zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM25,10H26V11H25zM26,10H27V11H26zM29,10H30V11H29zM30,10H31V11H30zM31,10H32V11H31zM32,10H33V11H32zM33,10H34V11H33zM34,10H35V11H34zM35,10H36V11H35zM38,10H39V11H38zM6,11H7V12H6zM9,11H10V12H9zM10,11H11V12H10zM13,11H14V12H13zM14,11H15V12H14zM16,11H17V12H16zM19,11H20V12H19zM20,11H21V12H20zM21,11H22V12H21zM25,11H26V12H25zM27,11H28V12H27zM28,11H29V12H28zM29,11H30V12H29zM30,11H31V12H30zM34,11H35V12H34zM35,11H36V12H35zM37,11H38V12H37zM4,12H5V13H4zM5,12H6V13H5zM6,12H7V13H6zM7,12H8V13H7zM8,12H9V13H8zM11,12H12V13H11zM13,12H14V13H13zM14,12H15V13H14zM16,12H17V13H16zM17,12H18V13H17zM19,12H20V13H19zM21,12H22V13H21zM24,12H25V13H24zM25,12H26V13H25zM26,12H27V13H26zM28,12H29V13H28zM29,12H30V13H29zM32,12H33V13H32zM33,12H34V13H33zM36,12H37V13H36zM3,13H4V14H3zM4,13H5V14H4zM6,13H7V14H6zM9,13H10V14H9zM12,13H13V14H12zM14,13H15V14H14zM15,13H16V14H15zM17,13H18V14H17zM18,13H19V14H18zM19,13H20V14H19zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM23,13H24V14H23zM24,13H25V14H24zM25,13H26V14H25zM28,13H29V14H28zM33,13H34V14H33zM34,13H35V14H34zM36,13H37V14H36zM37,13H38V14H37zM3,14H4V15H3zM4,14H5V15H4zM6,14H7V15H6zM7,14H8V15H7zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM14,14H15V15H14zM19,14H20V15H19zM22,14H23V15H22zM23,14H24V15H23zM26,14H27V15H26zM29,14H30V15H29zM31,14H32V15H31zM32,14H33V15H32zM33,14H34V15H33zM36,14H37V15H36zM37,14H38V15H37zM38,14H39V15H38zM2,15H3V16H2zM3,15H4V16H3zM7,15H8V16H7zM9,15H10V16H9zM10,15H11V16H10zM11,15H12V16H11zM15,15H16V16H15zM16,15H17V16H16zM17,15H18V16H17zM18,15H19V16H18zM22,15H23V16H22zM23,15H24V16H23zM24,15H25V16H24zM25,15H26V16H25zM29,15H30V16H29zM30,15H31V16H30zM34,15H35V16H34zM35,15H36V16H35zM5,16H6V17H5zM7,16H8V17H7zM8,16H9V17H8zM10,16H11V17H10zM11,16H12V17H11zM16,16H17V17H16zM17,16H18V17H17zM19,16H20V17H19zM24,16H25V17H24zM25,16H26V17H25zM26,16H27V17H26zM27,16H28V17H27zM28,16H29V17H28zM29,16H30V17H29zM30,16H31V17H30zM31,16H32V17H31zM33,16H34V17H33zM34,16H35V17H34zM35,16H36V17H35zM36,16H37V17H36zM2,17H3V18H2zM5,17H6V18H5zM6,17H7V18H6zM9,17H10V18H9zM10,17H11V18H10zM11,17H12V18H11zM12,17H13V18H12zM16,17H17V18H16zM17,17H18V18H17zM18,17H19V18H18zM19,17H20V18H19zM20,17H21V18H20zM23,17H24V18H23zM25,17H26V18H25zM26,17H27V18H26zM29,17H30V18H29zM31,17H32V18H31zM32,17H33V18H32zM33,17H34V18H33zM34,17H35V18H34zM36,17H37V18H36zM37,17H38V18H37zM3,18H4V19H3zM4,18H5V19H4zM7,18H8V19H7zM8,18H9V19H8zM9,18H10V19H9zM17,18H18V19H17zM20,18H21V19H20zM23,18H24V19H23zM24,18H25V19H24zM26,18H27V19H26zM29,18H30V19H29zM31,18H32V19H31zM32,18H33V19H32zM33,18H34V19H33zM35,18H36V19H35zM36,18H37V19H36zM37,18H38V19H37zM2,19H3V20H2zM5,19H6V20H5zM6,19H7V20H6zM11,19H12V20H11zM13,19H14V20H13zM14,19H15V20H14zM15,19H16V20H15zM18,19H19V20H18zM21,19H22V20H21zM22,19H23V20H22zM25,19H26V20H25zM27,19H28V20H27zM28,19H29V20H28zM29,19H30V20H29zM33,19H34V20H33zM34,19H35V20H34zM37,19H38V20H37zM2,20H3V21H2zM3,20H4V21H3zM4,20H5V21H4zM5,20H6V21H5zM7,20H8V21H7zM8,20H9V21H8zM12,20H13V21H12zM14,20H15V21H14zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM22,20H23V21H22zM24,20H25V21H24zM25,20H26V21H25zM26,20H27V21H26zM27,20H28V21H27zM29,20H30V21H29zM30,20H31V21H30zM32,20H33V21H32zM33,20H34V21H33zM3,21H4V22H3zM6,21H7V22H6zM7,21H8V22H7zM9,21H10V22H9zM15,21H16V22H15zM19,21H20V22H19zM23,21H24V22H23zM25,21H26V22H25zM26,21H27V22H26zM29,21H30V22H29zM32,21H33V22H32zM33,21H34V22H33zM36,21H37V22H36zM37,21H38V22H37zM4,22H5V23H4zM7,22H8V23H7zM8,22H9V23H8zM10,22H11V23H10zM13,22H14V23H13zM16,22H17V23H16zM17,22H18V23H17zM19,22H20V23H19zM21,22H22V23H21zM22,22H23V23H22zM23,22H24V23H23zM25,22H26V23H25zM26,22H27V23H26zM31,22H32V23H31zM32,22H33V23H32zM33,22H34V23H33zM35,22H36V23H35zM36,22H37V23H36zM2,23H3V24H2zM4,23H5V24H4zM7,23H8V24H7zM12,23H13V24H12zM13,23H14V24H13zM15,23H16V24H15zM16,23H17V24H16zM17,23H18V24H17zM18,23H19V24H18zM19,23H20V24H19zM20,23H21V24H20zM23,23H24V24H23zM25,23H26V24H25zM27,23H28V24H27zM28,23H29V24H28zM29,23H30V24H29zM30,23H31V24H30zM33,23H34V24H33zM34,23H35V24H34zM3,24H4V25H3zM6,24H7V25H6zM8,24H9V25H8zM9,24H10V25H9zM10,24H11V25H10zM12,24H13V25H12zM13,24H14V25H13zM16,24H17V25H16zM17,24H18V25H17zM18,24H19V25H18zM20,24H21V25H20zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24zM25,24H26V25H25zM27,24H28V25H27zM28,24H29V25H28zM29,24H30V25H29zM30,24H31V25H30zM32,24H33V25H32zM33,24H34V25H33zM34,24H35V25H34zM35,24H36V25H35zM36,24H37V25H36zM4,25H5V26H4zM5,25H6V26H5zM6,25H7V26H6zM11,25H12V26H11zM14,25H15V26H14zM16,25H17V26H16zM21,25H22V26H21zM23,25H24V26H23zM25,25H26V26H25zM26,25H27V26H26zM28,25H29V26H28zM32,25H33V26H32zM33,25H34V26H33zM34,25H35V26H34zM36,25H37V26H36zM38,25H39V26H38zM2,26H3V27H2zM3,26H4V27H3zM4,26H5V27H4zM7,26H8V27H7zM8,26H9V27H8zM9,26H10V27H9zM10,26H11V27H10zM11,26H12V27H11zM13,26H14V27H13zM14,26H15V27H14zM15,26H16V27H15zM16,26H17V27H16zM17,26H18V27H17zM18,26H19V27H18zM21,26H22V27H21zM22,26H23V27H22zM23,26H24V27H23zM24,26H25V27H24zM26,26H27V27H26zM31,26H32V27H31zM32,26H33V27H32zM33,26H34V27H33zM35,26H36V27H35zM36,26H37V27H36zM37,26H38V27H37zM2,27H3V28H2zM3,27H4V28H3zM5,27H6V28H5zM7,27H8V28H7zM10,27H11V28H10zM12,27H13V28H12zM13,27H14V28H13zM15,27H16V28H15zM16,27H17V28H16zM19,27H20V28H19zM20,27H21V28H20zM21,27H22V28H21zM23,27H24V28H23zM24,27H25V28H24zM25,27H26V28H25zM26,27H27V28H26zM27,27H28V28H27zM29,27H30V28H29zM30,27H31V28H30zM34,27H35V28H34zM35,27H36V28H35zM4,28H5V29H4zM7,28H8V29H7zM8,28H9V29H8zM11,28H12V29H11zM12,28H13V29H12zM14,28H15V29H14zM15,28H16V29H15zM16,28H17V29H16zM17,28H18V29H17zM19,28H20V29H19zM21,28H22V29H21zM23,28H24V29H23zM25,28H26V29H25zM26,28H27V29H26zM27,28H28V29H27zM28,28H29V29H28zM29,28H30V29H29zM30,28H31V29H30zM32,28H33V29H32zM34,28H35V29H34zM35,28H36V29H35zM36,28H37V29H36zM5,29H6V30H5zM6,29H7V30H6zM11,29H12V30H11zM14,29H15V30H14zM17,29H18V30H17zM18,29H19V30H18zM19,29H20V30H19zM21,29H22V30H21zM22,29H23V30H22zM23,29H24V30H23zM25,29H26V30H25zM26,29H27V30H26zM28,29H29V30H28zM30,29H31V30H30zM32,29H33V30H32zM36,29H37V30H36zM37,29H38V30H37zM2,30H3V31H2zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM7,30H8V31H7zM8,30H9V31H8zM9,30H10V31H9zM10,30H11V31H10zM13,30H14V31H13zM19,30H20V31H19zM22,30H23V31H22zM23,30H24V31H23zM24,30H25V31H24zM25,30H26V31H25zM26,30H27V31H26zM30,30H31V31H30zM31,30H32V31H31zM32,30H33V31H32zM33,30H34V31H33zM34,30H35V31H34zM35,30H36V31H35zM36,30H37V31H36zM10,31H11V32H10zM12,31H13V32H12zM13,31H14V32H13zM14,31H15V32H14zM15,31H16V32H15zM17,31H18V32H17zM25,31H26V32H25zM27,31H28V32H27zM28,31H29V32H28zM30,31H31V32H30zM34,31H35V32H34zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM10,32H11V33H10zM11,32H12V33H11zM14,32H15V33H14zM17,32H18V33H17zM18,32H19V33H18zM19,32H20V33H19zM23,32H24V33H23zM25,32H26V33H25zM27,32H28V33H27zM30,32H31V33H30zM32,32H33V33H32zM34,32H35V33H34zM37,32H38V33H37zM2,33H3V34H2zM8,33H9V34H8zM11,33H12V34H11zM13,33H14V34H13zM18,33H19V34H18zM19,33H20V34H19zM20,33H21V34H20zM21,33H22V34H21zM23,33H24V34H23zM24,33H25V34H24zM28,33H29V34H28zM30,33H31V34H30zM34,33H35V34H34zM35,33H36V34H35zM36,33H37V34H36zM38,33H39V34H38zM2,34H3V35H2zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM12,34H13V35H12zM13,34H14V35H13zM20,34H21V35H20zM21,34H22V35H21zM22,34H23V35H22zM23,34H24V35H23zM26,34H27V35H26zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM33,34H34V35H33zM34,34H35V35H34zM35,34H36V35H35zM36,34H37V35H36zM37,34H38V35H37zM2,35H3V36H2zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM8,35H9V36H8zM13,35H14V36H13zM15,35H16V36H15zM16,35H17V36H16zM18,35H19V36H18zM21,35H22V36H21zM22,35H23V36H22zM25,35H26V36H25zM27,35H28V36H27zM28,35H29V36H28zM30,35H31V36H30zM31,35H32V36H31zM32,35H33V36H32zM33,35H34V36H33zM35,35H36V36H35zM38,35H39V36H38zM2,36H3V37H2zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM12,36H13V37H12zM14,36H15V37H14zM15,36H16V37H15zM18,36H19V37H18zM19,36H20V37H19zM20,36H21V37H20zM22,36H23V37H22zM23,36H24V37H23zM24,36H25V37H24zM25,36H26V37H25zM26,36H27V37H26zM31,36H32V37H31zM32,36H33V37H32zM36,36H37V37H36zM2,37H3V38H2zM8,37H9V38H8zM12,37H13V38H12zM19,37H20V38H19zM20,37H21V38H20zM21,37H22V38H21zM22,37H23V38H22zM23,37H24V38H23zM25,37H26V38H25zM28,37H29V38H28zM31,37H32V38H31zM34,37H35V38H34zM36,37H37V38H36zM37,37H38V38H37zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM7,38H8V39H7zM8,38H9V39H8zM10,38H11V39H10zM17,38H18V39H17zM19,38H20V39H19zM23,38H24V39H23zM24,38H25V39H24zM25,38H26V39H25zM29,38H30V39H29zM31,38H32V39H31zM32,38H33V39H32zM33,38H34V39H33zM35,38H36V39H35zM36,38H37V39H36zM37,38H38V39H37zM38,38H39V39H38z" fill="#0F172A"/></svg>
     <div class="qb">
-      <p class="qt">이 화면, 폰이나 노트북으로 같이 열기</p>
-      <p class="qd">칠판에 이 QR을 띄워 두면 선생님들이 각자 폰 카메라로 찍어 바로 열 수 있어요.</p>
+      <p class="qt">이 화면, 폰으로 같이 열기</p>
+      <p class="qd">화면의 QR을 폰 카메라로 찍으면 지금 이 교안이 그대로 열립니다. 오늘 내내 다시 보세요.</p>
       <span class="qu">moonflowergarden123-arch.github.io/lecture-board/sungsim-ai-kit/</span>
     </div>
   </section>
 </article>
 
-
+<!-- ═════════ 02 ═════════ -->
 <article class="page" id="page-2" data-page="2" aria-labelledby="h-2">
   <header class="p-head"><div class="pnum" aria-hidden="true">02</div>
     <div class="p-body">
-      <p class="kicker">시작 · 크롬 세팅</p>
-      <h1 id="h-2" tabindex="-1">크롬 확장 프로그램 &amp; 만들기</h1>
-      <p class="guide">크롬 창 오른쪽 위 <b>퍼즐 조각</b>이 오늘의 첫 버튼입니다. 작은 프로그램을 달아 두면 크롬이 훨씬 편해지고, 세상에 없는 기능은 AI에게 부탁해 만들 수 있어요.</p>
+      <p class="kicker">사람으로서의 나 · [1]</p>
+      <h1 id="h-2" tabindex="-1">나만의 대시보드 구상하기</h1>
+      <p class="guide">강사가 책 쓰기·강사 정보를 모으는 <b>나만의 대시보드</b>를 만들어 매일 쓰듯이, 선생님도 <b>연수·연구·취미·생활 정보가 매일 모이는 자리</b>를 하나 만들 수 있습니다.</p>
     </div>
   </header>
+  <div class="meta-row"><span class="ai-chip">제미나이 또는 클로드</span><span class="ai-why">구조를 짜고 검색어까지 뽑아 주는 일에 강합니다.</span><label class="pick"><input type="checkbox" data-task="1"><span>해볼래요</span></label></div>
 
-  <p class="label">다는 방법은 네 걸음</p>
-  <ol class="steps"><li><span class="sn">1</span><span><b>퍼즐을 누릅니다</b><em>크롬 오른쪽 위 <b>퍼즐 조각 🧩</b></em></span></li><li><span class="sn">2</span><span><b>'Chrome 웹 스토어'를 누릅니다</b><em>목록 맨 아래에 있어요</em></span></li><li><span class="sn">3</span><span><b>'Chrome에 추가'를 누릅니다</b><em>쓰고 싶은 것을 골라서</em></span></li><li><span class="sn">4</span><span><b>압정 📌으로 고정합니다</b><em>자주 쓰는 것만 위에 남겨요</em></span></li></ol>
-  <p class="caution"><span aria-hidden="true">⚠️</span> 확장 프로그램은 <b>내 크롬에만</b> 달립니다. 다른 컴퓨터에서는 따로 달아야 하고, 학교 계정에서는 관리자가 막아 둔 것도 있습니다.</p>
+  <p class="label">강사는 이렇게 씁니다</p>
+  <p class="quote" style="margin-top:0">제 화면에는 매일 아침 세 가지가 뜹니다 — <b>오늘 할 일</b>, <b>새로 올라온 연수·공모 소식</b>, <b>책 원고 진도</b>. 보는 데 5분, 대신 무엇부터 할지 고민하는 시간이 사라졌습니다.</p>
 
-  <p class="label">선생님께 먼저 권하는 네 가지</p>
-  <ul class="ext-list"><li><span class="ek" aria-hidden="true">🌐</span><span><b>Google 번역</b><em>외국 사이트·영어 자료를 한국어로. 해외 자료를 볼 때</em></span></li><li><span class="ek" aria-hidden="true">📥</span><span><b>Save to Google Drive</b><em>웹에서 본 그림·PDF를 드라이브로 바로 저장. 수업 자료 모을 때</em></span></li><li><span class="ek" aria-hidden="true">🧹</span><span><b>uBlock Origin</b><em>광고·팝업을 없애 화면을 깔끔하게. 전자칠판에 띄울 때</em></span></li><li><span class="ek" aria-hidden="true">📝</span><span><b>Google Keep</b><em>메모·체크리스트를 크롬 어디서나. 상담 메모 남길 때</em></span></li></ul>
-
-  <p class="label">우리 반에 딱 맞는 건, AI에게 부탁해서 만들기</p>
-  <ol class="steps three"><li><span class="sn">1</span><span><b>AI에게 부탁하기</b><em>아래 문장을 복사해 그대로 붙여 넣습니다</em></span></li><li><span class="sn">2</span><span><b>파일 서너 개 받기</b><em>컴퓨터의 새 폴더 하나에 모두 넣습니다</em></span></li><li><span class="sn">3</span><span><b>크롬에 달기</b><em>퍼즐 → 개발자 모드 → 압축해제된 확장 프로그램 로드 → 그 폴더</em></span></li></ol>
-  <pre class="prompt" id="p-g3">크롬 확장 프로그램을 하나 만들어 주고 싶어요. 저는 개발을 전혀 모릅니다.
-
-- 하고 싶은 일: 「유튜브나 인터넷 강의 화면 위에 '이제 시작 / 이제 끝' 큰 글씨 타이머를 띄우기」
-- 필요한 파일을 모두 만들어 주세요 (manifest.json, 화면 파일, 아이콘)
-- 저는 크롬 오른쪽 위 퍼즐 → '개발자 모드' → '압축해제된 확장 프로그램을 로드'로 달 거예요
-- 컴퓨터를 잘 모르는 사람도 따라 할 수 있게, 순서대로 하나씩 설명해 주세요
-- 중간에 제가 고쳐야 하는 부분은 「이렇게 바꾸세요」로 알려 주세요</pre>
-  <div class="actions"><button type="button" class="copy" data-copy="p-g3" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" aria-label="제미나이 새 창에서 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div>
-  <p class="caution"><span aria-hidden="true">⚠️</span> '개발자 모드'를 켜야 해서 <b>학교·회사 계정에서는 막혀 있을 수 있어요.</b> 집 컴퓨터·개인 크롬에서는 됩니다. 오늘은 '이런 것도 된다'를 같이 보는 시간이에요.</p>
-</article>
-
-<article class="page" id="page-3" data-page="3" aria-labelledby="h-3"><header class="p-head"><div class="pnum" aria-hidden="true">03</div><div class="p-body"><p class="kicker">아침 7:30 · 집을 나서기 전</p><h1 id="h-3" tabindex="-1">오늘 챙길 일, 한눈에 정리</h1><p class="guide">공지가 메일·문자·종이·단톡방에 흩어져 있어서, 아침마다 어디를 봐야 할지 모르겠다면 이렇게 부탁해 보세요.</p></div></header><div class="meta-row"><span class="ai-chip">제미나이</span><span class="ai-why">구글 캘린더·지메일과 바로 이어져요. 오늘 날짜 일정을 함께 봅니다.</span><label class="pick"><input type="checkbox" data-task="1"><span>해볼래요</span></label></div><div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>쓸 AI 눌러 붙여넣기</span></div><pre class="prompt" id="p-3">오늘 아침에 온 공지와 이번 주 학사일정을 아래에 붙여 넣을게요.
-
-우리 반: 「청주파견학급 중1-2반, 학생 6명」
-
-- 오늘 꼭 챙겨야 할 일을 시간 순서대로 5줄로 정리해 주세요.
-- 놓치면 안 되는 일은 맨 앞에 ★ 를 붙여 주세요.
-- '학생에게 알려 줄 것'과 '선생님만 챙길 것'을 나눠 주세요.
-- 마지막에 '지금 바로 할 일 1가지'를 알려 주세요.
-
-[공지·일정 붙여 넣기]</pre><div class="actions"><button type="button" class="copy" data-copy="p-3" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill rec" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" aria-label="제미나이 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기">클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div><p class="gain"><b>이렇게 되면</b> 아침 20분이 3분으로. 오늘 뭐부터 할지 고민하는 시간이 사라져요.</p></article>
-<article class="page" id="page-4" data-page="4" aria-labelledby="h-4"><header class="p-head"><div class="pnum" aria-hidden="true">04</div><div class="p-body"><p class="kicker">오전 9:00 · 교무실</p><h1 id="h-4" tabindex="-1">안내 문자·가정통신문 초안</h1><p class="guide">매주 비슷한 안내문을 처음부터 다시 쓰느라 30분씩 쓴다면, 초안을 먼저 받아 두세요. 다듬는 건 선생님 몫입니다.</p></div></header><div class="meta-row"><span class="ai-chip">클로드</span><span class="ai-why">문장을 자연스럽게 다듬고, 확인할 것만 따로 모아 줘요.</span><label class="pick"><input type="checkbox" data-task="2"><span>해볼래요</span></label></div><div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>쓸 AI 눌러 붙여넣기</span></div><pre class="prompt" id="p-4">학부모님께 보낼 안내 문자와 가정통신문 초안을 써 주세요.
-
-- 우리 반: 「중1-2반, 청각장애 학생」
-- 알릴 내용: 「12월 18일 현장학습 — 집합 9시, 준비물 도시락과 물, 귀가 15시」
-- 문자는 3줄 이내, 어려운 말 없이
-- 가정통신문은 짧은 문장으로, 꼭 확인할 것 3가지를 따로 모아 주세요
-- 학부모님이 가장 궁금해하실 질문 2개를 마지막에 뽑아 주세요
-- 그림이 들어갈 자리는 [그림]으로 표시해 주세요</pre><div class="actions"><button type="button" class="copy" data-copy="p-4" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" aria-label="제미나이 새 창에서 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div><p class="gain"><b>이렇게 되면</b> 초안 1분, 다듬는 데 5분. 지난 안내문을 함께 붙이면 우리 반 말투 그대로 나와요.</p></article>
-<article class="page" id="page-5" data-page="5" aria-labelledby="h-5"><header class="p-head"><div class="pnum" aria-hidden="true">05</div><div class="p-body"><p class="kicker">오후 2:00 · 점심 지나</p><h1 id="h-5" tabindex="-1">회의·상담 기록, 3줄로 남기기</h1><p class="guide">상담하고 나면 메모만 남아서, 나중에 다시 읽어도 핵심이 안 보인다면 세 줄로 바꿔 달라고 하세요.</p></div></header><div class="meta-row"><span class="ai-chip">클로드</span><span class="ai-why">길게 적은 메모를 짧게 나누고, 할 일만 뽑아 주는 데 편해요.</span><label class="pick"><input type="checkbox" data-task="3"><span>해볼래요</span></label></div><div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>쓸 AI 눌러 붙여넣기</span></div><pre class="prompt" id="p-5">아래는 오늘 학부모 상담(또는 회의)에서 적은 메모예요. 정리해 주세요.
-
-1) 중요한 내용 3줄 (한 줄에 25자 안으로)
-2) 학부모님이 걱정하신 것
-3) 다음에 제가 할 일 (누가 · 무엇을 · 언제까지)
-4) 다시 연락드릴 시기 추천
-
-- 메모에 없는 내용은 지어내지 말고 '메모에 없음'이라고 써 주세요.
-- 학생 이름은 빼고 '학생'이라고만 써 주세요.
-
-[메모 붙여 넣기]</pre><div class="actions"><button type="button" class="copy" data-copy="p-5" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" aria-label="제미나이 새 창에서 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div><p class="gain"><b>이렇게 되면</b> 상담 직후 3분이면 끝. 다음 상담 때 그대로 다시 꺼내 볼 수 있어요.</p></article>
-<article class="page" id="page-6" data-page="6" aria-labelledby="h-6"><header class="p-head"><div class="pnum" aria-hidden="true">06</div><div class="p-body"><p class="kicker">오후 4:00 · 행정 시간</p><h1 id="h-6" tabindex="-1">보고서·공문 초안, 뼈대부터</h1><p class="guide">빈 화면 앞에서 '추진 배경'부터 막혀 한 시간이 그냥 간다면, 뼈대만 먼저 받고 숫자를 채우세요.</p></div></header><div class="meta-row"><span class="ai-chip">클로드</span><span class="ai-why">형식과 표를 잡아 주고, 빈칸은 그대로 남겨 둬요.</span><label class="pick"><input type="checkbox" data-task="4"><span>해볼래요</span></label></div><div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>쓸 AI 눌러 붙여넣기</span></div><pre class="prompt" id="p-6">학교에 낼 「12월 AI 활용 교사 연수 결과 보고」 초안을 잡아 주세요.
-
-- 보고 목적: 「연수 내용과 선생님들 반응, 앞으로 계획 정리」
-- 꼭 들어갈 내용: 「12월 14일, 대상 교사 8명, 주제 '수업과 행정을 돕는 AI'」
-- 형식: ① 제목 ② 추진 배경(2줄) ③ 운영 내용(표) ④ 기대 효과(2줄) ⑤ 앞으로 계획(2줄)
-- 너무 딱딱하지 않은 공문 말투로
-- 제가 채워야 할 빈칸은 「」로 남겨 주세요</pre><div class="actions"><button type="button" class="copy" data-copy="p-6" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" aria-label="제미나이 새 창에서 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div><p class="gain"><b>이렇게 되면</b> 뼈대 5분, 숫자만 채우면 끝. 다음 보고서부터는 이 형식 그대로 쓰면 돼요.</p></article>
-<article class="page" id="page-7" data-page="7" aria-labelledby="h-7"><header class="p-head"><div class="pnum" aria-hidden="true">07</div><div class="p-body"><p class="kicker">저녁 8:00 · 퇴근 후, 집에서</p><h1 id="h-7" tabindex="-1">내일 수업 준비, 10분 컷</h1><p class="guide">집에 와서도 내일 수업 생각에 노트북을 다시 연다면, 순서만 잡아 달라고 부탁하고 접으세요.</p></div></header><div class="meta-row"><span class="ai-chip">클로드 또는 제미나이</span><span class="ai-why">수업 순서를 짜고, 미리 챙길 것까지 정리해 줘요.</span><label class="pick"><input type="checkbox" data-task="5"><span>해볼래요</span></label></div><div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>쓸 AI 눌러 붙여넣기</span></div><pre class="prompt" id="p-7">내일 「1교시 국어」 수업 준비를 도와주세요.
-
-- 학년·반: 「청주파견학급 중1-2반, 청각장애 학생 6명」
-- 배울 내용: 「교과서 123쪽, 설명하는 글」
-- 45분을 ① 도입 10분 ② 활동 25분 ③ 정리 10분으로 짜 주세요
-- 각 단계마다 화면에 띄울 자료 1가지, 선생님이 할 말 2줄씩
-- 소리 설명 없이 눈으로 보고 바로 알 수 있는 활동으로
-- 마지막에 '내일 아침에 미리 챙길 것 3가지'를 알려 주세요</pre><div class="actions"><button type="button" class="copy" data-copy="p-7" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill rec" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" aria-label="제미나이 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div><p class="gain"><b>이렇게 되면</b> 10분이면 내일 수업 순서가 손에 잡혀요. 저장해 두면 다음 학기 자료가 됩니다.</p></article>
-<article class="page" id="page-8" data-page="8" aria-labelledby="h-8"><header class="p-head"><div class="pnum" aria-hidden="true">08</div><div class="p-body"><p class="kicker">수업 3일 전 · 정보 찾기</p><h1 id="h-8" tabindex="-1">우리 반 눈높이 설명·예시 찾기</h1><p class="guide">교과서에는 어려운 말이 많고, 아이들 수준에 맞는 예시를 매번 새로 찾아야 한다면 이렇게 물어보세요.</p></div></header><div class="meta-row"><span class="ai-chip">제미나이</span><span class="ai-why">자료를 찾아 주고, 어디서 찾았는지 출처까지 보여 줘요.</span><label class="pick"><input type="checkbox" data-task="6"><span>해볼래요</span></label></div><div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>쓸 AI 눌러 붙여넣기</span></div><pre class="prompt" id="p-8">「초등 3학년 수학 '분수의 크기 비교'」를 청각장애 학생에게 가르치려고 해요.
-
-- 소리 설명 없이 그림과 예시로 이해할 수 있는 방법 3가지
-- 생활 속 예시 (급식, 간식 나누어 먹기 같은 것)
-- 5분짜리 활동 아이디어 2가지
-- 학생이 헷갈리기 쉬운 부분과, 그걸 풀어 주는 한마디
-- 찾은 자료의 출처도 함께 알려 주세요</pre><div class="actions"><button type="button" class="copy" data-copy="p-8" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill rec" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" aria-label="제미나이 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기">클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div><p class="gain"><b>이렇게 되면</b> 3분이면 바로 쓸 아이디어 3개. 출처가 있으니 틀린 자료에 속지 않아요.</p></article>
-<article class="page" id="page-9" data-page="9" aria-labelledby="h-9"><header class="p-head"><div class="pnum" aria-hidden="true">09</div><div class="p-body"><p class="kicker">수업 전날 · 눈으로 보는 자료</p><h1 id="h-9" tabindex="-1">어려운 글 → 짧은 문장·표·카드</h1><p class="guide">안내문이나 교과서 글을 읽어 주면 아이들이 두 줄 만에 지친다면, 화면으로 바꿔 보세요.</p></div></header><div class="meta-row"><span class="ai-chip">클로드</span><span class="ai-why">긴 글을 짧게 나누고 표·카드로 바꾸는 데 가장 편해요.</span><label class="pick"><input type="checkbox" data-task="7"><span>해볼래요</span></label></div><div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>쓸 AI 눌러 붙여넣기</span></div><pre class="prompt" id="p-9">아래 글을 청각장애 학생이 화면으로 바로 이해할 수 있게 바꿔 주세요.
-
-- 문장은 15자 안으로 짧게 끊어 주세요
-- 어려운 낱말은 쉬운 말로 바꾸고, 괄호에 원래 낱말을 같이 써 주세요
-- 표로 정리할 수 있는 것은 표로
-- 카드 한 장에 한 가지씩, 모두 6장 분량으로
-- 마지막에 '꼭 익혀야 할 낱말 3개'와 '그림으로 그리면 좋을 장면 2개'
-
-[교과서·안내문 붙여 넣기]</pre><div class="actions"><button type="button" class="copy" data-copy="p-9" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" aria-label="제미나이 새 창에서 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div><p class="gain"><b>이렇게 되면</b> 읽어 주지 않아도 화면만으로 통하는 자료가 돼요. 그대로 인쇄해 나눠 줄 수도 있어요.</p></article>
-<article class="page" id="page-10" data-page="10" aria-labelledby="h-10"><header class="p-head"><div class="pnum" aria-hidden="true">10</div><div class="p-body"><p class="kicker">쉬는 시간·수업 중 · 즐거운 활동</p><h1 id="h-10" tabindex="-1">퀴즈·카드 뽑기·큰 시계 화면</h1><p class="guide">놀이 자료를 찾아 헤매다 쉬는 시간이 다 지난다면, 우리 반 낱말로 하나 만들어 달라고 하세요.</p></div></header><div class="meta-row"><span class="ai-chip">클로드</span><span class="ai-why">말로 부탁하면 화면 파일 한 개로 만들어 줘요. 그대로 열면 끝.</span><label class="pick"><input type="checkbox" data-task="8"><span>해볼래요</span></label></div><div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>쓸 AI 눌러 붙여넣기</span></div><pre class="prompt" id="p-10">수업 중에 화면으로 같이 할 놀이를 만들어 주세요.
-
-- 주제: 「오늘 배운 낱말 10개」
-- ① 낱말 카드 뽑기 ② 4지선다 퀴즈 ③ 1분 타이머(이제 시작 / 이제 끝)
-- 정답을 맞히면 칭찬 문구가 크게 뜨게
-- 소리 없이 화면만으로 진행되게 (자막·그림·색으로 알려 주기)
-- 노트북에서 바로 열리는 화면 파일 한 개로 만들어 주세요 (다른 프로그램 설치 없이)
-- 흰 바탕에 파란 글씨, 글씨는 크게, 버튼은 손가락으로 누르기 쉽게</pre><div class="actions"><button type="button" class="copy" data-copy="p-10" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" aria-label="제미나이 새 창에서 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div><p class="gain"><b>이렇게 되면</b> 10분이면 우리 반 낱말로 놀이 하나 완성. 파일 하나라 인터넷 없이도 열려요.</p></article>
-<article class="page" id="page-11" data-page="11" aria-labelledby="h-11"><header class="p-head"><div class="pnum" aria-hidden="true">11</div><div class="p-body"><p class="kicker">수업 끝나고 · 가정 연계</p><h1 id="h-11" tabindex="-1">오늘 배운 것 + 내일 준비물, 한 장</h1><p class="guide">아이가 집에 가서 "오늘 뭐 배웠어?" 물으면 설명을 못 한다면, 한 장으로 만들어 보내세요.</p></div></header><div class="meta-row"><span class="ai-chip">챗GPT 또는 클로드</span><span class="ai-why">짧은 문장으로 정리하고, 집에서 할 놀이까지 붙여 줘요.</span><label class="pick"><input type="checkbox" data-task="9"><span>해볼래요</span></label></div><div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>쓸 AI 눌러 붙여넣기</span></div><pre class="prompt" id="p-11">학부모님께 보낼 '한 장 안내문'을 만들어 주세요.
-
-- 오늘 배운 것: 「낱말 10개 — 급식, 간식, 운동장, 도서관, 화장실 …」
-- 내일 준비물: 「체육복, 물통」
-- 집에서 같이 해볼 놀이 1가지 (5분, 준비물 없이, 손짓과 그림으로)
-- 문장은 짧게, 그림이 들어갈 자리는 [그림]으로 표시
-- A4 한 장에 담기게, 위에서 아래로 읽기 쉽게
-- 학부모님이 답장으로 물어보실 만한 질문 2개</pre><div class="actions"><button type="button" class="copy" data-copy="p-11" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" aria-label="제미나이 새 창에서 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div><p class="gain"><b>이렇게 되면</b> 아이가 집에서도 한 장으로 설명할 수 있어요. 사진 한 장 찍어 보내면 끝.</p></article>
-
-<article class="page" id="page-12" data-page="12" aria-labelledby="h-12">
-  <header class="p-head"><div class="pnum" aria-hidden="true">12</div>
-    <div class="p-body">
-      <p class="kicker">마무리 · 오늘 정리</p>
-      <h1 id="h-12" tabindex="-1">AI 역할 나누기 &amp; 오늘의 다짐</h1>
-      <p class="guide">이름을 외우지 않으셔도 됩니다. <b>무엇을 하고 싶을 때 어디로 가는지</b>만 기억하세요. 위 세 AI는 무료로 오늘 수업이 다 됩니다. 아래 둘은 선생님 일을 통째로 맡기는 도구예요.</p>
-    </div>
-  </header>
-
-  <p class="label">어디로 갈까요</p>
-  <ul class="roles"><li class="role"><div><b>제미나이</b><em>Gemini · 구글</em><p>오늘 날짜·일정, 최신 정보 찾기, 사진 읽기</p></div><a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">열기 ↗</a></li><li class="role"><div><b>챗GPT</b><em>ChatGPT</em><p>안내문·문자 초안, 사진 속 글자 읽기</p></div><a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">열기 ↗</a></li><li class="role"><div><b>클로드</b><em>Claude</em><p>긴 글 → 짧은 문장·표, 놀이 화면 만들기</p></div><a href="https://claude.ai" target="_blank" rel="noopener noreferrer">열기 ↗</a></li><li class="role"><div><b>피클</b><em>Pickle · AI 에이전트</em><p>일정·메일·전화·예약을 대신 처리하는 개인 비서 앱</p></div><a href="https://pickle.com/ko" target="_blank" rel="noopener noreferrer">열기 ↗</a></li><li class="role"><div><b>어사이드</b><em>Aside · AI 브라우저</em><p>브라우저 안에서 웹 작업을 대신 처리하는 AI 브라우저</p></div><a href="https://aside.com" target="_blank" rel="noopener noreferrer">열기 ↗</a></li></ul>
-
-  <div class="two-col">
-    <section class="box">
-      <p class="box-h">수업 전, 딱 세 가지</p>
-      <ul class="check-list">
-        <li><span class="ck">1</span><span><b>노트북과 충전기</b> — 크롬이 열리는지 미리 확인</span></li>
-        <li><span class="ck">2</span><span><b>구글 계정 로그인</b> — 크롬 오른쪽 위에 내 얼굴이 보이면 준비 끝</span></li>
-        <li><span class="ck">3</span><span><b>휴대폰 카메라</b> — 화면의 QR을 찍어 자료를 받을 때</span></li>
-      </ul>
-    </section>
-    <section class="box warn">
-      <p class="box-h">조심할 것 세 가지</p>
-      <ul class="check-list">
-        <li><span class="ck">1</span><span><b>학생 이름·얼굴 사진·상담 내용</b>은 넣지 않기 — 필요하면 '중1 남학생'처럼</span></li>
-        <li><span class="ck">2</span><span><b>AI 답은 한 번 읽어 보기</b> — 숫자·날짜·이름은 꼭 확인</span></li>
-        <li><span class="ck">3</span><span><b>한 번에 다 시키지 않기</b> — '이것만 먼저' 하고 나눠서</span></li>
-      </ul>
-    </section>
+  <p class="label">대시보드에 들어갈 세 칸</p>
+  <div class="desk">
+    <div class="desk-item"><b>맨 위</b><span>오늘 꼭 봐야 하는 것 — 일정, 마감</span></div>
+    <div class="desk-item"><b>가운데</b><span>모아 두고 보는 것 — 자료, 새 소식</span></div>
+    <div class="desk-item"><b>맨 아래</b><span>나중에 결정할 것 — 지원할지, 살지</span></div>
   </div>
 
-  <section class="memo-box">
-    <p class="box-h">오늘 돌아가서 딱 하나만</p>
-    <p class="hint">거창하게 쓰지 마세요. 내일 아침에 이 화면을 다시 열어 확인하시면 됩니다. 입력하면 이 기기에 저장돼요.</p>
-    <label class="sr" for="memo">오늘 해볼 것</label>
-    <textarea id="memo" placeholder="예) 내일 아침, 2반 아이들 낱말로 퀴즈 화면 하나 만들어서 3교시에 써 보기"></textarea>
-    <div class="memo-foot"><span>이 기기에 자동 저장돼요.</span><span class="save-state" id="saveState" aria-live="polite">저장했어요 ✓</span></div>
-  </section>
+  <div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>쓸 AI 눌러 붙여넣기</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">3</span>「 」안만 내 것으로 바꾸기</span></div>
+  <pre class="prompt" id="p-2">제가 '나만의 대시보드'를 하나 만들려고 합니다. 저는 교사이고, 컴퓨터를 잘 모릅니다.
+
+- 제 관심사·목표 3가지: 「① 」 「② 」 「③ 」
+- 하루 10분 안에 볼 수 있는 화면 하나로 만들고 싶어요
+
+이렇게 설계해 주세요.
+1) 화면 맨 위에 둘 것 — 오늘 꼭 봐야 하는 것
+2) 가운데에 둘 것 — 모아 두고 보는 것
+3) 맨 아래에 둘 것 — 나중에 결정할 것
+
+그리고
+- 매일 새 소식이 저절로 들어오게 하려면, 구글 알리미에 넣을 검색어를 8개 만들어 주세요 (한 줄에 하나, 왜 그 낱말인지도 옆에)
+- 이 화면을 노션과 구글 시트 중 어디에 만들면 좋을지, 이유와 함께 하나만 추천해 주세요
+- 처음 만드는 사람이 따라 할 수 있게 5단계로 알려 주세요 (한 단계에 한 동작만)</pre>
+  <div class="actions"><button type="button" class="copy" data-copy="p-2" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill rec" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="제미나이 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기">클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div>
+  <p class="and-hint" data-and-only hidden>📱 폰에서는 제미나이 앱이 설치돼 있으면 앱으로 바로 열립니다. (앱이 없으면 웹으로 열려요.)</p>
+  <p class="gain"><b>이렇게 되면</b> 아침에 여기저기 들어가 보던 20분이 5분이 됩니다. 대신 무엇부터 할지가 화면에 이미 정해져 있습니다.</p>
+</article>
+
+<!-- ═════════ 03 ═════════ -->
+<article class="page" id="page-3" data-page="3" aria-labelledby="h-3">
+  <header class="p-head"><div class="pnum" aria-hidden="true">03</div>
+    <div class="p-body">
+      <p class="kicker">만나기 전 · 학생</p>
+      <h1 id="h-3" tabindex="-1">교과서 지문, 3단계로 바꾸기</h1>
+      <p class="guide">긴 지문은 아이가 <b>첫 줄에서 멈춥니다</b>. 논문에서도 학생 6명 모두 지문 문제를 '완료'했지만 5명은 이해하지 못한 채 답을 찍었습니다. 같은 지문을 <b>쪼개고, 줄로 잇고, 행동으로 바꾸는</b> 세 단계면 달라집니다.</p>
+    </div>
+  </header>
+  <div class="meta-row"><span class="ai-chip">클로드</span><span class="ai-why">긴 글을 짧게 끊고 표·도식으로 바꾸는 데 가장 편해요.</span><label class="pick"><input type="checkbox" data-task="2"><span>해볼래요</span></label></div>
+
+  <p class="label">바꾸는 순서는 딱 세 걸음</p>
+  <ol class="steps three">
+    <li><span class="sn">1</span><span><b>한 문장에 한 가지</b><em>긴 문장을 15자 안으로 끊습니다. 원래 문장 번호를 붙여 둡니다.</em></span></li>
+    <li><span class="sn">2</span><span><b>[원인] ➔ [결과]</b><em>줄로 잇거나 표로 만듭니다. 눈으로 따라갈 수 있게.</em></span></li>
+    <li><span class="sn">3</span><span><b>추상어를 행동으로</b><em>'책임'을 '빌린 것을 제자리에 돌려놓는 일'처럼 장면으로 바꿉니다.</em></span></li>
+  </ol>
+
+  <div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>쓸 AI 눌러 붙여넣기</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">3</span>[지문 붙여 넣기]</span></div>
+  <pre class="prompt" id="p-3">아래 교과서 지문을 청각장애 학생이 혼자 읽고 이해할 수 있게, 3단계로 바꿔 주세요.
+
+[지문 붙여 넣기]
+
+1단계 — 문장 쪼개기
+- 한 문장에 한 가지 뜻만 남기고 15자 안으로 끊어 주세요
+- 원래 문장 번호를 함께 적어 주세요 (예: ①-1, ①-2)
+
+2단계 — 원인과 결과
+- [원인] ➔ [결과] 모양으로 줄을 이어 주세요
+- 표로 정리할 수 있는 것은 3칸 표로 만들어 주세요
+
+3단계 — 추상어 풀이
+- 지문에 나온 추상어를 3개 골라, 눈에 보이는 행동 장면 두 줄로 바꿔 주세요
+- 그림으로 그리면 좋은 장면도 한 줄로 알려 주세요
+
+- 어려운 낱말은 쉬운 말로 바꾸고, 괄호에 원래 낱말을 같이 써 주세요
+- 마지막에 '이 지문에서 아이가 답할 수 있어야 할 질문 3개'를 만들어 주세요 (예/아니오로 답하지 않는 질문으로)
+- 지문에 없는 내용은 지어내지 말아 주세요</pre>
+  <div class="actions"><button type="button" class="copy" data-copy="p-3" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="제미나이 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div>
+  <p class="gain"><b>이렇게 되면</b> 읽어 주지 않아도 아이가 혼자 따라갑니다. 한 번 만들어 두면 다음 학기 같은 단원에 그대로 씁니다.</p>
+</article>
+
+<!-- ═════════ 04 ═════════ -->
+<article class="page" id="page-4" data-page="4" aria-labelledby="h-4">
+  <header class="p-head"><div class="pnum" aria-hidden="true">04</div>
+    <div class="p-body">
+      <p class="kicker">만나기 전 · 학부모</p>
+      <h1 id="h-4" tabindex="-1">아침 공지 · 준비물 안내</h1>
+      <p class="guide">비슷한 안내문을 매번 처음부터 쓰느라 30분을 쓴다면, <b>초안을 먼저 받고 다듬으세요.</b> 일정과 준비물만 넣으면 따뜻하고 분명한 알림장이 됩니다.</p>
+    </div>
+  </header>
+  <div class="meta-row"><span class="ai-chip">챗GPT 또는 클로드</span><span class="ai-why">문장을 부드럽게 다듬고, 확인할 것만 따로 뽑아 줍니다.</span><label class="pick"><input type="checkbox" data-task="3"><span>해볼래요</span></label></div>
+
+  <div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>쓸 AI 눌러 붙여넣기</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">3</span>일정·준비물 채우기</span></div>
+  <pre class="prompt" id="p-4">학부모님께 보낼 아침 알림장 문자와 가정통신문 초안을 써 주세요.
+
+- 학급: 「 」
+- 오늘 알릴 일정·준비물: 「 」
+- 지난번에 보낸 안내 문구(있으면): 「 」  ← 있으면 이 말투를 따라 주세요
+
+만들 것
+1) 알림장 문자 — 3줄 이내, 쉬운 말, 시간과 준비물은 숫자로 또박또박
+2) 가정통신문 — 제목 + 5문장 이내, '꼭 확인해 주세요' 3가지를 따로 표시
+3) 집에서 아이와 함께 준비할 일 2가지 (그림이 들어갈 자리는 [그림]으로)
+4) 학부모님이 되물으실 질문 2개와, 그에 대한 짧은 답
+
+- 겁주는 말, 아이를 평가하는 말은 빼 주세요
+- 날짜·시간·장소는 제가 준 것만 쓰고, 비어 있으면 「확인 필요」라고 표시해 주세요
+- 문자는 부모님이 걸으면서 한 번에 읽고 이해할 수 있게 써 주세요</pre>
+  <div class="actions"><button type="button" class="copy" data-copy="p-4" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="제미나이 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기">클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div>
+  <p class="caution"><span aria-hidden="true">⚠️</span> 날짜·시간·장소는 <b>꼭 한 번 다시 읽어 보세요.</b> AI는 그럴듯하게 틀린 숫자를 만들 수 있습니다.</p>
+  <p class="gain"><b>이렇게 되면</b> 초안 1분, 다듬는 데 5분. 지난 안내문을 붙여 두면 우리 반 말투 그대로 나옵니다.</p>
+</article>
+
+<!-- ═════════ 05 ═════════ -->
+<article class="page" id="page-5" data-page="5" aria-labelledby="h-5">
+  <header class="p-head"><div class="pnum" aria-hidden="true">05</div>
+    <div class="p-body">
+      <p class="kicker">만나서 · 학생 · 오늘의 바이브 코딩</p>
+      <h1 id="h-5" tabindex="-1">눈높이 카드 &amp; 우리 반 디지털 놀이</h1>
+      <p class="guide">오늘 워크숍의 세 번째 목표가 여기 있습니다. <b>바이브 코딩</b> — 코드를 몰라도 <b>말로 시켜서</b> 화면을 만드는 일입니다. 우리 반 낱말을 넣어 부탁하면, 큰 버튼·흰 바탕·파란 글씨의 놀이 화면이 파일 하나로 나옵니다.</p>
+    </div>
+  </header>
+  <div class="meta-row"><span class="ai-chip">클로드</span><span class="ai-why">말로 부탁하면 화면 파일 한 개로 만들어 줍니다. 그대로 열면 끝.</span><label class="pick"><input type="checkbox" data-task="4"><span>해볼래요</span></label></div>
+
+  <p class="label">① 눈높이 카드 만들기 — 추상어를 행동으로</p>
+  <div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>AI 눌러 붙여넣기</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">3</span>낱말 채우기</span></div>
+  <pre class="prompt" id="p-5a">수업에 쓸 '행동 카드' 10장을 만들어 주세요.
+
+- 우리 반 낱말: 「 」(예: 책임, 배려, 약속, 성장, 협력 …)
+- 낱말마다 이렇게 4줄로 만들어 주세요
+  1) 낱말 (크게)
+  2) 눈에 보이는 행동 한 줄 (예: '빌린 것을 제자리에 돌려놓는 일')
+  3) 그 행동을 하는 장면 한 줄 (예: '쉬는 시간, 친구 책을 책꽂이에 꽂는다')
+  4) 헷갈리기 쉬운 반대 상황 한 줄
+
+- 카드 한 장에 한 낱말만, 인쇄하면 A5 한 장에 들어가게
+- 어려운 한자어는 쓰지 말고, 아이가 몸으로 따라 할 수 있는 말로
+- 그림으로 그리면 좋은 장면은 [그림: ]으로 표시해 주세요</pre>
+  <div class="actions"><button type="button" class="copy" data-copy="p-5a" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="제미나이 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div>
+
+  <p class="label">② 바이브 코딩 — 우리 반 디지털 놀이 화면 만들기</p>
+  <pre class="prompt" id="p-5b">우리 반에서 쓸 디지털 놀이 화면을 만들어 주세요. 저는 코딩을 전혀 모릅니다. (바이브 코딩)
+
+- 놀이: 낱말 카드 뽑기 + 4지선다 퀴즈
+- 낱말: 「 」
+
+조건 (꼭 지켜 주세요)
+- 파일 하나(.html)로 만들어 주세요. 더블클릭하면 바로 열려야 합니다 (설치·인터넷 없이)
+- 한 화면에 한 문제만. 문제가 바뀌면 화면도 완전히 바뀌게
+- 버튼은 크게 (높이 64px 이상), 버튼 안에 그림 이모지 + 짧은 낱말(3자 이내)
+- 흰 바탕, 파란 글씨(#2563EB), 글씨는 크게
+- 소리 없이 화면만으로 진행 — 정답은 색과 큰 글씨로 알려 주기
+- 정답을 맞히면 큰 칭찬 한마디가 2초 뜨게
+- '다시 하기' 버튼과 점수 표시
+
+그리고 알려 주세요
+1) 이 파일을 어떻게 저장하고 여는지, 컴퓨터를 잘 모르는 사람에게 설명하듯 3단계로
+2) 나중에 낱말만 바꾸고 싶을 때, 어디를 고치면 되는지</pre>
+  <div class="actions"><button type="button" class="copy" data-copy="p-5b" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="제미나이 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div>
+  <p class="caution"><span aria-hidden="true">⚠️</span> 처음 나온 화면이 마음에 안 들면 <b>"버튼을 더 크게, 한 화면에 한 문제만"</b>처럼 <b>한 가지만</b> 다시 부탁하세요. 한 번에 다섯 개를 고치라고 하면 엉킵니다.</p>
+
+  <p class="label">바로 써 볼 수 있는 화면 — 워드클라우드</p>
+  <div class="map-card" style="margin-top:0">
+    <h2 style="font-size:20px">우리 반 낱말, 한눈에 크게</h2>
+    <p class="d">아이들이 쓴 낱말을 붙여 넣으면, 많이 나온 낱말일수록 크게 보여 줍니다. 수업 첫 화면이나 마무리 정리에 그대로 띄우세요. 설치 없이 브라우저에서 열립니다.</p>
+    <a class="map-link" href="https://moonflowergarden123-arch.github.io/lecture-board/wordcloud/" target="_blank" rel="noopener noreferrer">워드클라우드 열기 <span class="ar2" aria-hidden="true">↗</span></a>
+  </div>
+  <p class="gain"><b>이렇게 되면</b> 10분이면 우리 반 낱말로 놀이 하나가 완성됩니다. 파일 하나라 인터넷이 없어도 열립니다.</p>
+</article>
+
+<!-- ═════════ 06 ═════════ -->
+<article class="page" id="page-6" data-page="6" aria-labelledby="h-6">
+  <header class="p-head"><div class="pnum" aria-hidden="true">06</div>
+    <div class="p-body">
+      <p class="kicker">만나서 · 학부모</p>
+      <h1 id="h-6" tabindex="-1">수업 핵심 &amp; 활동 메모</h1>
+      <p class="guide">수업이 끝나고 "오늘 뭐 했어요?"라는 문자에 답하려면 또 20분이 걸립니다. 수업 중에 <b>메모와 사진 설명 몇 줄</b>만 남겨 두면, 학부모님께 보낼 <b>한 줄 핵심</b>이 바로 나옵니다.</p>
+    </div>
+  </header>
+  <div class="meta-row"><span class="ai-chip">챗GPT 또는 클로드</span><span class="ai-why">짧게 다듬고, 아이 말투로 바꾸는 데 편해요.</span><label class="pick"><input type="checkbox" data-task="5"><span>해볼래요</span></label></div>
+
+  <div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>복사</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>AI 눌러 붙여넣기</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">3</span>메모·사진 설명 넣기</span></div>
+  <pre class="prompt" id="p-6">오늘 수업을 학부모님께 한 줄로 알리려고 합니다. 아래 메모와 사진 설명을 넣어 다듬어 주세요.
+
+- 오늘 한 일: 「 」
+- 사진 설명(사진에 무엇이 찍혀 있는지): 「 」
+- 아이가 특히 잘한 순간: 「 」
+
+만들 것
+1) '오늘 수업 한 줄 핵심' — 25자 안. 아이가 집에서 부모님께 그대로 말할 수 있는 말
+2) 학부모님께 보낼 3줄 안내 — 무엇을 했는지 / 어떻게 했는지 / 집에서 한 가지
+3) 집에서 5분, 준비물 없이 해볼 놀이 하나
+4) 아이에게 물어보면 좋은 질문 한 가지 (정답이 없는 질문으로)
+
+- 아이를 평가하는 말(잘한다/못한다)은 빼고, 오늘 보인 행동만 적어 주세요
+- 메모에 없는 일은 지어내지 말아 주세요
+- 사진 속에 아이 얼굴이 있으면 설명에서 빼 주세요</pre>
+  <div class="actions"><button type="button" class="copy" data-copy="p-6" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="제미나이 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기">클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div>
+  <p class="gain"><b>이렇게 되면</b> 수업 직후 3분이면 답장이 끝납니다. 쌓이면 한 학기 기록이 됩니다.</p>
+</article>
+
+<!-- ═════════ 07 ═════════ -->
+<article class="page" id="page-7" data-page="7" aria-labelledby="h-7">
+  <header class="p-head"><div class="pnum" aria-hidden="true">07</div>
+    <div class="p-body">
+      <p class="kicker">만난 후 · 학생</p>
+      <h1 id="h-7" tabindex="-1">관찰 1줄 → IEP · 노션 기록</h1>
+      <p class="guide">수업 후 5분, <b>관찰 한 줄</b>만 남겨 두세요. 그것을 <b>학생별 요약 · IEP 초안 문장 · 노션 표</b>로 바꿔 드립니다. 단, 이름은 <b>학생A</b>로 바꾼 뒤에 넣습니다.</p>
+    </div>
+  </header>
+  <div class="meta-row"><span class="ai-chip">클로드</span><span class="ai-why">메모를 짧게 정리하고 표로 만드는 데 가장 편해요.</span><label class="pick"><input type="checkbox" data-task="6"><span>해볼래요</span></label></div>
+
+  <div class="warn-box">
+    <p class="wh"><span aria-hidden="true">🔒</span> 넣기 전에 — 개인정보 가명화 원칙</p>
+    <p>이름·생년월일·얼굴 사진은 <b>절대 넣지 않습니다.</b> 대신 <b>학생A, 학생B</b>로 바꿔서 넣으세요. AI에 한 번 들어간 글은 되돌릴 수 없고, 무료 버전은 학습에 쓸 수 있습니다.</p>
+    <div class="ex"><b>이렇게 바꿔서</b> — "김○○(2014년생, 양측 인공와우)이 오늘 …" → <b>"학생A(인공와우)가 오늘 …"</b></div>
+  </div>
+
+  <div class="flow" aria-label="쓰는 순서"><span class="st"><span class="n">1</span>이름 → 학생A</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">2</span>복사·붙여넣기</span><span class="ar" aria-hidden="true">→</span><span class="st"><span class="n">3</span>표는 노션에 붙이기</span></div>
+  <pre class="prompt" id="p-7">수업 후 관찰 메모를 정리해 주세요. 학생 이름은 넣지 않습니다. (학생A, 학생B)
+
+[관찰 메모 붙여 넣기]
+
+만들 것
+1) 학생별 한 줄 요약 — 오늘 보인 행동 + 배운 것
+2) IEP 초안 문장 3개 — 현재 수행 수준 / 목표(6개월) / 지원 방법. 학교 양식에 그대로 붙일 수 있게 짧은 문장으로
+3) 노션에 붙일 표 — 열: 학생 / 오늘의 관찰 / 다음에 도울 것 / 확인할 날짜
+4) 제가 다음 시간에 먼저 할 일 1가지
+
+- 메모에 없는 내용은 '메모에 없음'이라고 써 주세요
+- 진단·평가 표현(장애 정도, 지능 등)은 쓰지 말아 주세요
+- 사진·영상·생년월일은 넣지 마세요
+- 표는 그대로 복사해 붙일 수 있게 4줄 이내로</pre>
+  <div class="actions"><button type="button" class="copy" data-copy="p-7" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="제미나이 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기">챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div>
+  <p class="gain"><b>이렇게 되면</b> IEP 쓸 때 빈 화면 앞에서 멈추지 않습니다. 한 학기 관찰이 그대로 근거가 됩니다.</p>
+</article>
+
+<!-- ═════════ 08 ═════════ -->
+<article class="page" id="page-8" data-page="8" aria-labelledby="h-8">
+  <header class="p-head"><div class="pnum" aria-hidden="true">08</div>
+    <div class="p-body">
+      <p class="kicker">만난 후 · 학부모</p>
+      <h1 id="h-8" tabindex="-1">오늘 배운 것 한 장 &amp; 상담 답변</h1>
+      <p class="guide">아이가 집에서 "오늘 뭐 배웠어?"에 답하지 못하면, <b>아이가 부모님께 설명할 수 있는 한 장</b>을 만들어 보내세요. 학부모님 질문에는 <b>공감 → 사실 → 다음 약속</b> 순서로 답합니다.</p>
+    </div>
+  </header>
+  <div class="meta-row"><span class="ai-chip">챗GPT 또는 클로드</span><span class="ai-why">아이 말투로 바꾸고, 답장 뼈대를 잡아 줍니다.</span><label class="pick"><input type="checkbox" data-task="7"><span>해볼래요</span></label></div>
+
+  <p class="label">① 아이가 부모님께 설명하는 한 장</p>
+  <pre class="prompt" id="p-8a">아이가 집에서 부모님께 '오늘 배운 것'을 직접 설명할 수 있는 한 장을 만들어 주세요.
+
+- 오늘 배운 것: 「 」
+- 오늘 쓴 낱말: 「 」
+- 아이가 좋아한 활동: 「 」
+
+- 위에서 아래로 읽기 쉽게, 문장은 12자 안으로
+- 아이가 부모님께 말할 문장 3개 (아이 말투로, '오늘 ~했어요')
+- 부모님이 아이에게 물어볼 질문 2개
+- 내일 준비물 1가지 (맨 아래 큰 글씨로)
+- 그림이 들어갈 자리는 [그림]으로 표시
+- A4 한 장에 담기게</pre>
+  <div class="actions"><button type="button" class="copy" data-copy="p-8a" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="제미나이 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기">클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div>
+
+  <p class="label">② 학부모 질문·상담 답변 초안</p>
+  <pre class="prompt" id="p-8b">학부모님 질문에 답장을 쓰려고 합니다. 아래 질문과 제가 아는 사실을 넣어, 보낼 수 있는 답장 초안을 만들어 주세요.
+
+- 학부모님 질문: 「 」
+- 제가 아는 사실: 「 」
+- 제가 약속할 수 있는 것: 「 」
+
+- 답장 순서: ① 마음을 알아주는 한 문장 ② 사실만 담은 2~3문장 ③ 다음에 할 일과 시기
+- 6문장을 넘기지 말고, 어려운 말 없이
+- 제가 모르는 것은 '확인해서 다시 말씀드리겠습니다'로 처리해 주세요 (지어내지 말기)
+- 마지막에 제가 보내기 전에 확인할 것 3가지를 따로 적어 주세요</pre>
+  <div class="actions"><button type="button" class="copy" data-copy="p-8b" aria-label="부탁 문장 복사"><span aria-hidden="true">📋</span> 복사하기</button><div class="aigrp" role="group" aria-label="AI 새 창에서 열기"><a class="aipill" data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" aria-label="제미나이 열기">제미나이<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill rec" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="챗GPT 새 창에서 열기 (이 주제에 잘 맞음)" title="이 주제에 잘 맞는 AI"><span class="dot" aria-hidden="true"></span>챗GPT<span class="ar2" aria-hidden="true">↗</span></a><a class="aipill" href="https://claude.ai" target="_blank" rel="noopener noreferrer" aria-label="클로드 새 창에서 열기">클로드<span class="ar2" aria-hidden="true">↗</span></a></div></div>
+  <p class="gain"><b>이렇게 되면</b> 아이가 집에서 오늘을 설명합니다. 보내는 사람도, 받는 사람도 덜 지칩니다.</p>
+</article>
+
+<!-- ═════════ 09 ═════════ -->
+<article class="page" id="page-9" data-page="9" aria-labelledby="h-9">
+  <header class="p-head"><div class="pnum" aria-hidden="true">09</div>
+    <div class="p-body">
+      <p class="kicker">워크숍 실습 · 내 지도</p>
+      <h1 id="h-9" tabindex="-1">내가 직접 구상하는 AI 지도</h1>
+      <p class="guide"><b>오늘 워크숍에서 선생님만의 AI 활용 지도를 직접 구상하고 함께 나누어 보세요.</b> 네 칸에 적으면 이 기기에 저장됩니다. 잘 쓰는 것보다 <b>내일 한 칸이라도 해보는 것</b>이 목적입니다.</p>
+    </div>
+  </header>
+
+  <p class="label">네 칸만 채우면 내 지도가 됩니다</p>
+  <div class="fields">
+    <section class="field">
+      <h3><span class="fn" aria-hidden="true">1</span>나를 위한 AI 대시보드 주제</h3>
+      <p class="hint">내가 매일 5분만 보면 좋을 것 — 연수·연구·취미·생활 중에서.</p>
+      <label class="sr" for="w1">나를 위한 AI 대시보드 주제</label>
+      <textarea id="w1" data-memo="w1" placeholder="예) 새로 올라온 특수교육 연수와 청각장애 교육 논문 소식, 그리고 내가 읽는 책 목록"></textarea>
+    </section>
+    <section class="field">
+      <h3><span class="fn" aria-hidden="true">2</span>만나기 전에 AI에게 맡길 일</h3>
+      <p class="hint">지문 바꾸기, 안내문, 준비물 정리 — 내일 아침에 바로 쓸 것 하나.</p>
+      <label class="sr" for="w2">만나기 전에 AI에게 맡길 일</label>
+      <textarea id="w2" data-memo="w2" placeholder="예) 다음 주 국어 지문을 3단계로 바꾸고, 학부모 알림장 초안 받기"></textarea>
+    </section>
+    <section class="field">
+      <h3><span class="fn" aria-hidden="true">3</span>만나서 할 일</h3>
+      <p class="hint">수업 중 화면·카드·놀이 — 바이브 코딩으로 만들 것 하나.</p>
+      <label class="sr" for="w3">만나서 할 일</label>
+      <textarea id="w3" data-memo="w3" placeholder="예) 우리 반 낱말 10개로 4지선다 퀴즈 화면 만들어 3교시에 쓰기"></textarea>
+    </section>
+    <section class="field">
+      <h3><span class="fn" aria-hidden="true">4</span>만난 후 할 일 (기록·상담)</h3>
+      <p class="hint">관찰 메모, IEP, 학부모 답장 — 이름은 학생A로.</p>
+      <label class="sr" for="w4">만난 후 할 일</label>
+      <textarea id="w4" data-memo="w4" placeholder="예) 금요일 수업 후 관찰 한 줄씩 적어 IEP 초안 문장 받아 두기"></textarea>
+    </section>
+  </div>
+  <div class="memo-foot"><span id="wcount">네 칸 중 0칸 적었어요 · 이 기기에 자동 저장</span><span class="save-state" id="saveState" aria-live="polite">저장했어요 ✓</span></div>
+
+  <p class="label">함께 나누기 — 3분</p>
+  <div class="steps">
+    <li><span class="sn">1</span><span><b>옆 선생님과 한 칸씩</b><em>내가 적은 ①번 칸을 소리 내어 읽습니다.</em></span></li>
+    <li><span class="sn">2</span><span><b>서로 한 가지만 물어봅니다</b><em>"그거 내일 진짜 할 수 있어요?" — 이 질문 하나면 충분합니다.</em></span></li>
+  </div>
 
   <div class="print-row">
-    <button type="button" class="golink as-btn" id="printBtn">🖨 인쇄하거나 PDF로 저장</button>
-    <p>인쇄하면 <b>12개 주제가 모두</b> 나옵니다. 부탁 문장 9개도 그대로 인쇄돼요. 브라우저 메뉴의 '인쇄'로도 됩니다.</p>
+    <button type="button" class="golink as-btn" id="printBtn">🖨 내 지도 인쇄 · PDF로 저장</button>
+    <p>인쇄하면 <b>10개 주제가 모두</b> 나옵니다. 부탁 문장 9개와 오늘 적은 네 칸도 그대로 인쇄돼요.</p>
   </div>
 
   <div class="reset-row">
-    <button type="button" class="link-btn" id="resetStart">체크·다짐 전체 지우기</button>
+    <button type="button" class="link-btn" id="resetStart">체크·내 지도 전체 지우기</button>
     <div class="confirm-box" id="confirmBox" hidden>
-      <p>체크한 것과 다짐이 <b>모두 지워집니다.</b> 되돌릴 수 없어요.</p>
+      <p>체크한 것과 적은 네 칸이 <b>모두 지워집니다.</b> 되돌릴 수 없어요.</p>
       <div class="confirm-actions">
         <button type="button" class="btn-ghost" id="resetCancel">취소</button>
         <button type="button" class="btn-danger" id="resetGo">정말 지우기</button>
@@ -525,12 +776,91 @@ textarea::placeholder{color:#94A3B8}
   </div>
 </article>
 
+<!-- ═════════ 10 ═════════ -->
+<article class="page" id="page-10" data-page="10" aria-labelledby="h-10">
+  <header class="p-head"><div class="pnum" aria-hidden="true">10</div>
+    <div class="p-body">
+      <p class="kicker">자료 · 도구 · 마무리</p>
+      <h1 id="h-10" tabindex="-1">AI 도구 5종 &amp; 자료 자동 수집</h1>
+      <p class="guide">이름을 외우지 않으셔도 됩니다. <b>무엇을 하고 싶을 때 어디로 가는지</b>만 기억하세요. 위 셋은 무료로 오늘 수업이 다 되고, 아래 둘은 선생님 일을 통째로 맡기는 도구입니다.</p>
+    </div>
+  </header>
+
+  <p class="label">어디로 갈까요</p>
+  <ul class="roles">
+    <li class="role"><div><b>제미나이</b><em>Gemini · 구글</em><p>오늘 날짜·일정, 최신 정보 찾기, 사진 읽기. 폰 앱으로 바로 열립니다.</p></div><a data-ai="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">열기 ↗</a></li>
+    <li class="role"><div><b>챗GPT</b><em>ChatGPT</em><p>안내문·문자 초안, 사진 속 글자 읽기</p></div><a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">열기 ↗</a></li>
+    <li class="role"><div><b>클로드</b><em>Claude</em><p>긴 글 → 짧은 문장·표, 화면(웹앱) 만들기. 바이브 코딩에 가장 편합니다.</p></div><a href="https://claude.ai" target="_blank" rel="noopener noreferrer">열기 ↗</a></li>
+    <li class="role"><div><b>피클</b><em>Pickle · AI 에이전트</em><p>일정·메일·검색·예약을 대신 처리하는 개인 비서 앱. 말로 일을 통째로 맡깁니다.</p></div><a href="https://pickle.com/ko" target="_blank" rel="noopener noreferrer">열기 ↗</a></li>
+    <li class="role"><div><b>어사이드</b><em>Aside · AI 브라우저</em><p>브라우저 안에서 웹 작업을 대신 처리하는 AI 브라우저. 'AI와 함께 인터넷하기'</p></div><a href="https://aside.com" target="_blank" rel="noopener noreferrer">열기 ↗</a></li>
+  </ul>
+  <p class="and-hint" data-and-only hidden>📱 폰에서는 제미나이 앱이 설치돼 있으면 앱으로 바로 열립니다. (앱이 없으면 웹으로 열려요.)</p>
+
+  <p class="label">매일 최신 특수교육 자료, 손 안 대고 모으는 3가지</p>
+  <ol class="steps three">
+    <li><span class="sn">1</span><span><b>구글 알리미</b><em>키워드를 넣으면 새 글만 메일로. 하루 한 번, 3분이면 정리 끝.</em></span></li>
+    <li><span class="sn">2</span><span><b>구글 시트 IMPORTFEED</b><em>뉴스·보도자료를 표로 자동으로 줄 세웁니다. 시트를 열면 오늘 것이 먼저.</em></span></li>
+    <li><span class="sn">3</span><span><b>노션 웹클리퍼</b><em>보던 자료를 한 번에 노션 데이터베이스로. 나중에 '그 자료'를 못 찾는 일이 없습니다.</em></span></li>
+  </ol>
+
+  <div class="two-col" style="margin-top:16px">
+    <section class="box">
+      <p class="box-h">① 구글 알리미 — 오늘 3분</p>
+      <ol class="check-list">
+        <li><span class="ck">1</span><span>google.com/alerts 를 엽니다</span></li>
+        <li><span class="ck">2</span><span>검색어를 넣습니다 — <b>특수교육 AI</b>, <b>청각장애 교육</b>, <b>인공지능 디지털교과서</b></span></li>
+        <li><span class="ck">3</span><span>'하루 한 번'으로 두고 만들기를 누릅니다</span></li>
+      </ol>
+      <div class="dlrow" style="margin-top:12px"><a class="ghost" href="https://www.google.com/alerts" target="_blank" rel="noopener noreferrer">구글 알리미 열기 <span class="ar2" aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="box">
+      <p class="box-h">② 구글 시트 — 한 줄이면 끝</p>
+      <p class="hint" style="margin-top:10px">구글 시트 빈 칸에 아래를 붙여 넣으면, 뉴스가 표로 자동으로 들어옵니다. 주소만 바꾸면 다른 뉴스도 됩니다.</p>
+      <pre class="prompt sm formula" id="p-10">=IMPORTFEED("https://news.google.com/rss/search?q=특수교육&hl=ko&gl=KR&ceid=KR:ko","items",TRUE,10)</pre>
+      <div class="actions" style="margin-top:10px"><button type="button" class="copy" data-copy="p-10" aria-label="시트 수식 복사"><span aria-hidden="true">📋</span> 수식 복사</button></div>
+      <p class="hint" style="margin-top:8px">q= 뒤의 <b>특수교육</b>을 <b>청각장애</b>·<b>AI교육</b>으로 바꾸면 그 주제로 바뀝니다.</p>
+    </section>
+  </div>
+
+  <div class="two-col">
+    <section class="box">
+      <p class="box-h">③ 노션 웹클리퍼</p>
+      <p class="hint" style="margin-top:10px">크롬에 달아 두면, 보던 페이지에서 버튼 한 번으로 제목·주소·요약이 노션 표에 들어갑니다. 연수 자료·논문·기사를 한곳에 모을 때 씁니다.</p>
+      <div class="dlrow" style="margin-top:12px"><a class="ghost" href="https://chromewebstore.google.com/detail/notion-web-clipper/knheggckgoiihginacbkhaalnibhilkk" target="_blank" rel="noopener noreferrer">노션 웹클리퍼 설치 <span class="ar2" aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="box">
+      <p class="box-h">오늘 본 논문, 직접 읽어 보시려면</p>
+      <p class="hint" style="margin-top:10px">학생 6명·교사 4명이 무엇에서 막혔는지 표로 정리돼 있습니다. 무료로 받을 수 있습니다.</p>
+      <div class="dlrow" style="margin-top:12px">
+        <a class="golink" href="https://dl.acm.org/doi/pdf/10.1145/3713043.3731489" target="_blank" rel="noopener noreferrer">논문 PDF 다운로드 <span class="ar2" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </div>
+
+  <p class="label">가져갈 세 가지 원칙</p>
+  <div class="two-col" style="margin-top:0">
+    <section class="box warn">
+      <p class="box-h">조심할 것</p>
+      <ul class="check-list">
+        <li><span class="ck">1</span><span><b>학생 이름·얼굴 사진·상담 내용</b>은 넣지 않기 — 학생A로</span></li>
+        <li><span class="ck">2</span><span><b>AI 답은 한 번 읽어 보기</b> — 숫자·날짜·이름은 꼭 확인</span></li>
+        <li><span class="ck">3</span><span><b>한 번에 다 시키지 않기</b> — '이것만 먼저' 하고 나눠서</span></li>
+      </ul>
+    </section>
+    <section class="box">
+      <p class="box-h">내일 아침 딱 하나만</p>
+      <p class="hint" style="margin-top:10px">거창하게 하지 마세요. 09번에 적은 네 칸 중 <b>한 칸</b>을 골라, 내일 그 한 가지만 해보면 됩니다. 이 화면은 주소만 있으면 언제든 다시 열립니다.</p>
+      <p class="hint" style="margin-top:10px"><b>moonflowergarden123-arch.github.io/lecture-board/sungsim-ai-kit/</b></p>
+    </section>
+  </div>
+</article>
+
   </main>
 </div>
 
 <nav class="pager" aria-label="페이지 넘기기">
   <button type="button" id="prevBtn">‹ 이전</button>
-  <span class="pc" id="pagerCount">01 / 12</span>
+  <span class="pc" id="pagerCount">01 / 10</span>
   <button type="button" id="nextBtn">다음 ›</button>
 </nav>
 
@@ -544,10 +874,11 @@ textarea::placeholder{color:#94A3B8}
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
     remove: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
-  var TASK_KEY = function (n) { return "sungsim_ai_task_" + n; };
-  var MEMO_KEY = "sungsim_ai_memo";
-  var TAB_KEY = "sungsim_ai_tab";
-  var TOTAL = 12;
+  var NS = "sungsim2_";
+  var TASK_KEY = function (n) { return NS + "task_" + n; };
+  var MEMO_KEY = function (n) { return NS + "memo_" + n; };
+  var TAB_KEY = NS + "tab";
+  var TOTAL = 10;
 
   var pages = Array.prototype.slice.call(document.querySelectorAll("article.page"));
   var navItems = Array.prototype.slice.call(document.querySelectorAll(".nav-item"));
@@ -568,7 +899,7 @@ textarea::placeholder{color:#94A3B8}
     toast.textContent = msg;
     toast.classList.add("on");
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 2600);
+    toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 2800);
   }
 
   function closeDrawer() {
@@ -611,6 +942,12 @@ textarea::placeholder{color:#94A3B8}
       showPage(Number(a.getAttribute("data-page")), true);
     });
   });
+  Array.prototype.slice.call(document.querySelectorAll("[data-goto]")).forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      showPage(Number(a.getAttribute("data-goto")), true);
+    });
+  });
   if (prevBtn) prevBtn.addEventListener("click", function () { showPage(current - 1, false); });
   if (nextBtn) nextBtn.addEventListener("click", function () { showPage(current + 1, false); });
   if (menuBtn) menuBtn.addEventListener("click", function () {
@@ -623,6 +960,23 @@ textarea::placeholder{color:#94A3B8}
   window.addEventListener("resize", function () {
     if (window.innerWidth >= 900) closeDrawer();
   });
+
+  /* ---------- 안드로이드: 제미나이 앱으로 열기 ---------- */
+  var GEM_INTENT = "intent://gemini.google.com/app#Intent;scheme=https;package=com.google.android.apps.bard;S.browser_fallback_url=https%3A%2F%2Fgemini.google.com%2Fapp;end";
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (isAndroid) {
+    Array.prototype.slice.call(document.querySelectorAll('a[data-ai="gemini"]')).forEach(function (a) {
+      a.setAttribute("href", GEM_INTENT);
+      a.removeAttribute("target");
+      a.setAttribute("rel", "noopener");
+      a.setAttribute("data-gem-intent", "1");
+    });
+  }
+  Array.prototype.slice.call(document.querySelectorAll("[data-and-only]")).forEach(function (el) {
+    if (isAndroid) { el.hidden = false; }
+  });
+  if (isIos) { /* iOS는 https 주소 그대로 두면 사파리에서 앱으로 넘어갑니다 */ }
 
   /* ---------- 복사 ---------- */
   function legacyCopy(text) {
@@ -707,19 +1061,29 @@ textarea::placeholder{color:#94A3B8}
     if (bar) bar.style.width = (total ? done / total * 100 : 0).toFixed(1) + "%";
   }
 
-  /* ---------- 다짐 ---------- */
-  var memo = document.getElementById("memo");
+  /* ---------- 워크숍 네 칸 ---------- */
+  var memos = Array.prototype.slice.call(document.querySelectorAll("textarea[data-memo]"));
   var saveState = document.getElementById("saveState");
+  var wcount = document.getElementById("wcount");
   var saveTimer = null;
-  if (memo) {
-    memo.value = store.get(MEMO_KEY, "");
-    memo.addEventListener("input", function () {
-      store.set(MEMO_KEY, memo.value);
-      saveState.classList.add("on");
-      if (saveTimer) clearTimeout(saveTimer);
-      saveTimer = setTimeout(function () { saveState.classList.remove("on"); }, 1800);
-    });
+  function memoCount() {
+    var n = 0;
+    memos.forEach(function (m) { if (m.value.trim() !== "") n++; });
+    if (wcount) wcount.textContent = "네 칸 중 " + n + "칸 적었어요 · 이 기기에 자동 저장";
   }
+  memos.forEach(function (m) {
+    m.value = store.get(MEMO_KEY(m.getAttribute("data-memo")), "");
+    m.addEventListener("input", function () {
+      store.set(MEMO_KEY(m.getAttribute("data-memo")), m.value);
+      memoCount();
+      if (saveState) {
+        saveState.classList.add("on");
+        if (saveTimer) clearTimeout(saveTimer);
+        saveTimer = setTimeout(function () { saveState.classList.remove("on"); }, 1800);
+      }
+    });
+  });
+  memoCount();
 
   /* ---------- 지우기 ---------- */
   var resetStart = document.getElementById("resetStart");
@@ -740,9 +1104,12 @@ textarea::placeholder{color:#94A3B8}
         store.remove(TASK_KEY(b.getAttribute("data-task")));
         b.checked = false;
       });
-      store.remove(MEMO_KEY);
-      if (memo) memo.value = "";
+      memos.forEach(function (m) {
+        store.remove(MEMO_KEY(m.getAttribute("data-memo")));
+        m.value = "";
+      });
       updateProgress();
+      memoCount();
       confirmBox.hidden = true;
       resetStart.hidden = false;
       resetStart.focus();
