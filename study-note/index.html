@@ -569,7 +569,8 @@ function parseBlocks(text){
         open(content); return;
       }
       if(!cur) open('정리');
-      var pieces = content.length > 110 ? splitSentences(content) : [content];
+      var pieces = splitSentences(content);
+      if(pieces.length > 8) pieces = [content];
       pieces.forEach(function(p){
         var c = cleanItem(p);
         if(c) cur.items.push({ text: c, kw: '' });
@@ -613,6 +614,10 @@ function analyze(raw, titleHint){
     }
   }
 
+  sections.forEach(function(s){
+    if(/^(정리|주제|새 대주제)$/.test(s.title)) s.title = titleFromItems(s.items);
+  });
+
   var all = [];
   sections.forEach(function(s){ s.items.forEach(function(it){ all.push(it); }); });
   var used = {};
@@ -626,7 +631,8 @@ function analyze(raw, titleHint){
 
   var title = String(titleHint || '').trim();
   if(!title){
-    title = (sections[0] && sections[0].title) || text.slice(0, 24);
+    var first = (sections[0] && sections[0].title) || '';
+    title = (first && !/^(정리|주제)$/.test(first)) ? first : text.slice(0, 26).replace(/\s+/g, ' ');
     if(title.length > 34) title = title.slice(0, 32) + '…';
   }
   return { title: title, sections: sections };
