@@ -417,8 +417,9 @@ function tokensOf(text){
   String(text).split(/[^0-9A-Za-z가-힣]+/).forEach(function(raw){
     var w = normalizeWord(stripParticle(String(raw).trim()));
     if(w.length < 2 || /^\d+$/.test(w) || STOP[w] || VERBY[w]) return;
-    if(/(을지|는지|던지|을까|ㄹ까|을수록|으려고|려고|도록|지만|는데)$/.test(w)) return;
+    if(/(을지|는지|던지|을까|ㄹ까|을수록|으려고|려고|도록|지만|는데|하면|되면|려면)$/.test(w)) return;
     if(w.length >= 3 && /다$/.test(w)) return;
+    if(w.length >= 3 && /게$/.test(w)) return;
     if(w.length >= 3 && /하$/.test(w)) return;
     out.push(w);
   });
