@@ -134,7 +134,7 @@ main{padding:18px 0 8px;min-height:60vh}
 .qcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
 .qno{font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:.06em}
 .qtext{font-size:17.5px;font-weight:700;line-height:1.65;margin:7px 0 13px;word-break:keep-all;overflow-wrap:anywhere}
-.blank{letter-spacing:.08em;color:var(--blue-d)}
+.blank{display:inline-block;width:3.4em;border-bottom:2.5px solid var(--blue);vertical-align:-.12em;margin:0 2px}
 .opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 13px;margin-bottom:8px;font-size:15.5px;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
 .opt:last-child{margin-bottom:0}
 .opt .ltr{width:23px;height:23px;border-radius:50%;background:var(--line2);color:var(--ink2);display:grid;place-items:center;font-size:12.5px;font-weight:800;flex:0 0 auto;margin-top:1px}
@@ -751,7 +751,7 @@ function sectionCardHTML(s, mode){
   var items = s.items;
   if(mode === 'recall' && ui.weakOnly) items = items.filter(function(it){ return it.mark === 'weak'; });
   if(mode === 'recall' && !ui.weakOnly) items = items.filter(function(it){ return it.kw; });
-  if(mode === 'recall' && ui.weakOnly && !items.length) return '';
+  if(mode === 'recall' && !items.length) return '';
 
   var body = '';
   if(open){
@@ -802,7 +802,7 @@ function sectionCardHTML(s, mode){
       + '<span class="chev' + (open ? ' open' : '') + '">'
       + '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>'
       + '<span class="sec-title">' + esc(s.title) + '</span>'
-      + '<span class="sec-count">' + s.items.length + '</span></div>';
+      + '<span class="sec-count">' + items.length + '</span></div>';
   }
 
   var foot = '';
@@ -870,6 +870,9 @@ function viewRecall(n){
   });
   if(ui.weakOnly && !shown){
     html += '<div class="empty"><div class="big">아직 헷갈린 항목이 없어요</div>핵심어를 확인하면서 <b>헷갈려요 🔥</b>를 눌러 모아 보세요.</div>';
+  } else if(!shown){
+    html += '<div class="empty"><div class="big">핵심어가 아직 없어요</div>1단계에서 항목마다 핵심어를 정하면 여기서 가리고 떠올릴 수 있어요.'
+      + '<div style="margin-top:14px"><button class="btn ghost" data-act="tab" data-tab="1">1단계로 가기</button></div></div>';
   }
   return html;
 }
@@ -938,8 +941,8 @@ function quizCardHTML(q){
     + '<div class="qtext">' + q.prompt + '</div>';
   for(var i=0;i<q.opts.length;i++) html += optionHTML(q, i);
   if(q.sel != null){
-    html += '<div class="explain">' + (q.sel === q.answer ? '⭕ 정답이에요. ' : '❌ 정답은 <b>' + esc(q.opts[q.answer].text) + '</b>이에요. ')
-      + q.explain + '</div>';
+    html += '<div class="explain">' + (q.sel === q.answer ? '⭕ 정답이에요.' : '❌ 정답은 <b>' + esc(q.opts[q.answer].text) + '</b>')
+      + '<br>' + q.explain + '</div>';
   }
   html += '</div>';
   return html;
@@ -1027,21 +1030,37 @@ function buildQuiz(n){
   quiz = { questions: qs };
   render();
 }
+function josa(word, pair){
+  var w = String(word || '').replace(/[()\[\]"'’”·\s]/g, '');
+  if(!w) return pair.split('/')[0];
+  var code = w.charCodeAt(w.length - 1);
+  var batchim = (code >= 0xAC00 && code <= 0xD7A3) ? ((code - 0xAC00) % 28 !== 0) : true;
+  var p = pair.split('/');
+  return batchim ? p[0] : p[1];
+}
 function makeBlankQ(item, pool, idx){
   var others = {};
-  pool.forEach(function(x){ if(x.kw !== item.kw) others[x.kw] = 1; });
-  var distract = shuffle(Object.keys(others)).slice(0, 3);
+  var sameSec = {};
+  pool.forEach(function(x){
+    if(x.kw === item.kw) return;
+    if(x.sec === item.sec) sameSec[x.kw] = 1; else others[x.kw] = 1;
+  });
+  var pickOther = shuffle(Object.keys(others));
+  var pickSame = shuffle(Object.keys(sameSec));
+  var distract = pickOther.concat(pickSame).slice(0, 3);
   if(!distract.length) return null;
   var opts = shuffle([item.kw].concat(distract)).map(function(k){ return { text: k }; });
   var answer = -1;
   opts.forEach(function(o, i){ if(o.text === item.kw) answer = i; });
-  var text = esc(item.text).replace(esc(item.kw), '<span class="blank">＿＿＿＿</span>');
+  var text = esc(item.text).replace(esc(item.kw), '<span class="blank"></span>');
   return { idx: idx, kind: 'blank', itemId: item.id, prompt: text,
     opts: opts, answer: answer, sel: null,
-    explain: '이 항목의 핵심어는 <b>' + esc(item.kw) + '</b>예요.' };
+    explain: '핵심어 <b>' + esc(item.kw) + '</b> — ' + esc(item.text) };
 }
 function makePickQ(item, pool, idx){
-  var cands = shuffle(pool.filter(function(x){ return x.id !== item.id && x.text !== item.text; }));
+  var cands = shuffle(pool.filter(function(x){
+    return x.id !== item.id && x.text !== item.text && x.text.indexOf(item.kw) < 0;
+  }));
   var distract = [];
   cands.forEach(function(x){
     if(distract.length >= 3) return;
@@ -1058,9 +1077,9 @@ function makePickQ(item, pool, idx){
     else return makeBlankQ(item, pool, idx);
   }
   return { idx: idx, kind: 'pick', itemId: item.id,
-    prompt: '‘<span style="color:var(--blue-d)">' + esc(item.kw) + '</span>’를 가장 잘 설명한 항목은?',
+    prompt: '핵심어 ‘<span style="color:var(--blue-d)">' + esc(item.kw) + '</span>’' + josa(item.kw, '이/가') + ' 들어간 항목은?',
     opts: opts, answer: answer, sel: null,
-    explain: '<b>' + esc(item.kw) + '</b> — ' + esc(item.text) };
+    explain: '핵심어 <b>' + esc(item.kw) + '</b> — ' + esc(item.text) };
 }
 
 /* ---------- 동작 ---------- */
