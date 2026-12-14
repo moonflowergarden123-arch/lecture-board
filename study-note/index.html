@@ -1431,7 +1431,8 @@ function openSharedHash(){
   var shared = readShare();
   if(!shared) return false;
   var sn = noteFromPayload(shared);
-  if(!/공유/.test(sn.title)) sn.title = sn.title + ' (공유)';
+  sn.title = String(sn.title).replace(/\s*·\s*공유$/, '').replace(/\s*\(공유\)$/, '');
+  sn.title = sn.title + ' · 공유';
   state.notes.unshift(sn);
   state.currentId = sn.id;
   ui.tab = 1; ui.hide = true; ui.weakOnly = false; ui.revealed = {}; quiz = null; editing = null;
