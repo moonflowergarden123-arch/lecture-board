@@ -1427,23 +1427,30 @@ function printNote(){
 }
 
 /* ---------- 시작 ---------- */
+function openSharedHash(){
+  var shared = readShare();
+  if(!shared) return false;
+  var sn = noteFromPayload(shared);
+  if(!/공유/.test(sn.title)) sn.title = sn.title + ' (공유)';
+  state.notes.unshift(sn);
+  state.currentId = sn.id;
+  ui.tab = 1; ui.hide = true; ui.weakOnly = false; ui.revealed = {}; quiz = null; editing = null;
+  try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  save(); render();
+  toast('공유받은 구조노트를 열었어요. 내 노트로 저장해 둘게요.');
+  return true;
+}
+
 function init(){
   load();
-  var shared = readShare();
   if(!state.notes.length){
     state.notes = [sampleAI(), sample2028()];
     state.currentId = state.notes[0].id;
   }
-  if(shared){
-    var sn = noteFromPayload(shared);
-    if(!/공유/.test(sn.title)) sn.title = sn.title + ' (공유)';
-    state.notes.unshift(sn);
-    state.currentId = sn.id;
-    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
-  }
   save();
   render();
-  if(shared) toast('공유받은 구조노트를 열었어요. 내 노트로 저장해 둘게요.');
+  openSharedHash();
+  window.addEventListener('hashchange', function(){ openSharedHash(); });
 }
 
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
