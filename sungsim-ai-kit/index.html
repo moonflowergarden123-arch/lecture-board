@@ -158,7 +158,7 @@ h1:focus{outline:none}
 @media(min-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* 칸 설명 */
-.desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:6px}
 .desk-item{padding:18px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
 .desk-item b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em}
 .desk-item span{display:block;margin-top:3px;font-size:13.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
@@ -295,7 +295,9 @@ textarea::placeholder{color:#94A3B8}
   .map-card,.study,.stat,.box,.memo-box,.qr-card,.role,.steps li,.field,.desk-item{break-inside:avoid}
   .map2{grid-template-columns:repeat(2,minmax(0,1fr))}
   textarea{min-height:32mm;background:#fff;border:1px solid #CBD5E1}
-  .desk{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
+  .desk{grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm;margin-bottom:4mm;break-inside:avoid}
+  .prompt{margin-top:3mm}
+  .desk+.prompt,.desk+.flow+.prompt{margin-top:3mm}
   .two-col{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps,.steps.three{grid-template-columns:repeat(2,minmax(0,1fr))}
   .role{flex-direction:row;align-items:center}
