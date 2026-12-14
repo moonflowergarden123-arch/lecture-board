@@ -99,6 +99,8 @@ main{padding:18px 0 8px;min-height:60vh}
 .card-f{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#fff;border-top:1px solid var(--line2)}
 .addrow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
 .addsec{width:100%;border:1px dashed var(--blue-line);color:var(--blue);font-weight:700;border-radius:14px;padding:14px;font-size:15px;background:#fff}
+.dangerrow{text-align:right;padding:6px 2px 0}
+.linkbtn{font-size:13px;color:var(--ink3);text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
 
 /* keyword chip */
 .kw{background:var(--blue-soft);color:var(--blue-d);border-radius:6px;padding:1px 5px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
@@ -867,6 +869,7 @@ function viewSkeleton(n){
   }
   n.sections.forEach(function(s){ html += sectionCardHTML(s, 'skeleton'); });
   html += '<div class="addrow"><button class="addsec" data-act="add-sec">＋ 대주제 추가</button></div>';
+  html += '<div class="dangerrow"><button class="linkbtn" data-act="del-note">이 노트 지우기</button></div>';
   return html;
 }
 
@@ -1263,6 +1266,25 @@ document.addEventListener('click', function(e){
       f3.it.mark = (f3.it.mark === mk) ? '' : mk;
       save(); render();
     }
+    return;
+  }
+
+  if(act === 'del-note'){
+    var snapN = snapshot();
+    if(!snapN) return;
+    var idxN = -1;
+    for(var q0=0;q0<state.notes.length;q0++){ if(state.notes[q0].id === state.currentId){ idxN = q0; break; } }
+    if(idxN < 0) return;
+    state.notes.splice(idxN, 1);
+    if(!state.notes.length) state.notes = [sampleAI()];
+    state.currentId = state.notes[Math.min(idxN, state.notes.length - 1)].id;
+    quiz = null; ui.revealed = {}; editing = null; ui.tab = 1;
+    save(); render();
+    toast('노트를 지웠어요.', function(){
+      state.notes.splice(Math.min(idxN, state.notes.length), 0, snapN);
+      state.currentId = snapN.id;
+      save(); render();
+    });
     return;
   }
 
