@@ -667,15 +667,15 @@ function b64dec(str){
   for(var i=0;i<bin.length;i++) out[i] = bin.charCodeAt(i);
   return out;
 }
-function lzwCompress(str){
-  var dict = {}, next = 256, out = [], w = '';
+function lzwCompress(bytes){
+  var dict = Object.create(null), next = 256, out = [], w = '';
   for(var i=0;i<256;i++) dict[String.fromCharCode(i)] = i;
-  for(var j=0;j<str.length;j++){
-    var c = str.charAt(j);
+  for(var j=0;j<bytes.length;j++){
+    var c = String.fromCharCode(bytes[j]);
     var wc = w + c;
     if(dict[wc] !== undefined){ w = wc; }
     else{
-      if(w !== '') out.push(dict[w]);
+      out.push(dict[w]);
       if(next < 65536) dict[wc] = next++;
       w = c;
     }
@@ -698,7 +698,9 @@ function lzwDecompress(bytes){
     if(w !== '' && size < 65536) dict[size++] = w + entry.charAt(0);
     w = entry;
   }
-  return out.join('');
+  var s = out.join(''), arr = new Uint8Array(s.length);
+  for(var m=0;m<s.length;m++) arr[m] = s.charCodeAt(m);
+  return arr;
 }
 function makeShareURL(n){
   var payload = {
@@ -707,14 +709,14 @@ function makeShareURL(n){
       return { t: s.title, o: s.open === false ? 0 : 1, i: s.items.map(function(it){ return [it.text, it.kw || '', it.mark || '']; }) };
     })
   };
-  var packed = lzwCompress(JSON.stringify(payload));
+  var packed = lzwCompress(new TextEncoder().encode(JSON.stringify(payload)));
   return location.origin + location.pathname + location.search + '#n=' + b64enc(packed);
 }
 function readShare(){
   var h = location.hash || '';
   if(h.indexOf('#n=') !== 0) return null;
   try{
-    var p = JSON.parse(lzwDecompress(b64dec(h.slice(3))));
+    var p = JSON.parse(new TextDecoder().decode(lzwDecompress(b64dec(h.slice(3)))));
     if(!p || !Array.isArray(p.s)) return null;
     return p;
   }catch(e){ return null; }
