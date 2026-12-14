@@ -400,11 +400,23 @@ function stripParticle(w){
   }
   return w;
 }
+var ENDINGS = ['하도록','하기로','하는데','한다면','하면서','하기','하는','한다','하지','해서','하여','해도','해야','했다','되는','되면','되고','되어','됐다','시키는','시킨다','시켜','시키','줘야','주는','준다','줬다','본다','봐야','보는','알아볼','알아야','같은','같다','이며','이고','이다','있다','없다','있게','없게','보다','볼','한','할','함','들','인','며','라'];
+var VERBY = { '아니':1, '알아':1, '알려':1, '알':1, '시키':1, '되':1, '되어':1, '있':1, '없':1, '같':1, '하':1, '이':1, '져':1, '줘':1, '봐':1, '와':1, '가':1, '오':1, '주':1, '받':1, '만들':1, '쓰':1, '쓴':1, '보':1, '했':1, '됐':1, '계':1, '그렇':1, '이렇':1, '저렇':1 };
+function normalizeWord(w){
+  for(var i=0;i<ENDINGS.length;i++){
+    var e = ENDINGS[i];
+    if(w.length > e.length && w.slice(-e.length) === e){
+      var base = w.slice(0, w.length - e.length);
+      if(base.length >= 2) return base;
+    }
+  }
+  return w;
+}
 function tokensOf(text){
   var out = [];
   String(text).split(/[^0-9A-Za-z가-힣]+/).forEach(function(raw){
-    var w = stripParticle(String(raw).trim());
-    if(w.length >= 2 && !/^\d+$/.test(w) && !STOP[w]) out.push(w);
+    var w = normalizeWord(stripParticle(String(raw).trim()));
+    if(w.length >= 2 && !/^\d+$/.test(w) && !STOP[w] && !VERBY[w]) out.push(w);
   });
   return out;
 }
@@ -446,21 +458,21 @@ function overlapScore(a, b){
   tokensOf(b.title + ' ' + b.items.map(function(i){ return i.text; }).join(' ')).forEach(function(t){ if(A[t]) n++; });
   return n;
 }
-function pickKeyword(text, allItems, sectionTitle){
-  var toks = uniq(tokensOf(text));
+function pickKeyword(text, allItems, sectionTitle, used){
+  var toks = uniq(tokensOf(text)).filter(function(t){ return String(text).indexOf(t) >= 0; });
   if(!toks.length) return '';
-  var df = {}, total = allItems.length || 1;
+  var df = {};
   allItems.forEach(function(it){
     uniq(tokensOf(it.text)).forEach(function(t){ df[t] = (df[t]||0) + 1; });
   });
   var best = '', bestScore = -1;
   toks.forEach(function(t, idx){
-    var d = df[t] || 1;
-    var idf = 1 + Math.log((total + 1) / d);
-    var score = idf * (2 + Math.min(t.length, 6) / 3);
+    var score = 2 + Math.min(t.length, 6) / 2;
+    score *= 1 + 0.22 * Math.min(df[t] || 1, 5);
     if(/\d/.test(t)) score *= 1.25;
-    if(idx === 0) score *= 1.15;
-    if(sectionTitle && sectionTitle.indexOf(t) >= 0) score *= 0.5;
+    if(idx === 0) score *= 1.2;
+    if(sectionTitle && sectionTitle.indexOf(t) >= 0) score *= 0.55;
+    if(used && used[t]) score *= 0.3;
     if(score > bestScore){ bestScore = score; best = t; }
   });
   return best;
@@ -595,9 +607,12 @@ function analyze(raw, titleHint){
 
   var all = [];
   sections.forEach(function(s){ s.items.forEach(function(it){ all.push(it); }); });
+  var used = {};
   sections.forEach(function(s){
     s.items.forEach(function(it){
-      if(!it.kw || it.text.indexOf(it.kw) < 0) it.kw = pickKeyword(it.text, all, s.title);
+      if(it.kw && it.text.indexOf(it.kw) >= 0){ used[it.kw] = 1; return; }
+      it.kw = pickKeyword(it.text, all, s.title, used);
+      if(it.kw) used[it.kw] = 1;
     });
   });
 
