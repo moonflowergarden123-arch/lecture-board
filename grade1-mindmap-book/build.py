@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """초1 국어·수학·바즐슬 /mindmap 스타일별 프롬프트북 — index.html 생성기"""
 import html
+import re
 from pathlib import Path
 
 OUT = Path(__file__).parent / "index.html"
@@ -809,6 +810,7 @@ main{min-width:0;background:#fff;padding:46px 54px 70px}
 .kicker{margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--blue-deep)}
 h1{margin:0;font-size:clamp(28px,3.2vw,44px);line-height:1.2;font-weight:800;letter-spacing:-.04em;word-break:keep-all;text-wrap:balance;outline:none}
 h1:focus,h1:focus-visible{outline:none}
+h1 .nw{white-space:nowrap}
 .guide{margin-top:12px;font-size:clamp(16px,.4vw + 14px,18.5px);line-height:1.72;color:var(--ink2);max-width:38em;word-break:keep-all}
 .style-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:16px}
 .style-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--blue-deep);font-size:14.5px;font-weight:700;white-space:nowrap}
@@ -1124,6 +1126,12 @@ def style_badge(key):
             f'/mindmap {key}</span><span class="style-desc">{html.escape(name)} · {html.escape(desc)}</span></div>')
 
 
+def headline(t):
+    """제목의 괄호 부분이 줄 중간에서 쪼개지지 않게 감싼다."""
+    esc = html.escape(t)
+    return re.sub(r"(\()([^()]+)(\))", r'<span class="nw">\1\2\3</span>', esc)
+
+
 def page_guide(p):
     styles = "".join(
         f'''<a class="scard" href="#p{i+1}" data-goto="{i+1}">
@@ -1170,7 +1178,7 @@ def page_topic(p, idx):
     <div class="pnum">{p["no"]}</div>
     <div class="p-body">
       <p class="kicker">{html.escape(p["kicker"])}</p>
-      <h1 tabindex="-1">{html.escape(p["title"])}</h1>
+      <h1 tabindex="-1">{headline(p["title"])}</h1>
       <p class="guide">{html.escape(p["guide"])}</p>
       {style_badge(key)}
     </div>
@@ -1235,7 +1243,7 @@ def build():
     <div class="pnum">{p["no"]}</div>
     <div class="p-body">
       <p class="kicker">{html.escape(p["kicker"])}</p>
-      <h1 tabindex="-1">{html.escape(p["title"])}</h1>
+      <h1 tabindex="-1">{headline(p["title"])}</h1>
       <p class="guide">{html.escape(p["guide"])}</p>
     </div>
   </header>
