@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🌱 아이랑 눈맞춤 놀이집 · 충주성심학교 청주파견학급 유아 학부모 가이드</title>
+<meta name="description" content="유아 학부모님을 위한 무료 놀이 가이드 — 5분 아날로그 놀이 8가지, 떼쓸 때 엄마의 한마디 8가지, 그림책 8권과 1분 맞춤 동화, 그림 한자 24자, 감정 소통판, 쉬운 가정통신문, 1분 쉼표와 칭찬 도장판. 아이는 폰을 만지지 않고, 부모님이 뒤에서 1분만 준비합니다.">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23059669'/><text x='50' y='72' font-size='58' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'>눈</text></svg>">
+<style>
+@font-face{font-family:'Paperlogy';font-weight:400;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-4Regular.woff2') format('woff2'),url('fonts/Paperlogy-4Regular.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:500;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-5Medium.woff2') format('woff2'),url('fonts/Paperlogy-5Medium.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:600;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-6SemiBold.woff2') format('woff2'),url('fonts/Paperlogy-6SemiBold.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:700;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-7Bold.woff2') format('woff2'),url('fonts/Paperlogy-7Bold.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:800;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-8ExtraBold.woff2') format('woff2'),url('fonts/Paperlogy-8ExtraBold.woff') format('woff')}
+
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF;
+  --ink:#0F172A; --ink2:#425466; --ink3:#6F8093;
+  --line:#E4EAE6; --line2:#F0F4F1;
+  --green:#059669; --green-d:#047857; --green-s:#ECFDF5; --green-b:#B7E4CE;
+  --mint:#F6FBF8;
+  --amber-s:#FFF8EC; --blue-s:#EFF6FF; --violet-s:#F5F3FF; --rose-s:#FFF1F3; --teal-s:#F0FDFA;
+  --font:'Paperlogy',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.62;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;font-size:inherit;color:inherit;letter-spacing:inherit}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit}
+svg{display:block}
+:focus-visible{outline:3px solid #6EE7B7;outline-offset:3px;border-radius:12px}
+[hidden]{display:none!important}
+strong,b{font-weight:700}
+h1:focus,h1:focus-visible{outline:none}
+
+/* ── 상단 바 ── */
+.bar{position:sticky;top:0;z-index:30;background:#FFFFFFF2;backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;height:58px;padding:0 14px}
+.brand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;letter-spacing:-.04em;min-width:0}
+.brand .leaf{font-size:19px;line-height:1}
+.brand span.t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.back{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px 0 10px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:15.5px;font-weight:700;cursor:pointer;color:var(--ink)}
+.back:active{background:var(--mint)}
+.back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bar-cur{flex:1;min-width:0;text-align:right;font-size:14px;font-weight:700;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.page{display:none;scroll-margin-top:66px}
+.page.on{display:block;animation:rise .24s cubic-bezier(.22,.61,.36,1)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page.on{animation:none}}
+
+/* ── 홈 · 인사 ── */
+.hero{padding:18px 0 14px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--green-d);background:var(--green-s);border:1px solid var(--green-b);border-radius:999px;padding:5px 11px;letter-spacing:-.01em}
+.hero h1{font-size:28px;line-height:1.24;letter-spacing:-.045em;font-weight:800;margin:11px 0 0}
+.hero h1 em{font-style:normal;color:var(--green-d)}
+.hero .lead{font-size:15.5px;color:var(--ink2);margin-top:10px;line-height:1.6}
+
+/* ── 3원칙 ── */
+.rules{background:linear-gradient(180deg,#F2FBF6,#FBFEFC);border:1.5px solid var(--green-b);border-radius:20px;padding:14px 14px 7px;margin:2px 0 18px;box-shadow:0 6px 16px -14px rgba(5,150,105,.5)}
+.rules h2{display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:800;letter-spacing:-.04em;color:var(--green-d);line-height:1.35}
+.rules h2 .dot{width:22px;height:22px;flex:none;border-radius:8px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+.rules ol{margin-top:10px}
+.rules li{display:flex;gap:10px;padding:7px 0;border-top:1px dashed #CFEADD}
+.rules li:first-child{border-top:0;padding-top:6px}
+.rules li .n{flex:none;width:22px;height:22px;border-radius:50%;background:#fff;border:1.5px solid var(--green-b);color:var(--green-d);font-size:13px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.rules li b{display:block;font-size:15.5px;line-height:1.42;letter-spacing:-.035em}
+.rules li p{font-size:13.5px;color:var(--ink2);line-height:1.52;margin-top:2px}
+
+/* ── 홈 메뉴 ── */
+.menu-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 10px}
+.menu-h h2{font-size:17px;font-weight:800;letter-spacing:-.04em}
+.menu-h span{font-size:13px;font-weight:700;color:var(--ink3)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.mcard{display:flex;flex-direction:column;text-align:left;gap:1px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 12px 10px;min-height:104px;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.03);transition:transform .14s,border-color .14s,box-shadow .14s}
+.mcard:active{transform:scale(.985);border-color:var(--green-b);box-shadow:0 8px 18px -14px rgba(5,150,105,.55)}
+.mcard .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.mcard .em{font-size:22px;line-height:1}
+.mcard .no{font-size:12px;font-weight:800;color:#9AA9B7;font-variant-numeric:tabular-nums}
+.mcard .tt,.mcard .ds{display:block}
+.mcard .tt{font-size:16px;font-weight:800;letter-spacing:-.045em;line-height:1.3}
+.mcard .ds{font-size:12.5px;color:var(--ink3);line-height:1.45;margin-top:2px}
+.mcard.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;min-height:78px}
+.mcard.wide .em{font-size:26px}
+.mcard.wide .txt{flex:1;min-width:0}
+.mcard.wide .arrow{flex:none;width:26px;height:26px;stroke:#9AA9B7;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mcard:nth-child(1){background:linear-gradient(160deg,#FFFDF6,#fff)}
+.mcard:nth-child(2){background:linear-gradient(160deg,#FFF8FB,#fff)}
+.mcard:nth-child(3){background:linear-gradient(160deg,#F6FAFF,#fff)}
+.mcard:nth-child(4){background:linear-gradient(160deg,#FFFAF3,#fff)}
+.mcard:nth-child(5){background:linear-gradient(160deg,#FFFCF5,#fff)}
+.mcard:nth-child(6){background:linear-gradient(160deg,#F5FBF8,#fff)}
+.mcard:nth-child(7){background:linear-gradient(160deg,#F4FBF9,#fff)}
+.home-foot{margin:22px 2px 0;font-size:13.5px;color:var(--ink3);line-height:1.6}
+.home-foot b{color:var(--ink2)}
+
+/* ── 상세 페이지 공통 ── */
+.phead{padding:24px 0 4px}
+.phead .kicker{font-size:13.5px;font-weight:800;color:var(--green-d);letter-spacing:.02em}
+.phead h1{font-size:26px;line-height:1.28;letter-spacing:-.045em;font-weight:800;margin:8px 0 0;text-wrap:balance}
+.phead .pdesc{font-size:15.5px;color:var(--ink2);line-height:1.62;margin-top:9px}
+.sec{margin-top:22px}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:17.5px;font-weight:800;letter-spacing:-.04em;margin-bottom:10px}
+.sec-h .bar2{width:4px;height:17px;border-radius:2px;background:var(--green)}
+.note{background:var(--mint);border:1px solid var(--green-b);border-radius:14px;padding:11px 13px;font-size:14px;color:#125943;line-height:1.55;margin-top:12px}
+.note b{color:var(--green-d)}
+.tip{background:#fff;border:1px dashed #CBD5D0;border-radius:14px;padding:11px 13px;font-size:14px;color:var(--ink2);line-height:1.55;margin-top:10px}
+
+/* ── 놀이 카드 ── */
+.item{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 15px 14px;margin-bottom:11px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.item-h{display:flex;align-items:flex-start;gap:10px}
+.item-h .n{flex:none;width:27px;height:27px;border-radius:9px;background:var(--green-s);color:var(--green-d);font-size:14px;font-weight:800;display:grid;place-items:center;margin-top:1px;font-variant-numeric:tabular-nums}
+.item-h h3{flex:1;min-width:0;font-size:17.5px;font-weight:800;letter-spacing:-.04em;line-height:1.35}
+.item-h .meta{display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-top:2px;letter-spacing:-.01em}
+.block{margin-top:11px}
+.block .lb{font-size:12px;font-weight:800;color:var(--green-d);letter-spacing:.04em;margin-bottom:4px}
+.block p,.block li{font-size:15px;line-height:1.62;color:#243244}
+.block ol{counter-reset:s;display:grid;gap:5px}
+.block ol li{position:relative;padding-left:22px}
+.block ol li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:#EEF3F0;color:#5A6B79;font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.block.needs{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.block.needs .lb{margin:0}
+.chip{display:inline-block;font-size:13px;font-weight:700;color:#3E5464;background:#F4F7F5;border:1px solid #E4EAE6;border-radius:999px;padding:3px 10px}
+.eyefix{display:flex;gap:8px;align-items:flex-start;background:#FFFDF5;border:1px solid #F4E3B8;border-radius:12px;padding:10px 11px;margin-top:11px}
+.eyefix .ic{flex:none;font-size:15px;line-height:1.3}
+.eyefix p{font-size:14px;line-height:1.58;color:#5B4A17}
+.eyefix .lb{display:block;font-size:12px;font-weight:800;color:#8A6A10;letter-spacing:.03em;margin-bottom:2px}
+
+/* ── 프롬프트 ── */
+.ai{background:#F7FAF8;border:1.5px solid #D8E9E0;border-radius:18px;padding:14px;margin-top:14px}
+.ai-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ai-h .tag{font-size:11.5px;font-weight:800;color:#fff;background:var(--green);border-radius:999px;padding:3px 9px;letter-spacing:-.01em}
+.ai-h h3{flex:1 1 100%;font-size:16.5px;font-weight:800;letter-spacing:-.04em;line-height:1.4;margin-top:2px}
+.ai .warn{font-size:13px;font-weight:700;color:#8A5A10;background:#FFF6E4;border:1px solid #F3DFB4;border-radius:10px;padding:8px 10px;margin-top:9px;line-height:1.5}
+.pbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:10px;font-size:14px;line-height:1.66;color:#22303D;white-space:pre-wrap;word-break:keep-all}
+.pbox .ph{color:var(--green-d);font-weight:800}
+.ai-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 15px;border-radius:12px;border:1.5px solid var(--green);background:var(--green);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.03em;cursor:pointer;text-decoration:none}
+.btn:active{background:var(--green-d)}
+.btn.ghost{background:#fff;color:var(--green-d);border-color:var(--green-b)}
+.btn.dark{background:#0F172A;border-color:#0F172A}
+.btn.sm{min-height:42px;padding:0 12px;font-size:14px}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn.ok{background:#0F172A;border-color:#0F172A}
+
+/* ── 그림책 ── */
+.book{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.book .sp{flex:none;width:44px;height:56px;border-radius:4px 10px 10px 4px;display:grid;place-items:center;font-size:22px;border:1px solid var(--line);background:var(--blue-s)}
+.book .bd{flex:1;min-width:0}
+.book h3{font-size:16.5px;font-weight:800;letter-spacing:-.04em;line-height:1.35}
+.book .who{font-size:12.5px;font-weight:700;color:var(--ink3);margin-top:1px}
+.book .why{font-size:14px;line-height:1.6;color:#28384A;margin-top:6px}
+.book .how{font-size:13.5px;line-height:1.55;color:#125943;background:var(--green-s);border-radius:9px;padding:6px 9px;margin-top:7px}
+
+/* ── 한자 ── */
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 12px 11px;text-align:left}
+.hcard .hh{display:flex;align-items:center;gap:8px}
+.hcard .hchar{font-size:38px;line-height:1;font-weight:700;letter-spacing:0;color:#0F172A;font-family:'Paperlogy','Noto Serif KR',serif}
+.hcard .hem{font-size:20px;line-height:1;margin-left:auto}
+.hcard .hmean{font-size:14.5px;font-weight:800;letter-spacing:-.03em;margin-top:8px}
+.hcard .hmean span{font-weight:600;color:var(--ink3);font-size:13px}
+.hcard .hhint{font-size:13px;line-height:1.5;color:#3C4C5C;margin-top:4px}
+.hcard .hplay{font-size:12.5px;line-height:1.5;color:#125943;background:var(--green-s);border-radius:8px;padding:6px 8px;margin-top:7px}
+
+/* ── 감정 카드 ── */
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ecard{border:1px solid var(--line);border-radius:16px;padding:12px 10px 11px;text-align:center}
+.ecard svg{width:64px;height:64px;margin:0 auto;stroke:#0F172A}
+.ecard .en{font-size:16px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.ecard .ew{font-size:12.5px;color:#546577;line-height:1.45;margin-top:2px}
+
+/* ── 링크 카드 ── */
+.linkcard{display:flex;align-items:center;gap:13px;background:linear-gradient(160deg,#F1FBF6,#fff);border:1.5px solid var(--green-b);border-radius:18px;padding:15px;text-decoration:none;margin-top:6px}
+.linkcard .ic{flex:none;width:46px;height:46px;border-radius:14px;background:#fff;border:1px solid var(--green-b);display:grid;place-items:center;font-size:22px}
+.linkcard b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.04em;line-height:1.35}
+.linkcard small{display:block;font-size:13px;color:var(--ink2);line-height:1.5;margin-top:2px}
+.linkcard .go{flex:none;width:24px;height:24px;stroke:var(--green);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── 1분 쉼표 ── */
+.relief{background:linear-gradient(165deg,#F3FBF7,#FDFFFD);border:1.5px solid var(--green-b);border-radius:20px;padding:18px 16px 14px;margin-top:6px}
+.relief .cnt{font-size:12.5px;font-weight:800;color:var(--green-d);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.relief blockquote{margin:10px 0 0;font-size:19px;line-height:1.6;letter-spacing:-.035em;font-weight:600;color:#123A2C;min-height:112px;text-wrap:pretty}
+.dots{display:flex;gap:5px;margin:12px 0 14px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#CFE7DB}
+.dots i.on{background:var(--green);width:16px;border-radius:3px}
+.relief-btns{display:flex;gap:8px}
+.relief-btns .btn{flex:1}
+
+/* ── 도장판 ── */
+.stamps{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 15px 15px;margin-top:12px}
+.stamps h3{font-size:16.5px;font-weight:800;letter-spacing:-.04em}
+.stamps .sub{font-size:13.5px;color:var(--ink3);line-height:1.55;margin-top:3px}
+.strow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:13px}
+.st{aspect-ratio:1;border:1.5px dashed #D5E3DB;background:#FAFDFB;border-radius:12px;display:grid;place-items:center;font-size:23px;line-height:1;cursor:pointer;color:#B9CEC2;padding:0}
+.st[aria-pressed="true"]{background:#FFFBEB;border:1.5px solid #F0C75E;color:#E0A21B;border-style:solid}
+.st-note{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.st-note .done{color:var(--green-d)}
+.tlink{border:0;background:none;color:var(--ink3);font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;padding:6px 2px;min-height:40px}
+
+/* ── 하단 이동 ── */
+.pfoot{display:flex;gap:8px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line2)}
+.pfoot .btn{flex:1}
+.appfoot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--ink3);line-height:1.7}
+.appfoot b{color:var(--ink2)}
+
+/* ── 태블릿·데스크톱 ── */
+@media (min-width:560px){
+  .hero h1{font-size:33px}
+  .menu{grid-template-columns:repeat(3,1fr);gap:12px}
+  .mcard.wide{grid-column:auto;flex-direction:column;align-items:flex-start;min-height:112px}
+  .mcard.wide .arrow{display:none}
+  .hgrid,.egrid{grid-template-columns:repeat(3,1fr)}
+  .hcard .hchar{font-size:42px}
+  .pbox{font-size:14.5px}
+}
+@media (min-width:820px){
+  .wrap{padding:0 24px 56px}
+  .hero h1{font-size:36px}
+  .hgrid{grid-template-columns:repeat(4,1fr)}
+  .ecard svg{width:72px;height:72px}
+}
+
+/* ═══════════════ 인쇄 (흑백) ═══════════════ */
+#print-sheets{display:none}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  html,body{background:#fff!important}
+  body{font-size:11pt;color:#000}
+  .bar,.wrap{display:none!important}
+  #print-sheets{display:block!important;color:#000}
+  .psheet{display:none;color:#000}
+  .psheet.on{display:block}
+  .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:8mm;border-bottom:1.2pt solid #000;padding-bottom:2.5mm;margin-bottom:4mm}
+  .ph b{font-size:15pt;letter-spacing:-.02em}
+  .ph small{font-size:8.5pt;color:#000}
+  .pgrid{display:grid;gap:3mm}
+  .pc{border:1pt solid #000;border-radius:0;break-inside:avoid;page-break-inside:avoid;padding:3mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff}
+  .pc .big{font-weight:700;line-height:1}
+  .pc .mean{font-size:10.5pt;font-weight:700;margin-top:1.5mm}
+  .pc .hint{font-size:7.6pt;line-height:1.35;margin-top:1mm}
+  .pc .word{font-size:15pt;font-weight:700;margin-top:2mm}
+  .pc svg{stroke:#000!important}
+  #sheet-hanja .pgrid{grid-template-columns:repeat(4,1fr)}
+  #sheet-hanja .pc{height:38mm}
+  #sheet-hanja .big{font-size:26pt}
+  #sheet-emotion .pgrid{grid-template-columns:repeat(2,1fr)}
+  #sheet-emotion .pc{height:56mm}
+  #sheet-emotion .pc svg{width:34mm;height:34mm}
+  .pfootnote{margin-top:3mm;font-size:7.6pt;line-height:1.45}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <button class="back" id="backBtn" type="button" data-go="home" hidden>
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      전체 메뉴
+    </button>
+    <div class="brand" id="brand"><span class="leaf">🌱</span><span class="t">아이랑 눈맞춤 놀이집</span></div>
+    <div class="bar-cur" id="barCur"></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ══════════ 홈 ══════════ -->
+  <section class="page on" id="home" data-title="">
+    <div class="hero">
+      <p class="eyebrow">유아 학부모님을 위한 무료 놀이 가이드</p>
+      <h1>1분이면 충분해요.<br><em>아이와 눈을 맞추는</em><br>가장 쉬운 방법</h1>
+      <p class="lead">이 앱은 <strong>아이가 아니라 엄마·아빠가 쓰는 앱</strong>이에요. 아이는 폰을 만지지 않습니다. 아래 일곱 가지 중 하나만 골라 오늘 5분, 손과 눈으로 놀아 주세요.</p>
+    </div>
+
+    <section class="rules" aria-labelledby="rulesH">
+      <h2 id="rulesH"><span class="dot" aria-hidden="true">✓</span>우리 집 스마트폰 · AI 사용 3원칙</h2>
+      <ol>
+        <li>
+          <span class="n" aria-hidden="true">1</span>
+          <div>
+            <b>아이 앞에서는 스마트폰·AI를 꺼 둡니다</b>
+            <p>초등학생 이하 아이는 AI·화면을 직접 만지지 않아요. 엄마·아빠의 눈맞춤과 손길 속에서 자랍니다.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">2</span>
+          <div>
+            <b>AI는 부모님만 ‘뒤에서 1분’ 쓰는 준비 도구입니다</b>
+            <p>놀이 아이디어나 동화 대본이 필요할 때만 부모님이 따로 찾아보세요. 놀 때는 폰을 덮어 주세요.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">3</span>
+          <div>
+            <b>화면으로 보기보다 ‘종이로 뽑아’ 함께 놉니다</b>
+            <p>감정 소통판과 한자 카드는 A4로 인쇄해 냉장고·벽에 붙이고, 손으로 짚으며 놀아요.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <div class="menu-h">
+      <h2>오늘 고를 수 있는 일곱 가지</h2>
+      <span>7개</span>
+    </div>
+    <nav class="menu" aria-label="메뉴">
+      <button class="mcard" type="button" data-go="p1">
+        <span class="top"><span class="em" aria-hidden="true">🎲</span><span class="no">1</span></span>
+        <span class="tt">5분 아날로그 놀이</span>
+        <span class="ds">종이컵·수건으로 오늘 5분</span>
+      </button>
+      <button class="mcard" type="button" data-go="p2">
+        <span class="top"><span class="em" aria-hidden="true">💛</span><span class="no">2</span></span>
+        <span class="tt">부모 정서 코칭</span>
+        <span class="ds">떼쓸 때 엄마의 한마디</span>
+      </button>
+      <button class="mcard" type="button" data-go="p3">
+        <span class="top"><span class="em" aria-hidden="true">📖</span><span class="no">3</span></span>
+        <span class="tt">그림책 · 맞춤 동화</span>
+        <span class="ds">8권 추천 + 1분 동화 대본</span>
+      </button>
+      <button class="mcard" type="button" data-go="p4">
+        <span class="top"><span class="em" aria-hidden="true">🈷️</span><span class="no">4</span></span>
+        <span class="tt">그림 한자 24자</span>
+        <span class="ds">손바닥에 그려 보는 한자</span>
+      </button>
+      <button class="mcard" type="button" data-go="p5">
+        <span class="top"><span class="em" aria-hidden="true">😊</span><span class="no">5</span></span>
+        <span class="tt">아이 감정 소통판</span>
+        <span class="ds">8개 표정 카드 · A4 인쇄</span>
+      </button>
+      <button class="mcard" type="button" data-go="p6">
+        <span class="top"><span class="em" aria-hidden="true">📩</span><span class="no">6</span></span>
+        <span class="tt">쉬운 가정통신문</span>
+        <span class="ds">어려운 알림장을 쉬운 말로</span>
+      </button>
+      <button class="mcard wide" type="button" data-go="p7">
+        <span class="em" aria-hidden="true">☕</span>
+        <span class="txt">
+          <span class="tt">엄마·아빠 1분 쉼표 &amp; 칭찬 도장판</span>
+          <span class="ds">위로 10문장 · 별 도장 7칸</span>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </nav>
+
+    <p class="home-foot"><b>처음 오셨다면</b> 4번 그림 한자와 5번 감정 소통판을 먼저 A4로 인쇄해 보세요. 벽에 붙여 두면 오늘부터 아이가 손으로 짚습니다.</p>
+  </section>
+
+  <!-- ══════════ 1. 5분 놀이 ══════════ -->
+  <section class="page" id="p1" data-title="1. 5분 아날로그 놀이">
+    <div class="phead">
+      <p class="kicker">1 · 5분 아날로그 놀이</p>
+      <h1>집 안 물건으로, 오늘 5분</h1>
+      <p class="pdesc">준비물은 집에 있는 것만 씁니다. 소리로 부르지 않고 <strong>눈과 손으로 주고받는</strong> 놀이예요. 아이가 싫어하면 그 자리에서 멈추는 것이 규칙입니다.</p>
+    </div>
+
+    <div class="note"><b>놀이 전 3가지 약속</b> · 폰은 뒤집어 치워 두기 · 엄마·아빠가 먼저 바닥에 앉아 아이 눈높이 맞추기 · 5분이 지나면 “마지막 한 번” 하고 끝내기</div>
+
+    <div class="sec">
+      <h2 class="sec-h"><span class="bar2"></span>8가지 놀이</h2>
+
+      <article class="item">
+        <div class="item-h"><span class="n">1</span><div><h3>종이컵 탑 쌓고 무너뜨리기</h3><span class="meta">18개월~ · 수 · 위아래 · 시지각</span></div></div>
+        <div class="block needs"><span class="lb">준비물</span><span class="chip">종이컵 10개</span><span class="chip">수건 1장</span></div>
+        <div class="block"><p class="lb">놀이 순서</p>
+          <ol>
+            <li>엄마가 컵 3개로 탑을 쌓아 보여 줍니다. 아이가 무너뜨리면 크게 웃어 주세요.</li>
+            <li>컵 하나를 아이 손에 쥐여 주고, 엄마 손가락 하나를 세워 “하나 더”를 보여 줍니다.</li>
+            <li>아이가 얹으면 박수, 그리고 엄마 얼굴을 아이 눈높이로 가져가 3초 눈맞춤.</li>
+            <li>무너뜨리기는 놀이의 절반이에요. 다시 쌓기를 아이가 지루해할 때까지 반복합니다.</li>
+            <li>마지막엔 수건으로 탑을 덮고 “까꿍”으로 마무리.</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">👀</span><p><span class="lb">눈맞춤 팁</span>소리로 부르지 말고, 컵을 <strong>아이 눈과 엄마 눈 사이</strong>로 천천히 들어 올리세요. 시선이 컵을 따라 엄마 얼굴에 닿습니다. 아이가 컵을 들면 엄마도 똑같이 따라 하세요 — 아이 손짓을 따라 하는 것이 첫 대화입니다.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">2</span><div><h3>빨래집게 집게 다리</h3><span class="meta">24개월~ · 소근육 · 색 나누기</span></div></div>
+        <div class="block needs"><span class="lb">준비물</span><span class="chip">빨래집게 10개</span><span class="chip">대야나 종이컵</span></div>
+        <div class="block"><p class="lb">놀이 순서</p>
+          <ol>
+            <li>집게로 종이컵 테두리를 집어 보이며 “집게!” 하고 손동작을 크게.</li>
+            <li>아이 손에 집게를 쥐여 주고, 엄마 손을 잡아 같이 한 번 집어 봅니다.</li>
+            <li>색이 두 가지라면 색별로 대야에 나눠 담기.</li>
+            <li>엄마 손등·소매에 집게를 붙여 주고 아이가 떼게 하면 웃음이 터집니다.</li>
+            <li>마지막에 “몇 개?” 손가락으로 함께 세기.</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">👀</span><p><span class="lb">눈맞춤 팁</span>집게를 집을 때마다 아이 눈을 한 번씩 보고 고개를 끄덕여 주세요. 아이가 집게를 엄마에게 건네면 “고마워”를 <strong>입 모양을 천천히</strong> 보여 주며 받으세요.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">3</span><div><h3>색종이 찢어 얼굴 만들기</h3><span class="meta">24개월~ · 촉감 · 표정 읽기</span></div></div>
+        <div class="block needs"><span class="lb">준비물</span><span class="chip">색종이 5~6장</span><span class="chip">큰 종이</span><span class="chip">풀·테이프</span></div>
+        <div class="block"><p class="lb">놀이 순서</p>
+          <ol>
+            <li>엄마가 색종이를 찢어 조각을 손바닥에 올려 보여 줍니다. 찢긴 모양을 아이 눈앞에서 천천히.</li>
+            <li>크게 찢은 것, 작게 찢은 것을 나란히 놓고 “커요 / 작아요”를 손으로 표현.</li>
+            <li>큰 종이에 엄마 얼굴을 먼저 붙여 시범을 보입니다 — 눈 두 개, 입 하나.</li>
+            <li>아이가 붙이면 엄마가 그 표정을 그대로 지어 줍니다(웃는 얼굴, 놀란 얼굴, 우는 얼굴).</li>
+            <li>완성한 얼굴을 벽에 붙이고 다음 날 다시 보며 인사.</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">👀</span><p><span class="lb">눈맞춤 팁</span>종이 얼굴을 붙일 때마다 엄마가 <strong>같은 표정</strong>을 지어 주세요. 아이는 종이의 눈·입과 엄마의 눈·입을 연결하면서 표정을 읽는 법을 배웁니다.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">4</span><div><h3>수건 그네 · 멈춤 놀이</h3><span class="meta">12개월~ · 몸의 신뢰 · 조절감</span></div></div>
+        <div class="block needs"><span class="lb">준비물</span><span class="chip">큰 수건·이불</span><span class="chip">푹신한 바닥</span><span class="chip">어른 두 명 권장</span></div>
+        <div class="block"><p class="lb">놀이 순서</p>
+          <ol>
+            <li>수건에 아이를 앉히고 두 어른이 네 귀를 잡습니다(한 명이면 바닥에서 짧게).</li>
+            <li>앞뒤로 5cm만, 아주 천천히 세 번.</li>
+            <li>딱 멈추고 아이 얼굴을 봅니다. 이 <strong>멈춤</strong>이 이 놀이의 핵심이에요.</li>
+            <li>“또?” 하고 손가락으로 물어보고, 아이가 고개를 끄덕이면 한 번 더.</li>
+            <li>마지막은 수건에서 안아 올려 마무리.</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">👀</span><p><span class="lb">눈맞춤 팁</span>움직임이 <strong>멈출 때</strong> 아이는 엄마 눈을 찾습니다. 멈춤 3초, 아이가 눈을 맞추면 다시 움직여 주세요. 아이가 “내가 멈추게 했다”고 느끼는 것이 조절감의 시작입니다.</p></div>
+        <div class="tip">아이 얼굴이 늘 보이게, 5cm·5초를 넘기지 않기. 아이가 몸을 젖히거나 얼굴을 돌리면 바로 내려 주세요.</div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">5</span><div><h3>손전등 · 그림자 찾기</h3><span class="meta">24개월~ · 시각 추적 · 어둠과 친해지기</span></div></div>
+        <div class="block needs"><span class="lb">준비물</span><span class="chip">손전등</span><span class="chip">흰 벽</span><span class="chip">저녁 시간</span></div>
+        <div class="block"><p class="lb">놀이 순서</p>
+          <ol>
+            <li>방을 살짝 어둡게 하고 벽에 손전등 불빛을 비춥니다.</li>
+            <li>불빛을 아주 천천히 움직여 아이 눈이 따라가게 합니다(빠르면 안 됩니다).</li>
+            <li>엄마 손으로 토끼·새 그림자를 만들어 보여 줍니다.</li>
+            <li>아이 손을 잡고 함께 손바닥 그림자를 만들어 봅니다.</li>
+            <li>불을 켜고 “다시 만나!” 하며 마무리 — 어둠이 무섭지 않은 놀이로 기억됩니다.</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">👀</span><p><span class="lb">눈맞춤 팁</span>불빛을 <strong>벽 → 아이 손 → 아이 얼굴 → 엄마 얼굴</strong> 순서로 천천히 옮겨 보세요. 마지막에 시선이 엄마 얼굴에 머물면 성공이에요.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">6</span><div><h3>냄비 뚜껑 · 수저 합주</h3><span class="meta">18개월~ · 진동 · 주고받기</span></div></div>
+        <div class="block needs"><span class="lb">준비물</span><span class="chip">냄비 뚜껑</span><span class="chip">나무젓가락·수저</span><span class="chip">식탁</span></div>
+        <div class="block"><p class="lb">놀이 순서</p>
+          <ol>
+            <li>엄마가 뚜껑을 두 번 두드리고 <strong>멈춥니다</strong>. 아이 차례를 기다려요.</li>
+            <li>아이가 두드리면 엄마가 똑같이 따라 두드립니다(따라 하기가 제일 재밌습니다).</li>
+            <li>뚜껑 위에 아이 손바닥을 대고, 그 위에 엄마 손을 포개 진동을 느끼게.</li>
+            <li>빠르게 → 느리게, 손을 바꿔 가며.</li>
+            <li>마지막엔 뚜껑을 덮고 “끝!” 하고 손을 무릎에.</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">👀</span><p><span class="lb">눈맞춤 팁</span>소리보다 <strong>겹친 손</strong>이 중요합니다. 뚜껑을 아이 손에 쥐여 주고 엄마 손을 그 위에 포개면, 손이 닿는 순간 눈도 마주칩니다.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">7</span><div><h3>양말 짝 찾기</h3><span class="meta">24개월~ · 같은 것 · 분류</span></div></div>
+        <div class="block needs"><span class="lb">준비물</span><span class="chip">가족 양말 8~10짝</span><span class="chip">바구니</span></div>
+        <div class="block"><p class="lb">놀이 순서</p>
+          <ol>
+            <li>양말을 바닥에 흩뿌리고 엄마가 먼저 바닥에 앉습니다.</li>
+            <li>한 짝을 들고 같은 양말을 찾는 시범을 보입니다.</li>
+            <li>아이가 찾으면 크게 칭찬 — 엄지척, 박수, 안아 주기.</li>
+            <li>짝지은 양말을 둥글게 말아 바구니에 담기.</li>
+            <li>“몇 짝?” 손가락으로 함께 세고 마무리.</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">👀</span><p><span class="lb">눈맞춤 팁</span>양말은 <strong>아이 무릎 높이</strong>에 두고 엄마는 바닥에 앉으세요. 서서 내려다보면 아이는 물건보다 엄마 다리를 봅니다.</p></div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">8</span><div><h3>물 · 스펀지 옮기기</h3><span class="meta">24개월~ · 손끝 감각 · 집중</span></div></div>
+        <div class="block needs"><span class="lb">준비물</span><span class="chip">대야 2개</span><span class="chip">스펀지·수건</span><span class="chip">타월</span></div>
+        <div class="block"><p class="lb">놀이 순서</p>
+          <ol>
+            <li>대야 하나에 물을 담고, 스펀지로 물을 머금어 다른 대야로 옮기는 걸 보여 줍니다.</li>
+            <li>아이 손에 스펀지를 쥐여 주고 함께 짜 봅니다.</li>
+            <li>손등에 물방울을 한 방울 떨어뜨려 웃기.</li>
+            <li>“이번엔 엄마!” 하며 눈을 보고 손을 바꾸기.</li>
+            <li>마지막은 수건으로 함께 닦기 — 정리도 놀이입니다.</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">👀</span><p><span class="lb">눈맞춤 팁</span>물 묻은 손을 아이 앞에 내밀어 <strong>아이가 잡게</strong> 하세요. 손을 잡으려면 눈을 볼 수밖에 없습니다. 5분 안에 끝내고 바닥은 미리 타월로 깔아 두세요.</p></div>
+      </article>
+    </div>
+
+    <div class="sec">
+      <h2 class="sec-h"><span class="bar2"></span>우리 아이 맞춤 놀이 더 물어보기</h2>
+      <div class="ai">
+        <div class="ai-h">
+          <span class="tag">부모님만, 뒤에서 1분</span>
+          <h3>오늘 놀이가 너무 쉬웠거나, 아이가 안 좋아했다면</h3>
+        </div>
+        <p class="warn">⚠️ 아이 앞에서는 폰을 덮어 주세요. 이 준비는 아이가 낮잠·저녁에 잔 뒤, 엄마·아빠 시간에 하시면 됩니다.</p>
+        <div class="pbox" id="prompt-play">우리 아이는 [만 2세]이고, 소리보다 눈과 손으로 배우는 걸 좋아해요.
+집에 있는 물건(종이컵, 빨래집게, 수건, 색종이, 냄비뚜껑)만 써서 5분 안에 끝나는 아날로그 놀이 3가지를 만들어 주세요.
+
+각 놀이마다 이렇게 넣어 주세요.
+① 준비물 ② 놀이 순서 4단계 ③ 아이와 눈을 맞추는 팁 ④ 아이가 싫어할 때 멈추는 신호
+화면·소리 없이 몸으로 노는 놀이여야 하고, 문장은 짧고 쉬운 말로 써 주세요.
+우리 아이는 말보다 손짓으로 표현하는 편이라, 손짓으로 주고받는 방법도 알려 주세요.</div>
+        <div class="ai-btns">
+          <button class="btn" type="button" data-copy="prompt-play"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6 15V6a2 2 0 0 1 2-2h7"/></svg>문장 복사하기</button>
+          <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a>
+          <a class="btn ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기</a>
+        </div>
+        <p class="tip">복사한 뒤 [ ] 안의 나이만 우리 아이 것으로 바꿔 붙여넣으면 됩니다. 답이 마음에 안 들면 “더 짧고 쉽게 다시” 한마디만 보태세요.</p>
+      </div>
+    </div>
+
+    <div class="pfoot">
+      <button class="btn ghost" type="button" data-go="home">← 전체 메뉴</button>
+      <button class="btn dark" type="button" data-go="p2">다음 · 부모 정서 코칭 →</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 2. 부모 정서 코칭 ══════════ -->
+  <section class="page" id="p2" data-title="2. 부모 정서 코칭">
+    <div class="phead">
+      <p class="kicker">2 · 부모 정서 코칭</p>
+      <h1>아이가 울 때, 엄마·아빠의 한마디</h1>
+      <p class="pdesc">아이가 우는 건 엄마·아빠를 미워해서가 아니라, <strong>지금 이 순간을 말로 못 해서</strong>예요. 말보다 눈과 손이 먼저 닿으면 울음은 조금 짧아집니다.</p>
+    </div>
+    <div class="note"><b>모든 상황에 공통</b> · 앉아서 아이 눈높이로 · 아이 얼굴과 입이 잘 보이게 · 짧게 말하고 손짓을 함께 · 아이가 손짓하면 똑같이 따라 하기</div>
+
+    <div class="sec">
+      <h2 class="sec-h"><span class="bar2"></span>상황별 8가지</h2>
+
+      <article class="item">
+        <div class="item-h"><span class="n">1</span><div><h3>마트 바닥에 누워 떼쓸 때</h3></div></div>
+        <div class="block"><p class="lb">부모의 한마디</p>
+          <ol>
+            <li>“지금 많이 속상하지.” (이름을 부르고 아이 눈을 보며)</li>
+            <li>“여기서는 안 되니까, 안고 나가서 앉아서 이야기하자.”</li>
+            <li>“엄마는 여기 있어. 같이 앉자.” (손바닥을 펴서 내밀기)</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">🤲</span><p><span class="lb">표정 · 스킨십</span>바닥에 같이 앉아 눈을 3초 맞추고, 아이 등이나 손등을 천천히 토닥입니다. 고개를 크게 끄덕여 “듣고 있어”를 온몸으로 보여 주세요.</p></div>
+        <div class="tip">피하면 좋은 말 · “그럼 너 혼자 있어” / 등을 돌리고 말하기 / 사람들 많은 곳에서 아이 얼굴을 가리기</div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">2</span><div><h3>놀이를 끝내자고 하면 거절할 때</h3></div></div>
+        <div class="block"><p class="lb">부모의 한마디</p>
+          <ol>
+            <li>“정말 아깝지.” (아쉬운 표정을 함께 지어 주기)</li>
+            <li>“세 번 더! 엄마 손가락 봐.” (손가락 3개를 아이 눈앞에)</li>
+            <li>“마지막 한 번은 네가 ‘끝’ 신호 해 줄래?”</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">🤲</span><p><span class="lb">표정 · 스킨십</span>끝내기 전에 미리 예고하세요 — 3번 남았을 때 손가락 3개, 1번 남았을 때 1개. 끝낼 때는 안아 들고 “잘 놀았다”고 말해 주면 거절이 줄어듭니다.</p></div>
+        <div class="tip">피하면 좋은 말 · 갑자기 손에서 빼앗기 · “그만하라니까!”를 등지고 외치기</div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">3</span><div><h3>말이 안 나와 답답해할 때</h3></div></div>
+        <div class="block"><p class="lb">부모의 한마디</p>
+          <ol>
+            <li>“하고 싶은 게 있어서 속상했구나.”</li>
+            <li>“엄마가 같이 찾아볼까? 손으로 가리켜 줘.”</li>
+            <li>“천천히. 엄마 기다리고 있어.” (두 손을 무릎에 올리고)</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">🤲</span><p><span class="lb">표정 · 스킨십</span>아이가 손짓을 하면 <strong>2초 기다렸다가</strong> 똑같이 따라 해 보세요. 아이 손을 잡아 원하는 곳까지 같이 가 주는 것만으로도 답답함이 풀립니다.</p></div>
+        <div class="tip">피하면 좋은 말 · “말해 봐”를 반복하기 · 대신 다 해 주기 · 못 알아들었을 때 웃어넘기기</div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">4</span><div><h3>잠투정으로 칭얼거릴 때</h3></div></div>
+        <div class="block"><p class="lb">부모의 한마디</p>
+          <ol>
+            <li>“자기 싫지.” (목소리를 낮추고)</li>
+            <li>“조금 더 안고 있을까?” (팔을 벌려 물어보기)</li>
+            <li>“불 끄고 손전등 하나만 보고 자자.”</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">🤲</span><p><span class="lb">표정 · 스킨십</span>방을 어둡게, 같은 자리에서 같은 순서로 등만 토닥입니다. 큰 소리보다 느린 손길이 졸음을 부릅니다.</p></div>
+        <div class="tip">피하면 좋은 말 · 잠들 때 폰 화면 보여 주기 · “안 자면 나갈 거야” 하고 문을 열어 두기</div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">5</span><div><h3>병원 · 주사 앞에서 울 때</h3></div></div>
+        <div class="block"><p class="lb">부모의 한마디</p>
+          <ol>
+            <li>“무서운 건 당연해.”</li>
+            <li>“엄마 손 잡아. 하나, 둘, 셋 하면 끝나.”</li>
+            <li>“끝나면 여기서 안아 줄게.” (가슴을 손으로 가리키며)</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">🤲</span><p><span class="lb">표정 · 스킨십</span>집에서 병원 사진을 미리 보여 주고 선생님 얼굴을 알려 주세요. 진료실에서는 엄마 얼굴이 아이 눈높이에 오게 앉고, 손을 꼭 잡아 줍니다.</p></div>
+        <div class="tip">피하면 좋은 말 · “하나도 안 아파” (아프면 다음에 말을 못 믿게 됩니다) · “왜 이렇게 겁이 많아”</div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">6</span><div><h3>낯선 사람 · 새 장소가 어려울 때</h3></div></div>
+        <div class="block"><p class="lb">부모의 한마디</p>
+          <ol>
+            <li>“여기 처음이라 어색하지.”</li>
+            <li>“엄마 다리 뒤에 있어도 돼.” (다리를 가리키며)</li>
+            <li>“저기 선생님한테 손 흔들어 볼까? 엄마랑 같이.”</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">🤲</span><p><span class="lb">표정 · 스킨십</span>아이 어깨에 손을 올려 “여기 있어”를 몸으로 알려 주세요. 낯선 사람에게는 “조금 천천히 봐 주세요”라고 말해도 괜찮습니다.</p></div>
+        <div class="tip">피하면 좋은 말 · 억지로 인사시키기 · “쟤는 왜 저래”를 아이 앞에서 말하기</div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">7</span><div><h3>밥을 안 먹으려 할 때</h3></div></div>
+        <div class="block"><p class="lb">부모의 한마디</p>
+          <ol>
+            <li>“배가 부른가 보다.”</li>
+            <li>“한 입만 먹고 그만둘까?” (손가락 1개)</li>
+            <li>“엄마가 먼저 먹어 볼게. 같이 먹어 볼까?”</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">🤲</span><p><span class="lb">표정 · 스킨십</span>숟가락을 들기 전에 아이 눈을 보고 입을 크게 벌려 웃어 보이세요. 그릇은 작게, 한 번에 한 가지 음식만.</p></div>
+        <div class="tip">피하면 좋은 말 · 영상 틀어 놓고 먹이기 · “안 먹으면 굶어” · 숟가락을 입에 밀어 넣기</div>
+      </article>
+
+      <article class="item">
+        <div class="item-h"><span class="n">8</span><div><h3>씻기 · 옷 입기 싫어할 때</h3></div></div>
+        <div class="block"><p class="lb">부모의 한마디</p>
+          <ol>
+            <li>“물 싫지.” / “옷 갈아입기 싫지.”</li>
+            <li>“수건이랑 장난감 중에 뭐 들고 들어갈까?” (두 개만 보여 주기)</li>
+            <li>“네가 수건 고를래?” (고르는 순간 아이가 결정한 사람이 됩니다)</li>
+          </ol>
+        </div>
+        <div class="eyefix"><span class="ic" aria-hidden="true">🤲</span><p><span class="lb">표정 · 스킨십</span>순서를 손가락 3개로 미리 보여 주세요 — 수건, 물, 수건. 같은 순서를 매일 반복하면 아이가 예측하고 따라옵니다.</p></div>
+        <div class="tip">피하면 좋은 말 · 붙잡아 씻기기 · “안 씻으면 그냥 둘 거야” · 벌처럼 조용히 하라는 협박</div>
+      </article>
+    </div>
+
+    <div class="sec">
+      <div class="ai">
+        <div class="ai-h">
+          <span class="tag">부모님만, 뒤에서 1분</span>
+          <h3>오늘 우리 아이에게 맞는 말을 더 알고 싶다면</h3>
+        </div>
+        <p class="warn">⚠️ 아이 앞에서는 폰을 덮어 주세요. 아이가 잠든 뒤 1분이면 충분합니다.</p>
+        <div class="pbox" id="prompt-coach">우리 아이는 [만 2세]이고, 소리보다 눈과 손으로 대화해요.
+오늘 있었던 일: [마트에서 과자를 사 달라고 바닥에 누워 울었어요]
+
+이 상황에서 부모가 아이에게 할 수 있는 짧은 말 3가지를 만들어 주세요.
+① 아이 눈높이에서 할 첫마디 ② 아이가 진정될 때까지 기다리는 동안의 표정·손길 ③ 다음에 미리 알려 줄 예고 문장
+말은 10자 안팎으로 짧게, 어려운 낱말 없이 써 주세요.
+아이가 말로 표현하기 어려워하니 손짓·표정으로 함께 보여 줄 수 있는 방법도 2가지 알려 주세요.
+훈육보다 아이 마음을 먼저 읽어 주는 방향으로 써 주세요.</div>
+        <div class="ai-btns">
+          <button class="btn" type="button" data-copy="prompt-coach"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6 15V6a2 2 0 0 1 2-2h7"/></svg>문장 복사하기</button>
+          <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a>
+          <a class="btn ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pfoot">
+      <button class="btn ghost" type="button" data-go="home">← 전체 메뉴</button>
+      <button class="btn dark" type="button" data-go="p3">다음 · 그림책 →</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 3. 그림책 ══════════ -->
+  <section class="page" id="p3" data-title="3. 그림책 · 맞춤 동화">
+    <div class="phead">
+      <p class="kicker">3 · 그림책 · 맞춤 동화</p>
+      <h1>그림을 먼저 읽는 아이에게</h1>
+      <p class="pdesc">글자를 읽어 주는 것보다 <strong>그림을 가리키며 눈을 맞추는 것</strong>이 먼저예요. 8권은 상황별로 골랐습니다. 마지막에는 우리 아이 이름이 들어간 동화를 1분 만에 만드는 방법이 있어요.</p>
+    </div>
+    <div class="note"><b>읽을 때 3가지</b> · 아이를 무릎에 앉히고 책을 아이 눈높이에 · 글을 다 읽지 않아도 괜찮아요, 그림 속 동물을 손으로 가리키기 · 아이가 책장을 넘기고 싶어 하면 그대로 넘겨 주기</div>
+
+    <div class="sec">
+      <h2 class="sec-h"><span class="bar2"></span>연령·상황별 8권</h2>
+
+      <article class="book">
+        <div class="sp" aria-hidden="true">🌙</div>
+        <div class="bd">
+          <h3>달님 안녕</h3>
+          <p class="who">하야시 아키코 · 0~3세</p>
+          <p class="why">글자가 거의 없고 그림이 이야기를 다 합니다. 아이가 처음 “책을 본다”는 경험을 하기에 가장 좋은 책이에요. 밤 인사 “안녕”을 손 흔들기로 대신할 수 있습니다.</p>
+          <p class="how">읽는 법 · “달님이 안녕 하네” 하고 엄마가 손을 흔들면, 아이도 손을 흔들어요. 그 손이 첫 인사말이 됩니다.</p>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="sp" aria-hidden="true">🍎</div>
+        <div class="bd">
+          <h3>사과가 쿵!</h3>
+          <p class="who">다다 히로시 · 1~3세</p>
+          <p class="why">동물이 하나씩 늘어나는 반복 그림이라 수와 차례를 자연스럽게 배웁니다. 소리 대신 몸짓으로 “쿵!”을 표현할 수 있어요.</p>
+          <p class="how">읽는 법 · 동물이 나올 때마다 엄마가 그 동물 흉내를 크게 지어 주세요. “쿵!”은 책상을 손바닥으로 한 번 치는 것으로.</p>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="sp" aria-hidden="true">🐾</div>
+        <div class="bd">
+          <h3>누가 내 머리에 똥 쌌어?</h3>
+          <p class="who">베르너 홀츠바르트 · 2~5세</p>
+          <p class="why">웃음이 터지는 책입니다. 아이가 “웃어서 좋은 책”으로 기억하면 책과 가까워집니다. 표정 놀이로도 훌륭해요.</p>
+          <p class="how">읽는 법 · 두더지가 화난 얼굴, 놀란 얼굴을 엄마가 그대로 지어 보여 주고 아이에게 “너는 어떤 얼굴?” 하고 물어보세요.</p>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="sp" aria-hidden="true">☁️</div>
+        <div class="bd">
+          <h3>구름빵</h3>
+          <p class="who">백희나 · 3~6세</p>
+          <p class="why">상상이 그림으로 가득한 책이라 말이 없어도 이야기가 통해요. 가족이 함께 나오는 장면이 많아 “우리 집” 이야기로 이어 가기 좋습니다.</p>
+          <p class="how">읽는 법 · 책을 다 덮은 뒤 아이 손바닥에 구름을 하나 그려 주고 “이게 구름빵”이라고 해 보세요.</p>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="sp" aria-hidden="true">🍬</div>
+        <div class="bd">
+          <h3>알사탕</h3>
+          <p class="who">백희나 · 4~7세</p>
+          <p class="why">마음을 들여다보는 이야기라 감정 이야기를 시작하기 좋습니다. 소리 대신 마음을 ‘보는’ 이야기라는 점이 우리 아이와 특히 잘 맞아요.</p>
+          <p class="how">읽는 법 · 읽고 나서 “엄마 마음은 무슨 색 알사탕일까?” 하고 손으로 마음을 가리키며 물어보세요.</p>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="sp" aria-hidden="true">🐟</div>
+        <div class="bd">
+          <h3>무지개 물고기</h3>
+          <p class="who">마르쿠스 피스터 · 3~6세</p>
+          <p class="why">나눔과 친구 이야기. 반짝이는 비늘을 손으로 만지며 읽는 그림책이라 촉감으로도 즐거워요.</p>
+          <p class="how">읽는 법 · “비늘 하나 줄까?” 하며 아이 손바닥에서 손바닥으로 옮기는 놀이를 곁들이세요.</p>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="sp" aria-hidden="true">👹</div>
+        <div class="bd">
+          <h3>괴물들이 사는 나라</h3>
+          <p class="who">모리스 샌닥 · 4~8세</p>
+          <p class="why">화가 나서 엉뚱한 상상을 하는 아이의 마음을 그대로 인정해 주는 책입니다. 떼쓰는 날 한 권 읽어 주면 엄마도 아이도 숨이 트여요.</p>
+          <p class="how">읽는 법 · 괴물 얼굴을 엄마가 따라 지어 주고, 마지막 장면에서 꼭 안아 주세요. “화나도 괜찮아”가 전해집니다.</p>
+        </div>
+      </article>
+
+      <article class="book">
+        <div class="sp" aria-hidden="true">🍅</div>
+        <div class="bd">
+          <h3>난 토마토 절대 안 먹어</h3>
+          <p class="who">로렌 차일드 · 2~5세</p>
+          <p class="why">편식하는 아이의 마음을 웃음으로 풀어 줍니다. “싫어!”를 말하는 아이에게 “그래, 싫을 수 있어”를 먼저 보여 주는 책이에요.</p>
+          <p class="how">읽는 법 · 밥상에 올리기 전에 읽고, 책 속 음식 이름을 아이 손으로 가리키게 하세요. 먹기보다 이야기가 먼저입니다.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="sec">
+      <h2 class="sec-h"><span class="bar2"></span>우리 아이 이름이 나오는 1분 동화</h2>
+      <div class="ai">
+        <div class="ai-h">
+          <span class="tag">부모님만, 뒤에서 1분</span>
+          <h3>아이 이름과 좋아하는 동물만 넣으면 끝</h3>
+        </div>
+        <p class="warn">⚠️ 만든 이야기는 <strong>종이에 적어서</strong> 읽어 주세요. 아이 앞에서 화면으로 읽지 않습니다.</p>
+        <div class="pbox" id="prompt-story">우리 아이는 [만 3세]이고 이름은 [아이 이름]이에요. 좋아하는 동물은 [강아지]예요.
+오늘 저녁 읽어 줄 짧은 그림책 이야기를 만들어 주세요.
+
+- 4~6장면, 한 장면에 두 문장 이하
+- 아이 이름과 좋아하는 동물이 이야기 속에서 한 번씩 크게 활약
+- 무섭거나 슬픈 장면 없이, 마지막은 안아 주는 장면으로 끝나기
+- 어려운 낱말 없이, 그림만 봐도 이해되는 이야기
+- 장면마다 부모가 아이와 눈을 맞추고 할 수 있는 손동작·표정 힌트 1줄
+
+아이가 말보다 손짓과 표정으로 반응하는 편이니, 함께 몸으로 따라 할 수 있는 동작을 넣어 주세요.
+출력해서 읽을 수 있게 장면 번호를 붙여 순서대로 정리해 주세요.</div>
+        <div class="ai-btns">
+          <button class="btn" type="button" data-copy="prompt-story"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M6 15V6a2 2 0 0 1 2-2h7"/></svg>문장 복사하기</button>
+          <a class="btn ghost" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT 열기</a>
+          <a class="btn ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기</a>
+        </div>
+        <p class="tip">나온 이야기는 종이에 옮겨 적고, 아이가 좋아하는 동물 그림을 함께 그려 넣으면 세상에 하나뿐인 그림책이 됩니다.</p>
+      </div>
+    </div>
+
+    <div class="pfoot">
+      <button class="btn ghost" type="button" data-go="home">← 전체 메뉴</button>
+      <button class="btn dark" type="button" data-go="p4">다음 · 그림 한자 →</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 4. 그림 한자 ══════════ -->
+  <section class="page" id="p4" data-title="4. 그림 한자 24자">
+    <div class="phead">
+      <p class="kicker">4 · 그림 한자 24자</p>
+      <h1>글자가 아니라 그림으로 만나는 한자</h1>
+      <p class="pdesc">옛사람들은 산 모양을 보고 山을 만들었어요. 아이에게는 <strong>그림과 글자가 같은 것</strong>이라는 경험 하나면 충분합니다. 외우게 하지 마세요.</p>
+    </div>
+    <div class="note"><b>쓰지 않고 놉니다</b> · 손바닥에 손가락으로 그려 주기 · 아이 등에 그려 주고 “뭐게?” 놀이 · 몸으로 만들기(팔 벌리면 大) · 스케치북에 굵은 크레파스로 크게 한 번</div>
+
+    <div class="sec">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn" type="button" id="printHanja">🖨 A4로 인쇄하기 (24장 카드)</button>
+      </div>
+      <p class="tip" style="margin:0 0 12px">인쇄하면 흰 바탕에 검은 글씨 카드 24장이 나옵니다. 오려서 벽·문·냉장고에 붙여 두고 아이가 손으로 짚게 해 주세요.</p>
+      <div class="hgrid" id="hanjaGrid"></div>
+    </div>
+
+    <div class="pfoot">
+      <button class="btn ghost" type="button" data-go="home">← 전체 메뉴</button>
+      <button class="btn dark" type="button" data-go="p5">다음 · 감정 소통판 →</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 5. 감정 소통판 ══════════ -->
+  <section class="page" id="p5" data-title="5. 아이 감정 소통판">
+    <div class="phead">
+      <p class="kicker">5 · 아이 감정 소통판</p>
+      <h1>말 대신 손가락으로 짚는 마음</h1>
+      <p class="pdesc">화면보다 <strong>A4로 인쇄해서 냉장고·방문에 붙여 두고</strong> 아이가 손가락으로 짚게 해 주세요. 짚는 순간이 아이의 첫 문장입니다.</p>
+    </div>
+    <div class="note"><b>이렇게 쓰세요</b> · 아이가 짚으면 “그래, 속상했구나?” 하고 <strong>한 번 더</strong> 되물어 주세요 · 아이가 짚은 표정을 엄마 얼굴로 그대로 지어 주기 · 하루에 한 번, 자기 전에 “오늘 기분은?” 하고 짚어 보기</div>
+
+    <div class="sec">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="btn" type="button" id="printEmotion">🖨 A4로 인쇄하기 (표정 카드 8장)</button>
+      </div>
+      <div class="egrid" id="emotionGrid"></div>
+    </div>
+
+    <div class="pfoot">
+      <button class="btn ghost" type="button" data-go="home">← 전체 메뉴</button>
+      <button class="btn dark" type="button" data-go="p6">다음 · 쉬운 가정통신문 →</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 6. 쉬운 가정통신문 ══════════ -->
+  <section class="page" id="p6" data-title="6. 쉬운 가정통신문">
+    <div class="phead">
+      <p class="kicker">6 · 쉬운 가정통신문 · 알림장</p>
+      <h1>학교에서 온 어려운 안내문, 쉬운 말로</h1>
+      <p class="pdesc">가정통신문과 알림장을 <strong>짧고 쉬운 말</strong>로 바꿔 주는 앱이에요. 준비물·날짜·해야 할 일만 남겨서 폰으로 바로 확인할 수 있습니다.</p>
+    </div>
+
+    <a class="linkcard" href="https://moonflowergarden123-arch.github.io/lecture-board/easy-notice/" target="_blank" rel="noopener">
+      <span class="ic" aria-hidden="true">📩</span>
+      <span style="flex:1;min-width:0">
+        <b>쉬운 가정통신문 열기</b>
+        <small>사진을 찍거나 붙여넣으면 쉬운 말로 바뀝니다. 폰에서 바로 쓸 수 있어요.</small>
+      </span>
+      <svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
+
+    <div class="sec">
+      <h2 class="sec-h"><span class="bar2"></span>이럴 때 쓰세요</h2>
+      <div class="item">
+        <div class="block"><ol>
+          <li>알림장에 준비물이 여러 개 적혀 있을 때 — 무엇을 언제까지 준비하는지만 뽑아 보기</li>
+          <li>학교 행사 안내문이 길고 어려울 때 — 날짜·시간·장소만 남기기</li>
+          <li>가족에게 전달해야 할 때 — 아이에게 읽어 주기 좋은 짧은 문장으로 바꾸기</li>
+        </ol></div>
+      </div>
+      <p class="tip">아이와 함께 안내문을 볼 때는 <b>중요한 단어 2개</b>만 손가락으로 짚어 주세요. 다 읽어 주는 것보다 아이가 아는 단어가 하나 늘어나는 게 좋습니다.</p>
+    </div>
+
+    <div class="pfoot">
+      <button class="btn ghost" type="button" data-go="home">← 전체 메뉴</button>
+      <button class="btn dark" type="button" data-go="p7">다음 · 1분 쉼표 →</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 7. 1분 쉼표 ══════════ -->
+  <section class="page" id="p7" data-title="7. 1분 쉼표 & 도장판">
+    <div class="phead">
+      <p class="kicker">7 · 엄마·아빠 1분 쉼표</p>
+      <h1>오늘도 잘하고 계세요</h1>
+      <p class="pdesc">아이를 위한 시간이 아니라, <strong>엄마·아빠가 아이를 다시 만나는 시간</strong>입니다. 한 문장만 읽고 숨을 한 번 고르세요.</p>
+    </div>
+
+    <div class="relief">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span class="cnt" id="reliefCount">1 / 10</span>
+        <span class="cnt" style="color:#6F8093">☕ 1분</span>
+      </div>
+      <blockquote id="reliefText">오늘 하루도 아이 편이 되어 준 것만으로 충분해요. 잘하고 있어요.</blockquote>
+      <div class="dots" id="reliefDots" aria-hidden="true"></div>
+      <div class="relief-btns">
+        <button class="btn ghost" type="button" id="reliefPrev">← 이전</button>
+        <button class="btn" type="button" id="reliefNext">다음 문장 →</button>
+      </div>
+    </div>
+
+    <div class="stamps">
+      <h3>이번 주 칭찬 도장판</h3>
+      <p class="sub">아이와 아날로그 놀이를 <b>한 번</b> 할 때마다 별 하나를 찍어 주세요. 일곱 칸이 다 차면, 이번 주에 아이와 <b>일곱 번 눈을 맞춘</b> 주입니다.</p>
+      <div class="strow" id="stampRow" role="group" aria-label="별 도장 7칸"></div>
+      <div class="st-note">
+        <span id="stampNote">아직 0칸이에요. 오늘 하나 찍어 볼까요?</span>
+        <button class="tlink" type="button" id="stampReset">이번 주 지우기</button>
+      </div>
+    </div>
+
+    <div class="pfoot">
+      <button class="btn ghost" type="button" data-go="home">← 전체 메뉴</button>
+      <button class="btn dark" type="button" data-go="p1">1번 놀이부터 다시 보기</button>
+    </div>
+  </section>
+
+  <div class="appfoot">
+    <b>🌱 아이랑 눈맞춤 놀이집</b> · 충주성심학교 청주파견학급 유아 학부모님께 드리는 무료 자료<br>
+    만든 곳 · 더콘텐츠스쿨 (오현주) · 학부모 교육 시간에 함께 나눈 내용을 그대로 담았습니다. 자유롭게 인쇄해 나눠 주셔도 됩니다.
+  </div>
+</div>
+
+<!-- ══════════ 인쇄용 (화면에서는 보이지 않음) ══════════ -->
+<div id="print-sheets">
+  <section class="psheet" id="sheet-hanja">
+    <div class="ph"><b>그림 한자 24자 · 아이랑 눈맞춤 놀이집</b><small>오려서 벽에 붙여 두고 손으로 짚어 보세요.</small></div>
+    <div class="pgrid" id="hanjaPrint"></div>
+    <p class="pfootnote">충주성심학교 청주파견학급 유아 학부모님 · 더콘텐츠스쿨</p>
+  </section>
+
+  <section class="psheet" id="sheet-emotion">
+    <div class="ph"><b>아이 감정 소통판 · 8가지 마음</b><small>냉장고·방문에 붙이고 아이가 손가락으로 짚게 해 주세요.</small></div>
+    <div class="pgrid" id="emotionPrint"></div>
+    <p class="pfootnote">충주성심학교 청주파견학급 유아 학부모님 · 더콘텐츠스쿨</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ───── 그림 한자 24자 ───── */
+  var HANJA = [
+    {c:'山',m:'뫼 산',e:'⛰️',h:'산봉우리 세 개를 그대로 그린 글자',p:'손바닥에 손가락으로 뾰족뾰족 세 번 그려 보세요.'},
+    {c:'水',m:'물 수',e:'💧',h:'물이 흘러내리는 모양에서 왔어요',p:'물 마실 때 “물 수” 하고 손으로 흐르는 모양 그리기.'},
+    {c:'火',m:'불 화',e:'🔥',h:'불꽃이 위로 타오르는 모양',p:'촛불 대신 손가락 불꽃을 만들어 “불 화”.'},
+    {c:'木',m:'나무 목',e:'🌳',h:'줄기와 가지, 뿌리를 한 번에',p:'등에 나무를 그려 주고 “뭐게?” 놀이.'},
+    {c:'日',m:'해 일',e:'☀️',h:'동그란 해에 점 하나',p:'아침에 창문으로 해를 가리키며 “해 일”.'},
+    {c:'月',m:'달 월',e:'🌙',h:'초승달 모양을 그대로',p:'밤에 달을 보고 두 손으로 초승달 만들기.'},
+    {c:'人',m:'사람 인',e:'🧍',h:'걸어가는 사람의 두 다리',p:'아이를 세우고 다리 두 개를 짚으며 “사람 인”.'},
+    {c:'心',m:'마음 심',e:'💛',h:'심장이 뛰는 모양에서 왔어요',p:'아이 가슴에 손을 얹고 “마음 심”, 엄마 가슴도.'},
+    {c:'愛',m:'사랑 애',e:'❤️',h:'가운데에 ‘마음(心)’이 들어 있어요',p:'안아 주면서 “사랑 애”. 사랑은 마음에서 온다고 알려 주세요.'},
+    {c:'家',m:'집 가',e:'🏠',h:'지붕 아래에 돼지가 있는 집 — 옛날엔 집에서 돼지를 길렀어요',p:'손으로 지붕 모양을 만들고 “우리 집 가”.'},
+    {c:'手',m:'손 수',e:'✋',h:'다섯 손가락을 편 손 모양',p:'아이 손바닥을 펴고 손가락 하나씩 짚으며 “손 수”.'},
+    {c:'足',m:'발 족',e:'🦶',h:'발가락이 보이는 발 모양',p:'아이 발을 잡고 “발 족”, 엄마 발도 나란히.'},
+    {c:'口',m:'입 구',e:'👄',h:'동그랗게 벌린 입 모양',p:'입 모양을 크게 ‘오’ 하고 “입 구”.'},
+    {c:'耳',m:'귀 이',e:'👂',h:'귀 모양을 그대로 그렸어요',p:'아이 귀를 살짝 만지고 “귀 이”, 엄마 귀도.'},
+    {c:'目',m:'눈 목',e:'👀',h:'눈을 옆으로 눕힌 모양',p:'눈을 감았다 뜨며 “눈 목”, 눈 맞추고 웃기.'},
+    {c:'天',m:'하늘 천',e:'🌤️',h:'사람(大) 머리 위에 하늘 한 줄',p:'아이 머리 위를 쓰다듬으며 “하늘 천”.'},
+    {c:'地',m:'땅 지',e:'🏞️',h:'흙(土)에 소리를 붙여 만든 글자',p:'발을 바닥에 쿵쿵 디디며 “땅 지”.'},
+    {c:'花',m:'꽃 화',e:'🌸',h:'풀(艹) 아래에 꽃이 피는 모양',p:'두 손을 꽃처럼 펼쳐 얼굴에 대고 “꽃 화”.'},
+    {c:'鳥',m:'새 조',e:'🐦',h:'부리와 날개, 꽁지가 달린 새',p:'팔을 날개처럼 펄럭이며 “새 조”.'},
+    {c:'魚',m:'물고기 어',e:'🐟',h:'머리·몸·지느러미·꽁지가 다 있어요',p:'두 손을 모아 물고기처럼 헤엄치기.'},
+    {c:'大',m:'큰 대',e:'🙌',h:'팔을 벌린 사람 = 크다',p:'팔을 크게 벌려 몸으로 大 만들기.'},
+    {c:'小',m:'작을 소',e:'🤏',h:'작은 점 세 개',p:'새끼손가락 끝을 모아 “작아요”, 팔 벌려 “커요”.'},
+    {c:'王',m:'임금 왕',e:'👑',h:'하늘·사람·땅 세 줄을 한 줄로 꿰뚫은 글자',p:'머리·가슴·배를 짚으며 세 줄, 그리고 한 줄.'},
+    {c:'門',m:'문 문',e:'🚪',h:'양쪽 문짝이 열린 모양',p:'방문을 가리키며 “문 문”, 손으로 문 여는 시늉.'}
+  ];
+
+  /* ───── 감정 8가지 (얼굴 그림) ───── */
+  function face(k){
+    var s = '<svg viewBox="0 0 100 100" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+    s += '<circle cx="50" cy="50" r="38"/>';
+    if(k==='joy'){
+      s += '<path d="M32 44c2.6-4 7-4 9.6 0"/><path d="M58.4 44c2.6-4 7-4 9.6 0"/>'
+        +  '<path d="M35 62c4 7 26 7 30 0"/>'
+        +  '<circle cx="27" cy="56" r="3.6" stroke="none" fill="currentColor" opacity=".25"/><circle cx="73" cy="56" r="3.6" stroke="none" fill="currentColor" opacity=".25"/>';
+    } else if(k==='sad'){
+      s += '<path d="M30 47l10-4"/><path d="M70 47l-10-4"/>'
+        +  '<circle cx="39" cy="55" r="4" stroke="none" fill="currentColor"/><circle cx="61" cy="55" r="4" stroke="none" fill="currentColor"/>'
+        +  '<path d="M36 71c5-6 23-6 28 0"/>'
+        +  '<path d="M43 61c1.7 3.2 3.1 4.9 3.1 6.6a3.1 3.1 0 0 1-6.2 0c0-1.7 1.4-3.4 3.1-6.6z" fill="currentColor" stroke-width="2"/>';
+    } else if(k==='fear'){
+      s += '<circle cx="38" cy="46" r="7"/><circle cx="62" cy="46" r="7"/>'
+        +  '<circle cx="38" cy="45" r="2.6" stroke="none" fill="currentColor"/><circle cx="62" cy="45" r="2.6" stroke="none" fill="currentColor"/>'
+        +  '<ellipse cx="50" cy="68" rx="7" ry="9"/>'
+        +  '<path d="M28 30c4-2 8-2 11 0"/><path d="M61 30c3-2 7-2 11 0"/>';
+    } else if(k==='angry'){
+      s += '<path d="M30 40l13 6"/><path d="M70 40l-13 6"/>'
+        +  '<circle cx="39" cy="53" r="3.8" stroke="none" fill="currentColor"/><circle cx="61" cy="53" r="3.8" stroke="none" fill="currentColor"/>'
+        +  '<path d="M37 72c5-5 21-5 26 0"/>';
+    } else if(k==='sleep'){
+      s += '<path d="M31 52c3 4 7 4 10 0"/><path d="M59 52c3 4 7 4 10 0"/>'
+        +  '<ellipse cx="50" cy="68" rx="5" ry="6"/>'
+        +  '<text x="78" y="13" font-size="19" font-weight="800" fill="currentColor" stroke="none" text-anchor="middle">Z</text>';
+    } else if(k==='hug'){
+      s += '<path d="M32 44c2.6-4 7-4 9.6 0"/><path d="M58.4 44c2.6-4 7-4 9.6 0"/>'
+        +  '<path d="M38 62c4 6 20 6 24 0"/>'
+        +  '<path d="M22 84a40 40 0 0 1-13-32"/><path d="M78 84a40 40 0 0 0 13-32"/>';
+    } else if(k==='thanks'){
+      s += '<path d="M32 44c2.6-4 7-4 9.6 0"/><path d="M58.4 44c2.6-4 7-4 9.6 0"/>'
+        +  '<path d="M38 62c4 6 20 6 24 0"/>'
+        +  '<path d="M50 1l1.5 4.2 4.2 1.5-4.2 1.5L50 12.4l-1.5-4.2L44.3 6.7l4.2-1.5z" stroke-width="1.6"/>';
+    } else {
+      s += '<circle cx="39" cy="55" r="4" stroke="none" fill="currentColor"/><circle cx="61" cy="55" r="4" stroke="none" fill="currentColor"/>'
+        +  '<ellipse cx="50" cy="70" rx="5" ry="6"/>'
+        +  '<text x="84" y="20" font-size="23" font-weight="800" fill="currentColor" stroke="none" text-anchor="middle">?</text>';
+    }
+    return s + '</svg>';
+  }
+
+  var EMOTIONS = [
+    {k:'joy', n:'기뻐요', w:'웃으면서 두 손을 흔들 때', bg:'#FFF8EA'},
+    {k:'sad', n:'속상해요', w:'입이 삐죽, 눈에 물이 맺힐 때', bg:'#EFF6FF'},
+    {k:'fear', n:'무서워요', w:'몸이 굳고 엄마 뒤로 숨을 때', bg:'#F5F3FF'},
+    {k:'angry', n:'화나요', w:'얼굴이 빨개지고 발을 구를 때', bg:'#FFF1F3'},
+    {k:'sleep', n:'졸려요', w:'눈을 비비고 고개가 끄덕일 때', bg:'#F0FDFA'},
+    {k:'hug', n:'안아줘요', w:'두 팔을 벌려 매달릴 때', bg:'#ECFDF5'},
+    {k:'thanks', n:'고마워요', w:'두 손을 모으고 웃을 때', bg:'#FFF7ED'},
+    {k:'what', n:'궁금해요', w:'고개를 갸웃, 궁금할 때', bg:'#F8FAFC'}
+  ];
+
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* ───── 한자·감정 카드 그리기 ───── */
+  (function buildHanja(){
+    var screen = '', print = '';
+    HANJA.forEach(function(h){
+      screen += '<article class="hcard">'
+        + '<div class="hh"><span class="hchar" lang="zh-Hant">'+h.c+'</span><span class="hem" aria-hidden="true">'+h.e+'</span></div>'
+        + '<p class="hmean">'+h.m+'</p>'
+        + '<p class="hhint">'+h.h+'</p>'
+        + '<p class="hplay">손놀이 · '+h.p+'</p>'
+        + '</article>';
+      print += '<div class="pc"><div class="big" lang="zh-Hant">'+h.c+'</div>'
+        + '<div class="mean">'+h.m+'</div>'
+        + '<div class="hint">'+h.h+'</div></div>';
+    });
+    $('#hanjaGrid').innerHTML = screen;
+    $('#hanjaPrint').innerHTML = print;
+  })();
+
+  (function buildEmotion(){
+    var screen = '', print = '';
+    EMOTIONS.forEach(function(e){
+      screen += '<article class="ecard" style="background:'+e.bg+'">'
+        + face(e.k)
+        + '<p class="en">'+e.n+'</p>'
+        + '<p class="ew">'+e.w+'</p>'
+        + '</article>';
+      print += '<div class="pc">' + face(e.k)
+        + '<div class="word">'+e.n+'</div></div>';
+    });
+    $('#emotionGrid').innerHTML = screen;
+    $('#emotionPrint').innerHTML = print;
+  })();
+
+  /* ───── 화면 이동 ───── */
+  var pages = $$('.page');
+  var barCur = $('#barCur'), backBtn = $('#backBtn'), brand = $('#brand');
+
+  function go(id, push){
+    var p = document.getElementById(id);
+    if(!p) return;
+    pages.forEach(function(x){ x.classList.toggle('on', x === p); });
+    var isHome = id === 'home';
+    backBtn.hidden = isHome;
+    if(isHome){
+      brand.hidden = false;
+      barCur.textContent = '';
+    } else {
+      brand.hidden = true;
+      barCur.textContent = p.getAttribute('data-title') || '';
+    }
+    if(push && location.hash !== '#' + id){
+      try { history.pushState({p:id}, '', '#' + id); } catch(err){}
+    }
+    window.scrollTo(0, 0);
+    var h = p.querySelector('h1');
+    if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+  }
+
+  document.addEventListener('click', function(ev){
+    var b = ev.target.closest('[data-go]');
+    if(!b) return;
+    ev.preventDefault();
+    go(b.getAttribute('data-go'), true);
+  });
+
+  window.addEventListener('popstate', function(ev){
+    var id = (ev.state && ev.state.p) || (location.hash || '#home').slice(1) || 'home';
+    go(id, false);
+  });
+
+  var start = (location.hash || '').slice(1);
+  go(document.getElementById(start) ? start : 'home', false);
+
+  /* ───── 복사하기 ───── */
+  function flash(btn, ok){
+    var old = btn.getAttribute('data-label') || btn.textContent.trim();
+    btn.setAttribute('data-label', old);
+    if(ok){
+      btn.classList.add('ok');
+      btn.textContent = '복사했어요 ✓';
+    } else {
+      btn.textContent = '길게 눌러 복사해 주세요';
+    }
+    setTimeout(function(){
+      btn.classList.remove('ok');
+      btn.textContent = old;
+    }, 2200);
+  }
+
+  $$('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = document.getElementById(btn.getAttribute('data-copy'));
+      if(!box) return;
+      var text = box.innerText;
+      var done = function(){ flash(btn, true); };
+      var fail = function(){
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly','');
+          ta.style.position = 'fixed'; ta.style.top = '-1000px';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if(ok){ done(); } else { flash(btn, false); }
+        } catch(err){ flash(btn, false); }
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fail);
+      } else {
+        fail();
+      }
+    });
+  });
+
+  /* ───── 1분 쉼표 10문장 ───── */
+  var RELIEF = [
+    '오늘 하루도 아이 편이 되어 준 것만으로 충분해요. 잘하고 있어요.',
+    '말이 늦어 보여도, 아이는 지금 세상을 눈으로 한 장씩 찍어 두는 중이에요.',
+    '아이와 눈을 세 번 마주친 날이면, 그날 대화는 이미 충분했어요.',
+    '다른 집 아이와 비교하는 마음이 들면, 잠깐 숨을 고르고 아이 손을 잡아 보세요. 그 손이 대답해 줄 거예요.',
+    '오늘 소리 대신 표정을 크게 지어 준 것, 아이는 기억합니다.',
+    '지치는 건 사랑이 부족해서가 아니라, 사랑을 오래 써서예요. 오늘은 10분 먼저 누워도 괜찮아요.',
+    '내일 검사 결과나 상담 이야기가 있어도, 오늘 밤은 아이가 웃은 장면만 떠올려 보세요.',
+    '아이가 손짓 한 번 해 준 것, 그게 첫 문장이에요. 엄마·아빠는 그 문장의 첫 독자예요.',
+    '완벽한 부모는 없어요. 오늘 한 번 더 안아 준 부모가 여기 있어요.',
+    '5분 놀이는 아이를 위한 시간이 아니라, 엄마·아빠가 아이를 다시 만나는 시간이에요.'
+  ];
+  var ri = 0;
+  var rText = $('#reliefText'), rCount = $('#reliefCount'), rDots = $('#reliefDots');
+
+  function paintRelief(){
+    rText.textContent = RELIEF[ri];
+    rCount.textContent = (ri + 1) + ' / ' + RELIEF.length;
+    var dots = '';
+    for(var i = 0; i < RELIEF.length; i++){ dots += '<i' + (i === ri ? ' class="on"' : '') + '></i>'; }
+    rDots.innerHTML = dots;
+  }
+  paintRelief();
+  $('#reliefNext').addEventListener('click', function(){ ri = (ri + 1) % RELIEF.length; paintRelief(); });
+  $('#reliefPrev').addEventListener('click', function(){ ri = (ri - 1 + RELIEF.length) % RELIEF.length; paintRelief(); });
+
+  /* ───── 별 도장 7칸 (이 폰에 저장) ───── */
+  var KEY = 'sungsim-nunmajchum-stamps-v1';
+  var stamps = [false,false,false,false,false,false,false];
+
+  function loadStamps(){
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if(raw){
+        var arr = JSON.parse(raw);
+        if(Array.isArray(arr)){ for(var i = 0; i < 7; i++){ stamps[i] = !!arr[i]; } }
+      }
+    } catch(err){}
+  }
+  function saveStamps(){
+    try { window.localStorage.setItem(KEY, JSON.stringify(stamps)); } catch(err){}
+  }
+  function paintStamps(){
+    var row = $('#stampRow');
+    if(!row.children.length){
+      var html = '';
+      for(var i = 0; i < 7; i++){
+        html += '<button class="st" type="button" aria-pressed="false" aria-label="'+(i+1)+'번째 별">☆</button>';
+      }
+      row.innerHTML = html;
+      $$('.st', row).forEach(function(b, idx){
+        b.addEventListener('click', function(){
+          stamps[idx] = !stamps[idx];
+          b.setAttribute('aria-pressed', stamps[idx] ? 'true' : 'false');
+          b.textContent = stamps[idx] ? '★' : '☆';
+          saveStamps();
+          paintNote();
+        });
+      });
+    }
+    $$('.st', row).forEach(function(b, idx){
+      b.setAttribute('aria-pressed', stamps[idx] ? 'true' : 'false');
+      b.textContent = stamps[idx] ? '★' : '☆';
+    });
+    paintNote();
+  }
+  function paintNote(){
+    var n = stamps.filter(Boolean).length;
+    var note = $('#stampNote');
+    if(n === 0){ note.textContent = '아직 0칸이에요. 오늘 하나 찍어 볼까요?'; note.className = ''; }
+    else if(n < 7){ note.textContent = n + '칸 채웠어요. 이번 주 ' + n + '번 눈을 맞췄어요.'; note.className = ''; }
+    else { note.textContent = '일곱 칸 완성! 이번 주 아이와 일곱 번 놀았어요 👏'; note.className = 'done'; }
+  }
+  loadStamps();
+  paintStamps();
+  $('#stampReset').addEventListener('click', function(){
+    stamps = [false,false,false,false,false,false,false];
+    saveStamps();
+    paintStamps();
+  });
+
+  /* ───── A4 인쇄 (흑백) ───── */
+  function printSheet(id){
+    $$('.psheet').forEach(function(s){ s.classList.toggle('on', s.id === id); });
+    var done = function(){
+      $$('.psheet').forEach(function(s){ s.classList.remove('on'); });
+    };
+    window.addEventListener('afterprint', done, {once:true});
+    window.print();
+    setTimeout(done, 1200);
+  }
+  $('#printHanja').addEventListener('click', function(){ printSheet('sheet-hanja'); });
+  $('#printEmotion').addEventListener('click', function(){ printSheet('sheet-emotion'); });
+})();
+</script>
+</body>
+</html>
