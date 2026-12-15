@@ -202,6 +202,8 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
   transition:.16s;word-break:keep-all;
 }
 .opt:hover:not(:disabled){border-color:var(--ink);transform:translateY(-1px)}
+.opt:focus{outline:none}
+.opt:focus-visible{outline:3px solid var(--warm-2);outline-offset:2px}
 .opt:disabled{cursor:default}
 .opt.right{background:#E7F7EE;border-color:#4FA37B;color:#1E5C44}
 .opt.wrong{background:#FDEDEA;border-color:#E58D7B;color:#8E3B2A;opacity:.75}
