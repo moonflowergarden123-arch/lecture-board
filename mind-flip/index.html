@@ -126,8 +126,8 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
   content:"";position:absolute;inset:7px;border-radius:14px;
   border:1.5px dashed var(--tint-line);opacity:.9;pointer-events:none;
 }
-.front .art{width:100%;flex:0 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
-.front .art svg{width:100%;height:auto;max-height:100%;display:block}
+.front .art{width:100%;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.front .art img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;display:block;mix-blend-mode:multiply}
 .front .word{
   font-weight:800;font-size:clamp(17px,4.9vw,21px);letter-spacing:-.03em;color:var(--ink);
   word-break:keep-all;line-height:1.2;
@@ -156,7 +156,7 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
   width:40px;height:40px;flex:none;border-radius:13px;background:var(--tint);
   display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
-.back .bh .mini svg{width:38px;height:38px;display:block}
+.back .bh .mini img{width:38px;height:38px;object-fit:contain;display:block;mix-blend-mode:multiply}
 .back .bh .w{font-weight:800;font-size:16px;letter-spacing:-.03em;line-height:1.2}
 .back .def{
   font-size:14px;line-height:1.5;font-weight:800;color:var(--ink);
@@ -247,7 +247,7 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
 .draw-wrap .back .bh{flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:15px}
 .draw-wrap .back .bh .w{font-size:22px}
 .draw-wrap .back .bh .mini{width:130px;height:130px;border-radius:30px}
-.draw-wrap .back .bh .mini svg{width:124px;height:124px}
+.draw-wrap .back .bh .mini img{width:124px;height:124px;object-fit:contain;mix-blend-mode:multiply}
 .draw-wrap .back .def{font-size:16px;line-height:1.5}
 .draw-wrap .back .ex li{font-size:14.5px;line-height:1.6}
 .draw-wrap .back .say{font-size:14.5px;line-height:1.55;padding:11px 13px}
@@ -308,7 +308,7 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
   .ps-face{border:1px solid #000;padding:2mm;min-height:36mm;display:flex;flex-direction:column}
   .ps-face.front{justify-content:center;align-items:center;text-align:center}
   .ps-face .pi{width:19mm;height:19mm;margin:1mm auto 0}
-  .ps-face .pi svg{width:100%;height:100%;filter:grayscale(1)}
+  .ps-face .pi img{width:100%;height:100%;object-fit:contain;filter:grayscale(1);mix-blend-mode:multiply}
   .ps-face .pw{font-size:11pt;font-weight:800;margin-top:1.5mm}
   .ps-face .pc{font-size:6.5pt;margin-top:1mm;color:#333}
   .ps-tag{font-size:6pt;letter-spacing:.06em;margin:0 0 1mm;color:#000}
@@ -430,7 +430,7 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
   <footer class="foot">
     <div class="wrap">
       <p><b>『아홉 살 마음 사전』</b>(박성우 글·창비)에 담긴 마음 낱말 가운데, 아이와 부모가 함께 나누기 좋은 20개를 골랐어요.</p>
-      <p>쉬운 뜻, 생활 속 이야기, 부모님 한마디는 이 카드에서 새로 쓴 글이에요. 그림도 이 카드에서 그린 것이에요. 집에서도 교실에서도 마음껏 써 주세요.</p>
+      <p>쉬운 뜻, 생활 속 이야기, 부모님 한마디는 이 카드에서 새로 쓴 글이에요. 그림은 손으로 그린 원화의 선을 살려 새로 그린 것이에요. 집에서도 교실에서도 마음껏 써 주세요.</p>
       <p style="margin-top:12px;color:#A9B3C4">더콘텐츠스쿨 · 마음 카드 20</p>
     </div>
   </footer>
@@ -449,303 +449,12 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
 
 <script>
 /* ═══════════════════════════════════════════════════════════
-   그림 도구 — 동화풍 손그림 SVG
+   그림 — 손그림 일러스트 20장 (images/01~20.webp)
    ═══════════════════════════════════════════════════════════ */
-const SKIN  = '#FFE3D0';
-const SKIN2 = '#F2C3A4';
-const HAIR  = '#48342A';
-const INK   = '#3B2E28';
-const MOUTH = '#BF5648';
-const mir   = s => s + `<g transform="translate(200,0) scale(-1,1)">${s}</g>`;
-const heart = (x, y, s, f) => `<path d="M8 14C4 11 1 9 1 6a3.7 3.7 0 0 1 7-1.4A3.7 3.7 0 0 1 15 6c0 3-3 5-7 8z" transform="translate(${x - 8 * s},${y - 14 * s}) scale(${s})" fill="${f}"/>`;
-const spark = (x, y, s, f, o = 1) => `<path d="M8 0l2.2 5.8L16 8l-5.8 2.2L8 16l-2.2-5.8L0 8l5.8-2.2z" transform="translate(${x - 8 * s},${y - 8 * s}) scale(${s})" fill="${f}" opacity="${o}"/>`;
-const tear  = (x, y, s = 1, f = '#8FBDEB') => `<path d="M0-9c-4.5 6.5-7 10-7 13a7 7 0 0 0 14 0c0-3-2.5-6.5-7-13z" transform="translate(${x},${y}) scale(${s})" fill="${f}" opacity=".9"/>`;
-const drop  = (x, y, s = 1, f = '#9CC3E8') => `<path d="M0-7c-3.6 5-5.4 7.6-5.4 9.6a5.4 5.4 0 0 0 10.8 0c0-2-1.8-4.6-5.4-9.6z" transform="translate(${x},${y}) scale(${s})" fill="${f}" opacity=".85"/>`;
-
-/* 눈 */
-const EYES = {
-  sparkle: (x, y) => `<g><ellipse cx="${x}" cy="${y}" rx="5.8" ry="7.2" fill="${INK}"/><circle cx="${x + 2}" cy="${y - 2.6}" r="2.1" fill="#fff"/><circle cx="${x - 1.7}" cy="${y + 2.6}" r="1" fill="#fff" opacity=".7"/></g>`,
-  arch:    (x, y) => `<path d="M${x - 7.6} ${y + 1.8}q7.6-8 15.2 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
-  wide:    (x, y) => `<g><ellipse cx="${x}" cy="${y}" rx="7.2" ry="8.8" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="${x}" cy="${y + .8}" r="4.4" fill="${INK}"/><circle cx="${x + 1.7}" cy="${y - 1.4}" r="1.5" fill="#fff"/></g>`,
-  teary:   (x, y) => `<g><ellipse cx="${x}" cy="${y}" rx="6.3" ry="7.9" fill="${INK}"/><circle cx="${x + 2.1}" cy="${y - 2.7}" r="2.2" fill="#fff"/><ellipse cx="${x}" cy="${y + 4.6}" rx="3.4" ry="2" fill="#8FBDEB" opacity=".8"/></g>`,
-  sad:     (x, y) => `<g><ellipse cx="${x}" cy="${y + 1}" rx="5.9" ry="6.7" fill="${INK}"/><circle cx="${x + 1.7}" cy="${y - 1.5}" r="1.9" fill="#fff"/><path d="M${x - 7.8} ${y - 3.4}q7.6 2.6 15.6 .4" stroke="${INK}" stroke-width="2.3" fill="none" stroke-linecap="round"/></g>`,
-  half:    (x, y) => `<path d="M${x - 6.8} ${y + 2.6}a6.8 6.4 0 0 1 13.6 0q0 3.4-6.8 3.4t-6.8-3.4z" fill="${INK}"/>`,
-  side:    (x, y) => `<g><ellipse cx="${x}" cy="${y}" rx="6.5" ry="7.4" fill="#fff" stroke="${INK}" stroke-width="1.9"/><circle cx="${x + 2.5}" cy="${y - 1.4}" r="3.4" fill="${INK}"/><circle cx="${x + 3.7}" cy="${y - 2.8}" r="1.2" fill="#fff"/></g>`,
-  down:    (x, y) => `<g><ellipse cx="${x}" cy="${y}" rx="6.1" ry="7" fill="#fff" stroke="${INK}" stroke-width="1.8"/><circle cx="${x}" cy="${y + 2.6}" r="3.3" fill="${INK}"/><path d="M${x - 6.9} ${y - 4.6}q6.9 2.4 13.8 0" stroke="${INK}" stroke-width="2.1" fill="none" stroke-linecap="round"/></g>`,
-  swirl:   (x, y) => `<path d="M${x + 1} ${y + 3.6}a3.7 3.7 0 1 0-3.6-3.8 6.2 6.2 0 1 1 6.2 6.2" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
-};
-/* 눈썹 */
-const BROWS = {
-  calm:   () => `<path d="M111 96q7.6-3 15 0" stroke="${HAIR}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
-  up:     () => `<path d="M110.4 91.6q8.2-5.4 15.8-1.2" stroke="${HAIR}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
-  furrow: () => `<path d="M127.6 92.6q-10 1.4-17.2 7.6" stroke="${HAIR}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-  sad:    () => `<path d="M127 97.6q-10-4.8-16.6-1" stroke="${HAIR}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
-  flat:   () => `<path d="M111 96.4h15" stroke="${HAIR}" stroke-width="2.8" stroke-linecap="round"/>`
-};
-/* 입 */
-const MOUTH_S = {
-  smile: () => `<path d="M90 133q10 9.6 20 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
-  soft:  () => `<path d="M92.5 135q7.5 6.6 15 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
-  big:   () => `<g><path d="M85 131q15 22 30 0z" fill="${MOUTH}"/><path d="M92 142q8 6 16 0z" fill="#F08E8E"/></g>`,
-  cry:   () => `<g><path d="M88 132q12 4 24 0q-2.4 13-12 13t-12-13z" fill="${MOUTH}"/><path d="M95 140q5 4 10 0z" fill="#F08E8E"/></g>`,
-  o:     () => `<ellipse cx="100" cy="138" rx="5.4" ry="6.6" fill="${MOUTH}"/>`,
-  wavy:  () => `<path d="M88 137.5q6-6 12 0t12 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-  frown: () => `<path d="M89 140q11-9 22 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
-  grit:  () => `<g><path d="M88.5 135.5q11.5 4.4 23 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M93 137.6h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>`,
-  pout:  () => `<path d="M93 136.8q7-3.6 14 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-  flat:  () => `<path d="M91 137h18" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>`,
-  tiny:  () => `<path d="M96 136.6q4 3.6 8 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`
-};
-
-/* 아이 캐릭터 */
-function kid(o = {}) {
-  const eyes  = o.eyes  || 'sparkle';
-  const brows = o.brows || 'calm';
-  const mouth = o.mouth || 'smile';
-  const blush = o.blush == null ? .5 : o.blush;
-  const ex = EYES[eyes](118, 112);
-  const pair = o.sameEye ? `${ex}<g transform="translate(-36,0)">${ex}</g>` : ex + mir(ex);
-  const br = `<g>${BROWS[brows]()}${mir(BROWS[brows]())}</g>`;
-  return `
-  ${o.behind || ''}
-  <path d="M40 250c2-30 27-48 60-48s58 18 60 48z" fill="var(--tint-dot)" opacity=".9"/>
-  <rect x="90" y="152" width="20" height="26" rx="9" fill="${SKIN2}"/>
-  <circle cx="48" cy="116" r="9.5" fill="${SKIN}"/><circle cx="152" cy="116" r="9.5" fill="${SKIN}"/>
-  <path d="M100 60c28.7 0 52 23.3 52 52s-23.3 52-52 52-52-23.3-52-52 23.3-52 52-52z" fill="${SKIN}"/>
-  <path d="M54 100c-4-26 18-46 46-46 20 0 36 10 44 26-8 2-14-2-20-8-6 8-16 12-30 12-14 0-24-4-30-10-4 6-8 14-10 26z" fill="${HAIR}"/>
-  <path d="M100 56c7-8 15-10 20-6" fill="none" stroke="${HAIR}" stroke-width="5.4" stroke-linecap="round"/>
-  <path d="M86 70q11 6 22 4" stroke="#6B5240" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".5"/>
-  <ellipse cx="70" cy="126" rx="10" ry="6.4" fill="#FF9E93" opacity="${blush}"/>
-  <ellipse cx="130" cy="126" rx="10" ry="6.4" fill="#FF9E93" opacity="${blush}"/>
-  ${br}
-  ${pair}
-  ${MOUTH_S[mouth]()}
-  ${o.extra || ''}`;
-}
-
-/* 감정별 그림 */
-const ART = {
-  '감격스럽다': () => kid({ eyes: 'teary', brows: 'sad', mouth: 'big', blush: .72, extra: `
-    ${heart(52, 40, 1.7, '#F0765A')}${heart(150, 30, 1.35, '#F2A63B')}${heart(102, 16, 1.05, '#F0765A')}
-    ${spark(28, 88, 1, '#F2A63B', .9)}${spark(176, 94, .8, '#F2A63B', .9)}
-    <path d="M84 126q-4 14-1 24" stroke="#8FBDEB" stroke-width="4.2" fill="none" stroke-linecap="round" opacity=".9"/>
-    <path d="M116 126q4 14 1 24" stroke="#8FBDEB" stroke-width="4.2" fill="none" stroke-linecap="round" opacity=".9"/>
-    <ellipse cx="90" cy="198" rx="12" ry="8" fill="${SKIN}" transform="rotate(-14 90 198)"/>
-    <ellipse cx="110" cy="200" rx="12" ry="8" fill="${SKIN}" transform="rotate(14 110 200)"/>` }),
-
-  '뿌듯하다': () => kid({ eyes: 'sparkle', brows: 'up', mouth: 'smile', blush: .55, extra: `
-    <ellipse cx="167" cy="196" rx="12" ry="10" fill="${SKIN2}" transform="rotate(-24 167 196)"/>
-    <path d="M150 236c18-4 27-18 25-34-1-12-8-20-15-25" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>
-    <g>
-      <rect x="148" y="152" width="24" height="21" rx="10" fill="${SKIN}"/>
-      <path d="M154 157v11M161 157v11M168 158v9" stroke="${SKIN2}" stroke-width="1.7" stroke-linecap="round"/>
-      <path d="M150 171q-7 1-6 7" stroke="${SKIN}" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-    </g>
-    ${spark(178, 136, 1.15, '#F2A63B')}${spark(146, 116, .6, '#F2A63B', .85)}
-    ${spark(34, 76, .95, '#F2A63B', .9)}${spark(60, 44, .6, '#F0765A', .8)}` }),
-
-  '흐뭇하다': () => kid({ eyes: 'arch', brows: 'calm', mouth: 'soft', blush: .55, extra: `
-    <g>
-      <path d="M78 188h40l-3 29a9 9 0 0 1-9 8h-16a9 9 0 0 1-9-8z" fill="#fff" stroke="var(--tint-dot)" stroke-width="3.2" stroke-linejoin="round"/>
-      <ellipse cx="98" cy="189" rx="19" ry="4.4" fill="#E8B77A"/>
-      <path d="M120 196a9.5 9.5 0 0 1 0 18" stroke="var(--tint-dot)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-      <path d="M84 178c-4-5 4-8 0-13" stroke="#C2D3E2" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M96 176c-4-5 4-8 0-13" stroke="#C2D3E2" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-      <path d="M108 178c-4-5 4-8 0-13" stroke="#C2D3E2" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    </g>
-    <ellipse cx="72" cy="202" rx="9.5" ry="6.8" fill="${SKIN}"/>
-    <ellipse cx="124" cy="202" rx="9.5" ry="6.8" fill="${SKIN}"/>
-    ${heart(152, 58, .95, '#F0765A')}${spark(38, 62, .75, '#F2A63B', .9)}` }),
-
-  '벅차다': () => kid({ eyes: 'arch', brows: 'up', mouth: 'big', blush: .65, extra: `
-    <path d="M64 234c-13-16-19-32-19-46" stroke="${SKIN2}" stroke-width="13" fill="none" stroke-linecap="round"/>
-    <path d="M136 234c13-16 19-32 19-46" stroke="${SKIN2}" stroke-width="13" fill="none" stroke-linecap="round"/>
-    <circle cx="45" cy="184" r="8.6" fill="${SKIN}"/>
-    <circle cx="155" cy="184" r="8.6" fill="${SKIN}"/>
-    ${heart(100, 24, 1.55, '#F0765A')}
-    ${spark(38, 58, .9, '#F2A63B')}${spark(162, 58, .9, '#F2A63B')}
-    <circle cx="68" cy="40" r="3.4" fill="#6E95CC"/><circle cx="134" cy="46" r="3" fill="#4FA37B"/>
-    <circle cx="118" cy="14" r="2.6" fill="#F2A63B"/><circle cx="82" cy="22" r="2.4" fill="#F0765A"/>` }),
-
-  '후련하다': () => kid({ eyes: 'arch', brows: 'calm', mouth: 'soft', blush: .45, extra: `
-    <path d="M126 142q26 4 34 22" stroke="#9CC3E8" stroke-width="4.6" fill="none" stroke-linecap="round" opacity=".9"/>
-    <path d="M130 128q20-2 30 5" stroke="#9CC3E8" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".6"/>
-    <path d="M154 178q10-4 13-12" stroke="#BFD9EE" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
-    <g transform="translate(36,70) rotate(-24)"><path d="M0 0q12-10 22 0-10 10-22 0z" fill="#9BD9B4"/></g>
-    ${spark(170, 68, .8, '#6E95CC', .8)}` }),
-
-  '다행스럽다': () => kid({ eyes: 'arch', brows: 'up', mouth: 'soft', blush: .5, extra: `
-    <g transform="translate(160,58)">
-      <circle cx="0" cy="-9" r="8" fill="#66B98E"/><circle cx="9" cy="0" r="8" fill="#7FC9A0"/>
-      <circle cx="0" cy="9" r="8" fill="#66B98E"/><circle cx="-9" cy="0" r="8" fill="#7FC9A0"/>
-      <circle cx="0" cy="0" r="3.4" fill="#4F9C79"/>
-      <path d="M0 9q2 14-5 22" stroke="#4FA37B" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-    </g>
-    ${drop(80, 88, .85)}${spark(34, 108, .8, '#4FA37B', .8)}` }),
-
-  '정겹다': () => kid({ eyes: 'arch', brows: 'calm', mouth: 'soft', blush: .6, extra: `
-    <ellipse cx="100" cy="206" rx="26" ry="15" fill="#C98A4B" transform="rotate(-8 100 206)"/>
-    <ellipse cx="94" cy="201" rx="10" ry="5" fill="#DDA468" opacity=".75" transform="rotate(-8 94 201)"/>
-    <path d="M84 182c-5-7 5-11 0-18" stroke="#C2D3E2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    <path d="M100 178c-5-7 5-11 0-18" stroke="#C2D3E2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    <path d="M116 182c-5-7 5-11 0-18" stroke="#C2D3E2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    <ellipse cx="76" cy="194" rx="9.5" ry="6.8" fill="${SKIN}"/>
-    <ellipse cx="124" cy="194" rx="9.5" ry="6.8" fill="${SKIN}"/>
-    ${heart(46, 62, .9, '#F0765A')}${spark(158, 84, .7, '#F2A63B', .85)}` }),
-
-  '산뜻하다': () => kid({ eyes: 'sparkle', brows: 'up', mouth: 'smile', blush: .5, extra: `
-    <path d="M38 72q14-7 23 3-12 7-23-3z" fill="#7FC9A0"/>
-    <path d="M164 54q-13-8-23 1 11 8 23-1z" fill="#9BD9B4"/>
-    <path d="M28 152q11-8 21-2-9 8-21 2z" fill="#7FC9A0"/>
-    <path d="M150 122q19 2 26 15" stroke="#BFE0F2" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-    <g transform="translate(140,78)">
-      <circle cx="0" cy="0" r="4.6" fill="#F4A15D"/><circle cx="7.4" cy="3" r="4.6" fill="#F4A15D"/>
-      <circle cx="2" cy="8.4" r="4.6" fill="#F4A15D"/><circle cx="2.6" cy="4" r="2.6" fill="#FFD9A0"/>
-    </g>
-    ${spark(62, 46, .8, '#F2A63B', .9)}` }),
-
-  '서운하다': () => kid({ eyes: 'side', sameEye: true, brows: 'sad', mouth: 'pout', blush: .55, extra: `
-    <g transform="translate(30,22)">
-      <path d="M4 16a5 5 0 0 1 .5-9.6A7.2 7.2 0 0 1 18 8a4.6 4.6 0 0 1-1 9H5z" fill="#fff" stroke="#C7D6E6" stroke-width="1.4"/>
-      <path d="M8 22v6M14 22v6M20 22v6" stroke="#9CC3E8" stroke-width="2.6" stroke-linecap="round"/>
-    </g>
-    ${drop(134, 96, .7)}` }),
-
-  '억울하다': () => kid({ eyes: 'sparkle', brows: 'furrow', mouth: 'grit', blush: .7, extra: `
-    <path d="M30 98q-9-11 1-19-3-9 6-13" stroke="#F2A63B" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".75"/>
-    <path d="M170 98q9-11-1-19 3-9-6-13" stroke="#F2A63B" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".75"/>
-    <path d="M40 232c-7-17-6-33 2-46" stroke="${SKIN2}" stroke-width="13" fill="none" stroke-linecap="round"/>
-    <path d="M160 232c7-17 6-33-2-46" stroke="${SKIN2}" stroke-width="13" fill="none" stroke-linecap="round"/>
-    <circle cx="44" cy="180" r="11" fill="${SKIN}"/><circle cx="156" cy="180" r="11" fill="${SKIN}"/>
-    <path d="M52 172l6 4M48 186l7 1" stroke="${SKIN2}" stroke-width="2" stroke-linecap="round"/>
-    <path d="M148 172l-6 4M152 186l-7 1" stroke="${SKIN2}" stroke-width="2" stroke-linecap="round"/>` }),
-
-  '서럽다': () => kid({ eyes: 'teary', brows: 'sad', mouth: 'cry', blush: .62, extra: `
-    <path d="M84 118q-6 18-3 34" stroke="#8FBDEB" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
-    <path d="M116 118q6 18 3 34" stroke="#8FBDEB" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
-    <ellipse cx="100" cy="244" rx="48" ry="8" fill="#BFD9EE" opacity=".55"/>
-    <ellipse cx="84" cy="243" rx="10" ry="3" fill="#9CC3E8" opacity=".6"/>
-    <path d="M40 74q8-6 14 0-6 6-14 0z" fill="#BFD9EE" opacity=".8"/>` }),
-
-  '안쓰럽다': () => kid({ eyes: 'sad', brows: 'sad', mouth: 'tiny', blush: .45, extra: `
-    <path d="M146 226q9-11 7-24" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>
-    <circle cx="155" cy="198" r="8.2" fill="${SKIN}"/>
-    <g transform="translate(150,206)">
-      <ellipse cx="0" cy="20" rx="19" ry="13" fill="#E9C79A"/>
-      <path d="M-17 16q5-16 17-16t17 16" fill="#F3D6AE"/>
-      <circle cx="0" cy="-2" r="13" fill="#F9E0C0"/>
-      <path d="M-11-9l-3-12 12 5z" fill="#F9E0C0" stroke="#DFBA8C" stroke-width="1"/>
-      <path d="M11-9l3-12-12 5z" fill="#F9E0C0" stroke="#DFBA8C" stroke-width="1"/>
-      <circle cx="-4.6" cy="-3" r="2.1" fill="${INK}"/><circle cx="4.6" cy="-3" r="2.1" fill="${INK}"/>
-      <circle cx="-3.9" cy="-3.7" r=".7" fill="#fff"/><circle cx="5.3" cy="-3.7" r=".7" fill="#fff"/>
-      <path d="M-2.5 1.6q2.5 2.8 5 0" stroke="${INK}" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-      <path d="M-13 2q-7-1-6-7M13 2q7-1 6-7" stroke="#DFBA8C" stroke-width="1.3" fill="none" stroke-linecap="round"/>
-      <rect x="-8.5" y="9" width="17" height="7" rx="3.5" fill="#fff" stroke="#E58D7B" stroke-width="1.5" transform="rotate(-8 0 12.5)"/>
-      <path d="M1 9.2v6.6M-3.6 10.2l1.8 5.4M5.6 10.2l-1.8 5.4" stroke="#E58D7B" stroke-width="1" opacity=".85"/>
-    </g>
-    ${drop(70, 96, .6)}` }),
-
-  '부럽다': () => kid({ eyes: 'side', sameEye: true, brows: 'up', mouth: 'o', blush: .6, extra: `
-    ${spark(126, 90, .55, '#F2A63B')}${spark(160, 108, .45, '#F2A63B')}
-    <g transform="translate(152,208)">
-      <ellipse cx="0" cy="20" rx="18" ry="13" fill="#D9B68C"/>
-      <path d="M-16 18q4-16 16-16t16 16" fill="#EBD3B3"/>
-      <circle cx="0" cy="-1" r="12.5" fill="#F0DBC0"/>
-      <path d="M-11-5q-7-6-5-14 7 3 8 11z" fill="#B89368"/>
-      <path d="M11-5q7-6 5-14-7 3-8 11z" fill="#B89368"/>
-      <circle cx="-4" cy="-3" r="2" fill="${INK}"/><circle cx="4" cy="-3" r="2" fill="${INK}"/>
-      <ellipse cx="0" cy="3.4" rx="5" ry="3.6" fill="#FBF0E1"/>
-      <ellipse cx="0" cy="1.4" rx="2.2" ry="1.6" fill="${INK}"/>
-      <path d="M0 3.6v3.2" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M0 6.8q-3.4 3-7 1M0 6.8q3.4 3 7 1" stroke="${INK}" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-    </g>
-    ${heart(44, 52, .8, '#F0765A')}` }),
-
-  '심심하다': () => kid({ eyes: 'half', brows: 'flat', mouth: 'flat', blush: .35, extra: `
-    <path d="M60 238c-6-22-2-46 10-62" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>
-    <g transform="rotate(-12 78 156)"><rect x="68" y="146" width="21" height="19" rx="8.5" fill="${SKIN}"/>
-      <path d="M73 158h13" stroke="${SKIN2}" stroke-width="1.6" stroke-linecap="round"/></g>
-    <g transform="translate(146,228)">
-      <path d="M-20 12q-3-9 3-12" stroke="#8FC2A6" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-      <circle cx="-16" cy="3" r="1.5" fill="${INK}"/>
-      <ellipse cx="0" cy="8" rx="18" ry="9" fill="#B9D6C4"/>
-      <circle cx="10" cy="0" r="9.4" fill="#8FC2A6"/>
-      <path d="M10 0a5 5 0 1 1 5 5" stroke="#B9D6C4" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-    </g>
-    <circle cx="44" cy="58" r="2.6" fill="#B9C6D6"/><circle cx="62" cy="34" r="2" fill="#B9C6D6"/>
-    <circle cx="164" cy="44" r="2.2" fill="#B9C6D6"/>` }),
-
-  '조마조마하다': () => kid({ eyes: 'wide', brows: 'up', mouth: 'wavy', blush: .62, extra: `
-    ${drop(66, 94, .75)}${drop(134, 94, .75)}
-    <g transform="translate(18,114)">
-      <path d="M8 14C4 11 1 9 1 6a3.7 3.7 0 0 1 7-1.4A3.7 3.7 0 0 1 15 6c0 3-3 5-7 8z" fill="#F0765A" transform="scale(1.1)"/>
-    </g>
-    <path d="M14 142h10l4-8 5 14 4-6h12" stroke="#F0765A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <ellipse cx="88" cy="198" rx="11" ry="7.6" fill="${SKIN}" transform="rotate(-16 88 198)"/>
-    <ellipse cx="112" cy="198" rx="11" ry="7.6" fill="${SKIN}" transform="rotate(16 112 198)"/>` }),
-
-  '무섭다': () => kid({ eyes: 'wide', brows: 'up', mouth: 'o', blush: .3, behind: `
-    <g transform="translate(24,20)" opacity=".85">
-      <path d="M0 34c0-19 12-32 28-32s28 13 28 32z" fill="#6E7D96" opacity=".38"/>
-      <path d="M-4 34q32-8 64 0" stroke="#6E7D96" stroke-width="0" fill="none"/>
-      <circle cx="17" cy="20" r="4" fill="#fff" opacity=".95"/>
-      <circle cx="39" cy="20" r="4" fill="#fff" opacity=".95"/>
-      <circle cx="18.6" cy="20" r="1.8" fill="#3C4A63"/><circle cx="40.6" cy="20" r="1.8" fill="#3C4A63"/>
-    </g>`, extra: `
-    <ellipse cx="72" cy="132" rx="10" ry="8.4" fill="${SKIN}" transform="rotate(-18 72 132)"/>
-    <ellipse cx="128" cy="132" rx="10" ry="8.4" fill="${SKIN}" transform="rotate(18 128 132)"/>
-    <path d="M76 138v-7M70 140l1-7" stroke="${SKIN2}" stroke-width="1.4" stroke-linecap="round"/>
-    <path d="M124 138v-7M130 140l-1-7" stroke="${SKIN2}" stroke-width="1.4" stroke-linecap="round"/>
-    <g fill="#6E95CC" opacity=".85"><rect x="26" y="112" width="5" height="14" rx="2.5"/><circle cx="28.5" cy="132" r="3"/></g>` }),
-
-  '짜증나다': () => kid({ eyes: 'half', brows: 'furrow', mouth: 'grit', blush: .6, extra: `
-    <path d="M120 52q7-8 14 0t14 0" stroke="#F0705A" stroke-width="2.8" fill="none" stroke-linecap="round" transform="rotate(-12 134 52)"/>
-    <path d="M138 34q6-7 12 0t12 0" stroke="#F2A63B" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
-    <path d="M46 60q6-7 12 0t12 0" stroke="#F0705A" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>
-    <path d="M158 214c6-16 4-30-4-42" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>
-    <circle cx="152" cy="168" r="8" fill="${SKIN}"/>
-    <path d="M60 224c-4-16-2-28 4-38" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>` }),
-
-  '미안하다': () => kid({ eyes: 'down', brows: 'sad', mouth: 'tiny', blush: .55, extra: `
-    <ellipse cx="90" cy="200" rx="11.5" ry="7.8" fill="${SKIN}" transform="rotate(-18 90 200)"/>
-    <ellipse cx="110" cy="200" rx="11.5" ry="7.8" fill="${SKIN}" transform="rotate(18 110 200)"/>
-    <path d="M100 190q0 8 0 12" stroke="${SKIN2}" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-    ${drop(140, 96, .65)}` }),
-
-  '당황스럽다': () => kid({ eyes: 'swirl', brows: 'up', mouth: 'o', blush: .78, extra: `
-    <g stroke="#F2A63B" stroke-width="3.6" fill="none" stroke-linecap="round">
-      <path d="M152 60c0-8 12-9 12-1 0 4-6 5-6 10"/>
-    </g>
-    <circle cx="158" cy="78" r="2.8" fill="#F2A63B"/>
-    <g stroke="#F2A63B" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75">
-      <path d="M34 86c0-6 9-7 9-.8 0 3-4.5 3.8-4.5 7.5"/>
-    </g>
-    <circle cx="38.5" cy="99" r="2.2" fill="#F2A63B" opacity=".75"/>
-    <path d="M56 218c-9-12-11-24-8-34" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>
-    <path d="M144 218c9-12 11-24 8-34" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>
-    <circle cx="50" cy="176" r="8.4" fill="${SKIN}"/><circle cx="150" cy="176" r="8.4" fill="${SKIN}"/>` }),
-
-  '궁금하다': () => kid({ eyes: 'side', sameEye: true, brows: 'up', mouth: 'o', blush: .45, extra: `
-    <g transform="translate(150,168) rotate(-22)">
-      <circle cx="0" cy="0" r="15" fill="#EAF4FF" stroke="#6E95CC" stroke-width="4"/>
-      <path d="M11 11l15 15" stroke="#6E95CC" stroke-width="6.4" stroke-linecap="round"/>
-      <path d="M-5-5q6-4 10 1" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    </g>
-    <circle cx="132" cy="186" r="8" fill="${SKIN}"/>
-    <path d="M124 226q-4-16 4-30" stroke="${SKIN2}" stroke-width="11" fill="none" stroke-linecap="round"/>
-    <g stroke="#4FA37B" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".9">
-      <path d="M54 52c0-9 14-10 14-1 0 4.5-7 5.6-7 11"/>
-    </g>
-    <circle cx="61" cy="74" r="3" fill="#4FA37B" opacity=".9"/>
-    ${spark(172, 118, .7, '#4FA37B', .8)}` })
-};
-
-function illo(c, mode) {
-  const vb = mode === 'mini' ? '4 40 192 192' : '0 0 200 250';
-  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${c.w} 그림" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="100" cy="${mode === 'mini' ? 130 : 128}" r="${mode === 'mini' ? 88 : 88}" fill="var(--tint)"/>
-    ${ART[c.w]()}
-  </svg>`;
+function illo(c, mode){
+  const n = IMG_W[c.w] || '01';
+  const lazy = mode ? '' : ' loading="lazy"';
+  return `<img src="images/${n}.webp" alt="${c.w} 그림" width="512" height="512" decoding="async"${lazy}>`;
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -841,6 +550,9 @@ const CARDS = [
    ex:['개미는 겨울에 어디로 가는지 궁금해요.'],
    say:'같이 찾아보자. 네가 먼저 물어봐.'}
 ];
+
+/* 카드 순서 = 그림 번호 (images/01.webp ~ images/20.webp) */
+const IMG_W = Object.fromEntries(CARDS.map((c,i)=>[c.w, String(i+1).padStart(2,'0')]));
 
 /* 퀴즈용 이야기 (카드 뜻·예시와 겹치지 않게 새로 씀) */
 const QUIZ = {
