@@ -5,12 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <title>아홉 살 마음 사전 · 마음 카드 20</title>
-<meta name="description" content="아이와 부모가 함께 뒤집어 보는 마음 낱말 20장 플립 카드. 마음 맞히기 놀이와 종이 카드 인쇄까지.">
+<meta name="description" content="아이와 부모가 함께 뒤집어 보는 마음 낱말 20장 플립 카드. 그림과 함께 읽는 쉬운 뜻, 마음 맞히기 놀이, 종이 카드 인쇄까지.">
 <style>
-@font-face{font-family:'Paperlogy';font-weight:400;font-style:normal;font-display:swap;src:url('../study-note/fonts/Paperlogy-4Regular.woff') format('woff')}
-@font-face{font-family:'Paperlogy';font-weight:500;font-style:normal;font-display:swap;src:url('../study-note/fonts/Paperlogy-5Medium.woff') format('woff')}
-@font-face{font-family:'Paperlogy';font-weight:700;font-style:normal;font-display:swap;src:url('../study-note/fonts/Paperlogy-7Bold.woff') format('woff')}
-@font-face{font-family:'Paperlogy';font-weight:800;font-style:normal;font-display:swap;src:url('../study-note/fonts/Paperlogy-8ExtraBold.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:400;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-4Regular.woff2') format('woff2'),url('fonts/Paperlogy-4Regular.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:500;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-5Medium.woff2') format('woff2'),url('fonts/Paperlogy-5Medium.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:600;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-6SemiBold.woff2') format('woff2'),url('fonts/Paperlogy-6SemiBold.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:700;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-7Bold.woff2') format('woff2'),url('fonts/Paperlogy-7Bold.woff') format('woff')}
+@font-face{font-family:'Paperlogy';font-weight:800;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-8ExtraBold.woff2') format('woff2'),url('fonts/Paperlogy-8ExtraBold.woff') format('woff')}
+
+/* 페이퍼로지체 100% — 모든 글자에 빠짐없이 */
+*{font-family:'Paperlogy',sans-serif}
+body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,span,div,a,li,ul,ol,em,b,strong,small,label,nav,header,footer,section,main,article,figure,figcaption,blockquote,table,th,td{
+  font-family:'Paperlogy','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+}
 
 :root{
   --ink:#0F172A;
@@ -22,7 +29,7 @@
   --sad:#DDEAFB;       --sad-2:#6E95CC;    --sad-3:#33567F;
   --tense:#D9F2E4;     --tense-2:#4FA37B;  --tense-3:#24614A;
   --coral:#F0765A;
-  --card-h:340px;
+  --card-h:330px;
   --r:20px;
 }
 *{box-sizing:border-box}
@@ -50,7 +57,7 @@ h1{
   font-size:clamp(24px,7vw,42px);
 }
 h1 .dot{color:var(--coral)}
-.lead{margin:0 auto;max-width:26ch;font-size:13.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.lead{margin:0 auto;max-width:26ch;font-size:13.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
 body[data-view="quiz"] .hero,body[data-view="draw"] .hero{padding:14px 0 6px}
 body[data-view="quiz"] h1,body[data-view="draw"] h1{font-size:clamp(21px,5.6vw,28px);margin:7px 0 0}
 body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
@@ -73,7 +80,7 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
 .tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
 
 /* ── board controls ───────────────────── */
-.panelbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 11px}
+.panelbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;flex:1 1 auto}
 .chip{
   border:1.5px solid var(--line-2);background:#fff;color:var(--ink-2);
@@ -93,7 +100,7 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
 .btn.solid:hover{opacity:.88}
 
 /* ── card grid ────────────────────────── */
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:8px}
 .flip{
   position:relative;height:var(--card-h);padding:0;border:0;background:none;
   perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent;
@@ -110,67 +117,69 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
 }
 /* front */
 .front{
-  background:radial-gradient(120% 70% at 50% 4%,#fff 0%,rgba(255,255,255,0) 58%),var(--tint);
+  background:radial-gradient(120% 70% at 50% 4%,#fff 0%,rgba(255,255,255,0) 58%),#FFFDF9;
   border:1.5px solid var(--tint-line);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
-  text-align:center;padding:16px 12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;text-align:center;padding:10px 9px 14px;
 }
 .front::after{
-  content:"";position:absolute;inset:8px;border-radius:14px;
+  content:"";position:absolute;inset:7px;border-radius:14px;
   border:1.5px dashed var(--tint-line);opacity:.9;pointer-events:none;
 }
-.front .emoji{
-  display:grid;place-items:center;width:clamp(58px,17vw,72px);height:clamp(58px,17vw,72px);
-  border-radius:50%;background:#fff;box-shadow:0 5px 16px rgba(15,23,42,.07);
-  font-size:clamp(30px,9vw,40px);line-height:1;
-}
+.front .art{width:100%;flex:0 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.front .art svg{width:100%;height:auto;max-height:100%;display:block}
 .front .word{
-  font-weight:800;font-size:clamp(16px,4.8vw,20px);letter-spacing:-.025em;color:var(--ink);
-  word-break:keep-all;line-height:1.25;
+  font-weight:800;font-size:clamp(17px,4.9vw,21px);letter-spacing:-.03em;color:var(--ink);
+  word-break:keep-all;line-height:1.2;
 }
 .front .cat{
   font-size:10.5px;font-weight:700;color:var(--tint-ink);letter-spacing:.01em;
-  background:rgba(255,255,255,.72);border-radius:999px;padding:3px 10px;
+  background:var(--tint);border-radius:999px;padding:3px 10px;
 }
 .front .tap{
-  position:absolute;right:13px;bottom:12px;font-size:10.5px;font-weight:700;
-  color:var(--tint-ink);opacity:.6;z-index:2;
+  position:absolute;right:11px;bottom:9px;font-size:9.5px;font-weight:700;
+  color:var(--tint-ink);opacity:.5;z-index:2;
 }
 .flip:hover .inner{transform:translateY(-2px)}
 .flip:hover.flipped .inner{transform:rotateY(180deg) translateY(-2px)}
 /* back */
 .back{
   transform:rotateY(180deg);background:#fff;border:1.8px solid var(--tint-dot);
-  padding:13px 12px 12px;overflow-y:auto;overscroll-behavior:contain;
+  padding:13px 12px 14px;overflow-y:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;
   text-align:left;-webkit-overflow-scrolling:touch;
 }
 .back::-webkit-scrollbar{width:4px}
 .back::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px}
-.back .bh{display:flex;align-items:center;gap:5px;margin-bottom:7px}
-.back .bh .e{font-size:15px}
-.back .bh .w{font-weight:800;font-size:13px;letter-spacing:-.01em}
+.back .bh{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.back .bh .mini{
+  width:40px;height:40px;flex:none;border-radius:13px;background:var(--tint);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.back .bh .mini svg{width:38px;height:38px;display:block}
+.back .bh .w{font-weight:800;font-size:16px;letter-spacing:-.03em;line-height:1.2}
 .back .def{
-  font-size:12px;line-height:1.55;font-weight:700;color:var(--ink);
-  word-break:keep-all;margin:0 0 9px;
+  font-size:14px;line-height:1.5;font-weight:800;color:var(--ink);
+  word-break:keep-all;margin:0 0 10px;letter-spacing:-.02em;
 }
 .back .lab{
-  font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--tint-dot);
-  text-transform:uppercase;margin:0 0 3px;
+  font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--tint-dot);
+  margin:0 0 4px;
 }
-.back .ex{list-style:none;margin:0 0 9px;padding:0}
+.back .ex{list-style:none;margin:0 0 10px;padding:0}
 .back .ex li{
-  position:relative;font-size:11.5px;line-height:1.5;color:var(--ink-2);
-  padding-left:11px;margin-bottom:6px;word-break:keep-all;
+  position:relative;font-size:12.8px;line-height:1.55;color:var(--ink-2);
+  padding-left:11px;word-break:keep-all;
 }
 .back .ex li::before{
-  content:"";position:absolute;left:2px;top:7px;width:4px;height:4px;border-radius:50%;
-  background:var(--tint-dot);opacity:.7;
+  content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;border-radius:50%;
+  background:var(--tint-dot);opacity:.75;
 }
 .back .say{
-  background:var(--tint);border-radius:12px;padding:8px 10px;
-  font-size:11.5px;line-height:1.5;color:var(--ink);font-weight:700;word-break:keep-all;
+  margin-top:auto;background:var(--tint);border-radius:13px;padding:9px 11px;
+  font-size:12.8px;line-height:1.5;color:var(--ink);font-weight:700;word-break:keep-all;letter-spacing:-.01em;
 }
-.back .say span{display:block;font-size:9.5px;font-weight:800;color:var(--tint-ink);letter-spacing:.04em;margin-bottom:2px}
+.back .say span{display:block;font-size:9.5px;font-weight:800;color:var(--tint-ink);letter-spacing:.05em;margin-bottom:3px}
 
 /* colour sets */
 .c-warm{--tint:#FFF4E2;--tint-line:#FBE3C0;--tint-dot:#F2A63B;--tint-ink:#8A5A12}
@@ -230,7 +239,18 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
 
 /* ── draw ─────────────────────────────── */
 .draw-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin:18px 0 30px}
-.draw-wrap .flip{width:min(78vw,300px);height:390px}
+.draw-wrap .flip{width:min(86vw,320px);height:min(470px,72vh);min-height:410px}
+.draw-wrap .front{padding:12px 12px 15px}
+.draw-wrap .front .word{font-size:23px}
+.draw-wrap .back{padding:20px 16px 20px;justify-content:center}
+.draw-wrap .back .say{margin-top:0}
+.draw-wrap .back .bh{flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:15px}
+.draw-wrap .back .bh .w{font-size:22px}
+.draw-wrap .back .bh .mini{width:130px;height:130px;border-radius:30px}
+.draw-wrap .back .bh .mini svg{width:124px;height:124px}
+.draw-wrap .back .def{font-size:16px;line-height:1.5}
+.draw-wrap .back .ex li{font-size:14.5px;line-height:1.6}
+.draw-wrap .back .say{font-size:14.5px;line-height:1.55;padding:11px 13px}
 .draw-note{font-size:12.5px;color:var(--ink-3);text-align:center;line-height:1.6;word-break:keep-all;margin:0}
 .draw-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 
@@ -241,9 +261,7 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
 
 /* ── praise fx ────────────────────────── */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
-#fx .p{
-  position:absolute;font-size:24px;animation:fly 1.05s ease-out forwards;will-change:transform,opacity;
-}
+#fx .p{position:absolute;font-size:24px;animation:fly 1.05s ease-out forwards;will-change:transform,opacity}
 @keyframes fly{
   0%{opacity:0;transform:translate(-50%,0) scale(.5)}
   25%{opacity:1}
@@ -252,7 +270,7 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
 .pop{animation:pop .42s cubic-bezier(.2,1.5,.4,1)}
 @keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
 
-/* ── desktop ──────────────────────────── */
+/* ── responsive ───────────────────────── */
 @media(max-width:759px){
   .panelbar{display:block}
   .chips{display:grid;grid-template-columns:1fr 1fr;gap:7px}
@@ -261,14 +279,17 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
   .acts .btn{flex:1 1 0;padding:10px 4px;min-height:46px;display:flex;align-items:center;justify-content:center}
 }
 @media(min-width:760px){
-  :root{--card-h:286px}
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  :root{--card-h:404px;--r:22px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
   .tabs{padding:12px 16px;gap:10px}
   .tab{flex:0 0 auto;padding:11px 22px}
   .hero{padding:40px 0 18px}
-  .back .def{font-size:12.5px}
-  .back .ex li{font-size:12px}
-  .draw-wrap .flip{width:300px;height:400px}
+  .front .word{font-size:22px}
+  .back .bh .w{font-size:17px}
+  .back .def{font-size:14.5px}
+  .back .ex li{font-size:13.2px}
+  .back .say{font-size:13.2px}
+  .draw-wrap .flip{width:340px;height:500px}
 }
 
 /* ── print sheet ──────────────────────── */
@@ -284,19 +305,19 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
   .ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
   .ps-item{break-inside:avoid;page-break-inside:avoid}
   .ps-pair{display:grid;grid-template-columns:1fr 1fr;gap:2mm;border:1px dashed #666;padding:2mm}
-  .ps-face{border:1px solid #000;padding:2mm;min-height:32mm;display:flex;flex-direction:column}
+  .ps-face{border:1px solid #000;padding:2mm;min-height:36mm;display:flex;flex-direction:column}
   .ps-face.front{justify-content:center;align-items:center;text-align:center}
-  .ps-face .pe{font-size:16pt;line-height:1}
+  .ps-face .pi{width:19mm;height:19mm;margin:1mm auto 0}
+  .ps-face .pi svg{width:100%;height:100%;filter:grayscale(1)}
   .ps-face .pw{font-size:11pt;font-weight:800;margin-top:1.5mm}
   .ps-face .pc{font-size:6.5pt;margin-top:1mm;color:#333}
   .ps-tag{font-size:6pt;letter-spacing:.06em;margin:0 0 1mm;color:#000}
-  .ps-face .pd{font-size:7.5pt;font-weight:700;line-height:1.35;margin:0 0 1.5mm}
+  .ps-face .pd{font-size:8pt;font-weight:700;line-height:1.35;margin:0 0 1.5mm}
   .ps-face .pex{margin:0;padding:0;list-style:none}
-  .ps-face .pex li{font-size:6.8pt;line-height:1.35;margin-bottom:1mm}
+  .ps-face .pex li{font-size:7pt;line-height:1.35;margin-bottom:1mm}
   .ps-face .pex li::before{content:"· "}
-  .ps-face .psay{font-size:6.8pt;line-height:1.35;border-top:1px solid #000;padding-top:1mm;margin-top:auto}
+  .ps-face .psay{font-size:7pt;line-height:1.35;border-top:1px solid #000;padding-top:1mm;margin-top:auto}
   .ps-face .psay b{font-size:6pt;letter-spacing:.04em;display:block}
-  #print-sheet .pe{filter:grayscale(1)}
   .ps-cap{font-size:6.5pt;text-align:center;margin:1mm 0 0}
 }
 </style>
@@ -382,16 +403,16 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
         <button class="flip c-warm" id="draw-card" aria-label="오늘의 마음 카드">
           <div class="inner">
             <div class="face front">
-              <span class="emoji" id="d-emoji">💛</span>
+              <span class="art" id="d-art"></span>
               <span class="word" id="d-word">오늘의 마음</span>
               <span class="cat" id="d-cat">버튼을 눌러 뽑아 보세요</span>
               <span class="tap">톡, 뒤집기</span>
             </div>
             <div class="face back">
-              <div class="bh"><span class="e" id="d-be">💛</span><span class="w" id="d-bw">오늘의 마음</span></div>
-              <p class="def" id="d-def"></p>
+              <div class="bh"><span class="mini" id="d-mini"></span><span class="w" id="d-bw">오늘의 마음</span></div>
+              <p class="def" id="d-def">버튼을 눌러 오늘의 마음 카드를 뽑아 보세요.</p>
               <p class="lab">이런 때</p>
-              <ul class="ex" id="d-ex"></ul>
+              <ul class="ex" id="d-ex"><li>카드를 뽑으면 오늘의 이야기가 열려요.</li></ul>
               <div class="say"><span>부모님 한마디</span><em id="d-say" style="font-style:normal"></em></div>
             </div>
           </div>
@@ -409,7 +430,7 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
   <footer class="foot">
     <div class="wrap">
       <p><b>『아홉 살 마음 사전』</b>(박성우 글·창비)에 담긴 마음 낱말 가운데, 아이와 부모가 함께 나누기 좋은 20개를 골랐어요.</p>
-      <p>쉬운 뜻, 생활 속 이야기, 부모님 한마디는 이 카드에서 새로 쓴 글이에요. 집에서도 교실에서도 마음껏 써 주세요.</p>
+      <p>쉬운 뜻, 생활 속 이야기, 부모님 한마디는 이 카드에서 새로 쓴 글이에요. 그림도 이 카드에서 그린 것이에요. 집에서도 교실에서도 마음껏 써 주세요.</p>
       <p style="margin-top:12px;color:#A9B3C4">더콘텐츠스쿨 · 마음 카드 20</p>
     </div>
   </footer>
@@ -427,6 +448,309 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
 </section>
 
 <script>
+/* ═══════════════════════════════════════════════════════════
+   그림 도구 — 동화풍 손그림 SVG
+   ═══════════════════════════════════════════════════════════ */
+const SKIN  = '#FFE3D0';
+const SKIN2 = '#F2C3A4';
+const HAIR  = '#48342A';
+const INK   = '#3B2E28';
+const MOUTH = '#BF5648';
+const mir   = s => s + `<g transform="translate(200,0) scale(-1,1)">${s}</g>`;
+const heart = (x, y, s, f) => `<path d="M8 14C4 11 1 9 1 6a3.7 3.7 0 0 1 7-1.4A3.7 3.7 0 0 1 15 6c0 3-3 5-7 8z" transform="translate(${x - 8 * s},${y - 14 * s}) scale(${s})" fill="${f}"/>`;
+const spark = (x, y, s, f, o = 1) => `<path d="M8 0l2.2 5.8L16 8l-5.8 2.2L8 16l-2.2-5.8L0 8l5.8-2.2z" transform="translate(${x - 8 * s},${y - 8 * s}) scale(${s})" fill="${f}" opacity="${o}"/>`;
+const tear  = (x, y, s = 1, f = '#8FBDEB') => `<path d="M0-9c-4.5 6.5-7 10-7 13a7 7 0 0 0 14 0c0-3-2.5-6.5-7-13z" transform="translate(${x},${y}) scale(${s})" fill="${f}" opacity=".9"/>`;
+const drop  = (x, y, s = 1, f = '#9CC3E8') => `<path d="M0-7c-3.6 5-5.4 7.6-5.4 9.6a5.4 5.4 0 0 0 10.8 0c0-2-1.8-4.6-5.4-9.6z" transform="translate(${x},${y}) scale(${s})" fill="${f}" opacity=".85"/>`;
+
+/* 눈 */
+const EYES = {
+  sparkle: (x, y) => `<g><ellipse cx="${x}" cy="${y}" rx="5.8" ry="7.2" fill="${INK}"/><circle cx="${x + 2}" cy="${y - 2.6}" r="2.1" fill="#fff"/><circle cx="${x - 1.7}" cy="${y + 2.6}" r="1" fill="#fff" opacity=".7"/></g>`,
+  arch:    (x, y) => `<path d="M${x - 7.6} ${y + 1.8}q7.6-8 15.2 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
+  wide:    (x, y) => `<g><ellipse cx="${x}" cy="${y}" rx="7.2" ry="8.8" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="${x}" cy="${y + .8}" r="4.4" fill="${INK}"/><circle cx="${x + 1.7}" cy="${y - 1.4}" r="1.5" fill="#fff"/></g>`,
+  teary:   (x, y) => `<g><ellipse cx="${x}" cy="${y}" rx="6.3" ry="7.9" fill="${INK}"/><circle cx="${x + 2.1}" cy="${y - 2.7}" r="2.2" fill="#fff"/><ellipse cx="${x}" cy="${y + 4.6}" rx="3.4" ry="2" fill="#8FBDEB" opacity=".8"/></g>`,
+  sad:     (x, y) => `<g><ellipse cx="${x}" cy="${y + 1}" rx="5.9" ry="6.7" fill="${INK}"/><circle cx="${x + 1.7}" cy="${y - 1.5}" r="1.9" fill="#fff"/><path d="M${x - 7.8} ${y - 3.4}q7.6 2.6 15.6 .4" stroke="${INK}" stroke-width="2.3" fill="none" stroke-linecap="round"/></g>`,
+  half:    (x, y) => `<path d="M${x - 6.8} ${y + 2.6}a6.8 6.4 0 0 1 13.6 0q0 3.4-6.8 3.4t-6.8-3.4z" fill="${INK}"/>`,
+  side:    (x, y) => `<g><ellipse cx="${x}" cy="${y}" rx="6.5" ry="7.4" fill="#fff" stroke="${INK}" stroke-width="1.9"/><circle cx="${x + 2.5}" cy="${y - 1.4}" r="3.4" fill="${INK}"/><circle cx="${x + 3.7}" cy="${y - 2.8}" r="1.2" fill="#fff"/></g>`,
+  down:    (x, y) => `<g><ellipse cx="${x}" cy="${y}" rx="6.1" ry="7" fill="#fff" stroke="${INK}" stroke-width="1.8"/><circle cx="${x}" cy="${y + 2.6}" r="3.3" fill="${INK}"/><path d="M${x - 6.9} ${y - 4.6}q6.9 2.4 13.8 0" stroke="${INK}" stroke-width="2.1" fill="none" stroke-linecap="round"/></g>`,
+  swirl:   (x, y) => `<path d="M${x + 1} ${y + 3.6}a3.7 3.7 0 1 0-3.6-3.8 6.2 6.2 0 1 1 6.2 6.2" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+};
+/* 눈썹 */
+const BROWS = {
+  calm:   () => `<path d="M111 96q7.6-3 15 0" stroke="${HAIR}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
+  up:     () => `<path d="M110.4 91.6q8.2-5.4 15.8-1.2" stroke="${HAIR}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
+  furrow: () => `<path d="M127.6 92.6q-10 1.4-17.2 7.6" stroke="${HAIR}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  sad:    () => `<path d="M127 97.6q-10-4.8-16.6-1" stroke="${HAIR}" stroke-width="2.8" fill="none" stroke-linecap="round"/>`,
+  flat:   () => `<path d="M111 96.4h15" stroke="${HAIR}" stroke-width="2.8" stroke-linecap="round"/>`
+};
+/* 입 */
+const MOUTH_S = {
+  smile: () => `<path d="M90 133q10 9.6 20 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
+  soft:  () => `<path d="M92.5 135q7.5 6.6 15 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
+  big:   () => `<g><path d="M85 131q15 22 30 0z" fill="${MOUTH}"/><path d="M92 142q8 6 16 0z" fill="#F08E8E"/></g>`,
+  cry:   () => `<g><path d="M88 132q12 4 24 0q-2.4 13-12 13t-12-13z" fill="${MOUTH}"/><path d="M95 140q5 4 10 0z" fill="#F08E8E"/></g>`,
+  o:     () => `<ellipse cx="100" cy="138" rx="5.4" ry="6.6" fill="${MOUTH}"/>`,
+  wavy:  () => `<path d="M88 137.5q6-6 12 0t12 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  frown: () => `<path d="M89 140q11-9 22 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`,
+  grit:  () => `<g><path d="M88.5 135.5q11.5 4.4 23 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M93 137.6h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>`,
+  pout:  () => `<path d="M93 136.8q7-3.6 14 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  flat:  () => `<path d="M91 137h18" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>`,
+  tiny:  () => `<path d="M96 136.6q4 3.6 8 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+};
+
+/* 아이 캐릭터 */
+function kid(o = {}) {
+  const eyes  = o.eyes  || 'sparkle';
+  const brows = o.brows || 'calm';
+  const mouth = o.mouth || 'smile';
+  const blush = o.blush == null ? .5 : o.blush;
+  const ex = EYES[eyes](118, 112);
+  const pair = o.sameEye ? `${ex}<g transform="translate(-36,0)">${ex}</g>` : ex + mir(ex);
+  const br = `<g>${BROWS[brows]()}${mir(BROWS[brows]())}</g>`;
+  return `
+  ${o.behind || ''}
+  <path d="M40 250c2-30 27-48 60-48s58 18 60 48z" fill="var(--tint-dot)" opacity=".9"/>
+  <rect x="90" y="152" width="20" height="26" rx="9" fill="${SKIN2}"/>
+  <circle cx="48" cy="116" r="9.5" fill="${SKIN}"/><circle cx="152" cy="116" r="9.5" fill="${SKIN}"/>
+  <path d="M100 60c28.7 0 52 23.3 52 52s-23.3 52-52 52-52-23.3-52-52 23.3-52 52-52z" fill="${SKIN}"/>
+  <path d="M54 100c-4-26 18-46 46-46 20 0 36 10 44 26-8 2-14-2-20-8-6 8-16 12-30 12-14 0-24-4-30-10-4 6-8 14-10 26z" fill="${HAIR}"/>
+  <path d="M100 56c7-8 15-10 20-6" fill="none" stroke="${HAIR}" stroke-width="5.4" stroke-linecap="round"/>
+  <path d="M86 70q11 6 22 4" stroke="#6B5240" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".5"/>
+  <ellipse cx="70" cy="126" rx="10" ry="6.4" fill="#FF9E93" opacity="${blush}"/>
+  <ellipse cx="130" cy="126" rx="10" ry="6.4" fill="#FF9E93" opacity="${blush}"/>
+  ${br}
+  ${pair}
+  ${MOUTH_S[mouth]()}
+  ${o.extra || ''}`;
+}
+
+/* 감정별 그림 */
+const ART = {
+  '감격스럽다': () => kid({ eyes: 'teary', brows: 'sad', mouth: 'big', blush: .72, extra: `
+    ${heart(52, 40, 1.7, '#F0765A')}${heart(150, 30, 1.35, '#F2A63B')}${heart(102, 16, 1.05, '#F0765A')}
+    ${spark(28, 88, 1, '#F2A63B', .9)}${spark(176, 94, .8, '#F2A63B', .9)}
+    <path d="M84 126q-4 14-1 24" stroke="#8FBDEB" stroke-width="4.2" fill="none" stroke-linecap="round" opacity=".9"/>
+    <path d="M116 126q4 14 1 24" stroke="#8FBDEB" stroke-width="4.2" fill="none" stroke-linecap="round" opacity=".9"/>
+    <ellipse cx="90" cy="198" rx="12" ry="8" fill="${SKIN}" transform="rotate(-14 90 198)"/>
+    <ellipse cx="110" cy="200" rx="12" ry="8" fill="${SKIN}" transform="rotate(14 110 200)"/>` }),
+
+  '뿌듯하다': () => kid({ eyes: 'sparkle', brows: 'up', mouth: 'smile', blush: .55, extra: `
+    <ellipse cx="167" cy="196" rx="12" ry="10" fill="${SKIN2}" transform="rotate(-24 167 196)"/>
+    <path d="M150 236c18-4 27-18 25-34-1-12-8-20-15-25" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <g>
+      <rect x="148" y="152" width="24" height="21" rx="10" fill="${SKIN}"/>
+      <path d="M154 157v11M161 157v11M168 158v9" stroke="${SKIN2}" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M150 171q-7 1-6 7" stroke="${SKIN}" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+    </g>
+    ${spark(178, 136, 1.15, '#F2A63B')}${spark(146, 116, .6, '#F2A63B', .85)}
+    ${spark(34, 76, .95, '#F2A63B', .9)}${spark(60, 44, .6, '#F0765A', .8)}` }),
+
+  '흐뭇하다': () => kid({ eyes: 'arch', brows: 'calm', mouth: 'soft', blush: .55, extra: `
+    <g>
+      <path d="M78 188h40l-3 29a9 9 0 0 1-9 8h-16a9 9 0 0 1-9-8z" fill="#fff" stroke="var(--tint-dot)" stroke-width="3.2" stroke-linejoin="round"/>
+      <ellipse cx="98" cy="189" rx="19" ry="4.4" fill="#E8B77A"/>
+      <path d="M120 196a9.5 9.5 0 0 1 0 18" stroke="var(--tint-dot)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <path d="M84 178c-4-5 4-8 0-13" stroke="#C2D3E2" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M96 176c-4-5 4-8 0-13" stroke="#C2D3E2" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M108 178c-4-5 4-8 0-13" stroke="#C2D3E2" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <ellipse cx="72" cy="202" rx="9.5" ry="6.8" fill="${SKIN}"/>
+    <ellipse cx="124" cy="202" rx="9.5" ry="6.8" fill="${SKIN}"/>
+    ${heart(152, 58, .95, '#F0765A')}${spark(38, 62, .75, '#F2A63B', .9)}` }),
+
+  '벅차다': () => kid({ eyes: 'arch', brows: 'up', mouth: 'big', blush: .65, extra: `
+    <path d="M64 234c-13-16-19-32-19-46" stroke="${SKIN2}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M136 234c13-16 19-32 19-46" stroke="${SKIN2}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <circle cx="45" cy="184" r="8.6" fill="${SKIN}"/>
+    <circle cx="155" cy="184" r="8.6" fill="${SKIN}"/>
+    ${heart(100, 24, 1.55, '#F0765A')}
+    ${spark(38, 58, .9, '#F2A63B')}${spark(162, 58, .9, '#F2A63B')}
+    <circle cx="68" cy="40" r="3.4" fill="#6E95CC"/><circle cx="134" cy="46" r="3" fill="#4FA37B"/>
+    <circle cx="118" cy="14" r="2.6" fill="#F2A63B"/><circle cx="82" cy="22" r="2.4" fill="#F0765A"/>` }),
+
+  '후련하다': () => kid({ eyes: 'arch', brows: 'calm', mouth: 'soft', blush: .45, extra: `
+    <path d="M126 142q26 4 34 22" stroke="#9CC3E8" stroke-width="4.6" fill="none" stroke-linecap="round" opacity=".9"/>
+    <path d="M130 128q20-2 30 5" stroke="#9CC3E8" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".6"/>
+    <path d="M154 178q10-4 13-12" stroke="#BFD9EE" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+    <g transform="translate(36,70) rotate(-24)"><path d="M0 0q12-10 22 0-10 10-22 0z" fill="#9BD9B4"/></g>
+    ${spark(170, 68, .8, '#6E95CC', .8)}` }),
+
+  '다행스럽다': () => kid({ eyes: 'arch', brows: 'up', mouth: 'soft', blush: .5, extra: `
+    <g transform="translate(160,58)">
+      <circle cx="0" cy="-9" r="8" fill="#66B98E"/><circle cx="9" cy="0" r="8" fill="#7FC9A0"/>
+      <circle cx="0" cy="9" r="8" fill="#66B98E"/><circle cx="-9" cy="0" r="8" fill="#7FC9A0"/>
+      <circle cx="0" cy="0" r="3.4" fill="#4F9C79"/>
+      <path d="M0 9q2 14-5 22" stroke="#4FA37B" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    </g>
+    ${drop(80, 88, .85)}${spark(34, 108, .8, '#4FA37B', .8)}` }),
+
+  '정겹다': () => kid({ eyes: 'arch', brows: 'calm', mouth: 'soft', blush: .6, extra: `
+    <ellipse cx="100" cy="206" rx="26" ry="15" fill="#C98A4B" transform="rotate(-8 100 206)"/>
+    <ellipse cx="94" cy="201" rx="10" ry="5" fill="#DDA468" opacity=".75" transform="rotate(-8 94 201)"/>
+    <path d="M84 182c-5-7 5-11 0-18" stroke="#C2D3E2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M100 178c-5-7 5-11 0-18" stroke="#C2D3E2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M116 182c-5-7 5-11 0-18" stroke="#C2D3E2" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="76" cy="194" rx="9.5" ry="6.8" fill="${SKIN}"/>
+    <ellipse cx="124" cy="194" rx="9.5" ry="6.8" fill="${SKIN}"/>
+    ${heart(46, 62, .9, '#F0765A')}${spark(158, 84, .7, '#F2A63B', .85)}` }),
+
+  '산뜻하다': () => kid({ eyes: 'sparkle', brows: 'up', mouth: 'smile', blush: .5, extra: `
+    <path d="M38 72q14-7 23 3-12 7-23-3z" fill="#7FC9A0"/>
+    <path d="M164 54q-13-8-23 1 11 8 23-1z" fill="#9BD9B4"/>
+    <path d="M28 152q11-8 21-2-9 8-21 2z" fill="#7FC9A0"/>
+    <path d="M150 122q19 2 26 15" stroke="#BFE0F2" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+    <g transform="translate(140,78)">
+      <circle cx="0" cy="0" r="4.6" fill="#F4A15D"/><circle cx="7.4" cy="3" r="4.6" fill="#F4A15D"/>
+      <circle cx="2" cy="8.4" r="4.6" fill="#F4A15D"/><circle cx="2.6" cy="4" r="2.6" fill="#FFD9A0"/>
+    </g>
+    ${spark(62, 46, .8, '#F2A63B', .9)}` }),
+
+  '서운하다': () => kid({ eyes: 'side', sameEye: true, brows: 'sad', mouth: 'pout', blush: .55, extra: `
+    <g transform="translate(30,22)">
+      <path d="M4 16a5 5 0 0 1 .5-9.6A7.2 7.2 0 0 1 18 8a4.6 4.6 0 0 1-1 9H5z" fill="#fff" stroke="#C7D6E6" stroke-width="1.4"/>
+      <path d="M8 22v6M14 22v6M20 22v6" stroke="#9CC3E8" stroke-width="2.6" stroke-linecap="round"/>
+    </g>
+    ${drop(134, 96, .7)}` }),
+
+  '억울하다': () => kid({ eyes: 'sparkle', brows: 'furrow', mouth: 'grit', blush: .7, extra: `
+    <path d="M30 98q-9-11 1-19-3-9 6-13" stroke="#F2A63B" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".75"/>
+    <path d="M170 98q9-11-1-19 3-9-6-13" stroke="#F2A63B" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".75"/>
+    <path d="M40 232c-7-17-6-33 2-46" stroke="${SKIN2}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M160 232c7-17 6-33-2-46" stroke="${SKIN2}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <circle cx="44" cy="180" r="11" fill="${SKIN}"/><circle cx="156" cy="180" r="11" fill="${SKIN}"/>
+    <path d="M52 172l6 4M48 186l7 1" stroke="${SKIN2}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M148 172l-6 4M152 186l-7 1" stroke="${SKIN2}" stroke-width="2" stroke-linecap="round"/>` }),
+
+  '서럽다': () => kid({ eyes: 'teary', brows: 'sad', mouth: 'cry', blush: .62, extra: `
+    <path d="M84 118q-6 18-3 34" stroke="#8FBDEB" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+    <path d="M116 118q6 18 3 34" stroke="#8FBDEB" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+    <ellipse cx="100" cy="244" rx="48" ry="8" fill="#BFD9EE" opacity=".55"/>
+    <ellipse cx="84" cy="243" rx="10" ry="3" fill="#9CC3E8" opacity=".6"/>
+    <path d="M40 74q8-6 14 0-6 6-14 0z" fill="#BFD9EE" opacity=".8"/>` }),
+
+  '안쓰럽다': () => kid({ eyes: 'sad', brows: 'sad', mouth: 'tiny', blush: .45, extra: `
+    <path d="M146 226q9-11 7-24" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="155" cy="198" r="8.2" fill="${SKIN}"/>
+    <g transform="translate(150,206)">
+      <ellipse cx="0" cy="20" rx="19" ry="13" fill="#E9C79A"/>
+      <path d="M-17 16q5-16 17-16t17 16" fill="#F3D6AE"/>
+      <circle cx="0" cy="-2" r="13" fill="#F9E0C0"/>
+      <path d="M-11-9l-3-12 12 5z" fill="#F9E0C0" stroke="#DFBA8C" stroke-width="1"/>
+      <path d="M11-9l3-12-12 5z" fill="#F9E0C0" stroke="#DFBA8C" stroke-width="1"/>
+      <circle cx="-4.6" cy="-3" r="2.1" fill="${INK}"/><circle cx="4.6" cy="-3" r="2.1" fill="${INK}"/>
+      <circle cx="-3.9" cy="-3.7" r=".7" fill="#fff"/><circle cx="5.3" cy="-3.7" r=".7" fill="#fff"/>
+      <path d="M-2.5 1.6q2.5 2.8 5 0" stroke="${INK}" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M-13 2q-7-1-6-7M13 2q7-1 6-7" stroke="#DFBA8C" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <rect x="-8.5" y="9" width="17" height="7" rx="3.5" fill="#fff" stroke="#E58D7B" stroke-width="1.5" transform="rotate(-8 0 12.5)"/>
+      <path d="M1 9.2v6.6M-3.6 10.2l1.8 5.4M5.6 10.2l-1.8 5.4" stroke="#E58D7B" stroke-width="1" opacity=".85"/>
+    </g>
+    ${drop(70, 96, .6)}` }),
+
+  '부럽다': () => kid({ eyes: 'side', sameEye: true, brows: 'up', mouth: 'o', blush: .6, extra: `
+    ${spark(126, 90, .55, '#F2A63B')}${spark(160, 108, .45, '#F2A63B')}
+    <g transform="translate(152,208)">
+      <ellipse cx="0" cy="20" rx="18" ry="13" fill="#D9B68C"/>
+      <path d="M-16 18q4-16 16-16t16 16" fill="#EBD3B3"/>
+      <circle cx="0" cy="-1" r="12.5" fill="#F0DBC0"/>
+      <path d="M-11-5q-7-6-5-14 7 3 8 11z" fill="#B89368"/>
+      <path d="M11-5q7-6 5-14-7 3-8 11z" fill="#B89368"/>
+      <circle cx="-4" cy="-3" r="2" fill="${INK}"/><circle cx="4" cy="-3" r="2" fill="${INK}"/>
+      <ellipse cx="0" cy="3.4" rx="5" ry="3.6" fill="#FBF0E1"/>
+      <ellipse cx="0" cy="1.4" rx="2.2" ry="1.6" fill="${INK}"/>
+      <path d="M0 3.6v3.2" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M0 6.8q-3.4 3-7 1M0 6.8q3.4 3 7 1" stroke="${INK}" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    </g>
+    ${heart(44, 52, .8, '#F0765A')}` }),
+
+  '심심하다': () => kid({ eyes: 'half', brows: 'flat', mouth: 'flat', blush: .35, extra: `
+    <path d="M60 238c-6-22-2-46 10-62" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <g transform="rotate(-12 78 156)"><rect x="68" y="146" width="21" height="19" rx="8.5" fill="${SKIN}"/>
+      <path d="M73 158h13" stroke="${SKIN2}" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g transform="translate(146,228)">
+      <path d="M-20 12q-3-9 3-12" stroke="#8FC2A6" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <circle cx="-16" cy="3" r="1.5" fill="${INK}"/>
+      <ellipse cx="0" cy="8" rx="18" ry="9" fill="#B9D6C4"/>
+      <circle cx="10" cy="0" r="9.4" fill="#8FC2A6"/>
+      <path d="M10 0a5 5 0 1 1 5 5" stroke="#B9D6C4" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    </g>
+    <circle cx="44" cy="58" r="2.6" fill="#B9C6D6"/><circle cx="62" cy="34" r="2" fill="#B9C6D6"/>
+    <circle cx="164" cy="44" r="2.2" fill="#B9C6D6"/>` }),
+
+  '조마조마하다': () => kid({ eyes: 'wide', brows: 'up', mouth: 'wavy', blush: .62, extra: `
+    ${drop(66, 94, .75)}${drop(134, 94, .75)}
+    <g transform="translate(18,114)">
+      <path d="M8 14C4 11 1 9 1 6a3.7 3.7 0 0 1 7-1.4A3.7 3.7 0 0 1 15 6c0 3-3 5-7 8z" fill="#F0765A" transform="scale(1.1)"/>
+    </g>
+    <path d="M14 142h10l4-8 5 14 4-6h12" stroke="#F0765A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="88" cy="198" rx="11" ry="7.6" fill="${SKIN}" transform="rotate(-16 88 198)"/>
+    <ellipse cx="112" cy="198" rx="11" ry="7.6" fill="${SKIN}" transform="rotate(16 112 198)"/>` }),
+
+  '무섭다': () => kid({ eyes: 'wide', brows: 'up', mouth: 'o', blush: .3, behind: `
+    <g transform="translate(24,20)" opacity=".85">
+      <path d="M0 34c0-19 12-32 28-32s28 13 28 32z" fill="#6E7D96" opacity=".38"/>
+      <path d="M-4 34q32-8 64 0" stroke="#6E7D96" stroke-width="0" fill="none"/>
+      <circle cx="17" cy="20" r="4" fill="#fff" opacity=".95"/>
+      <circle cx="39" cy="20" r="4" fill="#fff" opacity=".95"/>
+      <circle cx="18.6" cy="20" r="1.8" fill="#3C4A63"/><circle cx="40.6" cy="20" r="1.8" fill="#3C4A63"/>
+    </g>`, extra: `
+    <ellipse cx="72" cy="132" rx="10" ry="8.4" fill="${SKIN}" transform="rotate(-18 72 132)"/>
+    <ellipse cx="128" cy="132" rx="10" ry="8.4" fill="${SKIN}" transform="rotate(18 128 132)"/>
+    <path d="M76 138v-7M70 140l1-7" stroke="${SKIN2}" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M124 138v-7M130 140l-1-7" stroke="${SKIN2}" stroke-width="1.4" stroke-linecap="round"/>
+    <g fill="#6E95CC" opacity=".85"><rect x="26" y="112" width="5" height="14" rx="2.5"/><circle cx="28.5" cy="132" r="3"/></g>` }),
+
+  '짜증나다': () => kid({ eyes: 'half', brows: 'furrow', mouth: 'grit', blush: .6, extra: `
+    <path d="M120 52q7-8 14 0t14 0" stroke="#F0705A" stroke-width="2.8" fill="none" stroke-linecap="round" transform="rotate(-12 134 52)"/>
+    <path d="M138 34q6-7 12 0t12 0" stroke="#F2A63B" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/>
+    <path d="M46 60q6-7 12 0t12 0" stroke="#F0705A" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M158 214c6-16 4-30-4-42" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="152" cy="168" r="8" fill="${SKIN}"/>
+    <path d="M60 224c-4-16-2-28 4-38" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>` }),
+
+  '미안하다': () => kid({ eyes: 'down', brows: 'sad', mouth: 'tiny', blush: .55, extra: `
+    <ellipse cx="90" cy="200" rx="11.5" ry="7.8" fill="${SKIN}" transform="rotate(-18 90 200)"/>
+    <ellipse cx="110" cy="200" rx="11.5" ry="7.8" fill="${SKIN}" transform="rotate(18 110 200)"/>
+    <path d="M100 190q0 8 0 12" stroke="${SKIN2}" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+    ${drop(140, 96, .65)}` }),
+
+  '당황스럽다': () => kid({ eyes: 'swirl', brows: 'up', mouth: 'o', blush: .78, extra: `
+    <g stroke="#F2A63B" stroke-width="3.6" fill="none" stroke-linecap="round">
+      <path d="M152 60c0-8 12-9 12-1 0 4-6 5-6 10"/>
+    </g>
+    <circle cx="158" cy="78" r="2.8" fill="#F2A63B"/>
+    <g stroke="#F2A63B" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75">
+      <path d="M34 86c0-6 9-7 9-.8 0 3-4.5 3.8-4.5 7.5"/>
+    </g>
+    <circle cx="38.5" cy="99" r="2.2" fill="#F2A63B" opacity=".75"/>
+    <path d="M56 218c-9-12-11-24-8-34" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M144 218c9-12 11-24 8-34" stroke="${SKIN2}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="50" cy="176" r="8.4" fill="${SKIN}"/><circle cx="150" cy="176" r="8.4" fill="${SKIN}"/>` }),
+
+  '궁금하다': () => kid({ eyes: 'side', sameEye: true, brows: 'up', mouth: 'o', blush: .45, extra: `
+    <g transform="translate(150,168) rotate(-22)">
+      <circle cx="0" cy="0" r="15" fill="#EAF4FF" stroke="#6E95CC" stroke-width="4"/>
+      <path d="M11 11l15 15" stroke="#6E95CC" stroke-width="6.4" stroke-linecap="round"/>
+      <path d="M-5-5q6-4 10 1" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <circle cx="132" cy="186" r="8" fill="${SKIN}"/>
+    <path d="M124 226q-4-16 4-30" stroke="${SKIN2}" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <g stroke="#4FA37B" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".9">
+      <path d="M54 52c0-9 14-10 14-1 0 4.5-7 5.6-7 11"/>
+    </g>
+    <circle cx="61" cy="74" r="3" fill="#4FA37B" opacity=".9"/>
+    ${spark(172, 118, .7, '#4FA37B', .8)}` })
+};
+
+function illo(c, mode) {
+  const vb = mode === 'mini' ? '4 40 192 192' : '0 0 200 250';
+  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${c.w} 그림" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="${mode === 'mini' ? 130 : 128}" r="${mode === 'mini' ? 88 : 88}" fill="var(--tint)"/>
+    ${ART[c.w]()}
+  </svg>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   카드 내용
+   ═══════════════════════════════════════════════════════════ */
 const CATS = {
   warm:{label:'따뜻한 마음'},
   sad:{label:'서운·아쉬운 마음'},
@@ -435,107 +759,87 @@ const CATS = {
 
 const CARDS = [
   {w:'감격스럽다', e:'🥹', c:'warm',
-   d:'마음이 벅차올라 눈물이 날 만큼 고맙고 기쁘다.',
-   ex:['3년 동안 용돈을 모은 동생이 내 생일 선물을 사 왔어요. 그걸 보고 눈물이 났어요.',
-       '"선생님, 이거 진짜 갖고 싶었어요!" 하며 선생님께 달려갔어요.'],
-   say:'그때 마음이 어땠는지 하나 더 들려줄래?'},
+   d:'마음이 벅차올라 눈물이 날 만큼 고맙다.',
+   ex:['3년 동안 용돈을 모은 동생이 선물을 사 왔어요.'],
+   say:'그 마음, 하나 더 들려줄래?'},
   {w:'뿌듯하다', e:'💪', c:'warm',
-   d:'내가 해낸 일이 자랑스러워 가슴이 빵빵해진다.',
-   ex:['혼자 힘으로 어려운 문제를 끝까지 풀었어요. 어깨가 쭉 펴졌어요.',
-       '"줄넘기 100개 넘었어요!" 하고 엄마한테 제일 먼저 달려갔어요.'],
-   say:'끝까지 해낸 너를 보니 나도 뿌듯하구나.'},
+   d:'내가 해낸 일이 자랑스러워 가슴이 빵빵하다.',
+   ex:['혼자 힘으로 어려운 문제를 끝까지 풀었어요.'],
+   say:'끝까지 해낸 너, 정말 자랑스러워.'},
   {w:'흐뭇하다', e:'😊', c:'warm',
-   d:'보기만 해도 기분이 좋아져서 입꼬리가 슬쩍 올라간다.',
-   ex:['동생이 엄마를 도와 설거지하는 걸 보고 혼자 웃었어요.',
-       '강아지가 내 다리를 베고 자는 모습을 보면 마음이 좋아져요.'],
+   d:'보기만 해도 기분이 좋아 입꼬리가 올라간다.',
+   ex:['동생이 엄마 도와 설거지하는 걸 봤어요.'],
    say:'그 장면, 뭐가 그렇게 예뻤어?'},
   {w:'벅차다', e:'🥲', c:'warm',
-   d:'기쁜 마음이 너무 커서 가슴이 꽉 차고 터질 것 같다.',
-   ex:['무대에서 반 친구들과 다 같이 노래를 부르는데 가슴이 벅찼어요.',
-       '6년을 다닌 학교를 졸업하는 날, 교가를 부르다가 울컥했어요.'],
-   say:'마음이 너무 커서 그런 거야. 크게 숨 한 번 쉬어 볼까?'},
+   d:'기쁨이 너무 커서 가슴이 꽉 차오른다.',
+   ex:['반 친구들과 무대에서 다 같이 노래를 불렀어요.'],
+   say:'마음이 커서 그래. 크게 숨 쉬어 볼까?'},
   {w:'후련하다', e:'😮‍💨', c:'warm',
-   d:'답답하던 것이 풀려서 마음이 시원하고 가볍다.',
-   ex:['떨려서 힘들었던 발표가 끝나고 교실로 돌아오니 후련했어요.',
-       '친구와 오래 싸웠다가 화해하고 나니 마음이 가벼워졌어요.'],
-   say:'답답한 걸 잘 풀어 냈구나. 이제 마음 편히 쉬자.'},
+   d:'답답하던 게 풀려서 마음이 시원하고 가볍다.',
+   ex:['힘들었던 발표가 끝나고 교실로 돌아왔어요.'],
+   say:'잘 풀어 냈구나. 이제 편히 쉬자.'},
   {w:'다행스럽다', e:'🍀', c:'warm',
    d:'걱정하던 일이 잘 끝나서 마음이 놓인다.',
-   ex:['핸드폰을 떨어뜨렸는데 화면이 하나도 안 깨져서 다행이었어요.',
-       '잃어버린 지갑을 찾았다는 소식을 듣고 정말 다행이라고 했어요.'],
-   say:'걱정 많이 했구나. 이제 마음 놓아도 되겠다.'},
+   ex:['떨어뜨린 핸드폰 화면이 하나도 안 깨졌어요.'],
+   say:'걱정 많았지. 이제 마음 놓아도 돼.'},
   {w:'정겹다', e:'🫂', c:'warm',
-   d:'보고 있으면 따뜻하고 정이 가서 마음이 포근하다.',
-   ex:['할머니 집 마당에서 고구마 굽는 냄새가 나면 마음이 정겨워요.',
-       '1년 만에 만난 짝꿍 얼굴이 정겨워서 자꾸 웃음이 났어요.'],
-   say:'정겨운 것 하나를 알려주면 나는 그걸 오래 기억할 거야.'},
+   d:'보고 있으면 정이 가고 마음이 포근하다.',
+   ex:['할머니 집에서 고구마 굽는 냄새가 났어요.'],
+   say:'정겨운 것 하나, 나한테도 알려 줘.'},
   {w:'산뜻하다', e:'🌿', c:'warm',
-   d:'새로 시작하는 기분으로 마음이 맑고 가볍다.',
-   ex:['새 운동화를 신고 밖에 나가면 기분이 산뜻해요.',
-       '머리를 짧게 자르고 나니 머리도 마음도 산뜻했어요.'],
-   say:'새로 시작하는 기분이구나. 오늘 하루도 산뜻하게!'},
+   d:'새로 시작하는 기분, 마음이 맑고 가볍다.',
+   ex:['새 운동화를 신고 밖으로 나갔어요.'],
+   say:'새 기분이구나. 오늘도 산뜻하게!'},
 
   {w:'서운하다', e:'🥺', c:'sad',
-   d:'나만 빼고 어울리는 것 같아 마음이 시큰하고 섭섭하다.',
-   ex:['친구들이 나 없이 놀이터에서 놀았다는 말을 듣고 서운했어요.',
-       '엄마가 동생만 안아주고 나는 안 안아줘서 서운했어요.'],
-   say:'서운한 마음은 말해도 괜찮아. 나는 네 편이야.'},
+   d:'나만 빼고 어울리는 것 같아 시큰하다.',
+   ex:['친구들이 나 없이 놀이터에서 놀았대요.'],
+   say:'서운하면 말해도 돼. 나는 네 편이야.'},
   {w:'억울하다', e:'😤', c:'sad',
-   d:'내가 하지 않은 일로 혼나거나 손해를 봐서 답답하고 화가 난다.',
-   ex:['내가 지우개를 버리지 않았는데 친구가 나를 지목했어요. 너무 억울했어요.',
-       '친구가 먼저 밀었는데 선생님은 나만 혼냈어요. 억울해서 말이 안 나왔어요.'],
-   say:'억울하면 그때 일을 그대로 이야기해 줘. 같이 정리해 보자.'},
+   d:'하지 않은 일로 혼나서 답답하고 화가 난다.',
+   ex:['친구가 먼저 밀었는데 나만 혼났어요.'],
+   say:'그때 일, 그대로 이야기해 줄래?'},
   {w:'서럽다', e:'😭', c:'sad',
-   d:'마음이 상하고 슬퍼서 눈물이 나오려고 한다.',
-   ex:['한 시간 동안 만든 종이 성이 동생 손에 다 찢어져서 서러웠어요.',
-       '아무도 내 이야기를 끝까지 들어주지 않아서 서러웠어요.'],
-   say:'많이 속상했구나. 울어도 돼, 내가 옆에 있을게.'},
+   d:'마음이 상해서 눈물이 나오려고 한다.',
+   ex:['한 시간 만든 종이 성이 다 찢어졌어요.'],
+   say:'많이 속상했구나. 울어도 돼.'},
   {w:'안쓰럽다', e:'🩹', c:'sad',
-   d:'힘들어 보이는 모습을 보면 마음이 아프고 도와주고 싶다.',
-   ex:['비를 맞고 앉아 있는 길고양이를 보니 안쓰러웠어요.',
-       '다리를 다쳐 절뚝거리는 친구를 보니 안쓰러워서 가방을 들어 줬어요.'],
-   say:'안쓰러운 마음이 드는 건 네가 다정하다는 뜻이야.'},
+   d:'힘들어 보이면 마음이 아프고 돕고 싶다.',
+   ex:['비 맞고 앉아 있는 길고양이를 봤어요.'],
+   say:'그 마음이 네가 다정하다는 증거야.'},
   {w:'부럽다', e:'😍', c:'sad',
-   d:'다른 사람이 가진 것이 좋아 보여서 나도 갖고 싶다.',
-   ex:['친구는 강아지를 키워서 부러워요. 나도 매일 산책시키고 싶어요.',
-       '언니는 새 자전거가 있어서 부러웠어요.'],
-   say:'부러운 마음은 어른도 가져. 네가 좋아하는 게 뭔지 알려 준 거야.'},
+   d:'남이 가진 게 좋아 보여 나도 갖고 싶다.',
+   ex:['친구네 강아지를 보면 나도 키우고 싶어요.'],
+   say:'어른도 부러워. 뭐가 좋았는지 알려 줘.'},
   {w:'심심하다', e:'🐌', c:'sad',
-   d:'할 일이 없고 시간이 안 가서 마음이 따분하고 허전하다.',
-   ex:['주말에 아무 약속도 없어서 심심해요. 누워만 있었어요.',
-       '동생이 나랑 안 놀아줘서 혼자 심심했어요.'],
-   say:'심심한 건 나쁜 게 아니야. 그 시간에 뭐가 궁금해졌는지 알려 줘.'},
+   d:'할 일이 없어서 시간이 안 가고 허전하다.',
+   ex:['주말에 약속도 없이 혼자 누워 있었어요.'],
+   say:'심심한 시간에 뭐가 궁금해졌어?'},
 
   {w:'조마조마하다', e:'😰', c:'tense',
-   d:'어떻게 될지 몰라서 안절부절못하고 마음이 졸인다.',
-   ex:['발표 순서를 기다리는데 다리가 후들거리고 조마조마했어요.',
-       '동생이 높은 미끄럼틀에 올라가는 걸 보면서 조마조마했어요.'],
-   say:'조마조마할 땐 같이 크게 세 번 숨 쉬어 보자. 하나, 둘, 셋.'},
+   d:'어떻게 될지 몰라 마음이 자꾸 졸인다.',
+   ex:['발표 차례를 기다리는데 다리가 후들거렸어요.'],
+   say:'같이 숨 세 번 쉬어 보자. 하나, 둘, 셋.'},
   {w:'무섭다', e:'😨', c:'tense',
-   d:'겁이 나고 위험한 것 같아서 몸이 굳는다.',
-   ex:['불을 끈 지하 계단을 내려갈 때 너무 무서웠어요.',
-       '큰 소리로 혼날까 봐 무서워서 아무 말도 못 했어요.'],
-   say:'무섭다고 말해 줘서 고마워. 무서울 땐 손을 잡아도 돼.'},
+   d:'겁이 나서 몸이 굳고 움츠러든다.',
+   ex:['불 끈 지하 계단을 내려가야 했어요.'],
+   say:'무섭다고 말해 줘서 고마워.'},
   {w:'짜증나다', e:'🙄', c:'tense',
-   d:'일이 뜻대로 안 되고 귀찮아서 마음이 툭툭 튄다.',
-   ex:['같은 숙제를 세 번이나 다시 써야 해서 짜증이 났어요.',
-       '동생이 자꾸 내 방문을 열고 들어와서 짜증났어요.'],
-   say:'짜증이 올라올 때 제일 싫었던 게 뭐였는지 하나만 말해 줄래?'},
+   d:'일이 뜻대로 안 되고 귀찮아 마음이 튄다.',
+   ex:['같은 숙제를 세 번이나 다시 썼어요.'],
+   say:'제일 싫었던 게 뭐였는지 말해 줄래?'},
   {w:'미안하다', e:'🙏', c:'tense',
-   d:'내가 잘못해서 상대에게 마음이 쓰이고 마음이 무겁다.',
-   ex:['친구 물병을 떨어뜨려서 물을 다 쏟았어요. 정말 미안했어요.',
-       '엄마한테 짜증을 낸 뒤에 혼자 방에서 미안해서 울었어요.'],
-   say:'미안하다는 말, 용기 냈구나. 다음엔 어떻게 하면 좋을지 같이 생각해 보자.'},
+   d:'내가 잘못해서 상대에게 마음이 쓰인다.',
+   ex:['친구 물병을 떨어뜨려 물을 다 쏟았어요.'],
+   say:'미안하다는 말, 용기 냈구나.'},
   {w:'당황스럽다', e:'😳', c:'tense',
-   d:'갑자기 일이 생겨서 어찌할 바를 모르겠다.',
-   ex:['발표를 하다가 말이 안 나와서 얼굴이 빨개졌어요. 당황스러웠어요.',
-       '친구 엄마를 선생님으로 착각해서 인사해서 당황했어요.'],
-   say:'당황스러우면 "잠깐만요" 하고 숨 한 번 쉬면 돼. 그거면 충분해.'},
+   d:'갑자기 일이 생겨 어찌할 바를 모르겠다.',
+   ex:['발표하다 말이 안 나와 얼굴이 빨개졌어요.'],
+   say:'"잠깐만요" 하고 숨 한 번 쉬면 돼.'},
   {w:'궁금하다', e:'🤔', c:'tense',
-   d:'알고 싶어서 마음이 자꾸 그쪽으로 쏠린다.',
-   ex:['개미들은 겨울에 어디로 가는지 궁금해요.',
-       '친구가 비밀이라며 말을 아껴서 그게 더 궁금해요.'],
-   say:'그거 정말 궁금하지? 같이 찾아보자. 대신 네가 먼저 물어봐.'}
+   d:'알고 싶어서 마음이 그쪽으로 쏠린다.',
+   ex:['개미는 겨울에 어디로 가는지 궁금해요.'],
+   say:'같이 찾아보자. 네가 먼저 물어봐.'}
 ];
 
 /* 퀴즈용 이야기 (카드 뜻·예시와 겹치지 않게 새로 씀) */
@@ -576,16 +880,16 @@ function cardHTML(c){
   <button class="flip ${cls}" type="button" data-w="${c.w}" aria-label="${c.w} 카드 뒤집기">
     <div class="inner">
       <div class="face front">
-        <span class="emoji">${c.e}</span>
+        <span class="art">${illo(c)}</span>
         <span class="word">${c.w}</span>
         <span class="cat">${CATS[c.c].label}</span>
         <span class="tap">톡, 뒤집기</span>
       </div>
       <div class="face back">
-        <div class="bh"><span class="e">${c.e}</span><span class="w">${c.w}</span></div>
+        <div class="bh"><span class="mini">${illo(c,'mini')}</span><span class="w">${c.w}</span></div>
         <p class="def">${c.d}</p>
         <p class="lab">이런 때</p>
-        <ul class="ex"><li>${c.ex[0]}</li><li>${c.ex[1]}</li></ul>
+        <ul class="ex"><li>${c.ex[0]}</li></ul>
         <div class="say"><span>부모님 한마디</span>${c.say}</div>
       </div>
     </div>
@@ -754,7 +1058,6 @@ function finishQuiz(){
   } else {
     miss.hidden = true;
   }
-  const r = $('#quiz-done').getBoundingClientRect();
   praise(window.innerWidth/2, 330, ['🎉','🏆','✨','💛','👏']);
 }
 $$('#quiz-start .pick .btn').forEach(b=> b.addEventListener('click', ()=> startQuiz(Number(b.dataset.n))));
@@ -771,27 +1074,19 @@ function pickCard(){
   const c = byWord[w];
   const card = $('#draw-card');
   card.classList.remove('flipped');
-  const setCls = 'c-'+c.c;
-  card.className = 'flip ' + setCls;
+  card.className = 'flip c-' + c.c;
   setTimeout(()=>{
-    $('#d-emoji').textContent = c.e;
+    $('#d-art').innerHTML = illo(c);
+    $('#d-mini').innerHTML = illo(c,'mini');
     $('#d-word').textContent = c.w;
     $('#d-cat').textContent = CATS[c.c].label;
-    $('#d-be').textContent = c.e;
     $('#d-bw').textContent = c.w;
     $('#d-def').textContent = c.d;
-    $('#d-ex').innerHTML = c.ex.map(x=>'<li>'+x+'</li>').join('');
+    $('#d-ex').innerHTML = '<li>' + c.ex[0] + '</li>';
     $('#d-say').textContent = c.say;
     $('#d-word').dataset.set = '1';
     card.classList.add('pop');
     setTimeout(()=> card.classList.remove('pop'), 460);
-    requestAnimationFrame(()=>{
-      const back = card.querySelector('.back');
-      const br = back.getBoundingClientRect();
-      const sr = back.querySelector('.say').getBoundingClientRect();
-      const need = Math.ceil(sr.bottom - br.top + 14);
-      card.style.height = Math.max(300, need) + 'px';
-    });
   }, 180);
   $('#draw-note').innerHTML = '카드를 누르면 뜻과 이야기가 열려요.<br>오늘 내 마음과 닮았나요?';
 }
@@ -802,16 +1097,16 @@ $('#draw-btn').addEventListener('click', pickCard);
 $('#ps-grid').innerHTML = CARDS.map(c=>`
   <div class="ps-item">
     <div class="ps-pair">
-      <div class="ps-face front">
+      <div class="ps-face front c-${c.c}">
         <span class="ps-tag">앞면</span>
-        <span class="pe">${c.e}</span>
+        <div class="pi">${illo(c,'mini')}</div>
         <span class="pw">${c.w}</span>
         <span class="pc">${CATS[c.c].label}</span>
       </div>
       <div class="ps-face">
         <span class="ps-tag">뒷면</span>
         <p class="pd">${c.d}</p>
-        <ul class="pex"><li>${c.ex[0]}</li><li>${c.ex[1]}</li></ul>
+        <ul class="pex"><li>${c.ex[0]}</li></ul>
         <div class="psay"><b>부모님 한마디</b>${c.say}</div>
       </div>
     </div>
