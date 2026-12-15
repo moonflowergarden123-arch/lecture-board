@@ -280,7 +280,7 @@ input::placeholder,textarea::placeholder{color:#AEB8C8}
   position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
   background:#0F172A;color:#fff;font-size:13px;font-weight:700;letter-spacing:-.01em;
   padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.28s;
-  box-shadow:0 14px 30px -12px rgba(15,23,42,.6);z-index:50;max-width:88%;text-align:center
+  box-shadow:0 14px 30px -12px rgba(15,23,42,.6);z-index:50;max-width:92%;text-align:center;word-break:keep-all
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -862,7 +862,7 @@ $('runBtn').onclick = () => {
   const me = myProgress();
   toast('+' + p + '쪽 달렸어요 · 내 트랙 ' + me + '%');
   if(me >= 100){
-    setTimeout(() => { toast('100% 완주! 기록 카드를 열게요'); }, 900);
+    setTimeout(() => { toast('100% 완주! 카드를 열어요'); }, 900);
     setTimeout(() => { go(4); }, 1600);
   }else if(S.questShown > 0 && S.answers.length < S.questShown){
     setTimeout(() => {
