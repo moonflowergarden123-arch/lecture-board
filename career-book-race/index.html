@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>우리 넷 책 달리기 · 내 길 찾고 친구랑 책 한 권 끝까지</title>
+<meta name="description" content="초등 5학년이 6문항으로 내 길을 찾고, 그 길의 책 한 권을 골라 친구 넷과 함께 끝까지 읽는 책 달리기. 읽은 쪽수와 기억에 남는 문장을 남기면 내 캐릭터가 트랙을 달립니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+@font-face{font-family:'Paperlogy';font-weight:400;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-4Regular.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:500;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-5Medium.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:600;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-6SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:700;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-7Bold.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:800;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-8ExtraBold.woff2') format('woff2')}
+
+:root{
+  --ink:#0F172A;
+  --ink2:#41506B;
+  --ink3:#8592A8;
+  --line:rgba(15,23,42,.10);
+  --line2:rgba(15,23,42,.06);
+  --blue:#2563EB;
+  --blue-soft:#EAF1FE;
+  --warm:#FF8A3D;
+  --warm-soft:#FFF2E6;
+  --mint:#0FA47A;
+  --mint-soft:#E6F7F1;
+  --pink:#E4587E;
+  --pink-soft:#FDECF1;
+  --yellow:#F5B301;
+  --r:20px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Paperlogy','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  background:#FFFFFF;color:var(--ink);
+  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button,input,textarea,select{font-family:inherit;color:inherit;font-size:inherit}
+img{max-width:100%}
+.app{width:100%;max-width:430px;margin:0 auto;padding:0 16px 40px}
+
+/* ── header ── */
+.top{padding:18px 2px 10px}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.02em}
+.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.reset-mini{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:6px 10px;font-size:11.5px;font-weight:600;color:var(--ink3);cursor:pointer
+}
+.reset-mini:active{background:#F6F8FC}
+h1{
+  margin:8px 0 6px;font-size:27px;line-height:1.2;letter-spacing:-.03em;font-weight:800;
+}
+h1 .em{color:var(--blue)}
+.sub{margin:0 0 4px;font-size:13px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+.sub b{font-weight:700;color:var(--ink)}
+
+/* ── step nav ── */
+.steps{display:flex;gap:6px;margin:14px 0 4px}
+body.compact .top{padding:12px 2px 2px}
+body.compact h1,body.compact .sub{display:none}
+body.compact .steps{margin:10px 0 2px}
+.step-chip{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;
+  padding:7px 4px 6px;text-align:center;cursor:pointer;transition:.15s;
+}
+.step-chip .n{display:block;font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:.02em}
+.step-chip .t{display:block;font-size:11px;font-weight:700;color:var(--ink2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step-chip.on{background:var(--blue);border-color:var(--blue)}
+.step-chip.on .n{color:rgba(255,255,255,.75)}
+.step-chip.on .t{color:#fff}
+.step-chip.done{background:var(--blue-soft);border-color:transparent}
+.step-chip.done .n{color:var(--blue)}
+.step-chip.done .t{color:var(--blue)}
+.step-chip.lock{opacity:.45}
+
+/* ── screen ── */
+.screen{display:none;padding-top:12px;animation:fade .28s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  padding:18px 16px;box-shadow:0 8px 24px -18px rgba(15,23,42,.28);
+}
+.card + .card{margin-top:12px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--blue);text-transform:uppercase}
+h2{margin:6px 0 6px;font-size:19px;line-height:1.3;letter-spacing:-.02em;font-weight:800}
+h3{margin:0 0 4px;font-size:15px;font-weight:700;letter-spacing:-.01em}
+p.lead{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink2);word-break:keep-all}
+
+.field{margin-bottom:14px}
+.field > label{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+input[type=text],input[type=number],textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;background:#FBFCFE;
+  padding:12px 13px;font-size:15px;outline:none;transition:.15s;
+}
+input[type=text]:focus,input[type=number]:focus,textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.10)}
+textarea{resize:vertical;min-height:74px;line-height:1.55}
+input::placeholder,textarea::placeholder{color:#AEB8C8}
+
+.btn{
+  display:block;width:100%;border:0;border-radius:14px;background:var(--blue);color:#fff;
+  font-size:15.5px;font-weight:800;padding:15px 16px;cursor:pointer;letter-spacing:-.01em;
+  transition:.15s;box-shadow:0 10px 22px -14px rgba(37,99,235,.9)
+}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--ink2);border:1.5px solid var(--line);box-shadow:none}
+.btn.warm{background:var(--warm);box-shadow:0 10px 22px -14px rgba(255,138,61,.9)}
+.btn[disabled]{background:#DDE3EC;color:#98A3B4;box-shadow:none;cursor:default}
+.btn-row{display:flex;gap:8px;margin-top:10px}
+.btn-row .btn{margin-top:0}
+
+/* ── Q1~6 ── */
+.qmeta{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.qmeta .idx{font-size:12px;font-weight:700;color:var(--blue)}
+.bar{height:6px;border-radius:99px;background:#EEF2F8;overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2563EB,#63A0FF);transition:width .3s}
+.qtitle{font-size:17px;font-weight:800;line-height:1.4;letter-spacing:-.02em;margin:14px 0 12px;word-break:keep-all}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;
+  border:1.5px solid var(--line);background:#fff;border-radius:15px;padding:14px 14px;
+  cursor:pointer;margin-bottom:9px;transition:.15s;
+}
+.opt:active{background:#F7FAFF}
+.opt .k{
+  flex:0 0 24px;height:24px;border-radius:8px;background:var(--blue-soft);color:var(--blue);
+  font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px
+}
+.opt .txt{font-size:14px;line-height:1.5;font-weight:600;color:var(--ink);word-break:keep-all}
+.opt.pick{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+.opt.pick .k{background:var(--blue);color:#fff}
+
+/* ── result ── */
+.result-head{border-radius:18px;padding:18px 16px;background:linear-gradient(160deg,#EFF5FF,#FFFFFF 70%);border:1px solid var(--line)}
+.result-head .big{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin:6px 0 4px}
+.result-head .tag{font-size:13px;color:var(--ink2);line-height:1.55;word-break:keep-all}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{font-size:11.5px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--ink2)}
+.jobs{margin-top:12px;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.jobs b{color:var(--ink)}
+
+/* ── books ── */
+.booklist{margin-top:14px}
+.book{
+  display:flex;gap:12px;align-items:stretch;width:100%;text-align:left;
+  border:1.5px solid var(--line);background:#fff;border-radius:16px;
+  padding:13px;margin-bottom:10px;cursor:pointer;transition:.15s;
+}
+.book:active{background:#F9FBFF}
+.book.pick{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+.cover{
+  flex:0 0 62px;height:88px;border-radius:8px;background:#F2F5FA;border:1px solid var(--line2);
+  display:flex;align-items:center;justify-content:center;font-size:26px;position:relative;overflow:hidden
+}
+.cover::after{content:'';position:absolute;left:7px;top:0;bottom:0;width:1px;background:rgba(15,23,42,.10)}
+.book .meta{flex:1;min-width:0}
+.book .ttl{display:block;font-size:14.5px;font-weight:800;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.book .au{display:block;font-size:11.5px;color:var(--ink3);margin-top:3px;font-weight:600}
+.book .why{display:block;font-size:12px;color:var(--ink2);line-height:1.5;margin-top:6px;word-break:keep-all}
+.book .tick{
+  position:absolute;right:12px;top:12px;width:20px;height:20px;border-radius:50%;
+  border:1.5px solid var(--line);display:none
+}
+.book.pick .tick{display:block;background:var(--blue);border-color:var(--blue)}
+.book{position:relative}
+
+/* ── race ── */
+.race-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.race-top .lbl{font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:.04em}
+.dash{display:flex;gap:8px;margin:10px 0 2px}
+.dash .kpi{flex:1;background:#F7F9FD;border-radius:12px;padding:9px 8px;text-align:center}
+.dash .kpi b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.dash .kpi span{display:block;font-size:10.5px;color:var(--ink3);font-weight:700;margin-top:1px}
+
+.track-wrap{margin-top:14px}
+.lane{display:grid;grid-template-columns:54px 1fr;gap:8px;align-items:center;margin-bottom:9px}
+.who{display:flex;flex-direction:column;align-items:center;gap:2px}
+.who .face{
+  width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:17px;background:#F1F4FA;border:1.5px solid var(--line2)
+}
+.who .nm{font-size:10.5px;font-weight:700;color:var(--ink2);max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who.me .face{background:var(--blue-soft);border-color:rgba(37,99,235,.35)}
+.who.me .nm{color:var(--blue)}
+.track{
+  position:relative;height:42px;border-radius:12px;background:
+    repeating-linear-gradient(90deg,#F4F7FC 0 14px,#EDF2FA 14px 28px);
+  border:1px solid var(--line2);overflow:visible
+}
+.track::before{content:'';position:absolute;inset:0;border-radius:11px;pointer-events:none}
+.track .fin{position:absolute;right:4px;top:5px;bottom:5px;width:9px;border-radius:3px;
+  background:repeating-linear-gradient(45deg,#0F172A 0 3px,#fff 3px 6px);opacity:.55}
+.track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:11px 0 0 11px;
+  background:linear-gradient(90deg,rgba(37,99,235,.16),rgba(37,99,235,.05));transition:width .45s ease}
+.track .me-fill{background:linear-gradient(90deg,rgba(255,138,61,.28),rgba(255,138,61,.10))}
+.runner{
+  position:absolute;top:50%;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--line);
+  font-size:15px;box-shadow:0 3px 8px -4px rgba(15,23,42,.4);transition:left .5s cubic-bezier(.3,1.4,.5,1)
+}
+.runner.me{background:var(--warm-soft);border-color:rgba(255,138,61,.55)}
+.pct{position:absolute;top:-7px;right:-9px;background:#fff;border:1px solid var(--line);border-radius:99px;
+  font-size:8.5px;font-weight:800;padding:1px 4px;color:var(--ink2);line-height:1.3}
+
+.quest{position:relative;border:1.5px dashed rgba(37,99,235,.35);background:#F8FBFF;border-radius:16px;padding:14px}
+.quest .qfrom{font-size:11.5px;font-weight:700;color:var(--blue);margin-bottom:5px}
+.quest .qtext{font-size:14px;font-weight:700;line-height:1.5;word-break:keep-all;margin-bottom:9px}
+.quest .inline{display:flex;gap:6px}
+.quest input{flex:1;padding:10px 11px;font-size:13.5px;background:#fff}
+.quest .mini{
+  flex:0 0 auto;border:0;border-radius:11px;background:var(--blue);color:#fff;font-weight:800;
+  font-size:12.5px;padding:0 13px;cursor:pointer
+}
+.quest.done{border-style:solid;border-color:rgba(15,164,122,.45);background:var(--mint-soft)}
+.quest.done .qfrom{color:var(--mint)}
+.answerline{font-size:13px;color:var(--ink2);line-height:1.5;margin-top:8px;word-break:keep-all}
+.answerline b{color:var(--ink)}
+.booster-note{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--mint);margin-top:8px}
+
+.feed{margin-top:6px}
+.feed .item{display:flex;gap:9px;padding:11px 0;border-top:1px solid var(--line2)}
+.feed .item:first-child{border-top:0}
+.feed .ic{flex:0 0 22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;background:#F1F4FA}
+.feed .bd{flex:1;min-width:0}
+.feed .hd{font-size:10.5px;font-weight:700;color:var(--ink3);margin-bottom:2px}
+.feed .tx{font-size:13px;line-height:1.5;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.empty{text-align:center;font-size:12.5px;color:var(--ink3);padding:18px 8px;line-height:1.6}
+
+.chips{display:flex;gap:6px;margin-top:8px}
+.chips button{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 0;
+  font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer
+}
+.chips button:active{background:var(--blue-soft);color:var(--blue)}
+.seg{display:flex;gap:6px;margin-bottom:8px}
+.seg button{
+  flex:1;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:10px 6px;
+  font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer
+}
+.seg button.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+
+/* ── card (step4) ── */
+.record{
+  border-radius:22px;padding:1px;background:linear-gradient(150deg,#2563EB,#7CB2FF 45%,#FFB27A);
+}
+.record > .in{background:#fff;border-radius:21px;padding:18px 16px}
+.rec-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.badge{font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:5px 9px;border-radius:999px;background:var(--warm-soft);color:#B4611C}
+.badge.done{background:var(--mint-soft);color:#0B7B5B}
+.rec-book{display:flex;gap:12px;margin-top:14px;align-items:center}
+.rec-book .cover{flex:0 0 74px;height:104px;font-size:30px}
+.rec-book .t{display:block;font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+.rec-book .a{display:block;font-size:11.5px;color:var(--ink3);margin-top:4px;font-weight:600}
+.rec-book .p{display:block;font-size:11.5px;color:var(--blue);font-weight:700;margin-top:6px}
+.rec-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.rec-meta span{font-size:11px;font-weight:700;color:var(--ink2);background:#F7F9FD;border-radius:8px;padding:5px 8px}
+.rec-sec{margin-top:16px}
+.rec-sec .hh{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--ink3);margin-bottom:7px}
+.quote{border-left:3px solid var(--blue);padding:2px 0 2px 10px;font-size:13px;line-height:1.6;color:var(--ink);margin-bottom:9px;word-break:keep-all}
+.quote .ty{display:block;font-size:10px;font-weight:700;color:var(--blue);margin-bottom:2px}
+.qa{background:#F8FAFD;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.qa .q{font-size:12.5px;font-weight:700;line-height:1.5;color:var(--ink);word-break:keep-all}
+.qa .a{font-size:12.5px;line-height:1.55;color:var(--ink2);margin-top:5px;word-break:keep-all}
+.qa .a b{color:var(--ink)}
+.parent{
+  margin-top:16px;background:var(--warm-soft);border-radius:14px;padding:13px 14px;
+  font-size:12px;line-height:1.6;color:#8A4E14;word-break:keep-all
+}
+.parent b{display:block;font-size:12.5px;color:#6E3C0C;margin-bottom:3px}
+.footnote{margin:18px 2px 0;font-size:11px;line-height:1.65;color:var(--ink3);text-align:center;word-break:keep-all}
+
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
+  background:#0F172A;color:#fff;font-size:13px;font-weight:700;letter-spacing:-.01em;
+  padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.28s;
+  box-shadow:0 14px 30px -12px rgba(15,23,42,.6);z-index:50;max-width:88%;text-align:center
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media print{
+  .top,.steps,.btn,.btn-row,.reset-mini,.footnote,.noprint{display:none!important}
+  body{background:#fff}
+  .app{padding:0}
+  .record{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brandrow">
+      <div class="brand"><span class="dot"></span>우리 넷 책 달리기 · 시제품</div>
+      <button class="reset-mini" id="resetBtn" type="button">처음부터</button>
+    </div>
+    <h1>내 길 찾고,<br><span class="em">친구랑 책 한 권</span> 끝까지!</h1>
+    <p class="sub">6개만 고르면 내 길이 보여요. 그 길의 책 한 권을 골라 <b>넷이서 100% 트랙</b>을 달려요.</p>
+
+    <nav class="steps" id="stepNav">
+      <button class="step-chip on" data-go="1" type="button"><span class="n">1단계</span><span class="t">내 길 찾기</span></button>
+      <button class="step-chip lock" data-go="2" type="button"><span class="n">2단계</span><span class="t">책 고르기</span></button>
+      <button class="step-chip lock" data-go="3" type="button"><span class="n">3단계</span><span class="t">책 달리기</span></button>
+      <button class="step-chip lock" data-go="4" type="button"><span class="n">4단계</span><span class="t">기록 카드</span></button>
+    </nav>
+  </header>
+
+  <!-- ══════════ 1단계 ══════════ -->
+  <section class="screen on" id="screen1">
+    <div class="card">
+      <div class="field" style="margin-bottom:12px">
+        <label for="myName">내 이름 (별명도 좋아요)</label>
+        <input type="text" id="myName" maxlength="8" placeholder="예: 하늘" autocomplete="off">
+      </div>
+      <div class="qmeta">
+        <span class="idx" id="qIdx">1번째 질문</span>
+        <span class="idx" style="color:var(--ink3);font-weight:600" id="qCount">6개 중 1개</span>
+      </div>
+      <div class="bar"><i id="qBar" style="width:16.6%"></i></div>
+
+      <div id="qBox"></div>
+
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn ghost" id="qPrev" type="button" style="flex:0 0 92px">이전</button>
+        <button class="btn" id="qTry" type="button" disabled>다음 질문</button>
+      </div>
+    </div>
+
+    <div class="card" id="resultCard" style="display:none">
+      <div class="result-head">
+        <span class="eyebrow">내가 찾은 길</span>
+        <div class="big" id="rName">—</div>
+        <div class="tag" id="rTag"></div>
+        <div class="pills" id="rPills"></div>
+        <div class="jobs" id="rJobs"></div>
+      </div>
+      <p class="lead" style="margin-top:14px">이 길에 어울리는 책 3권을 다음 화면에서 골라요. 마음에 드는 책이 없어도 괜찮아요 — 다른 길을 구경해도 되니까요.</p>
+      <button class="btn warm" id="toStep2" type="button">이 길로 책 고르러 가기</button>
+      <button class="btn ghost" id="retryQuiz" type="button" style="margin-top:8px">질문 다시 고르기</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 2단계 ══════════ -->
+  <section class="screen" id="screen2">
+    <div class="card">
+      <span class="eyebrow">2단계 · 내 길 필독서</span>
+      <h2 id="bTitle">책 세 권 중 한 권</h2>
+      <p class="lead" id="bLead">한 권만 골라 끝까지 읽어요. 표지보다 <b>왜 이 길에 맞는지</b>를 먼저 읽어 보세요.</p>
+      <div class="booklist" id="bookList"></div>
+      <div class="btn-row" style="margin-top:6px">
+        <button class="btn ghost" id="bBack" type="button" style="flex:0 0 92px">뒤로</button>
+        <button class="btn" id="bNext" type="button" disabled>이 책으로 달리기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 3단계 ══════════ -->
+  <section class="screen" id="screen3">
+    <div class="card">
+      <div class="race-top">
+        <span class="lbl">3단계 · 우리 넷 책 달리기</span>
+        <span class="lbl" id="raceBook" style="color:var(--blue);font-weight:800;max-width:56%;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+      </div>
+
+      <div class="track-wrap" id="trackWrap">
+        <div class="lane" data-lane="me">
+          <div class="who me"><div class="face" id="meFace">🙂</div><div class="nm" id="meName">나</div></div>
+          <div class="track"><div class="fill me-fill" id="meFill" style="width:0%"></div><div class="fin"></div>
+            <div class="runner me" id="meRunner" style="left:2%">🏃<span class="pct" id="mePct">0%</span></div>
+          </div>
+        </div>
+        <div class="lane" data-lane="jiwoo">
+          <div class="who"><div class="face">🧢</div><div class="nm">지우</div></div>
+          <div class="track"><div class="fill" style="width:0%"></div><div class="fin"></div>
+            <div class="runner" style="left:2%">🚶<span class="pct">0%</span></div>
+          </div>
+        </div>
+        <div class="lane" data-lane="minjun">
+          <div class="who"><div class="face">⚽</div><div class="nm">민준</div></div>
+          <div class="track"><div class="fill" style="width:0%"></div><div class="fin"></div>
+            <div class="runner" style="left:2%">🚶<span class="pct">0%</span></div>
+          </div>
+        </div>
+        <div class="lane" data-lane="seoyeon">
+          <div class="who"><div class="face">🎨</div><div class="nm">서연</div></div>
+          <div class="track"><div class="fill" style="width:0%"></div><div class="fin"></div>
+            <div class="runner" style="left:2%">🚶<span class="pct">0%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash">
+        <div class="kpi"><b id="kPages">0쪽</b><span>오늘까지 읽은 쪽</span></div>
+        <div class="kpi"><b id="kPct">0%</b><span>내 트랙</span></div>
+        <div class="kpi"><b id="kBoost">0번</b><span>같이 생각</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>오늘 읽은 만큼 달려요</h3>
+      <p class="lead" style="margin-bottom:10px">쪽수를 적고 <b>문장 하나</b>나 <b>친구에게 물어볼 질문 하나</b>를 남기면 내 캐릭터가 앞으로 나가요.</p>
+
+      <div class="field">
+        <label for="pages">오늘 읽은 쪽수</label>
+        <input type="number" id="pages" min="1" max="120" inputmode="numeric" placeholder="예: 18">
+        <div class="chips">
+          <button type="button" data-add="10">+10쪽</button>
+          <button type="button" data-add="20">+20쪽</button>
+          <button type="button" data-add="30">+30쪽</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>남길 것 하나</label>
+        <div class="seg" id="noteType">
+          <button type="button" data-ty="quote" class="on">기억에 남는 문장</button>
+          <button type="button" data-ty="question">친구에게 묻는 질문</button>
+        </div>
+        <textarea id="note" maxlength="120" placeholder="책에서 마음에 걸린 문장을 그대로 옮겨 적어 보세요."></textarea>
+      </div>
+
+      <button class="btn" id="runBtn" type="button">달리기! 내 기록 올리기</button>
+    </div>
+
+    <div class="card" id="questCard" style="display:none">
+      <h3>친구가 던진 질문</h3>
+      <p class="lead" style="margin-bottom:10px">한 줄만 답해도 <b>같이 생각 부스터 +10%</b> 로 앞으로 더 가요.</p>
+      <div id="questList"></div>
+    </div>
+
+    <div class="card">
+      <h3>내가 남긴 기록</h3>
+      <div class="feed" id="feed"><div class="empty">아직 기록이 없어요.<br>첫 쪽을 읽고 한 줄만 남겨 보세요.</div></div>
+      <button class="btn ghost" id="toStep4" type="button" style="margin-top:12px">우리 넷 기록 카드 보기</button>
+    </div>
+  </section>
+
+  <!-- ══════════ 4단계 ══════════ -->
+  <section class="screen" id="screen4">
+    <div class="record">
+      <div class="in">
+        <div class="rec-top">
+          <span class="badge" id="cardBadge">달리는 중</span>
+          <span class="lbl" style="font-size:10.5px;font-weight:800;color:var(--ink3);letter-spacing:.04em">독서 기록 카드</span>
+        </div>
+
+        <div class="rec-book">
+          <div class="cover" id="cardCover">📕</div>
+          <div style="min-width:0">
+            <div class="t" id="cardBook">—</div>
+            <div class="a" id="cardAuthor">—</div>
+            <div class="p" id="cardPath">—</div>
+          </div>
+        </div>
+
+        <div class="rec-meta">
+          <span id="cardWho">나</span>
+          <span id="cardPages">0쪽</span>
+          <span id="cardPct">0%</span>
+        </div>
+
+        <div class="rec-sec">
+          <div class="hh">내가 남긴 문장과 질문</div>
+          <div id="cardQuotes"><div class="quote">아직 없어요. 3단계에서 한 줄만 남겨 보세요.</div></div>
+        </div>
+
+        <div class="rec-sec" id="cardQASec" style="display:none">
+          <div class="hh">친구 질문에 내가 쓴 답</div>
+          <div id="cardQA"></div>
+        </div>
+
+        <div class="parent">
+          <b>부모님·선생님께</b>
+          이 카드는 아이가 직접 읽고 직접 쓴 기록이에요. 대신 써 준 글이 없어요. 잘한 점 한마디만 남겨 주시면 아이가 다음 책을 폅니다.
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row noprint" style="margin-top:12px">
+      <button class="btn ghost" id="cardBack" type="button" style="flex:0 0 92px">달리기로</button>
+      <button class="btn" id="cardPrint" type="button">카드 인쇄·저장</button>
+    </div>
+    <p class="footnote">우리 넷 책 달리기 · 초등 5학년 시제품 · 기록은 이 기기에만 저장돼요</p>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════ 데이터 ══════════ */
+const PATHS = {
+  S: {name:'이야기 · 사람', face:'💬',
+    tag:'사람 마음을 듣고, 그 이야기를 글로 남기는 길이에요.',
+    pills:['듣기 좋아함','이야기 좋아함','글로 남기기'],
+    jobs:'작가 · 상담 선생님 · 교사 · 기자 · 방송 작가',
+    books:[
+      {t:'긴긴밤', a:'루리', p:'문학동네', e:'🌙',
+       why:'코뿔소와 펭귄이 서로를 돌보는 이야기 — 마음을 오래 들여다보는 힘을 키워요.'},
+      {t:'마당을 나온 암탉', a:'황선미', p:'사계절', e:'🐔',
+       why:'꿈을 품은 암탉 잎싹 — 남과 다른 선택을 용기 있게 하는 사람의 마음을 읽어요.'},
+      {t:'5번 레인', a:'은소홀', p:'문학동네', e:'🏊',
+       why:'수영장에서 만나는 경쟁과 우정 — 친구 마음과 내 마음을 같이 들여다봐요.'}
+    ]},
+  M: {name:'만들기 · 기술', face:'🔧',
+    tag:'손으로 뜯어보고 다시 만들어 보는 길이에요.',
+    pills:['분해·조립','원리 궁금','직접 만들기'],
+    jobs:'발명가 · 로봇 엔지니어 · 기계 설계 · 코딩 개발자',
+    books:[
+      {t:'로봇 큐리는 내 베프', a:'이정아 글 · 김준영 그림', p:'산하', e:'🤖',
+       why:'로봇을 직접 만들고 고쳐 보는 이야기 — 손으로 만드는 재미가 먼저예요.'},
+      {t:'어린 과학자를 위한 반도체 이야기', a:'박열음', p:'봄나무', e:'💠',
+       why:'손톱만 한 칩이 세상을 움직이는 원리 — 물건 속을 들여다보는 눈이 열려요.'},
+      {t:'번뜩이는 발명품 이야기', a:'제임스 올스틴 · 신수진 옮김', p:'노란돼지', e:'💡',
+       why:'바퀴부터 드론까지, 물건이 태어난 순간들 — 내 아이디어를 굴려 볼 수 있어요.'}
+    ]},
+  N: {name:'자연 · 생명', face:'🌱',
+    tag:'살아 있는 것들을 오래 들여다보는 길이에요.',
+    pills:['동물·식물','관찰','생명 아끼기'],
+    jobs:'수의사 · 생물학자 · 숲 해설가 · 환경 연구원',
+    books:[
+      {t:'푸른 사자 와니니 1', a:'이현', p:'창비', e:'🦁',
+       why:'무리에서 밀려난 어린 사자가 자기 자리를 찾아가는 모험 — 생명의 끈질김을 봐요.'},
+      {t:'식물이 좋아지는 식물책', a:'김진옥', p:'궁리', e:'🌿',
+       why:'가만히 서 있는 것처럼 보이는 식물의 72가지 비밀 — 관찰하는 습관이 생겨요.'},
+      {t:'억울한 곤충들', a:'조성준', p:'북스토리', e:'🐞',
+       why:'벌레라고 무시당한 곤충들의 진짜 사정 — 작은 생명 쪽에서 세상을 봐요.'}
+    ]},
+  B: {name:'가게 · 경제', face:'🏪',
+    tag:'물건과 돈이 오가는 사이를 살피는 길이에요.',
+    pills:['용돈 계획','사고팔기','아이디어 장사'],
+    jobs:'가게 사장님 · 마케터 · 기획자 · 창업가',
+    books:[
+      {t:'도전! 명랑 초등 창업반', a:'이은주 글 · 강은옥 그림', p:'이레미디어', e:'🧺',
+       why:'우리 반 아이들이 진짜로 가게를 열어 보는 과정 — 기획부터 계산까지 다 나와요.'},
+      {t:'살까? 말까?', a:'권재은', p:'창비', e:'🛒',
+       why:'물건을 파는 가게에서 벌어지는 똑똑한 선택 연습 — 사는 사람 마음을 읽어요.'},
+      {t:'카카오톡이 공짜가 아니라고?', a:'이정주 글 · 허현경 그림', p:'개암나무', e:'📱',
+       why:'매일 쓰는 서비스 뒤에 숨은 경제 이야기 — 세상이 어떻게 돌아가는지 보여요.'}
+    ]},
+  A: {name:'그림 · 표현', face:'🎨',
+    tag:'보고 느낀 것을 내 방식으로 꺼내 보이는 길이에요.',
+    pills:['그리기','만들어 보이기','무대·영상'],
+    jobs:'일러스트레이터 · 디자이너 · 배우 · 영상 크리에이터',
+    books:[
+      {t:'왜 유명한 거야, 이 그림?', a:'이유리 글 · 허현경 그림', p:'우리학교', e:'🖼️',
+       why:'명화가 유명해진 진짜 이유 — 남의 그림을 보는 눈이 내 그림으로 돌아와요.'},
+      {t:'한눈에 펼쳐보는 세계 명화 그림책', a:'정상영 글 · 이병용 그림', p:'진선아이', e:'🎭',
+       why:'동굴 벽화부터 칸딘스키까지 한 번에 — 어떤 그림이 끌리는지 먼저 찾아봐요.'},
+      {t:'옛날옛날 어느 마을에 10분 연극', a:'진형민 글 · 허지영 그림', p:'창비', e:'🎬',
+       why:'말과 몸으로 이야기를 꺼내는 연극 — 친구 앞에서 표현하는 용기가 생겨요.'}
+    ]}
+};
+
+const QUESTIONS = [
+  {q:'쉬는 시간, 더 끌리는 쪽은?',
+   a:{txt:'친구가 고민을 털어놓으면 끝까지 들어주는 편이에요.', s:{S:2,A:1}},
+   b:{txt:'고장 난 필통을 뜯어서 고쳐 보는 편이에요.', s:{M:2,N:1}}},
+  {q:'동아리를 하나만 고른다면?',
+   a:{txt:'동물과 식물을 키우는 반이에요.', s:{N:2,S:1}},
+   b:{txt:'우리 반 가게를 만드는 반이에요.', s:{B:2,M:1}}},
+  {q:'미술 시간이 끝난 뒤, 더 신나는 건?',
+   a:{txt:'내 그림을 친구들에게 설명하는 것.', s:{A:2,S:1}},
+   b:{txt:'다음엔 다른 재료로 또 만들어 보는 것.', s:{M:2,A:1}}},
+  {q:'서점에서 표지를 봤어요.\n손이 먼저 가는 책은?',
+   a:{txt:'사람들이 살아가는 이야기가 담긴 소설.', s:{S:2,B:1}},
+   b:{txt:'신기한 생물 사진이 가득한 책.', s:{N:2,M:1}}},
+  {q:'용돈이 생겼어요. 머릿속에 먼저 드는 생각은?',
+   a:{txt:'살까 말까 사흘을 고민하고 계획을 세워요.', s:{B:2,S:1}},
+   b:{txt:'갖고 싶던 캐릭터를 직접 그려서 만들어요.', s:{A:2,M:1}}},
+  {q:'어른이 되어 하루를 보낸다면?',
+   a:{txt:'누군가의 이야기를 듣고 글로 남기는 하루.', s:{S:2,A:1}},
+   b:{txt:'내 물건을 만들고 파는 가게를 여는 하루.', s:{B:2,N:1}}}
+];
+
+const FRIENDS = {
+  jiwoo:{name:'지우', face:'🧢'},
+  minjun:{name:'민준', face:'⚽'},
+  seoyeon:{name:'서연', face:'🎨'}
+};
+const FRIEND_QUESTIONS = [
+  {who:'jiwoo', q:'네가 고른 책에서 제일 웃긴 장면은 어디였어?'},
+  {who:'minjun', q:'주인공이 그 선택을 안 했다면 어떻게 됐을까?'},
+  {who:'seoyeon', q:'그 책 표지 색깔을 네 마음 색으로 바꾼다면 무슨 색?'}
+];
+const TARGET_PAGES = 120;   /* 책 한 권 = 트랙 100% */
+
+/* ══════════ 상태 ══════════ */
+const KEY = 'cbr_state_v1';
+const blank = () => ({
+  name:'', scores:null, pathKey:null, bookIdx:null,
+  pages:0, notes:[], answers:[], boosts:0,
+  friends:{jiwoo:18, minjun:11, seoyeon:6},
+  questShown:0, step:1, updated:null
+});
+let S = load();
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return blank();
+    const v = JSON.parse(raw);
+    return Object.assign(blank(), v, {friends:Object.assign(blank().friends, v.friends||{})});
+  }catch(e){ return blank(); }
+}
+function save(){ S.updated = new Date().toISOString(); try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const $ = id => document.getElementById(id);
+let toastTimer;
+function toast(msg){
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ══════════ 1단계 ══════════ */
+let qIndex = 0;
+let picks = [];
+
+function renderQuestion(){
+  const item = QUESTIONS[qIndex];
+  $('qIdx').textContent = (qIndex+1) + '번째 질문';
+  $('qCount').textContent = '6개 중 ' + (qIndex+1) + '개';
+  $('qBar').style.width = ((qIndex+1)/QUESTIONS.length*100) + '%';
+  const qHtml = esc(item.q).replace(/\n/g,'<br>');
+  $('qBox').innerHTML =
+    '<div class="qtitle">' + qHtml + '</div>' +
+    '<button class="opt' + (picks[qIndex]==='a'?' pick':'') + '" type="button" data-pick="a">' +
+      '<span class="k">가</span><span class="txt">' + esc(item.a.txt) + '</span></button>' +
+    '<button class="opt' + (picks[qIndex]==='b'?' pick':'') + '" type="button" data-pick="b">' +
+      '<span class="k">나</span><span class="txt">' + esc(item.b.txt) + '</span></button>';
+  $('qPrev').style.visibility = qIndex === 0 ? 'hidden' : 'visible';
+  $('qTry').textContent = qIndex === QUESTIONS.length-1 ? '내 길 보기' : '다음 질문';
+  $('qTry').disabled = !picks[qIndex];
+}
+
+$('qBox').addEventListener('click', e => {
+  const btn = e.target.closest('[data-pick]');
+  if(!btn) return;
+  picks[qIndex] = btn.dataset.pick;
+  renderQuestion();
+});
+$('qPrev').onclick = () => { if(qIndex>0){ qIndex--; renderQuestion(); } };
+$('qTry').onclick  = () => {
+  if(!picks[qIndex]) return;
+  if(qIndex < QUESTIONS.length-1){ qIndex++; renderQuestion(); }
+  else finishQuiz();
+};
+$('retryQuiz').onclick = () => {
+  qIndex = 0; picks = []; $('resultCard').style.display = 'none';
+  $('qBox').parentElement.style.display = 'block';
+  $('qBox').parentElement.scrollIntoView({behavior:'smooth', block:'start'});
+  renderQuestion();
+};
+
+function finishQuiz(){
+  const score = {S:0,M:0,N:0,B:0,A:0};
+  const primary = {S:0,M:0,N:0,B:0,A:0};
+  picks.forEach((p,i) => {
+    const s = QUESTIONS[i][p].s;
+    const max = Math.max(...Object.values(s));
+    Object.keys(s).forEach(k => { score[k] += s[k]; if(s[k]===max) primary[k]++; });
+  });
+  let best = 'S';
+  Object.keys(score).forEach(k => {
+    if(score[k] > score[best] || (score[k] === score[best] && primary[k] > primary[best])) best = k;
+  });
+  S.scores = score; S.pathKey = best; S.bookIdx = null;
+  S.name = ($('myName').value || '').trim().slice(0,8);
+  save();
+  showResult(best);
+  refreshNav();
+}
+
+function showResult(key){
+  const p = PATHS[key];
+  $('rName').textContent = p.face + ' ' + p.name;
+  $('rTag').textContent = p.tag;
+  $('rPills').innerHTML = p.pills.map(x => '<span class="pill">' + esc(x) + '</span>').join('');
+  $('rJobs').innerHTML = '이런 일을 하는 사람이 많아요 · <b>' + esc(p.jobs) + '</b>';
+  $('resultCard').style.display = 'block';
+  $('qBox').parentElement.style.display = 'none';
+  $('resultCard').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+$('toStep2').onclick = () => go(2);
+
+/* ══════════ 2단계 ══════════ */
+function renderBooks(){
+  if(!S.pathKey){ go(1); return; }
+  const p = PATHS[S.pathKey];
+  $('bTitle').textContent = p.face + ' ' + p.name + ' · 세 권 중 한 권';
+  $('bLead').innerHTML = '한 권만 골라 끝까지 읽어요. 표지보다 <b>왜 이 길에 맞는지</b>를 먼저 읽어 보세요.';
+  $('bookList').innerHTML = p.books.map((b,i) =>
+    '<button class="book' + (S.bookIdx===i?' pick':'') + '" type="button" data-book="' + i + '">' +
+      '<span class="tick"></span>' +
+      '<span class="cover">' + b.e + '</span>' +
+      '<span class="meta">' +
+        '<span class="ttl">' + esc(b.t) + '</span>' +
+        '<span class="au">' + esc(b.a) + ' · ' + esc(b.p) + '</span>' +
+        '<span class="why">' + esc(b.why) + '</span>' +
+      '</span>' +
+    '</button>').join('');
+  $('bNext').disabled = S.bookIdx === null;
+}
+$('bookList').addEventListener('click', e => {
+  const btn = e.target.closest('[data-book]');
+  if(!btn) return;
+  S.bookIdx = Number(btn.dataset.book);
+  save(); renderBooks();
+});
+$('bBack').onclick = () => go(1);
+$('bNext').onclick = () => { if(S.bookIdx===null) return; go(3); };
+
+/* ══════════ 3단계 ══════════ */
+let noteType = 'quote';
+
+function myProgress(){
+  const read = Math.min(100, S.pages / TARGET_PAGES * 100);
+  return Math.min(100, Math.round(read + S.boosts * 10));
+}
+function setLane(el, pct){
+  const fill = el.querySelector('.fill');
+  const runner = el.querySelector('.runner');
+  const p = Math.max(0, Math.min(100, pct));
+  fill.style.width = p + '%';
+  runner.style.left = (2 + p * 0.94) + '%';
+  const badge = runner.querySelector('.pct');
+  if(badge) badge.textContent = Math.round(p) + '%';
+  runner.textContent = '';
+  runner.appendChild(badge);
+}
+function renderRace(){
+  if(!S.pathKey || S.bookIdx===null){ go(2); return; }
+  const b = PATHS[S.pathKey].books[S.bookIdx];
+  $('raceBook').textContent = b.t;
+  $('meName').textContent = S.name || '나';
+  $('raceBook').title = b.t;
+
+  const me = myProgress();
+  $('meRunner').dataset.emoji = '🏃';
+  setLane(document.querySelector('[data-lane="me"]'), me);
+  const meRunner = $('meRunner');
+  meRunner.insertAdjacentHTML('afterbegin', me >= 100 ? '🏆' : '🏃');
+
+  Object.keys(FRIENDS).forEach(k => {
+    const lane = document.querySelector('[data-lane="' + k + '"]');
+    setLane(lane, S.friends[k] || 0);
+    const r = lane.querySelector('.runner');
+    const pctBadge = r.querySelector('.pct');
+    r.textContent = '';
+    r.insertAdjacentHTML('afterbegin', (S.friends[k] >= 100) ? '🏁' : '🚶');
+    r.appendChild(pctBadge);
+  });
+
+  $('kPages').textContent = S.pages + '쪽';
+  $('kPct').textContent = me + '%';
+  $('kBoost').textContent = S.boosts + '번';
+
+  renderQuests();
+  renderFeed();
+}
+function renderQuests(){
+  const shown = Math.min(S.questShown, FRIEND_QUESTIONS.length);
+  if(!shown){ $('questCard').style.display = 'none'; return; }
+  $('questCard').style.display = 'block';
+  $('questList').innerHTML = FRIEND_QUESTIONS.slice(0, shown).map((q,i) => {
+    const ans = S.answers.find(a => a.idx === i);
+    const f = FRIENDS[q.who];
+    if(ans){
+      return '<div class="quest done">' +
+        '<div class="qfrom">' + f.face + ' ' + f.name + '의 질문</div>' +
+        '<div class="qtext">' + esc(q.q) + '</div>' +
+        '<div class="answerline">내 답 · <b>' + esc(ans.text) + '</b></div>' +
+        '<div class="booster-note">✓ 같이 생각 부스터 +10% 받았어요</div>' +
+      '</div>';
+    }
+    return '<div class="quest" data-q="' + i + '">' +
+      '<div class="qfrom">' + f.face + ' ' + f.name + '의 질문</div>' +
+      '<div class="qtext">' + esc(q.q) + '</div>' +
+      '<div class="inline"><input type="text" maxlength="60" placeholder="한 줄로 답해 보기" data-ans="' + i + '">' +
+      '<button class="mini" type="button" data-send="' + i + '">답글</button></div>' +
+    '</div>';
+  }).join('');
+}
+$('questList').addEventListener('click', e => {
+  const btn = e.target.closest('[data-send]');
+  if(!btn) return;
+  const idx = Number(btn.dataset.send);
+  const input = $('questList').querySelector('[data-ans="' + idx + '"]');
+  const text = (input.value || '').trim();
+  if(text.length < 2){ input.focus(); input.style.borderColor = '#E4587E'; return; }
+  S.answers.push({idx:idx, text:text.slice(0,60), at:Date.now()});
+  S.boosts = S.answers.length;
+  save(); renderRace();
+  toast(FRIENDS[FRIEND_QUESTIONS[idx].who].name + '에게 답했어요 · 같이 생각 +10%');
+});
+$('questList').addEventListener('keydown', e => {
+  if(e.key === 'Enter' && e.target.dataset.ans !== undefined){
+    e.preventDefault();
+    const idx = Number(e.target.dataset.ans);
+    const btn = $('questList').querySelector('[data-send="' + idx + '"]');
+    if(btn) btn.click();
+  }
+});
+
+function renderFeed(){
+  if(!S.notes.length){
+    $('feed').innerHTML = '<div class="empty">아직 기록이 없어요.<br>첫 쪽을 읽고 한 줄만 남겨 보세요.</div>';
+    return;
+  }
+  $('feed').innerHTML = S.notes.slice().reverse().map(n =>
+    '<div class="item"><div class="ic">' + (n.type==='quote'?'✍️':'❓') + '</div>' +
+    '<div class="bd"><div class="hd">' + (n.type==='quote'?'기억에 남는 문장':'친구에게 묻는 질문') +
+    ' · ' + n.pages + '쪽 읽음</div>' +
+    '<div class="tx">' + esc(n.text) + '</div></div></div>').join('');
+}
+
+$('noteType').addEventListener('click', e => {
+  const btn = e.target.closest('[data-ty]');
+  if(!btn) return;
+  noteType = btn.dataset.ty;
+  [...$('noteType').children].forEach(b => b.classList.toggle('on', b === btn));
+  $('note').placeholder = noteType === 'quote'
+    ? '책에서 마음에 걸린 문장을 그대로 옮겨 적어 보세요.'
+    : '친구에게 물어보고 싶은 질문을 적어 보세요.';
+});
+document.querySelectorAll('.chips button').forEach(b => {
+  b.onclick = () => {
+    const cur = Number($('pages').value || 0);
+    $('pages').value = Math.min(200, cur + Number(b.dataset.add));
+  };
+});
+
+$('runBtn').onclick = () => {
+  const p = Number($('pages').value || 0);
+  const text = ($('note').value || '').trim();
+  if(!p || p < 1){ $('pages').focus(); return; }
+  if(text.length < 2){ $('note').focus(); $('note').style.borderColor = '#E4587E'; return; }
+  $('pages').style.borderColor = ''; $('note').style.borderColor = '';
+
+  S.pages += p;
+  S.notes.push({type:noteType, text:text.slice(0,120), pages:p, at:Date.now()});
+  /* 친구들도 조금씩 달린다 */
+  Object.keys(FRIENDS).forEach(k => {
+    const base = S.friends[k] || 0;
+    if(base >= 100) return;
+    S.friends[k] = Math.min(100, Math.round(base + 3 + Math.random()*9));
+  });
+  if(S.questShown < FRIEND_QUESTIONS.length) S.questShown++;
+  save();
+  $('pages').value = ''; $('note').value = '';
+  renderRace();
+
+  const me = myProgress();
+  toast('+' + p + '쪽 달렸어요 · 내 트랙 ' + me + '%');
+  if(me >= 100){
+    setTimeout(() => { toast('100% 완주! 기록 카드를 열게요'); }, 900);
+    setTimeout(() => { go(4); }, 1600);
+  }else if(S.questShown > 0 && S.answers.length < S.questShown){
+    setTimeout(() => {
+      const qc = $('questCard');
+      if(qc && qc.style.display !== 'none') qc.scrollIntoView({behavior:'smooth', block:'center'});
+    }, 500);
+  }
+};
+
+$('toStep4').onclick = () => go(4);
+
+/* ══════════ 4단계 ══════════ */
+function renderCard(){
+  if(!S.pathKey || S.bookIdx===null){ go(2); return; }
+  const p = PATHS[S.pathKey], b = p.books[S.bookIdx];
+  const me = myProgress();
+  const done = me >= 100;
+
+  const badge = $('cardBadge');
+  badge.textContent = done ? '완주!' : '달리는 중';
+  badge.className = 'badge' + (done ? ' done' : '');
+
+  $('cardCover').textContent = b.e;
+  $('cardBook').textContent = b.t;
+  $('cardAuthor').textContent = b.a + ' · ' + b.p;
+  $('cardPath').textContent = p.face + ' ' + p.name + ' 길';
+  $('cardWho').textContent = S.name || '나';
+  $('cardPages').textContent = S.pages + '쪽';
+  $('cardPct').textContent = me + '%';
+
+  $('cardQuotes').innerHTML = S.notes.length
+    ? S.notes.slice(-5).reverse().map(n =>
+        '<div class="quote"><span class="ty">' + (n.type==='quote'?'내가 옮겨 쓴 문장':'친구에게 던진 질문') + '</span>' +
+        esc(n.text) + '</div>').join('')
+    : '<div class="quote">아직 없어요. 3단계에서 한 줄만 남겨 보세요.</div>';
+
+  if(S.answers.length){
+    $('cardQASec').style.display = 'block';
+    $('cardQA').innerHTML = S.answers.map(a => {
+      const q = FRIEND_QUESTIONS[a.idx]; const f = FRIENDS[q.who];
+      return '<div class="qa"><div class="q">' + f.face + ' ' + f.name + ' · ' + esc(q.q) + '</div>' +
+        '<div class="a">내 답 · <b>' + esc(a.text) + '</b></div></div>';
+    }).join('');
+  }else{
+    $('cardQASec').style.display = 'none';
+  }
+}
+$('cardBack').onclick = () => go(3);
+$('cardPrint').onclick = () => window.print();
+
+/* ══════════ 화면 이동 ══════════ */
+function maxStep(){
+  if(S.pathKey && S.bookIdx !== null) return 4;
+  if(S.pathKey) return 2;
+  return 1;
+}
+function go(n){
+  n = Math.min(n, maxStep());
+  if(n === 2) renderBooks();
+  if(n === 3) renderRace();
+  if(n === 4) renderCard();
+  document.querySelectorAll('.screen').forEach((s,i) => s.classList.toggle('on', i === n-1));
+  document.body.classList.toggle('compact', n > 1);
+  refreshNav(n);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function refreshNav(active){
+  const cur = active || ([...document.querySelectorAll('.screen')].findIndex(s => s.classList.contains('on')) + 1);
+  document.querySelectorAll('.step-chip').forEach(chip => {
+    const n = Number(chip.dataset.go);
+    chip.classList.toggle('on', n === cur);
+    chip.classList.toggle('done', n < cur);
+    chip.classList.toggle('lock', n > maxStep());
+  });
+}
+document.querySelectorAll('.step-chip').forEach(chip => {
+  chip.onclick = () => {
+    const n = Number(chip.dataset.go);
+    if(n > maxStep()) return;
+    go(n);
+  };
+});
+
+$('resetBtn').onclick = () => {
+  if(!confirm('지금까지 남긴 문장과 트랙 기록을 모두 지우고 처음부터 시작할까요?')) return;
+  localStorage.removeItem(KEY);
+  S = blank(); picks = []; qIndex = 0;
+  $('myName').value = '';
+  $('pages').value = ''; $('note').value = '';
+  $('feed').innerHTML = '<div class="empty">아직 기록이 없어요.<br>첫 쪽을 읽고 한 줄만 남겨 보세요.</div>';
+  $('resultCard').style.display = 'none';
+  $('qBox').parentElement.style.display = 'block';
+  renderQuestion();
+  go(1);
+};
+
+/* ══════════ 시작 ══════════ */
+(function boot(){
+  renderQuestion();
+  $('myName').value = S.name || '';
+  $('myName').addEventListener('input', e => { S.name = e.target.value.trim().slice(0,8); });
+
+  if(S.pathKey && S.scores){
+    /* 이전에 하던 데까지 이어서 */
+    qIndex = QUESTIONS.length - 1;
+    picks = [];
+    go(maxStep() >= 2 ? (S.bookIdx !== null ? 3 : 2) : 1);
+    refreshNav();
+  }else{
+    go(1);
+  }
+})();
+</script>
+</body>
+</html>
