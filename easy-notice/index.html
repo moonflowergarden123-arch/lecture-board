@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>쉬운 가정통신문 번역기 · 더콘텐츠스쿨</title>
+<meta name="description" content="카톡·e알리미로 온 학교 안내문을 붙여 넣으면 10초 만에 핵심 3줄·준비물·마감일·해야 할 일로 정리해 드려요. 설치 없이 폰에서 바로.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="쉬운 가정통신문 번역기">
+<meta property="og:description" content="어려운 학교 안내문을 10초 만에 쉬운 말로. 핵심 3줄·준비물·마감일·체크리스트까지.">
+<meta property="og:url" content="https://moonflowergarden123-arch.github.io/lecture-board/easy-notice/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+<style>
+@font-face{font-family:'Paperlogy';font-weight:400;font-style:normal;font-display:swap;src:url('fonts/Paperozi-400.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:600;font-style:normal;font-display:swap;src:url('fonts/Paperozi-600.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:700;font-style:normal;font-display:swap;src:url('fonts/Paperozi-700.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:800;font-style:normal;font-display:swap;src:url('fonts/Paperozi-800.woff2') format('woff2')}
+
+:root{
+  --ink:#0F172A;
+  --blue:#2563EB;
+  --blue-d:#1D4ED8;
+  --blue-l:#EFF4FF;
+  --blue-line:#CFE0FF;
+  --line:#E3E8F0;
+  --soft:#F7F9FC;
+  --muted:#5B6478;
+  --faint:#8A94A6;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:'Paperlogy','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:#FFFFFF;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  overflow-x:hidden;
+}
+button{font-family:inherit}
+svg{display:block}
+
+/* ---------- 머리 ---------- */
+.hero{
+  background:linear-gradient(180deg,#EFF5FF 0%,#F8FBFF 62%,#FFFFFF 100%);
+  border-bottom:1px solid #EDF2FA;
+  padding:22px 0 18px;
+}
+.inner{max-width:480px;margin:0 auto;padding:0 16px}
+.eyebrow{
+  margin:0 0 7px;font-size:11.5px;font-weight:700;letter-spacing:.9px;
+  color:var(--blue);text-transform:uppercase;
+}
+h1{margin:0;font-size:26px;line-height:1.28;font-weight:800;letter-spacing:-.9px}
+.sub{margin:9px 0 0;font-size:14px;line-height:1.6;color:var(--muted);font-weight:400}
+.sub b{font-weight:700;color:var(--ink)}
+
+/* ---------- 방식 고르기(탭) ---------- */
+main{padding-bottom:8px}
+.tabs{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+  margin-top:16px;padding:5px;background:var(--soft);
+  border:1.5px solid var(--line);border-radius:15px;
+}
+.tab{
+  min-width:0;height:44px;padding:0 2px;border:0;border-radius:11px;background:transparent;
+  color:var(--muted);font-size:12.5px;font-weight:800;letter-spacing:-.45px;
+  display:flex;align-items:center;justify-content:center;gap:2px;
+  white-space:nowrap;overflow:hidden;cursor:pointer;
+  transition:background .14s,color .14s;
+}
+.tab .em{font-size:14px;line-height:1}
+.tab.is-on{background:#fff;color:var(--ink);box-shadow:0 1px 5px rgba(15,23,42,.10)}
+.tab:active{color:var(--ink)}
+
+.panel{margin-top:12px}
+.panel.hidden{display:none}
+
+/* ---------- 입력 ---------- */
+.paste-card{
+  background:#fff;border:1.5px solid var(--line);border-radius:18px;
+  padding:12px 12px 10px;box-shadow:0 2px 10px rgba(15,23,42,.045);
+}
+.paste-card:focus-within{border-color:var(--blue-line);box-shadow:0 2px 14px rgba(37,99,235,.10)}
+textarea{
+  width:100%;min-height:126px;display:block;border:0;outline:none;resize:vertical;
+  font-family:inherit;font-size:16px;line-height:1.62;color:var(--ink);background:transparent;
+  padding:2px 2px 0;
+}
+textarea::placeholder{color:#9AA5B6;font-size:15px;line-height:1.62}
+
+.paste-row{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.btn-paste{
+  flex:1 1 auto;min-width:0;height:48px;border:1.5px solid var(--blue-line);border-radius:13px;
+  background:var(--blue-l);color:var(--blue-d);font-size:15.5px;font-weight:800;letter-spacing:-.3px;
+  display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;
+}
+.btn-paste:active{background:#E3EDFF}
+.btn-paste svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.btn-clear{
+  flex:0 0 auto;height:48px;padding:0 13px;border:1.5px solid var(--line);border-radius:13px;
+  background:#fff;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;
+}
+.counter{font-size:12px;color:var(--faint);font-weight:600;flex:0 0 auto;min-width:36px;text-align:right}
+
+.btn-run{
+  width:100%;height:58px;margin-top:12px;border:0;border-radius:16px;
+  background:var(--blue);color:#fff;font-size:18px;font-weight:800;letter-spacing:-.4px;
+  display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;
+  box-shadow:0 8px 20px rgba(37,99,235,.26);
+}
+.btn-run:active{background:var(--blue-d);box-shadow:0 4px 12px rgba(37,99,235,.24);transform:translateY(1px)}
+
+.ex{margin-top:16px}
+.ex-label{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--faint)}
+.ex-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;
+  color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.chip:active{background:var(--blue-l);border-color:var(--blue-line)}
+
+/* ---------- 링크 ---------- */
+.url-input{
+  width:100%;height:54px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;
+  font-family:inherit;font-size:16px;font-weight:600;color:var(--ink);outline:none;background:#fff;
+}
+.url-input::placeholder{color:#9AA5B6;font-weight:500;font-size:14.5px}
+.url-input:focus{border-color:var(--blue-line);box-shadow:0 0 0 4px rgba(37,99,235,.09)}
+
+.guide{
+  display:flex;gap:9px;margin:12px 0 0;padding:13px 14px;border-radius:14px;
+  background:var(--blue-l);border:1.5px solid var(--blue-line);
+  font-size:13px;line-height:1.62;color:#1E3A8A;font-weight:600;letter-spacing:-.2px;
+}
+.guide svg{width:17px;height:17px;flex:0 0 auto;margin-top:2px;stroke:var(--blue-d);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.guide b{font-weight:800}
+
+.ai-title{
+  display:flex;align-items:center;gap:6px;margin:16px 0 8px;font-size:12.5px;font-weight:800;color:var(--faint);
+}
+.ai-title::after{content:'';flex:1 1 auto;height:1px;background:var(--line)}
+
+.ai-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btn-ai{
+  height:56px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;
+  padding:0 4px;min-width:0;
+}
+.btn-ai:active{background:var(--soft);border-color:var(--blue-line)}
+.btn-ai b{font-size:13px;font-weight:800;letter-spacing:-.3px;white-space:nowrap}
+.btn-ai span{font-size:10.5px;font-weight:700;color:var(--faint);letter-spacing:-.2px;white-space:nowrap}
+
+.btn-ghost{
+  width:100%;height:46px;margin-top:9px;border:1.5px solid var(--line);border-radius:13px;
+  background:#fff;color:var(--muted);font-size:13.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-ghost:active{background:var(--soft)}
+.btn-ghost svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 사진 ---------- */
+.drop{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  height:112px;border:1.5px dashed #B9CBEF;border-radius:16px;background:var(--blue-l);
+  color:var(--blue-d);font-size:16px;font-weight:800;letter-spacing:-.3px;cursor:pointer;
+}
+.drop small{font-size:11.5px;font-weight:600;color:#5B7BC0;letter-spacing:-.1px}
+.drop:active{background:#E3EDFF}
+.drop svg{width:26px;height:26px;stroke:var(--blue-d);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+.photo-preview{
+  margin-top:12px;padding:8px;border:1.5px solid var(--line);border-radius:16px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;
+}
+.photo-preview img{max-width:100%;max-height:250px;border-radius:10px;display:block}
+
+.tips{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.tips li{
+  display:flex;gap:9px;padding:11px 12px;border-radius:12px;background:var(--soft);
+  font-size:12.5px;line-height:1.62;color:var(--muted);font-weight:500;letter-spacing:-.15px;
+}
+.tips li b{color:var(--ink);font-weight:800}
+.tips .n{
+  flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#fff;border:1.5px solid var(--line);
+  font-size:11px;font-weight:800;color:var(--muted);display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+
+/* ---------- 결과 ---------- */
+#result{scroll-margin-top:14px}
+.stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.stat{
+  display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;
+  background:var(--soft);color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:-.1px;
+}
+.stat.main{background:var(--blue-l);color:var(--blue-d)}
+
+.card{
+  margin-top:12px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 15px;
+  box-shadow:0 2px 10px rgba(15,23,42,.04);
+}
+.card-key{background:linear-gradient(180deg,#F5F9FF 0%,#FFFFFF 100%);border-color:var(--blue-line)}
+.card-head{display:flex;align-items:center;gap:8px;margin:0 0 13px}
+.card-head .num{
+  flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--blue);color:#fff;
+  font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;
+}
+.card-head h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.4px}
+.card-head .hint{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--faint)}
+
+.keys{list-style:none;margin:0;padding:0}
+.keys li{display:flex;gap:10px;align-items:flex-start}
+.keys li + li{margin-top:12px;padding-top:12px;border-top:1px solid #EDF2FA}
+.k-badge{
+  flex:0 0 auto;width:25px;height:25px;border-radius:50%;background:#fff;border:1.5px solid var(--blue-line);
+  color:var(--blue-d);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.k-body{flex:1 1 auto;min-width:0}
+.k-label{display:block;font-size:11px;font-weight:800;color:var(--blue);letter-spacing:.4px;margin-bottom:3px}
+.k-text{margin:0;font-size:15.5px;font-weight:700;line-height:1.55;letter-spacing:-.35px}
+
+.glance{margin:0}
+.g-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #F1F4F9}
+.g-row:first-child{padding-top:0}
+.g-row:last-child{border-bottom:0;padding-bottom:0}
+.g-k{flex:0 0 56px;font-size:13px;font-weight:800;color:var(--faint);letter-spacing:-.2px;padding-top:1px}
+.g-v{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:600;line-height:1.55;letter-spacing:-.2px;overflow-wrap:anywhere}
+
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.check{
+  position:relative;display:flex;gap:10px;align-items:flex-start;padding:11px;
+  background:var(--soft);border-radius:13px;cursor:pointer;-webkit-user-select:none;user-select:none;
+}
+.check:active{background:#EFF3FA}
+.check input{position:absolute;left:0;top:0;width:0;height:0;opacity:0;margin:0}
+.cbox{
+  flex:0 0 auto;width:22px;height:22px;border:2px solid #C4D0E3;border-radius:7px;background:#fff;
+  display:flex;align-items:center;justify-content:center;transition:background .12s,border-color .12s;
+}
+.cbox svg{width:13px;height:13px;stroke:#fff;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.check input:checked + .cbox{background:var(--blue);border-color:var(--blue)}
+.check input:checked + .cbox svg{opacity:1}
+.check input:checked ~ .ctext{color:#98A4B8;text-decoration:line-through;text-decoration-thickness:1.5px}
+.check input:focus-visible + .cbox{outline:2px solid var(--blue);outline-offset:2px}
+.ctext{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:600;line-height:1.5;letter-spacing:-.2px;overflow-wrap:anywhere}
+
+.btn-copy{
+  width:100%;height:54px;border:0;border-radius:14px;background:var(--ink);color:#fff;
+  font-size:16px;font-weight:800;letter-spacing:-.4px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-copy:active{background:#1E2A44}
+.btn-copy svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+
+.card .ai-row{margin-top:8px}
+.share-note{margin:9px 0 0;font-size:11.5px;line-height:1.55;color:var(--faint);text-align:center}
+
+details.full{margin-top:12px;border:1.5px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+details.full summary{
+  list-style:none;cursor:pointer;padding:15px;font-size:14px;font-weight:800;letter-spacing:-.2px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+details.full summary::-webkit-details-marker{display:none}
+details.full summary svg{width:18px;height:18px;stroke:var(--faint);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s;flex:0 0 auto}
+details.full[open] summary svg{transform:rotate(180deg)}
+.full-body{padding:0 15px 16px;font-size:14.5px;line-height:1.78;color:#33405A;font-weight:400}
+.full-body p{margin:0 0 9px}
+.full-body p:last-child{margin-bottom:0}
+
+/* ---------- 꼬리 ---------- */
+footer{padding:28px 0 36px;text-align:center;font-size:12.5px;font-weight:600;color:var(--faint);letter-spacing:.1px}
+footer b{font-weight:800;color:#495369}
+
+/* ---------- 토스트 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+  max-width:calc(100vw - 40px);padding:12px 18px;border-radius:999px;
+  background:rgba(15,23,42,.94);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:-.2px;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;text-align:center;
+  box-shadow:0 8px 24px rgba(15,23,42,.22);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hidden{display:none}
+
+@media (max-width:359px){
+  h1{font-size:24px}
+  .inner{padding:0 14px}
+  .tab{font-size:11.5px;letter-spacing:-.6px}
+  .tab .em{font-size:13px}
+  .g-k{flex-basis:52px}
+  .btn-ai b{font-size:12px}
+  .btn-ai span{font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="inner">
+    <p class="eyebrow">더콘텐츠스쿨</p>
+    <h1>쉬운 가정통신문 번역기</h1>
+    <p class="sub">카톡·e알리미 글을 <b>붙여 넣으면 10초 만에</b> 정리해 드려요</p>
+  </div>
+</header>
+
+<main>
+  <div class="inner">
+
+    <div class="tabs" role="tablist" aria-label="안내문을 넣는 방법">
+      <button class="tab is-on" type="button" role="tab" aria-selected="true" aria-controls="panel-text" data-tab="text"><span class="em">📝</span> 글 넣기</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-link" data-tab="link"><span class="em">🔗</span> 링크 넣기</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="panel-photo" data-tab="photo"><span class="em">📷</span> 사진 올리기</button>
+    </div>
+
+    <!-- ① 글 넣기 -->
+    <section class="panel" id="panel-text" role="tabpanel">
+      <div class="paste-card">
+        <label class="sr" for="src">안내문 붙여넣기</label>
+        <textarea id="src" spellcheck="false" placeholder="여기에 안내문을 붙여 넣어 주세요.&#10;카톡이나 e알리미에서 글을 길게 눌러 복사한 뒤, 아래 [붙여넣기]를 누르면 돼요."></textarea>
+        <div class="paste-row">
+          <button class="btn-paste" id="btn-paste" type="button">📋 붙여넣기</button>
+          <button class="btn-clear" id="btn-clear" type="button">지우기</button>
+          <span class="counter" id="counter">0자</span>
+        </div>
+      </div>
+
+      <button class="btn-run" id="btn-run" type="button">✨ 쉽게 정리하기</button>
+
+      <div class="ex">
+        <p class="ex-label">예시 넣어보기</p>
+        <div class="ex-row" id="ex-row">
+          <button class="chip" type="button" data-sample="0">🎒 체험학습</button>
+          <button class="chip" type="button" data-sample="1">🏕️ 수련회</button>
+          <button class="chip" type="button" data-sample="2">👩‍👧 학부모총회</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 링크 넣기 -->
+    <section class="panel hidden" id="panel-link" role="tabpanel">
+      <label class="sr" for="url">안내문 주소</label>
+      <input class="url-input" id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="안내문 링크(주소)를 붙여 넣으세요">
+
+      <p class="guide">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.4"/><path d="M10 9.2v4.4M10 6.6v.1"/></svg>
+        <span><b>링크 내용은 AI로 바로 요약해 드릴게요.</b><br>아래 AI 버튼을 누르면 요약을 부탁하는 글이 복사되고, 그 AI가 새 탭으로 열려요.</span>
+      </p>
+
+      <p class="ai-title">AI 골라서 열기</p>
+      <div class="ai-row">
+        <button class="btn-ai" type="button" data-link-ai="chatgpt"><b>ChatGPT</b><span>로 요약하기</span></button>
+        <button class="btn-ai" type="button" data-link-ai="claude"><b>Claude</b><span>로 요약하기</span></button>
+        <button class="btn-ai" type="button" data-link-ai="gemini"><b>Gemini</b><span>로 요약하기</span></button>
+      </div>
+      <button class="btn-ghost" type="button" id="link-copy">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9.4" height="9.4" rx="2"/><path d="M13 7V5.6A1.6 1.6 0 0 0 11.4 4H5.6A1.6 1.6 0 0 0 4 5.6v5.8A1.6 1.6 0 0 0 5.6 13H7"/></svg>
+        프롬프트만 복사하기
+      </button>
+
+      <ul class="tips">
+        <li><span class="n">1</span><span>링크는 <b>로그인이 필요 없는 공개 주소</b>여야 AI가 읽을 수 있어요. 학교 홈페이지 공지처럼 누구나 열리는 주소를 넣어 주세요.</span></li>
+        <li><span class="n">2</span><span>AI가 링크를 못 읽는다고 하면, 그 링크를 열어 글자를 복사한 뒤 <b>[📝 글 넣기]</b>에 붙이면 바로 정리돼요.</span></li>
+      </ul>
+    </section>
+
+    <!-- ③ 사진 올리기 -->
+    <section class="panel hidden" id="panel-photo" role="tabpanel">
+      <label class="drop" for="photo-input" id="photo-label">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.6"/><circle cx="8.6" cy="10.4" r="1.5"/><path d="M4.2 16.6l4.6-4.3 3.4 3.1 3-2.6 3.6 3.4"/></svg>
+        <span id="photo-label-t">사진 고르기</span>
+        <small>찍어 둔 안내문 사진을 골라 주세요</small>
+      </label>
+      <input class="sr" id="photo-input" type="file" accept="image/*">
+
+      <div class="photo-preview hidden" id="photo-preview">
+        <img id="photo-img" alt="올린 안내문 사진">
+      </div>
+
+      <p class="guide">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.4"/><path d="M10 9.2v4.4M10 6.6v.1"/></svg>
+        <span><b>사진만 올리고 버튼을 누르면 끝.</b><br>사진을 읽고 정리해 달라는 글이 복사되고, 그 AI가 새 탭으로 열려요.</span>
+      </p>
+
+      <p class="ai-title">AI 골라서 열기</p>
+      <div class="ai-row">
+        <button class="btn-ai" type="button" data-photo-ai="chatgpt"><b>ChatGPT</b><span>로 정리하기</span></button>
+        <button class="btn-ai" type="button" data-photo-ai="gemini"><b>Gemini</b><span>로 정리하기</span></button>
+        <button class="btn-ai" type="button" data-photo-ai="claude"><b>Claude</b><span>로 정리하기</span></button>
+      </div>
+      <button class="btn-ghost" type="button" id="photo-copy">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9.4" height="9.4" rx="2"/><path d="M13 7V5.6A1.6 1.6 0 0 0 11.4 4H5.6A1.6 1.6 0 0 0 4 5.6v5.8A1.6 1.6 0 0 0 5.6 13H7"/></svg>
+        프롬프트만 복사하기
+      </button>
+
+      <ul class="tips">
+        <li><span class="n">1</span><span>갤럭시·아이폰 갤러리에서 사진을 열고 <b>글자를 길게 누르면</b> 복사할 수 있어요. 복사한 글은 <b>[📝 글 넣기]</b>에 붙이면 0원으로 바로 정리돼요.</span></li>
+        <li><span class="n">2</span><span>열린 AI 창에서 <b>📎로 사진을 한 번 더 올리고</b> 붙여넣으면 사진을 읽고 정리해 줘요.</span></li>
+      </ul>
+    </section>
+
+    <section id="result" aria-live="polite"></section>
+
+  </div>
+</main>
+
+<footer>더콘텐츠스쿨 · <b>오현주 강사</b></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* =============================================================
+   쉬운 가정통신문 번역기 — 내장 분석기
+   더콘텐츠스쿨 · 오현주 강사
+   서버도, 유료 API도 없이 브라우저 안에서만 동작합니다.
+   ============================================================= */
+(function () {
+  if (window.ENT && window.ENT.analyze) return;
+
+  /* ---------- 1. 어려운 말 → 쉬운 말 사전 ----------
+     [찾을규칙, 바꿀말, (통계에 보여줄)어려운말]  — 구체적인 것부터 차례로 적용 */
+  var PHRASES = [
+    [/안내\s*말씀\s*드립니다/g, '알려드립니다', '안내 말씀 드립니다'],
+    [/아래와\s*같이/g, '아래처럼', '아래와 같이'],
+    [/다음과\s*같이/g, '이렇게', '다음과 같이'],
+    [/상기와\s*같이/g, '위에서처럼', '상기와 같이'],
+    [/상기/g, '위에 적은', '상기'],
+    /* '~하고자 합니다' 꼴을 동사 규칙보다 먼저 */
+    [/하고자\s*합니다/g, '하려고 해요', '하고자 합니다'],
+    [/하고자\s*하오니/g, '하려고 하니', '하고자 하오니'],
+    [/하고자\s*함/g, '하려고 함', '하고자 함'],
+    [/개최하려고/g, '열려고', '개최하려고'],
+    [/개최(?:합니다|함|한다)/g, '열어요', '개최합니다'],
+    [/개최하(?:여|시|셔|고|면|는|였|겠)/g, '열', '개최'],
+    [/개최/g, '열기', '개최'],
+    /* '~하여 주시기 바랍니다' 꼴은 통째로 먼저 바꿉니다(동사 어간이 남지 않게) */
+    [/숙지하시기\s*바랍니다/g, '꼭 알아 두세요', '숙지하시기 바랍니다'],
+    [/숙지하시기\s*바라며/g, '꼭 알아 두시고', '숙지하시기 바라며'],
+    [/숙지하여\s*주시기\s*바랍니다/g, '꼭 알아 두세요', '숙지하여 주시기 바랍니다'],
+    [/지참하시기\s*바랍니다/g, '가져오세요', '지참하시기 바랍니다'],
+    [/지참하여\s*주시기\s*바랍니다/g, '가져오세요', '지참하여 주시기 바랍니다'],
+    [/제출하시기\s*바랍니다/g, '내주세요', '제출하시기 바랍니다'],
+    [/제출하여\s*주시기\s*바랍니다/g, '내주세요', '제출하여 주시기 바랍니다'],
+    [/협조(?:하여|해)\s*주시기\s*바랍니다/g, '도와주세요', '협조하여 주시기 바랍니다'],
+    [/문의하여\s*주시기\s*바랍니다/g, '물어보세요', '문의하여 주시기 바랍니다'],
+    [/문의하시기\s*바랍니다/g, '물어보세요', '문의하시기 바랍니다'],
+    [/유의하여\s*주시기\s*바랍니다/g, '조심하세요', '유의하여 주시기 바랍니다'],
+    [/유의하시기\s*바랍니다/g, '조심하세요', '유의하시기 바랍니다'],
+    [/확인하여\s*주시기\s*바랍니다/g, '확인해 주세요', '확인하여 주시기 바랍니다'],
+    [/([가-힣]{2,6})(?:하여|해)\s*주시기\s*바랍니다/g, '$1해 주세요', '~하여 주시기 바랍니다'],
+    [/([가-힣]{2,6})(?:하여|해)\s*주시기\s*바라며/g, '$1해 주시고', '~하여 주시기 바라며'],
+    [/([가-힣]{2,6})하시기\s*바랍니다/g, '$1하세요', '~하시기 바랍니다'],
+    [/([가-힣]{2,6})하시기\s*바라며/g, '$1하시고', '~하시기 바라며'],
+    [/([가-힣]{2,6})하기를\s*바랍니다/g, '$1해 주세요', '~하기를 바랍니다'],
+    [/시기\s*바랍니다/g, '세요', '하시기 바랍니다'],
+    [/바랍니다/g, '해 주세요', '바랍니다'],
+    [/요망(?:합니다|함|됨|드립니다)?/g, '부탁드려요', '요망'],
+    [/미참석\s*시(?:에는|는|에)?/g, '안 오면', '미참석 시'],
+    [/불참\s*시(?:에는|는|에)?/g, '안 오면', '불참 시'],
+    [/참석\s*시(?:에는|는|에)?/g, '올 때', '참석 시'],
+    [/지참하(?:여|시|셔|고|면)/g, '가져오', '지참'],
+    [/지참/g, '가져오기', '지참'],
+    [/숙지하(?:여|시|셔|고|면)/g, '꼭 알아 두', '숙지'],
+    [/숙지/g, '꼭 알아 두기', '숙지'],
+    [/제출\s*서류/g, '낼 서류', '제출 서류'],
+    [/제출\s*기한/g, '낼 마감일', '제출 기한'],
+    [/제출처/g, '낼 곳', '제출처'],
+    [/제출서류/g, '낼 서류', '제출서류'],
+    [/제출하(?:여|시|셔|고|면|세요)/g, '내', '제출'],
+    [/미제출\s*시(?:에는|는|에)?/g, '안 내면', '미제출 시'],
+    [/미제출/g, '안 낸', '미제출'],
+    [/제출(?=\s|$|[,.)])/g, '내기', '제출'],
+    [/접수처/g, '신청 받는 곳', '접수처'],
+    [/접수\s*받/g, '신청을 받', '접수'],
+    [/접수하/g, '신청하', '접수'],
+    [/접수/g, '신청', '접수'],
+    [/회신(?:을)?\s*부탁/g, '답장 부탁', '회신'],
+    [/회신/g, '답장', '회신'],
+    [/여부/g, '했는지', '여부'],
+    [/동의서/g, '동의서(허락 종이)', '동의서'],
+    [/보호자/g, '부모님', '보호자'],
+    [/귀하/g, '선생님', '귀하'],
+    [/귀교/g, '우리 학교', '귀교'],
+    [/본교/g, '우리 학교', '본교'],
+    [/해당란/g, '표의 칸', '해당란'],
+    [/별첨|붙임/g, '따로 붙인 자료', '별첨'],
+    [/일괄/g, '한꺼번에', '일괄'],
+    [/개별/g, '따로', '개별'],
+    [/실시(?:합니다|함|한다|하였)/g, '합니다', '실시'],
+    [/실시하(?:여|시|셔|고|면|는|였|겠)/g, '진행하', '실시'],
+    [/실시/g, '진행', '실시'],
+    [/개최/g, '열기', '개최'],
+    [/협조(?:하여|해)?\s*주시기\s*바랍니다/g, '도와주세요', '협조'],
+    [/협조/g, '도움', '협조'],
+    [/양해/g, '이해', '양해'],
+    [/유의\s*사항/g, '주의할 점', '유의 사항'],
+    [/유의하(?:여|시|셔|세요)?/g, '조심하', '유의'],
+    [/유의/g, '조심', '유의'],
+    [/문의처/g, '물어볼 곳', '문의처'],
+    [/문의하(?:여|시|셔|세요|실|면)/g, '물어보', '문의'],
+    [/문의/g, '물어보기', '문의'],
+    [/하고자\s*합니다/g, '하려고 해요', '하고자 합니다'],
+    [/하고자\s*하오니/g, '하려고 하니', '하고자 하오니'],
+    [/하고자\s*함/g, '하려고 함', '하고자 함'],
+    [/예정입니다/g, '할 예정이에요', '예정입니다'],
+    [/소인/g, '도장', '소인'],
+    [/날인/g, '도장 찍기', '날인'],
+    [/미응답/g, '답 안 한', '미응답'],
+    [/기한\s*내/g, '정해진 날까지', '기한 내'],
+    [/기한/g, '마감일', '기한'],
+    [/추후/g, '나중에', '추후'],
+    [/향후/g, '앞으로', '향후'],
+    [/금일/g, '오늘', '금일'],
+    [/명일/g, '내일', '명일'],
+    [/익일/g, '다음 날', '익일'],
+    [/당일/g, '그날', '당일'],
+    [/즉시/g, '바로', '즉시'],
+    [/필히/g, '꼭', '필히'],
+    [/필수/g, '꼭 필요한', '필수'],
+    [/가능합니다/g, '할 수 있어요', '가능합니다'],
+    [/불가능/g, '안 됨', '불가능'],
+    [/불가하며/g, '안 되고', '불가'],
+    [/불가하여/g, '안 되어', '불가'],
+    [/불가합니다/g, '안 됩니다', '불가'],
+    [/불가하(?:니|고|면|서|였)/g, '안 되', '불가'],
+    [/불가/g, '안 됨', '불가'],
+    [/에\s*따라/g, '에 맞춰', '에 따라'],
+    [/에\s*한하여/g, '만', '에 한하여'],
+    [/이내/g, '안에', '이내'],
+    [/초과/g, '넘게', '초과'],
+    [/미만/g, '보다 적게', '미만'],
+    [/선착순/g, '먼저 신청한 순서대로', '선착순'],
+    [/제외/g, '빼고', '제외'],
+    [/조치/g, '처리', '조치'],
+    [/이행/g, '지키기', '이행'],
+    [/준수/g, '잘 지키기', '준수'],
+    [/철저히/g, '빠짐없이', '철저히'],
+    [/조퇴/g, '일찍 집에 감', '조퇴'],
+    [/결석/g, '못 나옴', '결석'],
+    [/지각/g, '늦음', '지각'],
+    [/학급/g, '반', '학급'],
+    [/재학(?:생)?/g, '다니는', '재학'],
+    [/통지|통보/g, '알림', '통지'],
+    [/당부/g, '부탁', '당부'],
+    [/담당자/g, '담당 선생님', '담당자'],
+    [/납부/g, '돈 내기', '납부'],
+    [/입금/g, '돈 보내기', '입금'],
+    [/금액/g, '돈', '금액'],
+    [/무상/g, '돈 안 받고', '무상'],
+    [/년도/g, '년', '년도'],
+    [/차시/g, '번째 시간', '차시'],
+    [/회차/g, '번째', '회차'],
+    [/각\s*가정/g, '집집마다', '각 가정'],
+    [/귀가/g, '집에 감', '귀가'],
+    [/방과후/g, '방과 후', '방과후'],
+    [/교내/g, '학교 안', '교내'],
+    [/교외/g, '학교 밖', '교외'],
+    [/수신처|수신/g, '받는 곳', '수신'],
+    [/시행/g, '함', '시행'],
+    [/발송/g, '보냄', '발송'],
+    [/교부/g, '나눠 줌', '교부'],
+    [/(?:배부|교부)(?:합니다|함|한다)/g, '나눠 줘요', '배부'],
+    [/(?:배부|교부)하(?:여|시|셔|고|면|는|였|겠)/g, '나눠 주', '배부'],
+    [/배부/g, '나눠 줌', '배부'],
+    [/회수(?:합니다|함|한다)/g, '다시 걷어가요', '회수'],
+    [/회수/g, '다시 걷어감', '회수'],
+    [/수거/g, '다시 걷어감', '수거'],
+    [/동반/g, '같이 옴', '동반'],
+    [/참관/g, '구경', '참관'],
+    [/공람/g, '같이 보기', '공람'],
+    [/열람/g, '펼쳐 보기', '열람'],
+    [/게시/g, '붙여 둠', '게시'],
+    [/송부/g, '보냄', '송부'],
+    [/차후/g, '나중에', '차후'],
+    [/기재/g, '적기', '기재'],
+    [/명기/g, '분명히 적기', '명기'],
+    [/기입/g, '쓰기', '기입'],
+    [/자필/g, '손으로 직접', '자필'],
+    [/서명/g, '이름 쓰기', '서명'],
+    [/인적사항/g, '이름·연락처 같은 기본 정보', '인적사항'],
+    [/개인정보/g, '개인 정보', '개인정보'],
+    [/수집·이용/g, '받아서 쓰기', '수집·이용'],
+    [/위탁/g, '맡기기', '위탁'],
+    [/제공/g, '주기', '제공'],
+    [/보유기간/g, '보관 기간', '보유기간'],
+    [/파기/g, '지우기', '파기'],
+    [/거부/g, '싫다고 하기', '거부'],
+    [/불이익/g, '손해', '불이익'],
+    [/인원/g, '사람 수', '인원'],
+    [/소요/g, '드는', '소요'],
+    [/미리\s*신청/g, '미리 신청', '미리 신청'],
+    [/사전\s*신청/g, '미리 신청', '사전 신청'],
+    [/상시/g, '아무 때나', '상시'],
+    [/해당\s*없/g, '없', '해당 없'],
+    [/운영위원회/g, '운영위원회', '운영위원회'],
+    [/교감/g, '교감 선생님', '교감'],
+    [/교장(?!\s*선생님)/g, '교장 선생님', '교장'],
+    [/담임(?!\s*선생님)/g, '담임 선생님', '담임'],
+    [/일체/g, '모두', '일체'],
+    [/일절/g, '절대', '일절'],
+    [/우려/g, '걱정', '우려'],
+    [/권고/g, '권함', '권고'],
+    [/요청드립니다/g, '부탁드려요', '요청드립니다'],
+    [/당부드립니다/g, '부탁드려요', '당부드립니다']
+  ];
+
+  /* ---------- 2. 문장 다듬기(말투를 부드럽게) ---------- */
+  var TONE = [
+    [/지\s*않습니다/g, '지 않아요'],
+    [/지\s*않습니까/g, '지 않나요'],
+    [/드립니다/g, '드려요'],
+    [/습니다/g, '어요'],
+    [/입니다/g, '이에요'],
+    [/합니다/g, '해요'],
+    [/됩니다/g, '돼요'],
+    [/갑니다/g, '가요'],
+    [/옵니다/g, '와요'],
+    [/봅니다/g, '봐요'],
+    [/줍니다/g, '줘요'],
+    [/씁니다/g, '써요'],
+    [/만듭니다/g, '만들어요'],
+    [/보냅니다/g, '보내요']
+  ];
+
+  /* ---------- 3. 낱말 사전 ---------- */
+  var SUPPLY_WORDS = ['실내화', '실내화주머니', '체육복', '운동화', '필기도구', '필기구', '도시락',
+    '개인 물', '물병', '우산', '마스크', '명찰', '리코더', '색연필', '크레파스', '가위', '풀',
+    '공책', '교과서', '가방', '수건', '여벌옷', '여벌 옷', '간식', '물컵', '텀블러', '모자', '장갑'];
+
+  var DOC_WORDS = ['참가 신청서', '참가신청서', '신청서', '동의서', '설문지', '서약서', '조사서', '확인서', '신청서류'];
+
+  var PLACE_WORDS = ['다목적실', '시청각실', '강당', '체육관', '도서관', '급식실', '각 반 교실',
+    '각반 교실', '교실', '운동장', '온라인', '줌(Zoom)', 'Zoom', 'zoom', '유튜브', '홈페이지'];
+
+  var CUES = {
+    deadline: /(까지|마감|기한|이내|마감일)/,
+    place: /(장소|다목적실|강당|체육관|도서관|급식실|시청각실|교실|운동장|온라인|줌|Zoom)/,
+    apply: /(신청|접수|제출|동의서|신청서|링크|참가비)/,
+    supply: /(준비물|지참|가져오|챙기|복장)/,
+    money: /(\d[\d,]*\s*원|참가비|수강료|납부|입금)/
+  };
+
+  /* ---------- 유틸 ---------- */
+  function normalize(t) {
+    return String(t || '')
+      .replace(/\r/g, '')
+      .replace(/[\u00a0\u200b\u200c]/g, ' ')
+      .replace(/[\uFFFD]/g, '')
+      .replace(/[￭●○▶◆■□▪◦※]/g, '\n')
+      .replace(/[ \t]+/g, ' ')
+      .replace(/\n[ \t]+/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  function splitSentences(text) {
+    var out = [], buf = '';
+    var enders = '.!?';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      buf += ch;
+      if (ch === '\n') { push(); continue; }
+      if (enders.indexOf(ch) >= 0 || ch === '。') {
+        var prevCh = text.charAt(i - 1);
+        var nxt = text.charAt(i + 1);
+        // 날짜·번호 뒤의 마침표(2025. 3. 12. / 1.)에서는 문장을 끊지 않습니다
+        if (ch === '.' && /[0-9]/.test(prevCh)) continue;
+        if (ch === '.' && /[0-9]/.test(nxt)) continue;
+        if (!nxt || nxt === ' ' || nxt === '\n' || nxt === '\t') push();
+      }
+    }
+    push();
+    function push() {
+      var s = buf.replace(/^[\s\-–—·•]+/, '').replace(/[\s]+/g, ' ').trim();
+      buf = '';
+      if (!s) return;
+      // 목록 번호(1. / 가. / ○)는 떼어 냅니다
+      s = s.replace(/^(?:\d{1,2}\s*[.)]\s*|[가-힣]\s*[.)]\s+)/, '').trim();
+      if (!s) return;
+      if (/^[-=_,.·•\s]+$/.test(s)) return;
+      if (/^[-–—\s]*\d+\s*\/\s*\d+[-–—\s]*$/.test(s)) return; // 1 / 3 같은 페이지 표시
+      if (/^[-–—\s]*\d+[-–—\s]*$/.test(s)) return;
+      if (/^(가 정 통 신|가정통신문)$/.test(s.replace(/\s/g, ' '))) return;
+      // 한글은 \W에 걸리므로, 글자 수는 한글·영문·숫자만 세서 판단합니다
+      if (s.replace(/[^가-힣㄰-㆏a-zA-Z0-9]/g, '').length < 2) return;
+      out.push(s);
+    }
+    return out;
+  }
+
+  function simplify(text) {
+    var out = text, hits = [];
+    for (var i = 0; i < PHRASES.length; i++) {
+      var p = PHRASES[i];
+      var m = out.match(p[0]);
+      if (m && m.length) {
+        hits.push({ from: p[2] || m[0], to: p[1], count: m.length });
+        out = out.replace(p[0], p[1]);
+      }
+    }
+    return { text: out, hits: hits };
+  }
+
+  function tone(text) {
+    var out = text;
+    for (var i = 0; i < TONE.length; i++) out = out.replace(TONE[i][0], TONE[i][1]);
+    out = out.replace(/([가-힣])\s해 주세요/g, '$1해 주세요');
+    out = out.replace(/\s{2,}/g, ' ');
+    return out.trim();
+  }
+
+  var REPAIRS = [
+    [/주기으로/g, '주는 것으로'],
+    [/주기을/g, '주는 것을'],
+    [/나눠 줌해요/g, '나눠 줘요'],
+    [/안 됨해요/g, '안 돼요'],
+    [/안 됨하며/g, '안 되며'],
+    [/안 됨하다/g, '안 되다'],
+    [/내기으로/g, '내는 것으로'],
+    [/꼭 알아 두기을/g, '꼭 알아 두는 것을'],
+    [/([가-힣])\s했는지/g, '$1했는지'],
+    [/집집마다에/g, '집집마다'],
+    [/못 나옴으로/g, '못 나오는 것으로'],
+    [/못 나옴이/g, '못 나오는 경우가'],
+    [/못 나옴을/g, '못 나오는 것을'],
+    [/못 나옴해요/g, '못 나와요'],
+    [/선생님선생님/g, '선생님'],
+    [/\s{2,}/g, ' ']
+  ];
+
+  function clean(text) {
+    var r = simplify(text);
+    var out = tone(r.text);
+    for (var i = 0; i < REPAIRS.length; i++) out = out.replace(REPAIRS[i][0], REPAIRS[i][1]);
+    return { text: out.trim(), hits: r.hits };
+  }
+
+  function weekdayOf(y, m, d) {
+    var dt = new Date(y, m - 1, d);
+    if (isNaN(dt.getTime())) return '';
+    return '일월화수목금토'.charAt(dt.getDay());
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fmtDate(y, m, d, wd) {
+    var thisYear = new Date().getFullYear();
+    var w = wd || weekdayOf(y, m, d);
+    var head = (y && y !== thisYear) ? (y + '년 ') : '';
+    return head + m + '월 ' + d + '일' + (w ? '(' + w + ')' : '');
+  }
+
+  function fmtTime(h, mi) {
+    var ap = h < 12 ? '오전' : (h === 12 ? '낮' : '오후');
+    var hh = h > 12 ? h - 12 : h;
+    return ap + ' ' + hh + '시' + (mi ? ' ' + mi + '분' : '');
+  }
+
+  /* ---------- 날짜·시간 찾기 ---------- */
+  function findDates(s) {
+    var res = [], m;
+    var re1 = /(\d{4})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})\s*일?/g;
+    while ((m = re1.exec(s))) {
+      res.push({ y: +m[1], mo: +m[2], d: +m[3], raw: m[0], idx: m.index, end: re1.lastIndex });
+    }
+    var re2 = /(?:^|[^\d])(\d{1,2})\s*월\s*(\d{1,2})\s*일/g;
+    while ((m = re2.exec(s))) {
+      res.push({ y: new Date().getFullYear(), mo: +m[1], d: +m[2], raw: m[0], idx: m.index, end: re2.lastIndex });
+    }
+    var re3 = /(?:^|[^\d.])(\d{1,2})\s*[.\/]\s*(\d{1,2})(?=\s*[.\/일(]|\s*\(|\s*[월화수목금토일])/g;
+    while ((m = re3.exec(s))) {
+      res.push({ y: new Date().getFullYear(), mo: +m[1], d: +m[2], raw: m[0], idx: m.index, end: re3.lastIndex });
+    }
+    // 요일 표시 (예: 3. 12.(수))
+    for (var i = 0; i < res.length; i++) {
+      var tail = s.slice(res[i].end, res[i].end + 6);
+      var wm = tail.match(/^\s*[(\[]?\s*([월화수목금토일])\s*[)\]]/);
+      if (wm) res[i].wd = wm[1];
+    }
+    // 다른(더 긴) 날짜 표현에 포함된 조각은 버림 — '2025. 10. 15.' 안의 '10. 15.' 같은 것
+    res.sort(function (a, b) { return a.idx - b.idx; });
+    var keep = [];
+    for (var a1 = 0; a1 < res.length; a1++) {
+      var cur = res[a1], inside = false;
+      for (var b1 = 0; b1 < res.length; b1++) {
+        if (a1 === b1) continue;
+        var o = res[b1];
+        if (o.idx <= cur.idx && o.end >= cur.end && (o.end - o.idx) > (cur.end - cur.idx)) { inside = true; break; }
+      }
+      if (!inside) keep.push(cur);
+    }
+    res = keep;
+    // 중복 제거
+    var seen = {}, out = [];
+    for (var j = 0; j < res.length; j++) {
+      var k = res[j].mo + '-' + res[j].d + '-' + res[j].idx;
+      if (seen[k]) continue;
+      seen[k] = 1;
+      if (res[j].mo >= 1 && res[j].mo <= 12 && res[j].d >= 1 && res[j].d <= 31) out.push(res[j]);
+    }
+    return out;
+  }
+
+  function findTimes(s) {
+    var res = [], m;
+    var re1 = /(\d{1,2})\s*[:시]\s*(\d{2}|\d{1,2})?\s*(분)?/g;
+    while ((m = re1.exec(s))) {
+      var h = +m[1];
+      var mi = m[2] ? +m[2] : 0;
+      if (h > 24 || mi > 59) continue;
+      if (m[0].indexOf(':') < 0 && !m[2] && !m[3]) {
+        // "3시" 처럼 분이 없는 표현도 허용하되, 숫자 뒤 시각 문맥일 때만
+        if (!/시/.test(m[0])) continue;
+      }
+      var before = s.slice(Math.max(0, m.index - 3), m.index);
+      if (/오후/.test(before) && h < 12) h += 12;
+      res.push({ h: h, mi: mi, raw: m[0], idx: m.index, end: re1.lastIndex });
+    }
+    // 14:00~16:00 같은 범위
+    for (var i = 0; i < res.length - 1; i++) {
+      var gap = s.slice(res[i].end, res[i + 1].idx);
+      if (/^\s*[~∼\-–]\s*$/.test(gap)) {
+        res[i].to = res[i + 1];
+        i++;
+      }
+    }
+    var seen = {}, out = [];
+    for (var k = 0; k < res.length; k++) {
+      var key = res[k].h + ':' + res[k].mi + ':' + res[k].idx;
+      if (seen[key]) continue;
+      seen[key] = 1;
+      out.push(res[k]);
+    }
+    return out;
+  }
+
+  function labelOfDate(d) { return fmtDate(d.y, d.mo, d.d, d.wd); }
+
+  function labelOfTime(t) {
+    if (!t) return '';
+    if (t.to) return fmtTime(t.h, t.mi) + '~' + fmtTime(t.to.h, t.to.mi).replace(/^(오전|오후|낮)\s/, '');
+    return fmtTime(t.h, t.mi);
+  }
+
+  /* ---------- 점수 매기기: 핵심 문장 고르기 ---------- */
+  function score(orig) {
+    var s = 0;
+    if (CUES.deadline.test(orig)) s += 5;
+    if (findDates(orig).length) s += 4;
+    if (CUES.supply.test(orig)) s += 4;
+    if (CUES.money.test(orig)) s += 3;
+    if (CUES.apply.test(orig)) s += 3;
+    if (CUES.place.test(orig)) s += 2;
+    if (/일시|시간|오전|오후|\d+:\d+/.test(orig)) s += 2;
+    if (orig.length >= 15 && orig.length <= 110) s += 1;
+    if (orig.length > 160) s -= 2;
+    if (orig.length < 10) s -= 2;
+    return s;
+  }
+
+  /* ---------- 장소 ---------- */
+  function cleanPlace(p) {
+    return String(p || '')
+      .replace(/\s*(동시\s*진행|에서\s*진행|진행|예정|입니다|합니다|입니다\.|합니다\.)\s*$/, '')
+      .replace(/^[-–\s]+/, '')
+      .replace(/[.,]\s*$/, '')
+      .trim();
+  }
+
+  function findPlace(text, sentences) {
+    var m = text.match(/(?:장소|대상지|모임\s*곳|집결지)\s*[:：]\s*([^\n]{2,40})/);
+    if (m) return cleanPlace(m[1].split(/[,·\/]/).pop());
+    for (var i = 0; i < sentences.length; i++) {
+      if (!/일시|장소/.test(sentences[i])) continue;
+      var parts = sentences[i].split(/[,·]/);
+      if (parts.length > 1) {
+        var last = cleanPlace(parts[parts.length - 1]);
+        if (last && last.length <= 28 && !/\d{1,2}:\d{2}/.test(last)) return last;
+      }
+    }
+    for (var j = 0; j < PLACE_WORDS.length; j++) {
+      if (text.indexOf(PLACE_WORDS[j]) >= 0) return PLACE_WORDS[j];
+    }
+    return '';
+  }
+
+  /* ---------- 대상 ---------- */
+  function findWho(text) {
+    var m = text.match(/대상\s*[:：]?\s*([^\n.]{2,30})/);
+    if (m) return cleanPlace(m[1]);
+    return '';
+  }
+
+  /* ---------- 준비물 ---------- */
+  function findSupplies(text) {
+    var found = [];
+    var m = text.match(/준비물\s*[:：]?\s*([^\n.]{2,60})/);
+    if (m) {
+      m[1].split(/[,·\/、]/).forEach(function (t) {
+        var v = t.replace(/(지참|준비|가져오기|가져오세요|챙기기|있으면 좋아요).*$/, '').trim();
+        v = v.replace(/^[-–\s]+/, '').trim();
+        if (v.length >= 1 && v.length <= 20 && found.indexOf(v) < 0) found.push(v);
+      });
+    }
+    for (var i = 0; i < SUPPLY_WORDS.length; i++) {
+      if (text.indexOf(SUPPLY_WORDS[i]) >= 0 && found.indexOf(SUPPLY_WORDS[i]) < 0) found.push(SUPPLY_WORDS[i]);
+    }
+    return found.slice(0, 6);
+  }
+
+  /* ---------- 서류 ---------- */
+  function findDocs(text) {
+    var out = [];
+    for (var i = 0; i < DOC_WORDS.length; i++) {
+      if (text.indexOf(DOC_WORDS[i]) >= 0) {
+        var w = DOC_WORDS[i];
+        var dup = out.some(function (x) { return x.indexOf(w) >= 0 || w.indexOf(x) >= 0; });
+        if (!dup) out.push(w);
+      }
+    }
+    return out;
+  }
+
+  /* ---------- 연락처 ---------- */
+  function findContact(text) {
+    var phones = [], m;
+    var re = /(0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}|1[5-9]\d{2}[-.\s]?\d{4})/g;
+    while ((m = re.exec(text))) {
+      var p = m[1].replace(/\s/g, '').replace(/\./g, '-');
+      if (phones.indexOf(p) < 0) phones.push(p);
+    }
+    var email = (text.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [''])[0];
+    if (!phones.length && !email) return null;
+    var near = text.match(/([가-힣]{2,10}(?:부|실|과|팀|센터|선생님|담당))\s*[\(\s:：]*$/);
+    var who = '';
+    var idx = text.search(/문의|연락|전화|☎/);
+    if (idx >= 0) {
+      var around = text.slice(Math.max(0, idx - 25), idx + 30);
+      var wm = around.match(/([가-힣]{2,10}(?:부|실|과|팀|센터|선생님))/);
+      if (wm) who = wm[1];
+    }
+    if (!who && near) who = near[1];
+    return { phone: phones[0] || '', email: email, who: who };
+  }
+
+  /* ---------- 금액 ---------- */
+  function findMoney(text) {
+    var m = text.match(/([0-9][0-9,]{2,})\s*원/);
+    if (!m) return '';
+    var n = +m[1].replace(/,/g, '');
+    if (isNaN(n) || n < 100) return '';
+    return m[1] + '원';
+  }
+
+  /* ---------- 링크 ---------- */
+  function findLink(text) {
+    var m = text.match(/https?:\/\/[^\s)\]>,]+/);
+    if (m) return m[0];
+    var m2 = text.match(/(forms\.gle|naver\.me|bit\.ly|me2\.do|kakao\.com)\/[^\s)\]>,]+/);
+    if (m2) return 'https://' + m2[0];
+    if (/QR\s*코드|큐알/.test(text)) return 'QR 코드';
+    return '';
+  }
+
+  /* ---------- 제목 ---------- */
+  function findTitle(sentences) {
+    var best = '', bestScore = -1;
+    for (var i = 0; i < Math.min(sentences.length, 8); i++) {
+      var s = sentences[i].replace(/\s+/g, ' ').trim();
+      if (s.length < 8 || s.length > 70) continue;
+      if (/^학교장|귀하/.test(s)) continue;
+      var sc = 0;
+      if (/(안내|공지|알림|모집|신청|설명회|통신문|행사|연수|교육|캠프|체험|휴업|방학|오리엔테이션)/.test(s)) sc += 3;
+      if (i < 3) sc += 2;
+      if (s.length <= 45) sc += 1;
+      if (/[:：]/.test(s)) sc -= 3;
+      if (/https?:|@|\d{2,4}-\d{3,4}/.test(s)) sc -= 5;
+      if (s.length > 60) sc -= 2;
+      if (sc > bestScore) { bestScore = sc; best = s; }
+    }
+    return best;
+  }
+
+  /* ---------- 체크리스트 만들기 ---------- */
+  function buildChecklist(info) {
+    var list = [];
+    var dl = info.deadline, when = info.when, docs = info.docs, supplies = info.supplies;
+
+    if (docs.length && dl) {
+      list.push(dl + '까지 ' + docs[0] + ' 내기');
+    } else if (docs.length) {
+      list.push(docs[0] + ' 내기');
+    }
+    if (when) {
+      var where = (info.where && info.where.length <= 20) ? info.where + ' ' : '';
+      list.push(when + ' ' + where + '도착하기');
+    }
+    if (supplies.length) list.push(supplies.slice(0, 4).join(', ') + ' 챙기기');
+    if (info.money) list.push(info.money + ' 준비하기(낼 곳 확인)');
+    if (info.link) list.push((info.link === 'QR 코드' ? '안내된 QR 코드로 신청하기' : '안내 링크로 신청하기'));
+    if (info.contact && info.contact.phone) list.push('궁금한 건 ' + info.contact.phone + '로 물어보기');
+    if (info.when && list.length < 4) list.push('가족 일정표에 미리 적어 두기');
+    if (!list.length) list.push('안내문에서 날짜와 준비물을 한 번 더 확인하기');
+
+    // 중복 제거
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && out.indexOf(list[i]) < 0) out.push(list[i]);
+    }
+    return out.slice(0, 6);
+  }
+
+  /* ---------- 메인 ---------- */
+  function analyze(raw) {
+    var text = normalize(raw);
+    var result = {
+      ok: false,
+      reason: '',
+      title: '',
+      keyLines: [],
+      info: {},
+      checklist: [],
+      plainText: '',
+      plainSentences: [],
+      stats: { hardCount: 0, termCount: 0, terms: [], chars: text.length, readBefore: 0, readAfter: 0 }
+    };
+    if (!text) { result.reason = 'empty'; return result; }
+    if (text.replace(/\s/g, '').length < 8) { result.reason = 'short'; return result; }
+
+    var sentences = splitSentences(text);
+    if (!sentences.length) { result.reason = 'short'; return result; }
+
+    // 문장별 쉬운 말 변환
+    var allHits = [], plain = [];
+    for (var i = 0; i < sentences.length; i++) {
+      var c = clean(sentences[i]);
+      allHits = allHits.concat(c.hits);
+      plain.push({ src: sentences[i], easy: c.text, score: score(sentences[i]) });
+    }
+
+    // 어려운 말 통계
+    var byTerm = {}, termOrder = [];
+    allHits.forEach(function (h) {
+      if (!byTerm[h.from]) { byTerm[h.from] = { from: h.from, to: h.to, count: 0 }; termOrder.push(h.from); }
+      byTerm[h.from].count += h.count;
+    });
+    result.stats.terms = termOrder.map(function (k) { return byTerm[k]; }).sort(function (a, b) { return b.count - a.count; }).slice(0, 12);
+    result.stats.termCount = Object.keys(byTerm).length;
+    result.stats.hardCount = allHits.reduce(function (a, h) { return a + h.count; }, 0);
+
+    // 정보 뽑기 (원문 기준이 정확)
+    var dates = findDates(text);
+    var when = '';
+    var bestS = -1;
+    for (var j = 0; j < sentences.length; j++) {
+      var s = sentences[j];
+      var ds = findDates(s), ts = findTimes(s);
+      if (!ds.length) continue;
+      var sc2 = 0;
+      if (ts.length) sc2 += 3;
+      if (/일시|시간|오전|오후|부터|까지/.test(s)) sc2 += 2;
+      if (/장소|다목적실|강당|체육관|교실/.test(s)) sc2 += 1;
+      if (s.length < 120) sc2 += 1;
+      if (j < 12) sc2 += 1;
+      if (sc2 > bestS) {
+        bestS = sc2;
+        when = labelOfDate(ds[0]) + (ts.length ? ' ' + labelOfTime(ts[0]) : '');
+      }
+    }
+    if (!when && dates.length) when = labelOfDate(dates[0]);
+
+    // 마감
+    var deadline = '';
+    for (var k = 0; k < sentences.length; k++) {
+      var sent = sentences[k];
+      var isPeriod = /(접수|신청|제출|예약)\s*(기간|마감|마감일)|마감일|마감\s*기한/.test(sent);
+      if (!/까지|마감|기한|이내/.test(sent) && !isPeriod) continue;
+      var d2 = findDates(sent), t2 = findTimes(sent);
+      if (d2.length) {
+        deadline = labelOfDate(d2[d2.length - 1]);
+        if (t2.length) deadline += ' ' + labelOfTime(t2[t2.length - 1]);
+        break;
+      }
+      if (/매\s*주|매월|상시|수시/.test(sent)) { deadline = '정해진 날 없이 계속'; break; }
+    }
+    if (!deadline) {
+      var dm = text.match(/마감일?\s*[:：]?\s*([0-9.\/\s월일()]{4,20})/);
+      if (dm) {
+        var d3 = findDates(dm[1]);
+        if (d3.length) deadline = labelOfDate(d3[0]);
+      }
+    }
+
+    var doc = findDocs(text);
+    var supplies = findSupplies(text);
+    var contact = findContact(text);
+    var money = findMoney(text);
+    var link = findLink(text);
+    var where = findPlace(text, sentences);
+    var title = findTitle(sentences);
+    var who = findWho(text);
+
+    result.title = title;
+    result.info = {
+      when: when,
+      where: where,
+      who: who,
+      deadline: deadline,
+      supplies: supplies,
+      docs: doc,
+      money: money,
+      contact: contact,
+      link: link
+    };
+
+    // 핵심 3줄 — '무엇을 / 언제·어디서 / 해야 할 일' 순서로, 없으면 중요한 문장으로 채움
+    var keyLines = [];
+    var headText = title || (plain[0] && plain[0].easy) || '';
+    if (headText) keyLines.push({ label: '무엇을', text: tone(headText) });
+
+    var whenText = '';
+    if (when) whenText = when + (where ? ' · ' + where : '');
+    else if (where) whenText = where;
+    if (whenText) keyLines.push({ label: '언제·어디서', text: whenText });
+
+    var todoBits = [];
+    if (deadline) todoBits.push(deadline + '까지');
+    if (doc.length) todoBits.push(doc[0]);
+    if (supplies.length) todoBits.push(supplies.slice(0, 3).join(', ') + ' 챙기기');
+    if (money) todoBits.push(money + ' 준비');
+    var todoText = '';
+    if (deadline && doc.length) todoText = deadline + '까지 ' + doc[0] + ' 내세요';
+    else if (deadline && link) todoText = deadline + '까지 링크로 신청하세요';
+    else if (deadline) todoText = deadline + '까지 꼭 챙기세요';
+    else if (doc.length) todoText = doc[0] + '를 챙겨서 내세요';
+    else if (todoBits.length) todoText = todoBits.join(' · ');
+
+    if (todoText) keyLines.push({ label: '해야 할 일', text: todoText });
+
+    // 3줄이 안 차면 점수 높은 문장으로 보충
+    if (keyLines.length < 3) {
+      var ranked = plain.slice().sort(function (a, b) { return b.score - a.score; });
+      for (var n = 0; n < ranked.length && keyLines.length < 3; n++) {
+        var cand = ranked[n].easy;
+        if (cand.length < 8) continue;
+        if (keyLines.some(function (k) { return k.text === cand || k.text.indexOf(cand) === 0; })) continue;
+        keyLines.push({ label: '참고', text: cand });
+      }
+    }
+    result.keyLines = keyLines.slice(0, 3);
+
+    result.checklist = buildChecklist({
+      deadline: deadline, when: when, where: where,
+      docs: doc, supplies: supplies, money: money, contact: contact, link: link
+    });
+
+    result.plainSentences = plain;
+    result.plainText = plain.map(function (p) { return p.easy; }).join(' ');
+
+    result.stats.readBefore = Math.max(1, Math.round(text.length / 500));
+    result.stats.readAfter = Math.max(1, Math.round(result.plainText.length / 500));
+    result.ok = true;
+    return result;
+  }
+
+  /* ---------- AI에게 보낼 프롬프트 ---------- */
+  function buildPrompt(originalText, provider) {
+    var body = String(originalText || '').trim();
+    if (body.length > 6000) body = body.slice(0, 6000) + ' …(뒤는 생략)';
+    var head = '다음 안내문을 학부모가 10초 만에 이해할 수 있게 ① 핵심 3줄 ② 마감일·시간 ③ 준비물·할 일로 쉬운 말로 정리해 줘.';
+    if (provider === 'claude' || provider === 'gemini') {
+      head = head.replace('정리해 줘.', '정리해 줘. 어려운 한자어는 쓰지 말고, 짧은 문장으로 써 줘.');
+    }
+    return head + '\n\n' + body;
+  }
+
+  /* ---------- 복사 ---------- */
+  function copy(text) {
+    return new Promise(function (resolve) {
+      function fallback() {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', 'readonly');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          ta.style.opacity = '0';
+          (document.body || document.documentElement).appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          var ok = document.execCommand('copy');
+          ta.remove();
+          resolve(!!ok);
+        } catch (e) { resolve(false); }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+      } else { fallback(); }
+    });
+  }
+
+  /* ---------- 요약을 글자로 ---------- */
+  function toPlainSummary(a) {
+    var lines = [];
+    lines.push('[' + (a.title || '안내문') + '] 쉬운 말 정리');
+    lines.push('');
+    lines.push('■ 핵심 3줄');
+    a.keyLines.forEach(function (k, i) { lines.push((i + 1) + '. ' + k.text); });
+    var info = a.info, rows = [];
+    if (info.when) rows.push('언제: ' + info.when);
+    if (info.where) rows.push('어디서: ' + info.where);
+    if (info.who) rows.push('누구: ' + info.who);
+    if (info.deadline) rows.push('마감: ' + info.deadline);
+    if (info.supplies && info.supplies.length) rows.push('준비물: ' + info.supplies.join(', '));
+    if (info.money) rows.push('비용: ' + info.money);
+    if (info.contact && (info.contact.phone || info.contact.email)) {
+      rows.push('문의: ' + [info.contact.who, info.contact.phone, info.contact.email].filter(Boolean).join(' '));
+    }
+    if (rows.length) {
+      lines.push('');
+      lines.push('■ 한눈에');
+      rows.forEach(function (r) { lines.push('· ' + r); });
+    }
+    if (a.checklist.length) {
+      lines.push('');
+      lines.push('■ 해야 할 일');
+      a.checklist.forEach(function (c) { lines.push('□ ' + c); });
+    }
+    return lines.join('\n');
+  }
+
+  window.ENT = {
+    version: '1.0.0',
+    analyze: analyze,
+    buildPrompt: buildPrompt,
+    copy: copy,
+    toPlainSummary: toPlainSummary,
+    _internal: { normalize: normalize, splitSentences: splitSentences, findDates: findDates, findTimes: findTimes, clean: clean }
+  };
+})();
+
+</script>
+<script>
+/* =============================================================
+   쉬운 가정통신문 번역기 — 화면 동작 (폰에서 바로 쓰는 웹앱)
+   더콘텐츠스쿨 · 오현주 강사
+   ============================================================= */
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  /* ---------- 예시 안내문 세 가지 ---------- */
+  function day(offset) {
+    var t = new Date();
+    t.setDate(t.getDate() + offset);
+    return t;
+  }
+  function f(t) {
+    return t.getFullYear() + '. ' + (t.getMonth() + 1) + '. ' + t.getDate() + '.(' +
+      '일월화수목금토'.charAt(t.getDay()) + ')';
+  }
+  var Y = new Date().getFullYear();
+
+  var trip = day(9), tripDue = day(2);
+  var campIn = day(16), campOut = day(17), campPay = day(6), campDue = day(9);
+  var meet = day(3), meetDue = day(2);
+
+  window.ENT = window.ENT || {};
+  window.ENT.SAMPLES = [
+    {
+      label: '현장체험학습',
+      text: [
+        Y + '학년도 2학기 현장체험학습 참가 신청 안내',
+        '',
+        '학부모님께 안내 말씀 드립니다.',
+        '본교에서는 학생들의 진로 탐색 역량 함양을 위하여 아래와 같이 2학기 현장체험학습을 실시하고자 합니다. 학부모님께서는 내용을 숙지하시기 바라며, 참가 여부를 기한 내 회신하여 주시기 바랍니다.',
+        '',
+        '1. 일시 및 장소: ' + f(trip) + ' 08:30~16:00, 국립과천과학관',
+        '2. 대상: 4학년 전체 학생',
+        '3. 준비물: 도시락, 음료, 필기도구, 간편한 복장',
+        '4. 참가비: 12,000원 (사전 입금, 현장 납부 불가)',
+        '5. 신청 기한: ' + f(tripDue) + '까지 담임선생님께 참가 신청서 제출',
+        '6. 미참석 시 별도 프로그램은 운영하지 않으며, 가정학습을 희망하는 경우 보호자 확인서를 필히 제출하여 주시기 바랍니다.',
+        '',
+        '기타 문의 사항은 교무기획부(02-1234-5678)로 문의하여 주시기 바랍니다.',
+        '※ 붙임: 개인정보 수집·이용 동의서 1부'
+      ].join('\n')
+    },
+    {
+      label: '수련회',
+      text: [
+        Y + '학년도 1학년 수련회 참가 안내',
+        '',
+        '학부모님께 안내 말씀 드립니다.',
+        '본교에서는 학생들의 공동체 의식 함양 및 인성 교육을 위하여 1학년 수련회를 아래와 같이 실시하고자 하오니, 내용을 숙지하시고 기한 내 신청하여 주시기 바랍니다.',
+        '',
+        '1. 일시: ' + f(campIn) + ' ~ ' + f(campOut) + ' (1박 2일)',
+        '2. 장소: 국립평창청소년수련원',
+        '3. 대상: 1학년 전체 학생',
+        '4. 준비물: 세면도구, 여벌옷, 실내화, 개인 물병, 상비약',
+        '5. 참가비: 45,000원 (' + f(campPay) + '까지 입금)',
+        '6. 신청 기한: ' + f(campDue) + '까지 담임선생님께 참가 신청서 및 동의서 제출',
+        '7. 유의 사항: 안전사고 예방을 위하여 개인 용품 반입은 일절 금하며, 미참석 시 별도 보충 프로그램은 운영하지 않습니다.',
+        '',
+        '기타 문의 사항은 학생지원부(02-555-1234)로 문의하여 주시기 바랍니다.'
+      ].join('\n')
+    },
+    {
+      label: '학부모총회',
+      text: [
+        '[안내] ' + Y + '학년도 2학기 학부모총회 개최 안내',
+        '',
+        '각 가정에 안내 말씀 드립니다.',
+        '2학기 학부모총회를 아래와 같이 개최하고자 하오니, 학부모님의 많은 참석 바랍니다.',
+        '',
+        '○ 일시: ' + f(meet) + ' 15:00',
+        '○ 장소: 본교 시청각실(3층)',
+        '○ 대상: 전 학년 학부모',
+        '○ 내용: 2학기 학사 일정 안내, 학교폭력 예방 교육, 학부모회 구성',
+        '○ 참석 여부 회신: ' + f(meetDue) + '까지 담임선생님께 회신',
+        '○ 주차 공간이 협소하므로 대중교통 이용을 요망합니다.',
+        '○ 문의: 교무실 02-1234-5679'
+      ].join('\n')
+    }
+  ];
+
+  /* ---------- 공통 ---------- */
+  var toastEl = $('#toast');
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  var AI_URLS = {
+    chatgpt: 'https://chatgpt.com/',
+    claude: 'https://claude.ai/new',
+    gemini: 'https://gemini.google.com/app'
+  };
+  var AI_NAME = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini' };
+
+  var LINK_PROMPT_HEAD = '아래 링크 내용을 학부모가 10초 만에 이해할 수 있게 ① 핵심 3줄 ② 마감일·시간 ③ 준비물·할 일로 쉬운 말로 정리해 줘:\n\n';
+  var PHOTO_PROMPT = '첨부한 가정통신문(안내문) 사진을 읽고 학부모가 10초 만에 이해할 수 있게 ① 핵심 3줄 ② 마감일·시간 ③ 준비물·할 일로 쉬운 말로 정리해 줘';
+
+  function copyText(text) {
+    if (window.ENT && window.ENT.copy) return window.ENT.copy(text);
+    return new Promise(function (resolve) { resolve(false); });
+  }
+
+  /* 새 탭을 먼저 열고(차단 방지) 그다음 복사합니다 */
+  function openAIWithPrompt(key, prompt, note) {
+    var w = null;
+    try { w = window.open(AI_URLS[key], '_blank'); } catch (e) { w = null; }
+    copyText(prompt).then(function (ok) {
+      if (!ok) { toast('복사가 안 됐어요. 한 번 더 눌러 주세요'); return; }
+      toast(AI_NAME[key] + ' 창이 열렸어요 · ' + note);
+    });
+    if (!w) toast('새 창이 막혔어요. 다시 한 번 눌러 주세요');
+    return w;
+  }
+
+  /* ---------- 탭 ---------- */
+  var tabs = $$('.tab');
+  var panels = { text: $('#panel-text'), link: $('#panel-link'), photo: $('#panel-photo') };
+
+  function showTab(name) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.keys(panels).forEach(function (k) {
+      if (panels[k]) panels[k].classList.toggle('hidden', k !== name);
+    });
+    /* 글 넣기 결과는 글 넣기 화면에서만 보이게 */
+    if (resultEl) resultEl.classList.toggle('hidden', name !== 'text');
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { showTab(t.getAttribute('data-tab')); });
+  });
+
+  /* ---------- ① 글 넣기 ---------- */
+  var src = $('#src');
+  var counterEl = $('#counter');
+  var resultEl = $('#result');
+  var lastText = '';
+
+  function setCounter() {
+    var n = src.value.length;
+    counterEl.textContent = (n ? n.toLocaleString('ko-KR') : '0') + '자';
+  }
+
+  var I = {
+    check: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>',
+    copy: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9.4" height="9.4" rx="2"/><path d="M13 7V5.6A1.6 1.6 0 0 0 11.4 4H5.6A1.6 1.6 0 0 0 4 5.6v5.8A1.6 1.6 0 0 0 5.6 13H7"/></svg>',
+    down: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 7.8L10 12.3l4.5-4.5"/></svg>'
+  };
+
+  function glanceRow(k, v) {
+    if (!v) return '';
+    return '<div class="g-row"><span class="g-k">' + esc(k) + '</span>' +
+      '<span class="g-v">' + esc(v) + '</span></div>';
+  }
+
+  function renderResult(a) {
+    var info = a.info || {};
+    var st = a.stats || {};
+    var html = '';
+
+    /* 위쪽 작은 표시 */
+    html += '<div class="stats">';
+    if (st.termCount) {
+      html += '<span class="stat main">어려운 말 ' + st.termCount + '가지 → 쉬운 말</span>';
+    } else {
+      html += '<span class="stat main">쉬운 말로 다듬었어요</span>';
+    }
+    var sentN = (a.plainSentences || []).length;
+    if (sentN > 3) html += '<span class="stat">' + sentN + '문장 → 핵심 3줄</span>';
+    if (st.readBefore && st.readAfter && (st.readBefore - st.readAfter) >= 1) {
+      html += '<span class="stat">읽는 시간 약 ' + st.readBefore + '분 → ' + st.readAfter + '분</span>';
+    }
+    html += '</div>';
+
+    /* 1. 핵심 3줄 */
+    if (a.keyLines && a.keyLines.length) {
+      html += '<div class="card card-key"><div class="card-head"><span class="num">1</span>' +
+        '<h2>핵심 3줄 요약</h2></div><ol class="keys">';
+      a.keyLines.forEach(function (k, i) {
+        html += '<li><span class="k-badge">' + (i + 1) + '</span><div class="k-body">' +
+          '<span class="k-label">' + esc(k.label) + '</span>' +
+          '<p class="k-text">' + esc(k.text) + '</p></div></li>';
+      });
+      html += '</ol></div>';
+    }
+
+    /* 2. 한눈에 보기 */
+    var rows = '';
+    rows += glanceRow('언제', info.when);
+    rows += glanceRow('어디서', info.where);
+    rows += glanceRow('누구', info.who);
+    rows += glanceRow('준비물', (info.supplies || []).join(', '));
+    rows += glanceRow('낼 것', (info.docs || []).join(', '));
+    rows += glanceRow('비용', info.money);
+    if (info.contact && (info.contact.phone || info.contact.email)) {
+      rows += glanceRow('문의처', [info.contact.who, info.contact.phone, info.contact.email].filter(Boolean).join(' · '));
+    }
+    if (info.link) rows += glanceRow('신청', info.link === 'QR 코드' ? '안내된 QR 코드' : info.link);
+    if (rows) {
+      html += '<div class="card"><div class="card-head"><span class="num">2</span>' +
+        '<h2>한눈에 보기</h2></div><div class="glance">' + rows + '</div></div>';
+    }
+
+    /* 3. 체크리스트 */
+    if (a.checklist && a.checklist.length) {
+      html += '<div class="card"><div class="card-head"><span class="num">3</span>' +
+        '<h2>해야 할 일</h2><span class="hint">눌러서 체크</span></div><ul class="checks">';
+      a.checklist.forEach(function (t, i) {
+        html += '<li><label class="check"><input type="checkbox" data-i="' + i + '">' +
+          '<span class="cbox">' + I.check + '</span><span class="ctext">' + esc(t) + '</span></label></li>';
+      });
+      html += '</ul></div>';
+    }
+
+    /* 4. 보내기 · AI */
+    html += '<div class="card"><div class="card-head"><span class="num">4</span>' +
+      '<h2>보내기 · 더 다듬기</h2></div>' +
+      '<button class="btn-copy" type="button" id="btn-copy-summary">' + I.copy +
+      '카톡·가족에게 요약 복사</button>' +
+      '<div class="ai-row">' +
+      '<button class="btn-ai" type="button" data-ai="chatgpt"><b>ChatGPT</b><span>로 더 쉽게</span></button>' +
+      '<button class="btn-ai" type="button" data-ai="claude"><b>Claude</b><span>로 더 쉽게</span></button>' +
+      '<button class="btn-ai" type="button" data-ai="gemini"><b>Gemini</b><span>로 더 쉽게</span></button>' +
+      '</div><p class="share-note">AI 버튼을 누르면 안내문과 요청 글이 함께 복사돼요</p></div>';
+
+    /* 전체를 쉬운 말로 */
+    var sents = (a.plainSentences || []).map(function (p) { return p.easy; });
+    if (sents.length) {
+      html += '<details class="full"><summary><span>전체를 쉬운 말로 보기</span>' + I.down + '</summary>' +
+        '<div class="full-body">';
+      for (var i = 0; i < sents.length; i += 3) {
+        html += '<p>' + esc(sents.slice(i, i + 3).join(' ')) + '</p>';
+      }
+      html += '</div></details>';
+    }
+
+    return html;
+  }
+
+  function bindResult(a, text) {
+    var sumBtn = $('#btn-copy-summary');
+    if (sumBtn) sumBtn.addEventListener('click', function () {
+      copyText(window.ENT.toPlainSummary(a)).then(function (ok) {
+        toast(ok ? '요약을 복사했어요. 카톡에 붙여넣어 보세요' : '복사가 안 됐어요');
+      });
+    });
+
+    $$('#result [data-ai]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        openAIWithPrompt(b.getAttribute('data-ai'), window.ENT.buildPrompt(text, b.getAttribute('data-ai')), '열리면 길게 눌러 붙여넣기');
+      });
+    });
+
+    var boxes = $$('#result input[type=checkbox]');
+    boxes.forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var left = boxes.filter(function (x) { return !x.checked; }).length;
+        if (!left) toast('다 했어요. 수고하셨어요!');
+      });
+    });
+  }
+
+  function run(silent) {
+    var text = src.value.trim();
+    if (!text) {
+      if (!silent) { toast('안내문을 먼저 넣어 주세요'); src.focus(); }
+      return null;
+    }
+    lastText = text;
+    var a = window.ENT.analyze(text);
+    if (!a.ok) {
+      if (!silent) toast(a.reason === 'short' ? '글이 너무 짧아요. 안내문을 조금 더 넣어 주세요' : '정리할 글이 없어요');
+      return null;
+    }
+    resultEl.innerHTML = renderResult(a);
+    bindResult(a, text);
+    setTimeout(function () {
+      var y = resultEl.getBoundingClientRect().top + window.pageYOffset - 12;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }, 60);
+    return a;
+  }
+
+  function doPaste() {
+    if (!navigator.clipboard || !navigator.clipboard.readText) {
+      src.focus();
+      toast('입력칸을 길게 눌러 [붙여넣기]를 눌러 주세요');
+      return;
+    }
+    navigator.clipboard.readText().then(function (t) {
+      if (t && t.trim()) {
+        src.value = t;
+        setCounter();
+        run(true);
+      } else {
+        toast('복사해 둔 글이 없어요. 카톡에서 글을 먼저 복사해 주세요');
+      }
+    }, function () {
+      src.focus();
+      toast('입력칸을 길게 눌러 [붙여넣기]를 눌러 주세요');
+    });
+  }
+
+  $('#btn-paste').addEventListener('click', doPaste);
+  $('#btn-run').addEventListener('click', function () { run(false); });
+  $('#btn-clear').addEventListener('click', function () {
+    src.value = '';
+    setCounter();
+    resultEl.innerHTML = '';
+    src.focus();
+  });
+  src.addEventListener('input', function () {
+    setCounter();
+    if (!src.value.trim()) resultEl.innerHTML = '';
+  });
+  $$('#ex-row .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var list = window.ENT.SAMPLES || [];
+      var item = list[+b.getAttribute('data-sample') % list.length];
+      if (!item) { toast('예시가 없어요'); return; }
+      src.value = item.text;
+      setCounter();
+      run(true);
+    });
+  });
+
+  /* ---------- ② 링크 넣기 ---------- */
+  var urlEl = $('#url');
+
+  function linkPrompt() {
+    var v = (urlEl.value || '').trim();
+    if (!v) { toast('링크(주소)를 먼저 넣어 주세요'); urlEl.focus(); return ''; }
+    if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+    return LINK_PROMPT_HEAD + v;
+  }
+
+  $$('[data-link-ai]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var prompt = linkPrompt();
+      if (!prompt) return;
+      openAIWithPrompt(b.getAttribute('data-link-ai'), prompt, '열리면 길게 눌러 붙여넣기');
+    });
+  });
+  $('#link-copy').addEventListener('click', function () {
+    var prompt = linkPrompt();
+    if (!prompt) return;
+    copyText(prompt).then(function (ok) {
+      toast(ok ? '요약을 부탁하는 글을 복사했어요' : '복사가 안 됐어요. 한 번 더 눌러 주세요');
+    });
+  });
+
+  /* ---------- ③ 사진 올리기 ---------- */
+  var fileEl = $('#photo-input');
+  var previewWrap = $('#photo-preview');
+  var previewImg = $('#photo-img');
+  var labelT = $('#photo-label-t');
+  var photoURL = '';
+
+  fileEl.addEventListener('change', function () {
+    var file = fileEl.files && fileEl.files[0];
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { toast('사진 파일을 골라 주세요'); return; }
+    if (photoURL) { try { URL.revokeObjectURL(photoURL); } catch (e) { } }
+    photoURL = URL.createObjectURL(file);
+    previewImg.src = photoURL;
+    previewWrap.classList.remove('hidden');
+    labelT.textContent = '📷 다른 사진 고르기';
+  });
+
+  $$('[data-photo-ai]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!fileEl.files || !fileEl.files[0]) {
+        toast('먼저 안내문 사진을 골라 주세요');
+        return;
+      }
+      openAIWithPrompt(b.getAttribute('data-photo-ai'), PHOTO_PROMPT, '📎로 사진 올리고 붙여넣기');
+    });
+  });
+  $('#photo-copy').addEventListener('click', function () {
+    copyText(PHOTO_PROMPT).then(function (ok) {
+      toast(ok ? '사진용 요청 글을 복사했어요' : '복사가 안 됐어요. 한 번 더 눌러 주세요');
+    });
+  });
+
+  /* ---------- 처음 ---------- */
+  setCounter();
+})();
+
+</script>
+</body>
+</html>
