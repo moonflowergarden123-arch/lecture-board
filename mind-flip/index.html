@@ -98,6 +98,15 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
 .btn:hover{border-color:var(--ink);color:var(--ink)}
 .btn.solid{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.solid:hover{opacity:.88}
+/* 전체 보기 버튼 — 강의장에서 바로 누르기 쉽게 크게 */
+.btn.focus-cta{
+  background:var(--ink);border-color:var(--ink);color:#fff;
+  padding:11px 18px;font-size:13.5px;border-radius:14px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  box-shadow:0 4px 14px rgba(15,23,42,.18);
+}
+.btn.focus-cta:hover{color:#fff;border-color:var(--ink);opacity:.9;transform:translateY(-1px)}
+.btn.focus-cta .em{font-size:15px;line-height:1}
 
 /* ── card grid ────────────────────────── */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-bottom:8px}
@@ -254,6 +263,76 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
 .draw-note{font-size:12.5px;color:var(--ink-3);text-align:center;line-height:1.6;word-break:keep-all;margin:0}
 .draw-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 
+/* ── 전체 보기(집중 모드) ──────────────── */
+body.focus-on{overflow:hidden}
+#focus{
+  position:fixed;inset:0;z-index:9999;background:#fff;
+  display:flex;align-items:center;justify-content:center;
+  overscroll-behavior:contain;touch-action:pan-y;
+}
+#focus[hidden]{display:none}
+#focus .stage{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+}
+#focus .holder{display:flex;align-items:center;justify-content:center}
+#focus .flip{
+  height:min(86vh,132vw);width:auto;aspect-ratio:68/100;
+  flex:0 0 auto;perspective:2400px;
+}
+#focus .flip:hover .inner{transform:none}
+#focus .flip:hover.flipped .inner{transform:rotateY(180deg)}
+#focus .flip:focus-visible{outline:none}
+#focus .inner{transition:transform .7s cubic-bezier(.22,.9,.25,1)}
+#focus .face{border-radius:30px}
+#focus .front{
+  border-width:2px;padding:4vh 3.6vh 4.6vh;gap:1.3vh;
+}
+#focus .front::after{inset:14px;border-radius:22px;border-width:2px}
+#focus .front .word{font-size:clamp(20px,3.6vh,48px)}
+#focus .front .cat{font-size:clamp(10px,1.35vh,18px);padding:.5vh 2.2vh}
+#focus .front .tap{display:none}
+#focus .back{padding:4vh 3.4vh;justify-content:center}
+#focus .back .bh{gap:1.5vh;margin-bottom:2.6vh}
+#focus .back .bh .mini{width:10.5vh;height:10.5vh;border-radius:3vh}
+#focus .back .bh .mini img{width:9.6vh;height:9.6vh}
+#focus .back .bh .w{font-size:clamp(19px,3.3vh,46px)}
+#focus .back .def{font-size:clamp(16px,2.85vh,40px);margin-bottom:2.6vh;line-height:1.42}
+#focus .back .lab{font-size:clamp(9px,1.35vh,16px);margin-bottom:1vh}
+#focus .back .ex{margin-bottom:0}
+#focus .back .ex li{font-size:clamp(13px,2.35vh,32px);padding-left:2.6vh;line-height:1.5}
+#focus .back .ex li::before{width:1vh;height:1vh;top:1.2vh;left:.3vh}
+#focus .back .say{margin-top:2.8vh;font-size:clamp(13px,2.35vh,32px);padding:1.7vh 2.2vh;border-radius:2.2vh}
+#focus .back .say span{font-size:clamp(9px,1.25vh,15px);margin-bottom:.7vh}
+#focus .nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:2;
+  width:58px;height:58px;border-radius:50%;
+  border:1.5px solid var(--line-2);background:rgba(255,255,255,.6);
+  color:var(--ink-2);font-size:19px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  opacity:.24;transition:opacity .2s, border-color .2s, background .2s;
+}
+#focus .nav:hover{opacity:.7;border-color:var(--ink);background:#fff}
+#focus .nav:focus-visible{opacity:.8;outline:2px solid var(--warm-2);outline-offset:3px}
+#focus .nav.prev{left:16px}
+#focus .nav.next{right:16px}
+#focus .exit{
+  position:absolute;top:14px;right:16px;z-index:3;
+  border:1.5px solid var(--line-2);background:rgba(255,255,255,.92);
+  border-radius:999px;padding:8px 15px;font-size:12.5px;font-weight:700;
+  color:var(--ink-3);cursor:pointer;transition:.18s;
+}
+#focus .exit:hover{color:var(--ink);border-color:var(--ink)}
+#focus .count{
+  position:absolute;bottom:13px;left:50%;transform:translateX(-50%);
+  font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);opacity:.55;
+}
+@media(max-width:759px){
+  #focus .nav{width:44px;height:44px;font-size:15px;opacity:.3}
+  #focus .nav.prev{left:6px}
+  #focus .nav.next{right:6px}
+  #focus .flip{height:min(78vh,132vw)}
+}
+
 /* ── footer ───────────────────────────── */
 .foot{border-top:1px solid var(--line);margin-top:8px;padding:22px 0 40px;text-align:center}
 .foot p{margin:0 auto 6px;max-width:44ch;font-size:11.5px;line-height:1.7;color:var(--ink-3);word-break:keep-all}
@@ -277,6 +356,7 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
   .chip{text-align:center;padding:8px 4px}
   .acts{margin-top:8px;align-items:stretch}
   .acts .btn{flex:1 1 0;padding:10px 4px;min-height:46px;display:flex;align-items:center;justify-content:center}
+  .acts .focus-cta{flex:1 1 100%;min-height:52px;font-size:14.5px;padding:12px 10px}
 }
 @media(min-width:760px){
   :root{--card-h:404px;--r:22px}
@@ -297,7 +377,7 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
 @media print{
   @page{size:A4 portrait;margin:10mm}
   html,body{background:#fff !important}
-  #app,#fx,.tabbar{display:none !important}
+  #app,#fx,.tabbar,#focus{display:none !important}
   #print-sheet{display:block !important;color:#000}
   .ps-head{margin:0 0 4mm;border-bottom:1px solid #000;padding-bottom:2mm}
   .ps-head h2{margin:0;font-size:13pt}
@@ -353,9 +433,10 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
           <button class="chip" data-cat="tense">긴장·궁금한 마음 <span class="n" id="n-tense">6</span></button>
         </div>
         <div class="acts">
+          <button class="btn focus-cta" id="focus-btn" type="button"><span class="em">🖥️</span>전체 보기</button>
           <button class="btn" id="cover-all">모두 덮기</button>
           <button class="btn" id="flip-all">모두 뒤집기</button>
-          <button class="btn solid" id="print-btn">🖨️ 인쇄</button>
+          <button class="btn" id="print-btn">🖨️ 인쇄</button>
         </div>
       </div>
       <div class="grid" id="grid"></div>
@@ -420,6 +501,7 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
         <p class="draw-note" id="draw-note">버튼을 누르면 오늘의 마음 카드 한 장을 뽑아요.<br>카드를 누르면 뜻과 이야기가 열려요.</p>
         <div class="draw-acts">
           <button class="btn solid" id="draw-btn">🎲 마음 뽑기</button>
+          <button class="btn focus-cta" id="focus-btn-draw" type="button"><span class="em">🖥️</span>전체 보기</button>
           <button class="btn" data-go="board">카드판 보기</button>
         </div>
       </div>
@@ -437,6 +519,17 @@ body[data-view="quiz"] .lead,body[data-view="draw"] .lead{display:none}
 </div>
 
 <div id="fx" aria-hidden="true"></div>
+
+<!-- ⛶ 전체 보기(집중 모드) — 강의·시연용 -->
+<div id="focus" role="dialog" aria-modal="true" aria-label="마음 카드 전체 보기" hidden>
+  <div class="stage" id="focus-stage">
+    <div class="holder" id="focus-holder"></div>
+  </div>
+  <button class="nav prev" id="focus-prev" type="button" aria-label="이전 카드">◀</button>
+  <button class="nav next" id="focus-next" type="button" aria-label="다음 카드">▶</button>
+  <button class="exit" id="focus-exit" type="button">✕ 나가기</button>
+  <div class="count" id="focus-count">1 / 20</div>
+</div>
 
 <!-- ④ 인쇄용 -->
 <section id="print-sheet" aria-hidden="true">
@@ -585,6 +678,7 @@ const byWord = Object.fromEntries(CARDS.map(c=>[c.w,c]));
 
 /* ── 카드판 ───────────────────────────── */
 let curCat = 'all';
+let lastWord = null;   /* 마지막으로 보던 카드 — 전체 보기 시작 위치 */
 
 function cardHTML(c){
   const cls = 'c-'+c.c;
@@ -613,7 +707,7 @@ function renderBoard(){
   $('#grid').innerHTML = list.map(cardHTML).join('');
   $('#grid-empty').hidden = list.length > 0;
   $$('#grid .flip').forEach(el=>{
-    el.addEventListener('click', ()=> el.classList.toggle('flipped'));
+    el.addEventListener('click', ()=>{ el.classList.toggle('flipped'); lastWord = el.dataset.w; });
   });
 }
 
@@ -797,6 +891,7 @@ function pickCard(){
     $('#d-ex').innerHTML = '<li>' + c.ex[0] + '</li>';
     $('#d-say').textContent = c.say;
     $('#d-word').dataset.set = '1';
+    lastWord = c.w;
     card.classList.add('pop');
     setTimeout(()=> card.classList.remove('pop'), 460);
   }, 180);
@@ -824,6 +919,110 @@ $('#ps-grid').innerHTML = CARDS.map(c=>`
     </div>
     <p class="ps-cap">${c.w} · 오려서 앞뒤 붙이기</p>
   </div>`).join('');
+
+/* ═══════════════════════════════════════════════════════════
+   전체 보기(집중 모드) — 버튼 하나로 화면을 카드 한 장으로 꽉 채우기
+   ═══════════════════════════════════════════════════════════ */
+const FO = {idx:0, open:false};
+
+function foRender(){
+  const c = CARDS[FO.idx];
+  const holder = $('#focus-holder');
+  holder.innerHTML = cardHTML(c);
+  const card = holder.querySelector('.flip');
+  card.setAttribute('aria-label', c.w + ' 카드 뒤집기');
+  card.addEventListener('click', ()=> card.classList.toggle('flipped'));
+  $('#focus-count').textContent = (FO.idx+1) + ' / ' + CARDS.length;
+}
+
+function foGo(d){
+  FO.idx = (FO.idx + d + CARDS.length) % CARDS.length;
+  foRender();
+}
+
+/* 브라우저 전체화면 — 안 되는 환경(iOS 사파리 등)에서도 오버레이로 그대로 동작 */
+function foFullscreen(){
+  const el = document.documentElement;
+  try{
+    if(el.requestFullscreen){
+      const p = el.requestFullscreen({navigationUI:'hide'});
+      if(p && p.catch) p.catch(()=>{});
+    } else if(el.webkitRequestFullscreen){
+      el.webkitRequestFullscreen();
+    } else if(el.msRequestFullscreen){
+      el.msRequestFullscreen();
+    }
+  }catch(e){ /* 무시 — 오버레이만으로 충분 */ }
+}
+
+function openFocus(startWord){
+  if(startWord){
+    const i = CARDS.findIndex(c=>c.w===startWord);
+    if(i>=0) FO.idx = i;
+  }
+  FO.open = true;
+  const ov = $('#focus');
+  foRender();
+  ov.hidden = false;
+  ov.setAttribute('aria-hidden','false');
+  document.body.classList.add('focus-on');
+  foFullscreen();
+}
+
+function closeFocus(){
+  if(!FO.open) return;
+  FO.open = false;
+  const ov = $('#focus');
+  ov.hidden = true;
+  ov.setAttribute('aria-hidden','true');
+  $('#focus-holder').innerHTML = '';
+  document.body.classList.remove('focus-on');
+  try{
+    const fe = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+    if(fe){
+      const ex = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+      if(ex){ const p = ex.call(document); if(p && p.catch) p.catch(()=>{}); }
+    }
+  }catch(e){ /* 무시 */ }
+}
+
+$('#focus-btn').addEventListener('click', ()=> openFocus(lastWord));
+$('#focus-btn-draw').addEventListener('click', ()=> openFocus(lastWord));
+$('#focus-exit').addEventListener('click', closeFocus);
+$('#focus-prev').addEventListener('click', ()=> foGo(-1));
+$('#focus-next').addEventListener('click', ()=> foGo(1));
+
+/* 키보드 — ESC 나가기, 좌우 화살표로 넘기기 */
+document.addEventListener('keydown', e=>{
+  if(!FO.open) return;
+  if(e.key === 'Escape'){ e.preventDefault(); closeFocus(); }
+  else if(e.key === 'ArrowLeft'){ e.preventDefault(); foGo(-1); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); foGo(1); }
+});
+
+/* 브라우저 ESC 로 전체화면을 끈 경우에도 오버레이까지 닫기 */
+['fullscreenchange','webkitfullscreenchange','msfullscreenchange'].forEach(ev=>{
+  document.addEventListener(ev, ()=>{
+    if(!FO.open) return;
+    const fe = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+    if(!fe) closeFocus();
+  });
+});
+
+/* 좌우 스와이프 */
+(function(){
+  const ov = $('#focus');
+  let sx=0, sy=0, on=false;
+  ov.addEventListener('touchstart', e=>{
+    const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; on = true;
+  }, {passive:true});
+  ov.addEventListener('touchend', e=>{
+    if(!on) return; on = false;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) foGo(dx < 0 ? 1 : -1);
+  }, {passive:true});
+})();
 
 /* ── 시작 ─────────────────────────────── */
 document.body.dataset.view = 'board';
