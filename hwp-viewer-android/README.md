@@ -10,8 +10,8 @@
 
 ## 받는 곳
 
-- **GitHub Release**: <https://github.com/moonflowergarden123-arch/lecture-board/releases/tag/v1.0.0> → `광고없는_한글뷰어.apk` 내려받기
-- 빌드 결과물 사본: 워크스페이스 `downloads/광고없는_한글뷰어.apk` (1.3MB, sha256 `1cfe07b3a230d72f697d09869c964d67207c49de05758d673fc3ba4e280d2db4`)
+- **GitHub Release**: <https://github.com/moonflowergarden123-arch/lecture-board/releases/tag/v1.0.0> → `hwp-viewer-v1.0.0.apk` 내려받기 (GitHub 가 Release 자산 이름에서 한글을 `_` 로 바꿔서 영문 이름으로 올렸습니다. 받은 뒤 원하는 이름으로 바꿔도 그대로 설치됩니다)
+- 빌드 결과물 사본: 워크스페이스 `downloads/광고없는_한글뷰어.apk` (1.3MB, sha256 `1cfe07b3a230d72f697d09869c964d67207c49de05758d673fc3ba4e280d2db4`, Release 자산과 같은 파일)
 - 자동 빌드가 켜지면: 저장소 **Actions → Build HWP Viewer APK → 최신 실행 → Artifacts → `hwp-viewer-apk`**
 
 ## 설치
