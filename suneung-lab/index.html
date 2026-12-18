@@ -680,7 +680,7 @@ function renderSubject(subj){
       return '<div class="type-card">' +
         '<div class="type-head">' +
           '<span class="type-no">' + pad2(q.no) + '</span>' +
-          '<div><h3>' + q.typeName + '</h3><p>' + (ENG_DESC[q.type] || '') + '</p></div>' +
+          '<div><h3>' + q.typeName + '</h3><p>' + (ENG_DESC[q.typeName] || '') + '</p></div>' +
           '<span class="status-pill ' + st.cls + '">' + st.txt + '</span>' +
         '</div>' +
         '<a class="q-item" href="#/q/' + q.id + '">' +
