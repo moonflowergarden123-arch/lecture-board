@@ -42,21 +42,40 @@
                 <data android:mimeType="application/x-hwpx" />
                 <data android:mimeType="application/hwp" />
                 <data android:mimeType="application/hwpx" />
+                <data android:mimeType="application/hwp+zip" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-zip-compressed" />
                 <data android:mimeType="application/octet-stream" />
             </intent-filter>
 
-            <!-- 문서 보기(VIEW): 주소/파일 이름이 .hwp·.hwpx 로 끝나는 경우 -->
+            <!-- 문서 보기(VIEW): 주소/파일 이름이 .hwp·.hwpx 로 끝나는 경우 (content·file URI 모두, host 필수) -->
             <intent-filter android:label="@string/app_name">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="content" />
                 <data android:scheme="file" />
+                <data android:host="*" />
                 <data android:mimeType="*/*" />
                 <data android:pathPattern=".*\\.hwp" />
                 <data android:pathPattern=".*\\.hwpx" />
                 <data android:pathPattern=".*\\.HWP" />
                 <data android:pathPattern=".*\\.HWPX" />
+                <data android:pathPattern=".*\\..*\\.hwp" />
+                <data android:pathPattern=".*\\..*\\.hwpx" />
+                <data android:pathPattern=".*\\..*\\.HWP" />
+                <data android:pathPattern=".*\\..*\\.HWPX" />
+            </intent-filter>
+
+            <!-- 문서 보기(VIEW): 확장자·MIME 이 없는 content:// URI 에서도 '연결 앱' 목록에 반드시 뜨도록 하는 일반 필터 -->
+            <intent-filter android:label="@string/app_name">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
             </intent-filter>
 
             <!-- 공유(SEND): 파일 관리자·카톡·메일 등의 "공유" 목록에서 받기 -->
@@ -70,6 +89,9 @@
                 <data android:mimeType="application/x-hwpx" />
                 <data android:mimeType="application/hwp" />
                 <data android:mimeType="application/hwpx" />
+                <data android:mimeType="application/hwp+zip" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/x-zip-compressed" />
                 <data android:mimeType="application/octet-stream" />
                 <data android:mimeType="*/*" />
             </intent-filter>

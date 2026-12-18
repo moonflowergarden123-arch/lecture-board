@@ -10,13 +10,14 @@
 
 ## 받는 곳
 
-- **GitHub Release**: <https://github.com/moonflowergarden123-arch/lecture-board/releases/tag/v1.0.0> → `hwp-viewer-v1.0.0.apk` 내려받기 (GitHub 가 Release 자산 이름에서 한글을 `_` 로 바꿔서 영문 이름으로 올렸습니다. 받은 뒤 원하는 이름으로 바꿔도 그대로 설치됩니다)
-- 빌드 결과물 사본: 워크스페이스 `downloads/광고없는_한글뷰어.apk` (1.3MB, sha256 `1cfe07b3a230d72f697d09869c964d67207c49de05758d673fc3ba4e280d2db4`, Release 자산과 같은 파일)
+- **GitHub Release**: <https://github.com/moonflowergarden123-arch/lecture-board/releases/tag/v1.0.1> → `hwp-viewer-v1.0.1.apk` 내려받기 (GitHub 가 Release 자산 이름에서 한글을 `_` 로 바꿔서 영문 이름으로 올렸습니다. 받은 뒤 원하는 이름으로 바꿔도 그대로 설치됩니다)
+- 빌드 결과물 사본: 워크스페이스 `downloads/광고없는_한글뷰어_v1.0.1.apk` (1.3MB, sha256 `132861facb48239cc535517269fff04bf1fd46e452be80822366788cc36832de`, Release 자산과 같은 파일)
+- v1.0.0에서 설치한 폰은 같은 서명 키로 서명한 v1.0.1을 덮어쓰기 업데이트할 수 있습니다. (이전 파일 `downloads/광고없는_한글뷰어.apk`·`releases/tag/v1.0.0` 도 그대로 남아 있음)
 - 자동 빌드가 켜지면: 저장소 **Actions → Build HWP Viewer APK → 최신 실행 → Artifacts → `hwp-viewer-apk`**
 
 ## 설치
 
-1. 폰에서 위 링크를 열어 `광고없는_한글뷰어.apk` 를 내려받습니다.
+1. 폰에서 위 링크를 열어 `광고없는_한글뷰어_v1.0.1.apk` 를 내려받습니다.
 2. 내려받은 파일을 누르면 "출처를 알 수 없는 앱 설치 허용"을 한 번 묻습니다 → 허용 → 설치.
 3. 파일 관리자·브라우저·카톡·메일에서 `.hwp`/`.hwpx` 파일을 누르면 연결 프로그램에 **한글 뷰어**가 나옵니다. ("항상 이 앱으로"를 고르면 다음부터 바로 열립니다)
 
@@ -39,7 +40,7 @@ hwp-viewer-android/
 ## 동작 메모
 
 - **화면 로드**: `WebViewAssetLoader` 로 `https://appassets.androidplatform.net/assets/viewer/index.html` (앱 내부 assets, 로컬).
-- **파일 열기(밖에서)**: `ACTION_VIEW`(content·file, 한글 MIME·`.hwp/.hwpx` pathPattern) / `ACTION_SEND` → `ContentResolver` 로 바이트를 읽어 192KB씩 base64 조각으로 `evaluateJavascript` 전달 → `window.__hwpOnChunk(i, b64)` → `window.__hwpOnFile(name, total)` → `openFile()`. 60MB 초과는 안내 토스트. `onNewIntent` 처리(앱이 떠 있는 상태에서 다른 파일을 누르면 그 문서로 교체). 작은 파일용 한 번짜리 함수 `window.openHwpFromBase64(name, b64)` 도 있습니다.
+- **파일 열기(밖에서)**: `ACTION_VIEW`(content·file, 한글 MIME·`.hwp/.hwpx` pathPattern(host=`*`)·content/file `*/*` 일반 필터) / `ACTION_SEND` → `ContentResolver` 로 바이트를 읽어 192KB씩 base64 조각으로 `evaluateJavascript` 전달 → `window.__hwpOnChunk(i, b64)` → `window.__hwpOnFile(name, total)` → `openFile()`. 60MB 초과는 안내 토스트. `onNewIntent` 처리(앱이 떠 있는 상태에서 다른 파일을 누르면 그 문서로 교체). 작은 파일용 한 번짜리 함수 `window.openHwpFromBase64(name, b64)` 도 있습니다.
 - **앱 안의 "문서 열기"**: `WebChromeClient.onShowFileChooser` → `ACTION_GET_CONTENT` `*/*` 선택기(형식은 파일 첫 바이트 서명으로 판별).
 - **본문 복사**: `@JavascriptInterface AndroidBridge.copyText(text)` → 안드로이드 클립보드(웹뷰에서도 100%).
 - **뒤로 가기**: 문서 보기 화면이면 첫 화면으로, 첫 화면이면 앱 닫기(`window.__hwpBack`).
