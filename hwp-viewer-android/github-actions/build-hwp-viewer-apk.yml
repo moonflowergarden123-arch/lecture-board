@@ -1,0 +1,100 @@
+name: Build HWP Viewer APK
+
+# 광고 없는 한글 뷰어(hwp-viewer-android)를 푸시할 때마다 서명된 APK를 자동으로 빌드합니다.
+# 서명 키: 저장소 secret(HWPVIEWER_KEYSTORE_BASE64·HWPVIEWER_KEYSTORE_PASSWORD)이 있으면 그것을 쓰고,
+#          없으면 처음 한 번 만든 키를 Actions 캐시에 보관해 같은 서명으로 계속 빌드합니다.
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'hwp-viewer-android/**'
+      - '.github/workflows/build-hwp-viewer-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hwp-viewer-android
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform 34 and build-tools 34.0.0
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle (cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Restore signing keystore cache
+        id: keystore-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: hwp-viewer-android/.signing
+          key: hwpviewer-signing-keystore-v1
+
+      - name: Prepare signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.HWPVIEWER_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.HWPVIEWER_KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p .signing
+          KS="$PWD/.signing/hwpviewer.p12"
+          if [ -n "${KEYSTORE_BASE64:-}" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KS"
+            PASS="$KEYSTORE_PASSWORD"
+            echo "Using repository secret keystore (stable app signing key)."
+          elif [ -f "$KS" ] && [ -f .signing/password.txt ]; then
+            PASS="$(cat .signing/password.txt)"
+            echo "Using cached signing keystore (same signature as earlier builds)."
+          else
+            PASS="$(openssl rand -hex 16)"
+            keytool -genkeypair -keystore "$KS" -storetype PKCS12 -alias hwpviewer \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$PASS" -keypass "$PASS" \
+              -dname "CN=HWP Viewer, O=TheContentSchool, C=KR"
+            printf '%s' "$PASS" > .signing/password.txt
+            echo "Created a new signing keystore (kept in the Actions cache for later builds)."
+          fi
+          echo "HWPVIEWER_KEYSTORE_FILE=$KS" >> "$GITHUB_ENV"
+          echo "HWPVIEWER_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+          echo "HWPVIEWER_KEY_ALIAS=hwpviewer" >> "$GITHUB_ENV"
+          echo "HWPVIEWER_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
+
+      - name: Save signing keystore to cache
+        if: steps.keystore-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: hwp-viewer-android/.signing
+          key: hwpviewer-signing-keystore-v1
+
+      - name: Build release APK
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Show APK
+        run: ls -lh app/build/outputs/apk/release/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hwp-viewer-apk
+          path: hwp-viewer-android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 90

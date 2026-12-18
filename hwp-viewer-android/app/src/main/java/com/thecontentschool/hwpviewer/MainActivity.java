@@ -345,7 +345,8 @@ public class MainActivity extends Activity {
 
     /* ───────────────────────── 웹뷰 ↔ 앱 연결(JavaScriptInterface) ───────────────────────── */
 
-    private class AndroidBridge {
+    /** WebView 의 자바스크립트에서 window.AndroidBridge 로 접근합니다. (리플렉션 접근을 위해 public) */
+    public class AndroidBridge {
 
         /** app.js 가 준비를 마치면 알려 줍니다. 밀려 있던 문서를 그때 엽니다. */
         @JavascriptInterface
