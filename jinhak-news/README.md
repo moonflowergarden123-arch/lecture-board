@@ -19,13 +19,15 @@
 
 ## 파일
 
-- `index.html` — 사이트 전체(디자인·검색·기사 읽기 화면). `articles.json`을 `fetch`로 읽고, 실패하면 페이지 안에 심어 둔 예비 사본을 씁니다.
+- `index.html` — 사이트 전체(디자인·검색·기사 읽기 화면). `articles.json`을 `fetch`로 읽고, 실패하면 페이지 안에 심어 둔 예비 사본을 씁니다. 기사 화면 위쪽에는 `[코너] · 입력 YYYY.MM.DD` 메타 바와 🖨️ 인쇄 · 글자 크기 `− 17 +` · `💬 기사 공유하기` / `🔗 링크 복사` 버튼이 있고, 인쇄(`@media print`)는 기사만 A4 흰 바탕·검은 글씨로 뽑습니다. 글자 크기(15~22px, 기본 17px)는 `localStorage`(`jinhak-news-font`)에 저장됩니다.
+- `a/<slug>.html` — 기사 1건당 정적 페이지. `build.py`가 `article_template.html`과 `index.html`의 `<style>`로 만듭니다. 그 기사만의 `<title>`·`description`·OG 태그·JSON-LD(NewsArticle)가 들어가서 카카오톡 미리보기와 구글·네이버 개별 색인에 쓰입니다. 공유 버튼이 가리키는 주소도 이 페이지입니다.
+- `article_template.html` — `a/<slug>.html`의 바탕 틀(`{{TITLE}}` 같은 자리표시자를 `build.py`가 채웁니다).
 - `articles.json` — 기사 원본. 새 기사는 여기에만 추가하면 됩니다.
 - `images/` — 기사 썸네일. 16:9, 1200×675, JPG(품질 88~90).
-- `rss.xml` — 구독용. `build.py`가 갱신합니다.
-- `sitemap.xml` — 검색 등록용. 홈 + 기사 1건당 한 줄. `build.py`가 갱신합니다.
+- `rss.xml` — 구독용. 기사 `<link>`·`<guid>`는 `a/<slug>.html` 주소입니다. `build.py`가 갱신합니다.
+- `sitemap.xml` — 검색 등록용. 홈 + 기사 1건당 한 줄(`a/<slug>.html`). `build.py`가 갱신합니다.
 - `robots.txt` — `build.py`가 갱신합니다. 검색 로봇은 도메인 최상위(`https://moonflowergarden123-arch.github.io/robots.txt`)의 파일만 읽으므로, 구글 서치 콘솔·네이버 서치어드바이저에는 `sitemap.xml` 주소를 직접 제출합니다.
-- `build.py` — `articles.json` → `index.html` 예비 사본 + `og:image` 메타 + `rss.xml` + `sitemap.xml` + `robots.txt` 자동 갱신.
+- `build.py` — `articles.json` → `a/<slug>.html` 정적 기사 페이지 + `index.html` 예비 사본 + `og:image` 메타 + `rss.xml` + `sitemap.xml` + `robots.txt` 자동 갱신. articles.json에서 빠진 기사의 `a/<slug>.html`은 지웁니다.
 
 ## 기사 추가 방법 (매일 아침 6시 브리핑 뒤)
 
@@ -59,7 +61,7 @@
 ```
 
 3. 맨 위 기사를 톱기사로 쓰려면 그 항목만 `"featured": true`로 두고 나머지는 `false`로 바꿉니다. `featured`를 아무 기사에도 두지 않으면 **가장 최근 기사**가 톱기사가 됩니다(매일 브리핑이 새 기사를 넣는 날은 이쪽이 안전합니다).
-4. `python3 build.py`를 돌립니다. `index.html` 안의 예비 사본(`fallback-data`), 톱기사 이미지 기반의 `og:image`·`og:image:alt`·`twitter:image`, `rss.xml`(기사별 `<enclosure>`, 채널 `<image>`), `sitemap.xml`, `robots.txt`가 articles.json을 보고 함께 갱신됩니다.
+4. `python3 build.py`를 돌립니다. `a/<slug>.html` 정적 기사 페이지, `index.html` 안의 예비 사본(`fallback-data`), 톱기사 이미지 기반의 `og:image`·`og:image:alt`·`twitter:image`, `rss.xml`(기사별 `<link>`·`<guid>`·`<enclosure>`, 채널 `<image>`), `sitemap.xml`, `robots.txt`가 articles.json을 보고 함께 갱신됩니다.
 5. 커밋·푸시 후 공개 주소에서 새 기사가 보이는지 확인합니다.
 
 ## `image`·`imageAlt` 필드
