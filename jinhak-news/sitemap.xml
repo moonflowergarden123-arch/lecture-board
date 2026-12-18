@@ -2,9 +2,27 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/a/jeongsi-fair-2028.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/a/ai-question-paper-book.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/a/national-scholarship-2027.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/a/susi-final-2027.html</loc>
