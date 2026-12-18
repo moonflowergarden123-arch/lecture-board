@@ -1,5 +1,5 @@
 /* 광고 없는 한글 뷰어 — 오프라인에서도 열리도록 앱에 필요한 파일을 이 폰에 저장해 둡니다. */
-var CACHE_NAME = 'hwp-viewer-v1';
+var CACHE_NAME = 'hwp-viewer-v2';
 var ASSETS = [
   './',
   './index.html',

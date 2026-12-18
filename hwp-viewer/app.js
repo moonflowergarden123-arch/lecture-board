@@ -557,6 +557,18 @@
 
   /* ───────────────────────── 파일 열기 ───────────────────────── */
 
+  function readFileBuffer(file) {
+    if (file && typeof file.arrayBuffer === 'function') return file.arrayBuffer();
+    return new Promise(function (resolve, reject) {
+      try {
+        var fr = new FileReader();
+        fr.onload = function () { resolve(fr.result); };
+        fr.onerror = function () { reject(new Error('BAD_FILE')); };
+        fr.readAsArrayBuffer(file);
+      } catch (e) { reject(new Error('BAD_FILE')); }
+    });
+  }
+
   function openFile(file) {
     if (!file) return;
     if (state.busy) return;
@@ -573,7 +585,7 @@
     if (file.size === 0) { showError(new Error('EMPTY_FILE')); return; }
 
     state.busy = true;
-    file.arrayBuffer().then(function (buf) {
+    readFileBuffer(file).then(function (buf) {
       var head = new Uint8Array(buf, 0, Math.min(8, buf.byteLength));
       var isZip = head[0] === 0x50 && head[1] === 0x4B;
       var isOle = head[0] === 0xD0 && head[1] === 0xCF && head[2] === 0x11 && head[3] === 0xE0;
@@ -675,6 +687,12 @@
   els.btnCopy.addEventListener('click', function () {
     if (!state.docText) return;
     var text = state.docText;
+    /* 앱(안드로이드 WebView)에서는 네이티브 클립보드로 복사합니다 */
+    try {
+      if (window.AndroidBridge && typeof window.AndroidBridge.copyText === 'function') {
+        if (window.AndroidBridge.copyText(text)) { toast('본문을 모두 복사했어요'); return; }
+      }
+    } catch (e) { /* 아래 브라우저 방식으로 이어서 시도 */ }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
         toast('본문을 모두 복사했어요');
@@ -721,9 +739,95 @@
   });
 
   /* ───────────────────────── 앱처럼 쓰기(오프라인 준비) ───────────────────────── */
-  if ('serviceWorker' in navigator) {
+  if ('serviceWorker' in navigator && !window.AndroidBridge) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').catch(function () { /* 인터넷 없이도 그대로 쓸 수 있어요 */ });
     });
   }
+
+  /* ───────────────────────── 안드로이드 앱(WebView) 연결 ───────────────────────── */
+
+  function blobFromBytes(bytes, fileName) {
+    var blob = new Blob([bytes], { type: 'application/octet-stream' });
+    try {
+      Object.defineProperty(blob, 'name', { value: fileName || '문서', configurable: true });
+    } catch (e) { /* 이름을 못 붙여도 내용은 열립니다 */ }
+    return blob;
+  }
+
+  function base64ToBytes(b64) {
+    var bin = atob(String(b64 || ''));
+    var len = bin.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  function openBytes(bytes, fileName) {
+    if (!bytes || !bytes.length) {
+      showScreen('viewer');
+      showError(new Error('EMPTY_FILE'));
+      return false;
+    }
+    openFile(blobFromBytes(bytes, fileName));
+    return true;
+  }
+
+  /* 앱이 파일 바이트를 base64 문자열로 넘겨줄 때: window.openHwpFromBase64('문서.hwp', '0M8R...') */
+  window.openHwpFromBase64 = function (fileName, base64) {
+    try {
+      return openBytes(base64ToBytes(base64), fileName);
+    } catch (e) {
+      showScreen('viewer');
+      showError(new Error('BAD_FILE'));
+      return false;
+    }
+  };
+
+  /* 앱이 큰 파일을 조각내어 넘겨줄 때: __hwpOnChunk(순번, base64) 여러 번 → __hwpOnFile(이름, 조각 수) */
+  var incomingChunks = [];
+  window.__hwpOnChunk = function (index, base64) {
+    if (index === 0) incomingChunks = [];
+    incomingChunks[index] = base64;
+    return true;
+  };
+  window.__hwpOnFile = function (fileName, total) {
+    var parts = incomingChunks;
+    incomingChunks = [];
+    try {
+      var decoded = [];
+      var size = 0;
+      for (var i = 0; i < total; i++) {
+        if (typeof parts[i] !== 'string') throw new Error('BAD_FILE');
+        var chunk = base64ToBytes(parts[i]);
+        decoded.push(chunk);
+        size += chunk.length;
+      }
+      var bytes = new Uint8Array(size);
+      var offset = 0;
+      for (var j = 0; j < decoded.length; j++) {
+        bytes.set(decoded[j], offset);
+        offset += decoded[j].length;
+      }
+      return openBytes(bytes, fileName);
+    } catch (e) {
+      showScreen('viewer');
+      showError(new Error('BAD_FILE'));
+      return false;
+    }
+  };
+
+  /* 앱의 뒤로 가기 버튼: 문서 보기 화면이면 첫 화면으로 돌아갑니다 */
+  window.__hwpBack = function () {
+    if (state.screen === 'viewer') { goHome(); return true; }
+    return false;
+  };
+
+  /* 앱(WebView) 안에서 실행 중이면 앱에 준비됐다고 알리고, 홈 화면 추가 안내는 숨깁니다 */
+  try {
+    if (window.AndroidBridge) {
+      if (els.installCard) els.installCard.hidden = true;
+      if (typeof window.AndroidBridge.onReady === 'function') window.AndroidBridge.onReady();
+    }
+  } catch (e) { /* 웹 브라우저에서는 그냥 지나갑니다 */ }
 })();

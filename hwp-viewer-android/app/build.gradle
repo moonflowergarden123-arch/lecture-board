@@ -1,0 +1,62 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 서명 키는 저장소에 넣지 않고, 빌드할 때 환경변수로만 넘깁니다(GitHub Actions secrets).
+def keystoreFile = System.getenv('HWPVIEWER_KEYSTORE_FILE')
+def keystorePassword = System.getenv('HWPVIEWER_KEYSTORE_PASSWORD')
+def keyAliasName = System.getenv('HWPVIEWER_KEY_ALIAS') ?: 'hwpviewer'
+def keyPasswordValue = System.getenv('HWPVIEWER_KEY_PASSWORD') ?: keystorePassword
+
+android {
+    namespace 'com.thecontentschool.hwpviewer'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.thecontentschool.hwpviewer'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreFile) {
+                storeFile file(keystoreFile)
+                storeType 'PKCS12'
+                storePassword keystorePassword
+                keyAlias keyAliasName
+                keyPassword keyPasswordValue
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (keystoreFile) {
+                signingConfig signingConfigs.release
+            } else {
+                // 서명 키 없이 로컬에서 확인 빌드할 때만 쓰입니다(디버그 키 서명).
+                signingConfig signingConfigs.debug
+            }
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+    // WebViewAssetLoader — 앱 안의 assets(viewer/)을 https://appassets.androidplatform.net 주소로 엽니다.
+    implementation 'androidx.webkit:webkit:1.11.0'
+}

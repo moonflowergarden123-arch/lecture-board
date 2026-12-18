@@ -1,0 +1,15 @@
+# Gradle / Android 빌드 결과물
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+
+# 서명 키는 절대 저장소에 넣지 않습니다 (CI가 Actions 캐시에만 보관)
+*.jks
+*.keystore
+*.p12
+keystore.properties
+*.apk
+.signing/
