@@ -1069,7 +1069,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;
 function condChips(t){
   const c = [];
   c.push(`<span class="mini ${t.cond.min==="O"?"warn":"blue"}">수능최저 ${t.cond.min==="O"?"있음":"없음"}</span>`);
-  c.push(`<span class="mini ${t.cond.int==="X"?"blue":"warn"}">${t.cond.int==="X"?"면접 없음":"면접 "+esc(t.cond.int)}</span>`);
+  c.push(`<span class="mini ${t.cond.int==="X"?"blue":"warn"}">${t.cond.int==="X"?"면접 없음":t.cond.int==="O"?"면접 있음":"면접 "+esc(t.cond.int)}</span>`);
   return c.join("");
 }
 function toast(msg){
@@ -1158,10 +1158,10 @@ function renderResult(){
   const t2 = tierById(diag.result[1]);
   const reasons = [];
   const l1 = answerLabel("q1"), l2 = answerLabel("q2"), l3 = answerLabel("q3"), l4 = answerLabel("q4"), l5 = answerLabel("q5");
-  if(l1 || l2) reasons.push(`내신은 <b>${esc(l1||"-")}</b>, 모의고사는 <b>${esc(l2||"-")}</b>라고 답했어요. 그 방향에 문이 넓은 유형을 먼저 골랐어요.`);
-  if(l3) reasons.push(`세특은 <b>${esc(l3)}</b> — 학생부를 얼마나 깊이 보는 유형인지에 반영했어요.`);
-  if(l4) reasons.push(`수능최저는 <b>${esc(l4)}</b> — 최저 유무가 유형을 크게 가릅니다.`);
-  if(l5) reasons.push(`활동 성향은 <b>${esc(l5)}</b> — 면접 비중이 맞는 유형을 찾았어요.`);
+  if(l1 || l2) reasons.push(`내신은 <b>‘${esc(l1||"-")}’</b>, 모의고사는 <b>‘${esc(l2||"-")}’</b>라고 답했어요. 그 방향에 문이 넓은 유형을 먼저 골랐어요.`);
+  if(l3) reasons.push(`세특은 <b>‘${esc(l3)}’</b> — 학생부를 얼마나 깊이 보는 유형인지에 반영했어요.`);
+  if(l4) reasons.push(`수능최저는 <b>‘${esc(l4)}’</b> — 최저 유무가 유형을 크게 가릅니다.`);
+  if(l5) reasons.push(`활동 성향은 <b>‘${esc(l5)}’</b> — 면접 비중이 맞는 유형을 찾았어요.`);
   const names = t1.unis.slice(0,6).map(u => `<span class="uchip">${esc(u[0])}</span>`).join("");
   const more = t1.unis.length > 6 ? `<span class="uchip">외 ${t1.unis.length-6}개 전형</span>` : "";
   wrap.hidden = false;
@@ -1173,7 +1173,6 @@ function renderResult(){
           <span class="big">${t1.id}</span>
           <div>
             <h2>${esc(t1.trackLabel)}</h2>
-            <span class="trk ${TRACK_CLASS[t1.track]}">${esc(t1.trackLabel)}</span>
           </div>
         </div>
         <p style="margin-top:12px;font-size:15px;font-weight:600;line-height:1.6;color:var(--ink)">${esc(t1.headline)}</p>
@@ -1286,7 +1285,6 @@ function renderTier(id){
           <div class="tno">${t.id}</div>
           <div>
             <h2>${esc(t.trackLabel)}</h2>
-            <span class="trk ${TRACK_CLASS[t.track]}">${esc(t.trackLabel)}</span>
           </div>
         </div>
         <div class="condrow" style="margin:0">${condChips(t)}</div>
@@ -1296,7 +1294,7 @@ function renderTier(id){
         <div><b>${t.ucount}</b><span>개 대학</span></div>
         <div><b>${t.jcount}</b><span>개 전형</span></div>
         <div><b>${t.cond.min==="O"?"있음":"없음"}</b><span>수능최저</span></div>
-        <div><b>${t.cond.int==="X"?"없음":esc(t.cond.int)}</b><span>면접 비중</span></div>
+        <div><b>${t.cond.int==="X"?"없음":t.cond.int==="O"?"있음":esc(t.cond.int)}</b><span>면접 비중</span></div>
       </div>
     </div>
 
@@ -1439,10 +1437,7 @@ function renderUnis(){
         </div>
       </div>`;
     }).join("");
-    const tierTags = Array.from(new Set(item.progs.map(p => p.tier))).map(id => {
-      const tr = tierById(id).track;
-      return `<span class="trk ${TRACK_CLASS[tr]}">${esc(TRACK_LABEL[tr])}</span>`;
-    }).join("");
+    const tierTags = Array.from(new Set(item.progs.map(p => tierById(p.tier).track))).map(tr => `<span class="trk ${TRACK_CLASS[tr]}">${esc(TRACK_LABEL[tr])}</span>`).join("");
     return `<article class="ucard">
       <div class="uhead">
         <h3>${esc(item.u)}</h3>
