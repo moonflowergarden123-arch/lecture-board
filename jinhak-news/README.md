@@ -58,7 +58,7 @@
 }
 ```
 
-3. 맨 위 기사를 톱기사로 쓰려면 그 항목만 `"featured": true`로 두고 나머지는 `false`로 바꿉니다.
+3. 맨 위 기사를 톱기사로 쓰려면 그 항목만 `"featured": true`로 두고 나머지는 `false`로 바꿉니다. `featured`를 아무 기사에도 두지 않으면 **가장 최근 기사**가 톱기사가 됩니다(매일 브리핑이 새 기사를 넣는 날은 이쪽이 안전합니다).
 4. `python3 build.py`를 돌립니다. `index.html` 안의 예비 사본(`fallback-data`), 톱기사 이미지 기반의 `og:image`·`og:image:alt`·`twitter:image`, `rss.xml`(기사별 `<enclosure>`, 채널 `<image>`), `sitemap.xml`, `robots.txt`가 articles.json을 보고 함께 갱신됩니다.
 5. 커밋·푸시 후 공개 주소에서 새 기사가 보이는지 확인합니다.
 
