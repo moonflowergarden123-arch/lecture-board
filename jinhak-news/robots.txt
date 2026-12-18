@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/sitemap.xml

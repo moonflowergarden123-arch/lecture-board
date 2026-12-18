@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""articles.json → index.html 내장 예비본·대표 이미지 메타 + rss.xml 재생성.
+"""articles.json → index.html 내장 예비본·대표 이미지 메타 + rss.xml + sitemap.xml + robots.txt 재생성.
 
 사용법:  python3 build.py
 기사를 articles.json에 추가한 뒤 이 스크립트를 돌리고 커밋하면 됩니다.
@@ -7,6 +7,7 @@
 - index.html 안의 <script id="fallback-data"> 예비본을 articles.json으로 갱신
 - og:image / og:image:alt / twitter:image 를 톱기사(featured)의 image로 갱신
 - rss.xml의 기사별 <enclosure>와 채널 <image>를 같은 이미지로 갱신
+- sitemap.xml(홈 + 기사별 주소)·robots.txt를 articles.json 기준으로 갱신
 """
 import json, re, html, pathlib
 from datetime import datetime, timedelta, timezone
@@ -105,7 +106,7 @@ if feat_url:
 rss = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
-  <title>{esc(site.get('name','더콘텐츠스쿨 진학뉴스'))}</title>
+  <title>{esc(site.get('name','더콘텐츠스쿨 교육·진학뉴스'))}</title>
   <link>{BASE}</link>
   <description>{esc(site.get('tagline',''))} — 더콘텐츠스쿨 진학연구소 오현주 소장</description>
   <language>ko</language>
@@ -116,3 +117,44 @@ rss = f"""<?xml version="1.0" encoding="UTF-8"?>
 """
 (HERE / "rss.xml").write_text(rss, encoding="utf-8")
 print("rss.xml 갱신:", len(arts), "건")
+
+# 3) sitemap.xml — 구글 서치 콘솔·네이버 서치어드바이저 제출용
+#    홈 + 기사 1건당 한 줄. 기사를 추가하고 build.py를 돌리면 자동으로 늘어납니다.
+site_updated = site.get("updated") or max((a.get("published", "") for a in arts), default="") or datetime.now(KST).date().isoformat()
+urls = [
+    "  <url>\n"
+    f"    <loc>{esc(BASE)}</loc>\n"
+    f"    <lastmod>{esc(site_updated)}</lastmod>\n"
+    "    <changefreq>daily</changefreq>\n"
+    "    <priority>1.0</priority>\n"
+    "  </url>"
+]
+for a in arts:
+    urls.append(
+        "  <url>\n"
+        f"    <loc>{esc(BASE)}#article={esc(a['slug'])}</loc>\n"
+        f"    <lastmod>{esc(a.get('published', site_updated))}</lastmod>\n"
+        "    <changefreq>monthly</changefreq>\n"
+        "    <priority>0.7</priority>\n"
+        "  </url>"
+    )
+sitemap = (
+    '<?xml version="1.0" encoding="UTF-8"?>\n'
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "\n".join(urls)
+    + "\n</urlset>\n"
+)
+(HERE / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+print("sitemap.xml 갱신:", len(arts) + 1, "개 주소 (홈 + 기사", len(arts), "건)")
+
+# 4) robots.txt — 아래 주소는 사이트 폴더 기준입니다.
+#    검색 로봇이 읽는 robots.txt는 도메인 최상위(https://moonflowergarden123-arch.github.io/robots.txt)여야 하므로,
+#    서치 콘솔·서치어드바이저에서는 sitemap.xml 주소를 직접 제출해 주세요.
+robots = (
+    "User-agent: *\n"
+    "Allow: /\n"
+    "\n"
+    f"Sitemap: {BASE}sitemap.xml\n"
+)
+(HERE / "robots.txt").write_text(robots, encoding="utf-8")
+print("robots.txt 갱신")
