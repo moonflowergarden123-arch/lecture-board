@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작품 모아보기 · 미리 준비하는 스마트한 중학생활</title>
+<meta name="description" content="「미리 준비하는 스마트한 중학생활」 작품 감상 화면 — 공개 승인된 학생 작품을 실행해 보고 HTML로 내려받기.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%232563EB'/><text x='50' y='70' font-size='50' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>%EC%A4%91</text></svg>">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="gallery">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="미리 준비하는 스마트한 중학생활">
+      <span class="brand-mark">중</span>
+      <span class="brand-txt">
+        <b>미리 준비하는 스마트한 중학생활</b>
+        <small>방정환교육지원센터 · 예비 중1~중2 · 4주 8시간</small>
+      </span>
+    </a>
+    <span class="role-badge role-gallery">작품 감상</span>
+    <nav class="nav" aria-label="빠른 이동">
+      <a class="nav-btn" href="index.html">학생 실습실</a>
+      <a class="nav-btn" href="teacher.html">강사 화면</a>
+      <a class="nav-btn" href="admin.html">제출물 관리</a>
+    </nav>
+  </div>
+</header>
+
+<main class="gallery-wrap">
+  <div class="gallery-head">
+    <div>
+      <h1>작품 모아보기</h1>
+      <p>예비 중학생들이 만든 시간표와 탐구 카드를 직접 실행해 보고, 내려받아 간직할 수 있어요.</p>
+    </div>
+    <div class="g-count"><b id="gCount">0</b> 개의 작품</div>
+  </div>
+  <div class="g-toolbar">
+    <div class="filter-pills" id="filters" aria-label="작품 종류"></div>
+  </div>
+  <div class="card-grid" id="grid"></div>
+  <div class="empty-gallery" id="empty" hidden>
+    <b>아직 전시된 작품이 없어요</b>
+    선생님이 "공개 승인"을 누른 작품이 여기에 모입니다.
+  </div>
+</main>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학생 화면 · 미리 준비하는 스마트한 중학생활</title>
+<meta name="description" content="방정환교육지원센터 예비 중1~중2 「미리 준비하는 스마트한 중학생활」 학생용 12단계 실습 화면 — 오늘 할 일, 질문 복사, 과제 제출.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%232563EB'/><text x='50' y='70' font-size='50' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>%EC%A4%91</text></svg>">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="student">
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html" aria-label="미리 준비하는 스마트한 중학생활">
+      <span class="brand-mark">중</span>
+      <span class="brand-txt">
+        <b>미리 준비하는 스마트한 중학생활</b>
+        <small>방정환교육지원센터 · 예비 중1~중2 · 4주 8시간</small>
+      </span>
+    </a>
+    <span class="role-badge role-student">학생 화면</span>
+    <nav class="nav" aria-label="빠른 이동">
+      <button class="nav-btn primary" id="submitBtn" type="button">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        과제 제출
+      </button>
+      <a class="nav-btn" href="gallery.html">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+        작품 감상
+      </a>
+      <button class="nav-btn" id="surveyBtn" type="button">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6v3H9z"/><path d="M9 12h6M9 16h4"/></svg>
+        만족도 조사
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div class="workspace">
+  <aside class="side" id="side" aria-label="나의 12단계 진행 상황"></aside>
+  <main class="stage" id="stage" aria-live="polite"></main>
+</div>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="student.js"></script>
+</body>
+</html>
