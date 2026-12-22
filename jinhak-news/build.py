@@ -17,6 +17,24 @@ from datetime import datetime, timedelta, timezone
 
 HERE = pathlib.Path(__file__).resolve().parent
 BASE = "https://moonflowergarden123-arch.github.io/lecture-board/jinhak-news/"
+
+# 특강·연수 문의 — 구글 폼(간편) + 미리 채워진 이메일 양식
+FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc_EGhKHAl9lHvODwXUucBhqoiWJ67ch9hPIJSM4hdPcBXrzA/viewform"
+INQUIRY_SUBJECT = "[특강·연수 문의] 기관명 / 희망 일정"
+INQUIRY_BODY = "\r\n".join([
+    "안녕하세요, 더콘텐츠스쿨 진학연구소(오현주 소장) 특강·연수 문의드립니다.",
+    "",
+    "1. 기관(학교)명: ",
+    "2. 담당자 성함 / 연락처: ",
+    "3. 희망 일시 / 시간: ",
+    "4. 대상 / 예상 인원: ",
+    "5. 원하는 강의 주제: ",
+    "6. 강의 방식 (오프라인 / 온라인 / 협의): ",
+    "7. 예산(강사료) 및 요청사항: ",
+])
+MAILTO_URL = "mailto:dkcyber4@naver.com?" + urllib.parse.urlencode(
+    {"subject": INQUIRY_SUBJECT, "body": INQUIRY_BODY}, quote_via=urllib.parse.quote
+)
 KST = timezone(timedelta(hours=9))
 
 data = json.loads((HERE / "articles.json").read_text(encoding="utf-8"))
@@ -155,7 +173,8 @@ def story_html(a, slug):
         '<div class="bt"><b>더콘텐츠스쿨 진학연구소</b>입시·진학·AI 교육, 매일 아침 6시 브리핑으로 정리합니다.'
         '<span class="bt-sub">학교·기관 진학·AI 특강 및 교사 연수 문의 — 오현주 소장 · dkcyber4@naver.com</span></div>'
         '<div class="bl">'
-        '<a href="mailto:dkcyber4@naver.com">특강·연수 문의</a>'
+        '<a class="inq-form" href="' + esc(FORM_URL) + '" target="_blank" rel="noopener">특강·연수 문의 (간편 폼)</a>'
+        '<a class="inq-mail" href="' + esc(MAILTO_URL) + '">이메일로 문의</a>'
         '<a href="https://www.instagram.com/momteachers_official/" target="_blank" rel="noopener">인스타그램</a>'
         '<a href="https://blog.naver.com/momteachers_official" target="_blank" rel="noopener">네이버 블로그</a>'
         '</div>'
@@ -246,6 +265,8 @@ def render_article(a):
         "CSS": CSS,
         "JSONLD": jsonld(a, url, img),
         "STORY": story_html(a, slug),
+        "FORM_URL": esc(FORM_URL),
+        "MAILTO_URL": esc(MAILTO_URL),
     }
     page = TEMPLATE
     for k, v in rep.items():
