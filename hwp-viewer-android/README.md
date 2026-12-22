@@ -10,14 +10,15 @@
 
 ## 받는 곳
 
-- **GitHub Release**: <https://github.com/moonflowergarden123-arch/lecture-board/releases/tag/v1.0.1> → `hwp-viewer-v1.0.1.apk` 내려받기 (GitHub 가 Release 자산 이름에서 한글을 `_` 로 바꿔서 영문 이름으로 올렸습니다. 받은 뒤 원하는 이름으로 바꿔도 그대로 설치됩니다)
-- 빌드 결과물 사본: 워크스페이스 `downloads/광고없는_한글뷰어_v1.0.1.apk` (1.3MB, sha256 `132861facb48239cc535517269fff04bf1fd46e452be80822366788cc36832de`, Release 자산과 같은 파일)
-- v1.0.0에서 설치한 폰은 같은 서명 키로 서명한 v1.0.1을 덮어쓰기 업데이트할 수 있습니다. (이전 파일 `downloads/광고없는_한글뷰어.apk`·`releases/tag/v1.0.0` 도 그대로 남아 있음)
+- **GitHub Release**: <https://github.com/moonflowergarden123-arch/lecture-board/releases/tag/v1.0.2> → `hwp-viewer-v1.0.2.apk` 내려받기 (GitHub 가 Release 자산 이름에서 한글을 `_` 로 바꿔서 영문 이름으로 올렸습니다. 받은 뒤 원하는 이름으로 바꿔도 그대로 설치됩니다)
+- 빌드 결과물 사본: 워크스페이스 `downloads/광고없는_한글뷰어_v1.0.2.apk` (0.55MB, sha256 `8da606fe62df59b8db5ddbac471f033daf41739870d40cf3b13a9e67c977dc8a`, Release 자산과 같은 파일)
+- v1.0.0·v1.0.1에서 설치한 폰은 같은 서명 키로 서명한 v1.0.2를 덮어쓰기 업데이트할 수 있습니다. (이전 파일 `downloads/광고없는_한글뷰어.apk`·`downloads/광고없는_한글뷰어_v1.0.1.apk` 와 `releases/tag/v1.0.0`·`releases/tag/v1.0.1` 도 그대로 남아 있음)
+- **v1.0.2 변경 사항**: 내장 웹 폰트(woff2 5종, 약 0.8MB)와 `@font-face` 를 완전히 빼고 기기의 기본 글꼴로 문서를 보여 줍니다. 오프라인 캐시 이름을 `hwp-viewer-v3` 로 올려 예전 폰트 캐시도 버립니다. APK 크기 1,309,695 → 546,562 bytes.
 - 자동 빌드가 켜지면: 저장소 **Actions → Build HWP Viewer APK → 최신 실행 → Artifacts → `hwp-viewer-apk`**
 
 ## 설치
 
-1. 폰에서 위 링크를 열어 `광고없는_한글뷰어_v1.0.1.apk` 를 내려받습니다.
+1. 폰에서 위 링크를 열어 `광고없는_한글뷰어_v1.0.2.apk` 를 내려받습니다.
 2. 내려받은 파일을 누르면 "출처를 알 수 없는 앱 설치 허용"을 한 번 묻습니다 → 허용 → 설치.
 3. 파일 관리자·브라우저·카톡·메일에서 `.hwp`/`.hwpx` 파일을 누르면 연결 프로그램에 **한글 뷰어**가 나옵니다. ("항상 이 앱으로"를 고르면 다음부터 바로 열립니다)
 
@@ -30,7 +31,7 @@ hwp-viewer-android/
 │  └─ src/main/
 │     ├─ AndroidManifest.xml             VIEW/SEND intent-filter 등록 (인터넷 권한 없음)
 │     ├─ java/com/thecontentschool/hwpviewer/MainActivity.java
-│     ├─ assets/viewer/                  hwp-viewer 웹앱 복사본 (index.html·app.css·app.js·vendor·fonts·icons)
+│     ├─ assets/viewer/                  hwp-viewer 웹앱 복사본 (index.html·app.css·app.js·vendor·icons)
 │     └─ res/                            아이콘(mipmap, adaptive icon)·문자열·테마
 ├─ build.gradle · settings.gradle · gradle.properties · gradlew(8.7 wrapper)
 ├─ github-actions/build-hwp-viewer-apk.yml   GitHub Actions 워크플로 (아래 설명대로 .github/workflows/ 로 옮겨 켭니다)

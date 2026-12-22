@@ -1,5 +1,5 @@
 /* 광고 없는 한글 뷰어 — 오프라인에서도 열리도록 앱에 필요한 파일을 이 폰에 저장해 둡니다. */
-var CACHE_NAME = 'hwp-viewer-v2';
+var CACHE_NAME = 'hwp-viewer-v3';
 var ASSETS = [
   './',
   './index.html',
@@ -9,11 +9,6 @@ var ASSETS = [
   './vendor/jszip.min.js',
   './vendor/pako.min.js',
   './vendor/cfb.min.js',
-  './fonts/Paperlogy-4Regular.woff2',
-  './fonts/Paperlogy-5Medium.woff2',
-  './fonts/Paperlogy-6SemiBold.woff2',
-  './fonts/Paperlogy-7Bold.woff2',
-  './fonts/Paperlogy-8ExtraBold.woff2',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-192.png',
