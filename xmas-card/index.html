@@ -163,6 +163,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   margin:0 0 15px;
   font-size:16.5px;font-weight:700;letter-spacing:.005em;color:var(--cream);
 }
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 15px}
+.panel-head .panel-title{margin:0}
+.clear-btn{
+  appearance:none;-webkit-appearance:none;
+  flex:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:40px;padding:0 14px 0 12px;
+  border-radius:999px;
+  border:1px solid rgba(255,157,138,.55);
+  background:rgba(90,26,22,.42);
+  color:#ffd9d0;
+  font-family:inherit;font-size:14px;font-weight:700;letter-spacing:.01em;line-height:1.2;
+  cursor:pointer;
+  transition:background .2s ease, border-color .2s ease, transform .16s ease;
+}
+.clear-btn:hover{background:rgba(120,34,28,.55);border-color:rgba(255,157,138,.8)}
+.clear-btn:active{transform:scale(.96)}
+.clear-btn .clear-ico{font-size:14px;line-height:1;pointer-events:none}
 .step{
   flex:none;
   width:26px;height:26px;border-radius:50%;
@@ -665,6 +683,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 }
 .pill-btn:hover{background:rgba(232,200,119,.14);border-color:rgba(232,200,119,.7)}
 .pill-btn:active{transform:scale(.97)}
+.pill-btn.pill-gold{
+  color:#1b1408;
+  background:linear-gradient(135deg,#f8e7b5 0%,#e2b960 45%,#c9993c 100%);
+  border-color:transparent;
+  font-weight:700;
+  box-shadow:0 7px 22px rgba(227,185,93,.36), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.pill-btn.pill-gold:hover{background:linear-gradient(135deg,#fbeec6 0%,#e8c56e 45%,#d3a446 100%);border-color:transparent}
+.pill-btn[disabled]{opacity:.55;pointer-events:none}
 
 /* ---- sparkle burst ---- */
 .burst{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
@@ -746,7 +773,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
     <!-- 2. letter form -->
     <section class="panel" aria-labelledby="step2">
-      <h2 class="panel-title" id="step2"><span class="step" aria-hidden="true">2</span> 편지 쓰기</h2>
+      <div class="panel-head">
+        <h2 class="panel-title" id="step2"><span class="step" aria-hidden="true">2</span> 편지 쓰기</h2>
+        <button type="button" class="clear-btn" id="clearBtn" aria-label="입력한 내용을 모두 지우기"><span class="clear-ico" aria-hidden="true">🧹</span> 지우기</button>
+      </div>
 
       <div class="field">
         <div class="field-head"><label for="toInput">받으시는 분</label></div>
@@ -764,7 +794,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
       <div class="field">
         <div class="field-head"><label for="fromInput">보내는 사람</label></div>
-        <input id="fromInput" class="input" type="text" maxlength="80" value="더콘텐츠스쿨 오현주 강사 드림" placeholder="보내는 사람" autocomplete="off" enterkeyhint="done">
+        <input id="fromInput" class="input" type="text" maxlength="80" value="더콘텐츠스쿨 오현주 강사 드림" placeholder="예) 홍길동 드림" autocomplete="off" enterkeyhint="done">
       </div>
 
       <label class="toggle" for="sloganChk">
@@ -828,6 +858,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
         <div class="slogan-row" id="sloganRow" style="--i:6"><span class="slogan-badge">Just Do It 2027</span></div>
       </article>
       <div class="stage-actions" style="--i:7">
+        <button type="button" class="pill-btn pill-gold" id="pngBtn">PNG 저장</button>
         <button type="button" class="pill-btn" id="replayBtn">표지 다시 보기</button>
         <button type="button" class="pill-btn" id="makeOwnBtn">나도 카드 만들기</button>
       </div>
@@ -839,6 +870,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="card-png.js"></script>
 <script>
 (function () {
   'use strict';
@@ -1068,6 +1100,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   var counterEl = $('counter');
   var fromInput = $('fromInput');
   var sloganChk = $('sloganChk');
+  var clearBtn = $('clearBtn');
   var previewBtn = $('previewBtn');
   var makeBtn = $('makeBtn');
   var resultPanel = $('resultPanel');
@@ -1091,6 +1124,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   var sloganRow = $('sloganRow');
   var replayBtn = $('replayBtn');
   var makeOwnBtn = $('makeOwnBtn');
+  var pngBtn = $('pngBtn');
   var burstLayer = $('burst');
 
   var bgSnow = createSnow(snowBg, { density: 1 / 16000, max: 70, minR: 0.8, maxR: 2.4, speedMin: 11, speedMax: 30, alphaMin: 0.18, alphaMax: 0.62, wind: 7 });
@@ -1190,6 +1224,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     msgInput.classList.remove('shake');
     void msgInput.offsetWidth;
     msgInput.classList.add('shake');
+  }
+
+  function clearAllInputs() {
+    toInput.value = '';
+    msgInput.value = '';
+    fromInput.value = '';
+    msgInput.classList.remove('shake');
+    msgInput.style.height = '';
+    updateCounter();
+    autoGrow();
+    resultPanel.hidden = true;
+    resultLink.value = '';
+    resultDesc.textContent = '';
+    clearDraft();
+    toast('입력한 내용을 모두 지웠어요.');
   }
 
   function resetForm() {
@@ -1417,6 +1466,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   fromInput.addEventListener('input', markDirty);
   sloganChk.addEventListener('change', markDirty);
 
+  clearBtn.addEventListener('click', clearAllInputs);
+
   previewBtn.addEventListener('click', function () {
     var card = readForm();
     if (!card.msg) { nudgeMsg(); return; }
@@ -1486,7 +1537,42 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     toast('새 카드를 써 볼게요 ✨');
   });
 
+  /* ---- PNG save (1080x1920 canvas) ---- */
+  var pngMaking = false;
+  function stageCardForPng() {
+    var bg = phone.classList.contains('theme-tree') ? 'tree' : 'village';
+    var badge = document.querySelector('.slogan-badge');
+    return {
+      bg: bg,
+      header: 'Merry Christmas',
+      to: toOut.textContent || '',
+      msg: msgOut.textContent || '',
+      from: fromOut.textContent || '',
+      slogan: !sloganRow.hidden,
+      sloganText: badge ? badge.textContent : 'Just Do It 2027'
+    };
+  }
+  pngBtn.addEventListener('click', function () {
+    if (pngMaking || !window.XmasCardPng) return;
+    pngMaking = true;
+    pngBtn.disabled = true;
+    var card = stageCardForPng();
+    window.XmasCardPng.save({
+      card: card,
+      imgSrc: THEMES[card.bg].img,
+      fileName: 'christmas-card.png',
+      toast: toast
+    }).then(function () {
+      pngMaking = false; pngBtn.disabled = false;
+    }, function () {
+      pngMaking = false; pngBtn.disabled = false;
+      toast('PNG를 만들지 못했어요. 다시 눌러 주세요');
+    });
+  });
+
   document.addEventListener('keydown', function (e) {
+    var pm = document.getElementById('xpngModal');
+    if (pm && !pm.hidden) return;
     if (e.key === 'Escape' && !stage.hidden && stageMode === 'preview') {
       closeStage();
       writeView.hidden = false;

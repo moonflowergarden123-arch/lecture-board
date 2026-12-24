@@ -335,6 +335,34 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-light);outline
 }
 .pill-btn:hover{background:rgba(232,200,119,.14);border-color:rgba(232,200,119,.7)}
 .pill-btn:active{transform:scale(.97)}
+.pill-btn.pill-gold{
+  color:#1b1408;
+  background:linear-gradient(135deg,#f8e7b5 0%,#e2b960 45%,#c9993c 100%);
+  border-color:transparent;
+  font-weight:700;
+  box-shadow:0 7px 22px rgba(227,185,93,.36), inset 0 1px 0 rgba(255,255,255,.55);
+}
+.pill-btn.pill-gold:hover{background:linear-gradient(135deg,#fbeec6 0%,#e8c56e 45%,#d3a446 100%);border-color:transparent}
+.pill-btn[disabled]{opacity:.55;pointer-events:none}
+
+/* ---- toast ---- */
+.toast{
+  position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));
+  z-index:1300;
+  max-width:min(92vw,420px);
+  padding:12px 20px;
+  border-radius:999px;
+  border:1px solid rgba(232,200,119,.45);
+  background:rgba(12,22,40,.94);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  color:#fbecc4;
+  font-size:14px;font-weight:500;line-height:1.45;text-align:center;
+  box-shadow:0 14px 40px rgba(0,0,0,.5);
+  opacity:0;transform:translate(-50%,14px);
+  pointer-events:none;
+  transition:opacity .28s ease, transform .28s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---- sparkle burst ---- */
 .burst{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden}
@@ -390,6 +418,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-light);outline
         <div class="slogan-row" id="sloganRow" style="--i:6"><span class="slogan-badge" id="sloganBadge"></span></div>
       </article>
       <div class="stage-actions" style="--i:7">
+        <button type="button" class="pill-btn pill-gold" id="pngBtn">PNG 저장</button>
         <button type="button" class="pill-btn" id="replayBtn">표지 다시 보기</button>
         <a class="pill-btn" id="makeOwnBtn" href="../xmas-card/">나도 카드 만들기</a>
       </div>
@@ -399,6 +428,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-light);outline
   </div>
 </main>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../xmas-card/card-png.js"></script>
 <script>
 (function () {
   'use strict';
@@ -562,11 +594,24 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-light);outline
   var sloganRow = $('sloganRow');
   var sloganBadge = $('sloganBadge');
   var replayBtn = $('replayBtn');
+  var pngBtn = $('pngBtn');
+  var toastEl = $('toast');
   var burstLayer = $('burst');
 
   var frontSnow = createSnow(snowFrontEl, { density: 1 / 7200, max: 60, minR: 0.9, maxR: 2.7, speedMin: 16, speedMax: 46, alphaMin: 0.45, alphaMax: 0.95, wind: 5 });
 
   var openTimer1 = null, openTimer2 = null, hideLetterTimer = null;
+  var toastTimer = null;
+
+  /* ============================================================
+     Toast
+  ============================================================ */
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2500);
+  }
 
   /* ============================================================
      Apply fixed card
@@ -679,6 +724,37 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-light);outline
   cover.addEventListener('click', openLetter);
   openBtn.addEventListener('click', function (e) { e.stopPropagation(); openLetter(); });
   replayBtn.addEventListener('click', replayCover);
+
+  /* ---- PNG save (1080x1920 canvas) ---- */
+  var pngMaking = false;
+  function cardForPng() {
+    return {
+      bg: CARD.bg === 'tree' ? 'tree' : 'village',
+      header: CARD.letterScript || 'Merry Christmas',
+      to: toOut.textContent || '',
+      msg: msgOut.textContent || '',
+      from: fromOut.textContent || '',
+      slogan: !sloganRow.hidden,
+      sloganText: sloganBadge.textContent || 'JUST DO IT 2027'
+    };
+  }
+  pngBtn.addEventListener('click', function () {
+    if (pngMaking || !window.XmasCardPng) return;
+    pngMaking = true;
+    pngBtn.disabled = true;
+    var card = cardForPng();
+    window.XmasCardPng.save({
+      card: card,
+      imgSrc: IMAGES[card.bg].src,
+      fileName: 'thecontentsschool-xmas-2026.png',
+      toast: toast
+    }).then(function () {
+      pngMaking = false; pngBtn.disabled = false;
+    }, function () {
+      pngMaking = false; pngBtn.disabled = false;
+      toast('PNG를 만들지 못했어요. 다시 눌러 주세요');
+    });
+  });
 
   var resizeTimer = null;
   window.addEventListener('resize', function () {
