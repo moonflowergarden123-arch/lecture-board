@@ -1175,7 +1175,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   var NOTE_SHORT = '개인 편지 내용을 짧은 주소 서비스로 변환했어요. (원하시면 아래에서 원본 주소도 복사할 수 있어요)';
   var NOTE_ORIG = '짧은 주소로 줄이지 못해 원본 주소를 그대로 준비했어요. 이 주소를 그대로 보내시면 돼요.';
   var NOTICE_PLAIN = '<span aria-hidden="true">🔒</span> 링크 안에 편지가 담겨 있어 서버에 저장되지 않아요. 비밀번호·계좌번호는 적지 마세요.';
-  var NOTICE_SHORT = '<span aria-hidden="true">🔒</span> 링크 안에 편지가 담겨 있어요. 짧은 주소 서비스(da.gd·is.gd)에 원본 주소가 저장되니 비밀번호·계좌번호는 적지 마세요.';
+  var NOTICE_SHORT = '<span aria-hidden="true">🔒</span> 링크 안에 편지가 담겨 있어요. 짧은 주소 서비스(is.gd·spoo.me)에 원본 주소가 저장되니 비밀번호·계좌번호는 적지 마세요.';
 
   /* ============================================================
      Toast
@@ -1361,45 +1361,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   }
 
   /* ============================================================
-     Short URL (da.gd fetch → is.gd JSONP fallback)
+     Short URL (is.gd JSONP → spoo.me POST fallback)
      - 원본 #card= 주소는 항상 먼저 만들어 두고, 단축은 덮어쓰기만 한다
      - encodeURIComponent 로 넣어 # 뒤의 편지 내용이 잘리지 않게 한다
+     - da.gd 는 브라우저로 열면 '새 링크 경고·클릭 한 번 더' 페이지가 떠서 제외 (2026-12-24 실측)
   ============================================================ */
-  function isDaGdUrl(u) { return /^https:\/\/da\.gd\/[A-Za-z0-9]+$/.test(u); }
   function isIsGdUrl(u) { return /^https:\/\/is\.gd\/[A-Za-z0-9]+$/.test(u); }
-
-  function shortenWithDaGd(full, ms) {
-    return new Promise(function (resolve, reject) {
-      if (typeof fetch !== 'function' || typeof AbortController !== 'function') { reject(new Error('no fetch')); return; }
-      var ctrl = new AbortController();
-      var settled = false;
-      var timer = setTimeout(function () {
-        if (settled) return;
-        settled = true;
-        try { ctrl.abort(); } catch (e) {}
-        reject(new Error('da.gd timeout'));
-      }, ms);
-      fetch('https://da.gd/s?url=' + encodeURIComponent(full), { method: 'GET', signal: ctrl.signal, cache: 'no-store' })
-        .then(function (res) {
-          if (!res || !res.ok) throw new Error('da.gd http ' + (res ? res.status : '?'));
-          return res.text();
-        })
-        .then(function (txt) {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          var u = String(txt || '').replace(/\s+/g, '');
-          if (isDaGdUrl(u)) resolve(u);
-          else reject(new Error('da.gd bad response'));
-        })
-        .catch(function (err) {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          reject(err);
-        });
-    });
-  }
+  function isSpooMeUrl(u) { return /^https:\/\/spoo\.me\/[A-Za-z0-9]+$/.test(u); }
 
   function shortenWithIsGd(full, ms) {
     return new Promise(function (resolve, reject) {
@@ -1410,9 +1378,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
       function cleanup() {
         clearTimeout(timer);
-        try { delete window[cb]; } catch (e) { try { window[cb] = undefined; } catch (e2) {} }
         if (script.parentNode) script.parentNode.removeChild(script);
         script.onload = script.onerror = null;
+        /* 타임아웃 뒤 늦게 도착한 응답이 와도 에러 없이 무시되도록 빈 함수로 바꿔 두고 잠시 뒤 삭제 */
+        window[cb] = function () {};
+        setTimeout(function () { try { delete window[cb]; } catch (e) {} }, 30000);
       }
       function finish(err, url) {
         if (done) return;
@@ -1434,10 +1404,48 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     });
   }
 
-  /* 순서: da.gd(4초) → 실패/타임아웃 시 is.gd JSONP(5초) */
+  function shortenWithSpooMe(full, ms) {
+    return new Promise(function (resolve, reject) {
+      if (typeof fetch !== 'function' || typeof AbortController !== 'function') { reject(new Error('no fetch')); return; }
+      var ctrl = new AbortController();
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        try { ctrl.abort(); } catch (e) {}
+        reject(new Error('spoo.me timeout'));
+      }, ms);
+      fetch('https://spoo.me/', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'url=' + encodeURIComponent(full),
+        signal: ctrl.signal
+      })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error('spoo.me http ' + (res ? res.status : '?'));
+          return res.json();
+        })
+        .then(function (data) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          var u = (data && typeof data.short_url === 'string') ? data.short_url.replace(/^http:\/\//, 'https://') : '';
+          if (isSpooMeUrl(u)) resolve(u);
+          else reject(new Error('spoo.me bad response'));
+        })
+        .catch(function (err) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          reject(err);
+        });
+    });
+  }
+
+  /* 순서: is.gd JSONP(5초) → 실패/타임아웃 시 spoo.me POST(5초) → 둘 다 실패하면 원본 주소 */
   function shortenCardUrl(full) {
-    return shortenWithDaGd(full, 4000).catch(function () {
-      return shortenWithIsGd(full, 5000);
+    return shortenWithIsGd(full, 5000).catch(function () {
+      return shortenWithSpooMe(full, 5000);
     });
   }
 
@@ -1699,7 +1707,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
       try { resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { resultPanel.scrollIntoView(); }
     });
 
-    /* 2) 자동 단축 — da.gd(4초) → is.gd JSONP. 성공하면 결과·복사·공유가 짧은 주소로 바뀐다 */
+    /* 2) 자동 단축 — is.gd JSONP(5초) → spoo.me(5초). 성공하면 결과·복사·공유가 짧은 주소로 바뀐다 */
     shortenCardUrl(url).then(function (short) {
       if (seq !== shortenSeq || resultPanel.hidden) return;
       shortUrl = short;
