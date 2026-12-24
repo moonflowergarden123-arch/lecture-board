@@ -393,6 +393,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .result-link:focus{border-color:rgba(232,200,119,.7);box-shadow:0 0 0 3px rgba(232,200,119,.14)}
 .result-actions{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;margin:12px 0 0}
 .result-actions .btn{min-height:50px;font-size:15px}
+.result-note{margin:10px 0 0;font-size:12.5px;line-height:1.65;color:var(--cream-dim);word-break:keep-all}
+.result-subactions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.mini-link{
+  appearance:none;-webkit-appearance:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:38px;padding:0 13px;
+  border-radius:999px;
+  border:1px solid rgba(232,200,119,.3);
+  background:rgba(255,255,255,.04);
+  color:var(--cream-dim);
+  font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:.01em;line-height:1.2;
+  cursor:pointer;
+  transition:background .2s ease, border-color .2s ease, color .2s ease;
+  white-space:nowrap;
+}
+.mini-link:hover{background:rgba(232,200,119,.12);border-color:rgba(232,200,119,.6);color:var(--cream)}
+.mini-link:active{transform:translateY(1px)}
 .result-hint{margin:12px 0 0;font-size:12.5px;line-height:1.6;color:var(--cream-soft)}
 
 .notice{
@@ -814,14 +831,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
       <p class="result-title"><span class="spark" aria-hidden="true">✦</span> 카드 주소가 완성됐어요</p>
       <p class="result-desc" id="resultDesc"></p>
       <input class="result-link" id="resultLink" type="text" readonly aria-label="완성된 카드 주소">
+      <p class="result-note" id="resultNote" hidden></p>
       <div class="result-actions">
         <button type="button" class="btn btn-gold" id="copyBtn">링크 복사</button>
         <button type="button" class="btn btn-ghost" id="newBtn">새 카드 쓰기</button>
       </div>
+      <div class="result-subactions">
+        <button type="button" class="mini-link" id="origCopyBtn" hidden>원본 주소 복사</button>
+        <button type="button" class="mini-link" id="shareBtn" hidden>공유하기</button>
+      </div>
       <p class="result-hint">카톡·문자에 붙여넣어 보내 보세요. 링크를 받은 분은 바로 카드를 열어 볼 수 있어요.</p>
     </section>
 
-    <p class="notice"><span aria-hidden="true">🔒</span> 링크 안에 편지가 담겨 있어 서버에 저장되지 않아요. 비밀번호·계좌번호는 적지 마세요.</p>
+    <p class="notice" id="privacyNotice"><span aria-hidden="true">🔒</span> 링크 안에 편지가 담겨 있어 서버에 저장되지 않아요. 비밀번호·계좌번호는 적지 마세요.</p>
     <p class="foot">더콘텐츠스쿨 · Christmas 2026</p>
   </section>
 </main>
@@ -1109,8 +1131,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   var resultPanel = $('resultPanel');
   var resultDesc = $('resultDesc');
   var resultLink = $('resultLink');
+  var resultNote = $('resultNote');
   var copyBtn = $('copyBtn');
   var newBtn = $('newBtn');
+  var origCopyBtn = $('origCopyBtn');
+  var shareBtn = $('shareBtn');
+  var privacyNotice = $('privacyNotice');
   var toastEl = $('toast');
 
   var stage = $('stage');
@@ -1142,6 +1168,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   var booted = false;
   var openTimer1 = null, openTimer2 = null, hideLetterTimer = null;
   var toastTimer = null, draftTimer = null;
+  var shortenSeq = 0;            // 늦게 도착한 단축 응답이 새 결과를 덮지 않게 하는 번호
+  var fullUrl = '';              // 원본 긴 #card= 주소
+  var shortUrl = '';             // 단축 성공 시 짧은 주소
+
+  var NOTE_SHORT = '개인 편지 내용을 짧은 주소 서비스로 변환했어요. (원하시면 아래에서 원본 주소도 복사할 수 있어요)';
+  var NOTE_ORIG = '짧은 주소로 줄이지 못해 원본 주소를 그대로 준비했어요. 이 주소를 그대로 보내시면 돼요.';
+  var NOTICE_PLAIN = '<span aria-hidden="true">🔒</span> 링크 안에 편지가 담겨 있어 서버에 저장되지 않아요. 비밀번호·계좌번호는 적지 마세요.';
+  var NOTICE_SHORT = '<span aria-hidden="true">🔒</span> 링크 안에 편지가 담겨 있어요. 짧은 주소 서비스(da.gd·is.gd)에 원본 주소가 저장되니 비밀번호·계좌번호는 적지 마세요.';
 
   /* ============================================================
      Toast
@@ -1218,7 +1252,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   }
 
   function markDirty() {
-    if (!resultPanel.hidden) resultPanel.hidden = true;
+    if (!resultPanel.hidden) resetResultUI();
     stripFreshParam();
     saveDraft();
   }
@@ -1239,9 +1273,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     msgInput.style.height = '';
     updateCounter();
     autoGrow();
-    resultPanel.hidden = true;
-    resultLink.value = '';
-    resultDesc.textContent = '';
+    resetResultUI();
     clearDraft();
     toast('입력한 내용을 모두 지웠어요.');
   }
@@ -1256,7 +1288,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     msgInput.classList.remove('shake');
     updateCounter();
     autoGrow();
-    resultPanel.hidden = true;
+    resetResultUI();
     hashBanner.hidden = true;
     clearDraft();
   }
@@ -1293,9 +1325,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     msgInput.style.height = '';
     updateCounter();
     autoGrow();
-    resultPanel.hidden = true;
-    resultLink.value = '';
-    resultDesc.textContent = '';
+    resetResultUI();
     hashBanner.hidden = true;
     toast('새로 쓰기 준비됐어요.');
   }
@@ -1328,6 +1358,114 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
       ta.remove();
       return ok;
     } catch (e) { return false; }
+  }
+
+  /* ============================================================
+     Short URL (da.gd fetch → is.gd JSONP fallback)
+     - 원본 #card= 주소는 항상 먼저 만들어 두고, 단축은 덮어쓰기만 한다
+     - encodeURIComponent 로 넣어 # 뒤의 편지 내용이 잘리지 않게 한다
+  ============================================================ */
+  function isDaGdUrl(u) { return /^https:\/\/da\.gd\/[A-Za-z0-9]+$/.test(u); }
+  function isIsGdUrl(u) { return /^https:\/\/is\.gd\/[A-Za-z0-9]+$/.test(u); }
+
+  function shortenWithDaGd(full, ms) {
+    return new Promise(function (resolve, reject) {
+      if (typeof fetch !== 'function' || typeof AbortController !== 'function') { reject(new Error('no fetch')); return; }
+      var ctrl = new AbortController();
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        try { ctrl.abort(); } catch (e) {}
+        reject(new Error('da.gd timeout'));
+      }, ms);
+      fetch('https://da.gd/s?url=' + encodeURIComponent(full), { method: 'GET', signal: ctrl.signal, cache: 'no-store' })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error('da.gd http ' + (res ? res.status : '?'));
+          return res.text();
+        })
+        .then(function (txt) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          var u = String(txt || '').replace(/\s+/g, '');
+          if (isDaGdUrl(u)) resolve(u);
+          else reject(new Error('da.gd bad response'));
+        })
+        .catch(function (err) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          reject(err);
+        });
+    });
+  }
+
+  function shortenWithIsGd(full, ms) {
+    return new Promise(function (resolve, reject) {
+      var cb = '__cardShorten_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+      var script = document.createElement('script');
+      var done = false;
+      var timer = setTimeout(function () { finish(new Error('is.gd timeout')); }, ms);
+
+      function cleanup() {
+        clearTimeout(timer);
+        try { delete window[cb]; } catch (e) { try { window[cb] = undefined; } catch (e2) {} }
+        if (script.parentNode) script.parentNode.removeChild(script);
+        script.onload = script.onerror = null;
+      }
+      function finish(err, url) {
+        if (done) return;
+        done = true;
+        cleanup();
+        if (err) reject(err); else resolve(url);
+      }
+
+      window[cb] = function (data) {
+        var u = (data && typeof data.shorturl === 'string') ? data.shorturl : '';
+        if (isIsGdUrl(u)) finish(null, u);
+        else finish(new Error('is.gd bad response'));
+      };
+      script.onerror = function () { finish(new Error('is.gd script error')); };
+      script.onload = function () { /* 콜백이 이미 처리했거나, 곧 타임아웃 */ };
+      script.async = true;
+      script.src = 'https://is.gd/create.php?format=json&callback=' + encodeURIComponent(cb) + '&url=' + encodeURIComponent(full);
+      document.head.appendChild(script);
+    });
+  }
+
+  /* 순서: da.gd(4초) → 실패/타임아웃 시 is.gd JSONP(5초) */
+  function shortenCardUrl(full) {
+    return shortenWithDaGd(full, 4000).catch(function () {
+      return shortenWithIsGd(full, 5000);
+    });
+  }
+
+  /* ---- 결과 패널 상태 도우미 ---- */
+  function setPrivacyNotice(shortened) {
+    if (privacyNotice) privacyNotice.innerHTML = shortened ? NOTICE_SHORT : NOTICE_PLAIN;
+  }
+
+  function canShare() {
+    return typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+  }
+
+  function syncShareBtn() {
+    if (shareBtn) shareBtn.hidden = !(canShare() && !!resultLink.value);
+  }
+
+  function resetResultUI() {
+    shortenSeq++;
+    fullUrl = '';
+    shortUrl = '';
+    resultPanel.hidden = true;
+    resultLink.value = '';
+    resultDesc.textContent = '';
+    resultNote.hidden = true;
+    resultNote.textContent = '';
+    origCopyBtn.hidden = true;
+    shareBtn.hidden = true;
+    setPrivacyNotice(false);
   }
 
   /* ============================================================
@@ -1542,12 +1680,45 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     var payload = packCard(card);
     var base = location.href.split('#')[0];
     var url = base + '#card=' + payload;
+    var seq = ++shortenSeq;
+    var meta = THEMES[card.bg].label + ' · 편지 ' + card.msg.length + '자';
+
+    /* 1) 원본 주소를 먼저 — 단축이 실패해도 이 주소로 항상 보낼 수 있다 */
+    fullUrl = url;
+    shortUrl = '';
     resultLink.value = url;
-    resultDesc.textContent = THEMES[card.bg].label + ' · 편지 ' + card.msg.length + '자';
+    resultDesc.textContent = meta + ' · 짧은 주소로 줄이는 중…';
+    resultNote.hidden = true;
+    resultNote.textContent = '';
+    origCopyBtn.hidden = true;
+    syncShareBtn();
+    setPrivacyNotice(false);
     resultPanel.hidden = false;
     toast('카드 주소가 만들어졌어요 ✨');
     requestAnimationFrame(function () {
       try { resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { resultPanel.scrollIntoView(); }
+    });
+
+    /* 2) 자동 단축 — da.gd(4초) → is.gd JSONP. 성공하면 결과·복사·공유가 짧은 주소로 바뀐다 */
+    shortenCardUrl(url).then(function (short) {
+      if (seq !== shortenSeq || resultPanel.hidden) return;
+      shortUrl = short;
+      resultLink.value = short;
+      resultDesc.textContent = meta + ' · 짧은 주소 완성';
+      resultNote.textContent = NOTE_SHORT;
+      resultNote.hidden = false;
+      origCopyBtn.hidden = false;
+      syncShareBtn();
+      setPrivacyNotice(true);
+      toast('짧은 주소로 만들었어요 ✨');
+    }, function () {
+      if (seq !== shortenSeq || resultPanel.hidden) return;
+      resultDesc.textContent = meta + ' · 원본 주소';
+      resultNote.textContent = NOTE_ORIG;
+      resultNote.hidden = false;
+      origCopyBtn.hidden = true;
+      syncShareBtn();
+      setPrivacyNotice(false);
     });
   });
 
@@ -1556,12 +1727,39 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     if (!url) return;
     copyText(url).then(function (ok) {
       if (ok) {
-        toast('링크를 복사했어요 ✨ 카톡에 붙여넣어 보내 보세요');
+        toast(shortUrl ? '짧은 주소를 복사했어요 ✨ 카톡에 붙여넣어 보내 보세요' : '링크를 복사했어요 ✨ 카톡에 붙여넣어 보내 보세요');
       } else {
         try { resultLink.focus(); resultLink.select(); } catch (e) {}
         toast('주소를 길게 눌러 직접 복사해 주세요');
       }
     });
+  });
+
+  /* 원본 긴 주소가 필요할 때 */
+  origCopyBtn.addEventListener('click', function () {
+    if (!fullUrl) return;
+    copyText(fullUrl).then(function (ok) {
+      if (ok) {
+        toast('원본 주소를 복사했어요');
+      } else {
+        try { resultLink.focus(); resultLink.select(); } catch (e) {}
+        toast('원본 주소를 직접 선택해 복사해 주세요');
+      }
+    });
+  });
+
+  /* 휴대폰 공유 시트 (지원하는 브라우저에서만 버튼 표시) */
+  shareBtn.addEventListener('click', function () {
+    var url = resultLink.value;
+    if (!url || !canShare()) return;
+    try {
+      var p = navigator.share({
+        title: '크리스마스 카드가 도착했어요',
+        text: '톡 눌러서 따뜻한 크리스마스 카드를 열어 보세요.',
+        url: url
+      });
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
   });
 
   resultLink.addEventListener('focus', function () {
@@ -1676,6 +1874,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   bgSnow.resize();
   bgSnow.start();
   route();
+  syncShareBtn();
 
   /* small hook for automated checks (no effect on normal use) */
   window.__xmasCard = { packCard: packCard, unpackCard: unpackCard, normalizeCard: normalizeCard, coverSubText: coverSubText };
