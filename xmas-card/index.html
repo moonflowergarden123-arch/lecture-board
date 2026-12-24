@@ -1196,7 +1196,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     if (d.bg === 'tree' || d.bg === 'village') selected = d.bg;
     if (typeof d.to === 'string') toInput.value = d.to.slice(0, 60);
     if (typeof d.msg === 'string') msgInput.value = d.msg.slice(0, MAX);
-    if (typeof d.from === 'string' && d.from.trim()) fromInput.value = d.from.slice(0, 80);
+    if (typeof d.from === 'string') fromInput.value = d.from.slice(0, 80);
     sloganChk.checked = d.slogan !== false;
     syncPicker();
     updateCounter();
@@ -1215,6 +1215,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
   function markDirty() {
     if (!resultPanel.hidden) resultPanel.hidden = true;
+    stripFreshParam();
     saveDraft();
   }
 
@@ -1254,6 +1255,45 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     resultPanel.hidden = true;
     hashBanner.hidden = true;
     clearDraft();
+  }
+
+  /* ============================================================
+     ?fresh=1 — 지우고 새로 쓰기 (다른 분이 빈 화면에서 자기 편지 쓰기)
+  ============================================================ */
+  function hasFreshParam() {
+    try {
+      if (typeof URLSearchParams === 'function') return new URLSearchParams(location.search).get('fresh') === '1';
+    } catch (e) {}
+    return /[?&]fresh=1(?:&|$)/.test(location.search);
+  }
+
+  function stripFreshParam() {
+    try {
+      if (!/[?&]fresh=1(?:&|$)/.test(location.search)) return;
+      var rest = location.search.replace(/^\?/, '').split('&').filter(function (kv) {
+        return kv && kv.split('=')[0] !== 'fresh';
+      });
+      history.replaceState(null, '', location.pathname + (rest.length ? '?' + rest.join('&') : '') + location.hash);
+    } catch (e) {}
+  }
+
+  function applyFresh() {
+    clearDraft();
+    selected = 'village';
+    syncPicker();
+    toInput.value = '';
+    msgInput.value = '';
+    fromInput.value = '';
+    sloganChk.checked = true;
+    msgInput.classList.remove('shake');
+    msgInput.style.height = '';
+    updateCounter();
+    autoGrow();
+    resultPanel.hidden = true;
+    resultLink.value = '';
+    resultDesc.textContent = '';
+    hashBanner.hidden = true;
+    toast('새로 쓰기 준비됐어요.');
   }
 
   /* ============================================================
@@ -1441,7 +1481,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     writeView.hidden = false;
     if (!booted) {
       booted = true;
-      restoreDraft();
+      if (hasFreshParam()) applyFresh();
+      else restoreDraft();
     }
   }
 
@@ -1479,6 +1520,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   makeBtn.addEventListener('click', function () {
     var card = readForm();
     if (!card.msg) { nudgeMsg(); return; }
+    stripFreshParam();
     var payload = packCard(card);
     var base = location.href.split('#')[0];
     var url = base + '#card=' + payload;

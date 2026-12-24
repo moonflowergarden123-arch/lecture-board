@@ -344,6 +344,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-light);outline
 }
 .pill-btn.pill-gold:hover{background:linear-gradient(135deg,#fbeec6 0%,#e8c56e 45%,#d3a446 100%);border-color:transparent}
 .pill-btn[disabled]{opacity:.55;pointer-events:none}
+.pill-btn.pill-fresh{
+  flex:1 0 100%;
+  min-height:46px;
+  border-color:rgba(232,200,119,.66);
+  background:rgba(232,200,119,.13);
+  color:#fbecc4;
+  font-size:14.5px;font-weight:700;letter-spacing:.01em;
+}
+.pill-btn.pill-fresh:hover{background:rgba(232,200,119,.24);border-color:rgba(232,200,119,.9)}
 
 /* ---- toast ---- */
 .toast{
@@ -420,7 +429,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold-light);outline
       <div class="stage-actions" style="--i:7">
         <button type="button" class="pill-btn pill-gold" id="pngBtn">PNG 저장</button>
         <button type="button" class="pill-btn" id="replayBtn">표지 다시 보기</button>
-        <a class="pill-btn" id="makeOwnBtn" href="../xmas-card/">나도 카드 만들기</a>
+        <a class="pill-btn pill-fresh" id="makeOwnBtn" href="../xmas-card/?fresh=1" aria-label="지우고 새로 쓰기 — 빈 카드로 내 편지 쓰기">지우고 새로 쓰기</a>
       </div>
     </div>
 
