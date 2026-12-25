@@ -11,6 +11,65 @@
   },
   "articles": [
     {
+      "slug": "cambridge-ai-principles-2026",
+      "featured": false,
+      "category": "해외 AI·교육",
+      "title": "캠브리지 교육 AI 6대 원칙 공개…“AI를 치운 뒤 혼자 할 수 있나가 진짜 기준”",
+      "dek": "영국 캠브리지 대학 출판·평가부(Cambridge University Press & Assessment)가 12월 22일 교육용 AI 6대 원칙을 발표했습니다. AI가 학생이 제출한 결과물을 좋게 만들어 주더라도, 정작 학생의 이해력이 늘지 않았다면 좋은 교육 도구가 아니라고 못 박았습니다.",
+      "image": "./images/cambridge-ai-principles-2026.jpg",
+      "imageAlt": "오프화이트 바탕에 오렌지 강조로 '캠브리지 교육 AI 6원칙, AI 치우고 남는 실력이 진짜'가 적힌 카드",
+      "published": "2026-12-26",
+      "source": "EdTech Innovation Hub(2026.12.22 · Cambridge sets six principles for educational AI)",
+      "sources": [
+        {
+          "title": "Cambridge asks what students can still do after AI support is removed",
+          "publisher": "EdTech Innovation Hub",
+          "date": "2026-12-22",
+          "url": "https://www.edtechinnovationhub.com/news/cambridge-asks-what-students-can-still-do-after-ai-support-is-removed"
+        }
+      ],
+      "oneLine": "AI로 결과물을 매끈하게 만드는 연습보다, AI 없이도 내 말로 설명하는 힘을 먼저 확인하세요.",
+      "blocks": [
+        {
+          "t": "p",
+          "x": "12월 22일 EdTech Innovation Hub 보도에 따르면 영국 <b>캠브리지 대학 출판·평가부(Cambridge University Press & Assessment)</b>는 교육·학습·평가·출판 전반에 적용할 <b>책임감 있는 AI 6대 원칙</b>을 공개했습니다."
+        },
+        {
+          "t": "h2",
+          "x": "1. 핵심 기준 한눈에 보기"
+        },
+        {
+          "t": "table",
+          "head": [
+            "구분",
+            "캠브리지 원칙 요약"
+          ],
+          "rows": [
+            [
+              "성과 기준",
+              "제출물 품질이 아니라, AI를 치운 뒤 학생 혼자 할 수 있는 실력"
+            ],
+            [
+              "배제 대상",
+              "학생이 스스로 고민할 노력을 대신해 버리는 과도한 프롬프트 보조"
+            ],
+            [
+              "활용 방향",
+              "점진적으로 AI 도움을 줄여 독립 역량으로 연결, 핵심 결정은 교사·인간 책임"
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "x": "2. 한국 가정·교육 현장 인사이트"
+        },
+        {
+          "t": "p",
+          "x": "국내에서도 내신 5등급제 전환과 수행평가 AI 활용 기준이 맞물려 고민이 커지고 있습니다. 캠브리지 원칙은 아이에게 AI를 무조건 막기보다 <b>‘AI 없이도 설명할 수 있는지’</b>를 함께 점검하는 것이 진짜 실력을 지키는 길이라고 짚었습니다."
+        }
+      ]
+    },
+    {
       "slug": "grade5-graduates-2028",
       "featured": false,
       "category": "고등",
