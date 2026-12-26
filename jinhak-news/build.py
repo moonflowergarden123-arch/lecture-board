@@ -1369,7 +1369,9 @@ def auto_bullets(a, n=3):
     out = []
 
     def clean(s):
-        return re.sub(r"\s+", " ", strip_html(s)).strip()
+        s = re.sub(r"<br\s*/?>", " ", str(s or ""), flags=re.I)
+        s = re.sub(r"<[^>]+>", "", s)
+        return re.sub(r"\s+", " ", s).strip()
 
     for b in blocks:
         if b.get("t") != "table":
@@ -1383,7 +1385,7 @@ def auto_bullets(a, n=3):
         if out:
             return out[:n]
     for b in blocks:
-        if b.get("t") == "list":
+        if b.get("t") in ("list", "ul", "ol"):
             for it in b.get("items") or []:
                 t = clean(it)
                 if t:
