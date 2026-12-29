@@ -1,0 +1,1665 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1E4332">
+<title>수행평가 해부기 | 더콘텐츠스쿨 진학연구소 · 오현주</title>
+<meta name="description" content="학교 수행평가 안내문을 붙여넣으면 7가지 요소로 해부해 주는 무료 웹앱. 마감일·비중·분량·감점·AI 허용 범위를 찾아 주고, 내 수행평가 보드와 A4 체크표까지 만들어 줍니다.">
+<meta property="og:title" content="수행평가 해부기 | 더콘텐츠스쿨 진학연구소">
+<meta property="og:description" content="안내문 한 장 붙여넣고 해부하기 · 학교별 평가도구 · AI 허용 기준 · A4 체크표">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231E4332'/><text x='50' y='70' font-size='54' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>수</text></svg>">
+<style>
+@font-face{font-family:'Paperlogy';font-weight:400;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-4Regular.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:500;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-5Medium.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:600;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-6SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:700;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-7Bold.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:800;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-8ExtraBold.woff2') format('woff2')}
+
+:root{
+  --bg:#FFFFFF; --paper:#FAF9F5; --paper2:#F3F1EA;
+  --ink:#14231C; --ink2:#37473D; --muted:#5C6B62;
+  --green:#1E4332; --green7:#163325; --green50:#E8F0EA; --green100:#CFDFD4;
+  --gold:#8A5A12; --gold6:#A05E12; --gold50:#FBF3E3; --gold100:#F6E7C8;
+  --red:#B42318; --red50:#FEF3F2; --red100:#F6D5D1;
+  --line:#E4E2DA; --line2:#CFCCC0;
+  --r:22px;
+  --shadow:0 1px 2px rgba(20,35,28,.04), 0 10px 28px rgba(20,35,28,.06);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Paperlogy',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  font-size:17px;line-height:1.65;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.03em}
+p{margin:0}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none;letter-spacing:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #6E9A80;outline-offset:2px}
+.small{font-size:13.5px}
+.muted{color:var(--muted)}
+.big{font-size:22px;font-weight:800;letter-spacing:-.02em}
+
+/* ── header ── */
+.site-head{background:#fff;border-bottom:1px solid var(--line)}
+.head-in{width:min(1000px,94vw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{flex:none;width:44px;height:44px;border-radius:14px;background:var(--green50);border:1px solid var(--green100);font-size:21px;display:grid;place-items:center}
+.brand-txt{display:flex;flex-direction:column;line-height:1.28;min-width:0}
+.brand-txt b{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.brand-txt small{font-size:12px;font-weight:600;color:var(--muted)}
+.head-tag{flex:none;font-size:12.5px;font-weight:700;color:var(--green);background:var(--green50);border:1px solid var(--green100);border-radius:999px;padding:4px 11px;white-space:nowrap}
+@media(min-width:760px){.brand-txt b{font-size:18px}.brand-txt small{font-size:13px}}
+
+/* ── tabs ── */
+.tabs{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.tabs-in{width:min(1000px,94vw);margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:9px 0}
+.tab{min-width:0;border:1px solid transparent;border-radius:999px;padding:10px 4px;font-size:13.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:background .15s,color .15s}
+.tab:nth-child(1),.tab:nth-child(2),.tab:nth-child(3){grid-column:span 2}
+.tab:nth-child(4),.tab:nth-child(5){grid-column:span 3}
+.tab:hover{background:var(--paper)}
+.tab.on{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(30,67,50,.22)}
+.tab .tnum{flex:none;width:19px;height:19px;border-radius:50%;background:var(--paper2);color:var(--muted);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.tab.on .tnum{background:#fff;color:var(--green)}
+.tab .sm{display:inline}
+.tab .lg{display:none}
+@media(min-width:760px){
+  .tabs-in{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .tab{grid-column:auto !important;font-size:15.5px;padding:12px 8px}
+  .tab .sm{display:none}
+  .tab .lg{display:inline}
+  .tab .tnum{width:22px;height:22px;font-size:12.5px}
+}
+
+/* ── layout ── */
+.wrap{width:min(1000px,94vw);margin:0 auto;padding:22px 0 44px}
+.panel{display:none}
+.panel.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel.on{animation:none}}
+.page-head{margin-bottom:16px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:var(--green);letter-spacing:.01em}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.page-head h1{margin:7px 0 8px;font-size:27px;font-weight:800;letter-spacing:-.035em}
+@media(min-width:760px){.page-head h1{font-size:36px}}
+.lead{font-size:16.5px;line-height:1.65;color:var(--ink2)}
+@media(min-width:760px){.lead{font-size:18px}}
+.sec{margin-top:28px}
+.sec-h{font-size:21px;font-weight:800;display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.sec-h em{font-style:normal;color:var(--gold)}
+.sec-h .count{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px;background:var(--green);color:#fff;font-size:13px;font-weight:800;padding:0 7px}
+.sec-sub-t{font-size:15px;color:var(--muted);margin:0 0 12px}
+.sec-sub{font-size:19px;font-weight:800;margin:26px 0 4px;display:flex;align-items:center;gap:7px}
+
+/* ── common ── */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+@media(max-width:520px){.card{padding:18px 16px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:14px;padding:11px 18px;font-size:16px;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s,transform .06s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(30,67,50,.22)}
+.btn.primary:hover{background:var(--green7)}
+.btn.line{border:1.5px solid var(--line2);background:#fff;color:var(--ink2)}
+.btn.line:hover{border-color:var(--green);color:var(--green)}
+.btn.line.danger:hover{border-color:var(--red);color:var(--red)}
+.btn.line.armed{border-color:var(--red);color:var(--red);background:var(--red50)}
+.btn.small{min-height:40px;padding:7px 13px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.6;cursor:default;box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:8px 15px;font-size:15px;font-weight:700;color:var(--ink2);transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--green);color:var(--green)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.chip.on:hover{color:#fff}
+.badge{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.badge.green{background:var(--green50);color:var(--green)}
+.badge.gold{background:var(--gold50);color:var(--gold)}
+.badge.red{background:var(--red50);color:var(--red)}
+.checkline{display:flex;align-items:flex-start;gap:10px;padding:9px 1px;font-size:15.5px;line-height:1.5;cursor:pointer}
+.checkline input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--green)}
+.out-link{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;font-weight:800;font-size:14.5px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.out-link:hover{color:var(--green7)}
+
+/* ── tab1 ── */
+.news-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.news h2{font-size:21px;font-weight:800;margin-bottom:10px}
+.news-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.news-list li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px 15px}
+.news-list b{display:block;font-size:16.5px;font-weight:800}
+.news-list span{display:block;font-size:15px;color:var(--ink2);margin-top:2px}
+.news-note{font-size:14.5px;color:var(--muted);margin-top:12px}
+.guide-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.guide-tags{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gtag{display:flex;align-items:center;gap:8px;min-height:54px;text-align:left;border:1.5px solid var(--line2);border-radius:14px;padding:9px 11px;background:#fff;font-weight:700;font-size:15px;line-height:1.25;transition:background .15s,border-color .15s,color .15s}
+.gtag:hover{border-color:var(--green);color:var(--green)}
+.gtag .gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green50);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:13px}
+.gtag.on{background:var(--green);border-color:var(--green);color:#fff}
+.gtag.on .gn{background:#fff;color:var(--green)}
+.gtag.done .gn{background:var(--green);color:#fff}
+.gtag.on.done .gn{background:#fff;color:var(--green)}
+.sample{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 17px;font-size:15.5px;line-height:1.95;margin-top:12px}
+.sample p{margin:0 0 9px}
+.sample p:last-child{margin-bottom:0}
+.s-title{font-weight:800;font-size:16px}
+.hl{border-radius:6px;padding:1px 3px;background:#FFF1BF;box-shadow:inset 0 -0.45em 0 rgba(224,160,64,.28);cursor:pointer;transition:background .15s,color .15s}
+.hl.done{background:#E3EFE6}
+.hl.sel{background:var(--green);color:#fff;box-shadow:none}
+.hn{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--green);border:1.5px solid var(--green);font-size:11px;font-weight:800;margin-right:4px;vertical-align:1px}
+.hl.done .hn{background:var(--green);color:#fff}
+.hl.sel .hn{background:#fff;color:var(--green);border-color:#fff}
+.guide-exp{border:1.5px solid var(--green);border-radius:18px;padding:16px 16px;margin-top:12px;background:#fff}
+.ge-head{display:flex;align-items:center;gap:9px}
+.ge-num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.ge-head h3{font-size:19px;font-weight:800}
+.ge-q{font-size:16px;font-weight:700;margin-top:8px}
+.ge-tip{font-size:15.5px;color:var(--ink2);margin-top:6px}
+.ge-gain{font-size:15px;font-weight:700;color:var(--green);background:var(--green50);border-radius:12px;padding:9px 12px;margin-top:10px}
+.guide-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.next-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;padding:18px;border-radius:20px;background:var(--green50);border:1px solid var(--green100)}
+.next-cta p{font-size:17px;font-weight:800;color:var(--green)}
+
+/* ── tab2 ── */
+.field-label{display:block;font-weight:800;font-size:16.5px}
+.notice-input{width:100%;min-height:210px;resize:vertical;border:1.5px solid var(--line2);border-radius:16px;padding:14px 15px;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:var(--paper);margin-top:8px}
+.notice-input:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(30,67,50,.12)}
+.rowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2)}
+.ex-label{flex:none;font-size:13.5px;font-weight:700;color:var(--muted);margin-right:2px}
+.exbtn{font-size:14px;min-height:42px;padding:8px 14px;background:var(--gold50);border-color:var(--gold100);color:var(--gold)}
+.exbtn:hover{border-color:var(--gold6);color:var(--gold6)}
+#result{scroll-margin-top:130px}
+.res-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.res-title{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.dday{flex:none;min-width:98px;text-align:center;border-radius:18px;padding:11px 10px;border:1.5px solid var(--line2);display:flex;flex-direction:column;gap:2px;background:var(--paper)}
+.dday b{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.dday span{font-size:12px;font-weight:600;color:var(--muted)}
+.dday.far{background:var(--green50);border-color:var(--green100);color:var(--green)}
+.dday.soon{background:var(--gold50);border-color:var(--gold100);color:var(--gold)}
+.dday.today{background:var(--red50);border-color:var(--red100);color:var(--red)}
+.dday.past{background:var(--paper2);border-color:var(--line2);color:var(--muted)}
+.dday.done{background:var(--green50);border-color:var(--green100);color:var(--green)}
+@media(max-width:480px){.res-head{align-items:flex-start}.dday{min-width:84px;padding:10px 8px}.dday b{font-size:21px}.res-title{font-size:21px}}
+.tiles{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border:1px solid var(--line);border-radius:18px;padding:14px 15px;background:#fff;min-width:0}
+.tile.ok{border-color:var(--green100);background:#FCFDFB}
+.tile.miss{border-color:var(--gold100);background:#FFFCF5}
+.tile-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tn{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--green50);color:var(--green)}
+.tile.miss .tn{background:var(--gold50);color:var(--gold)}
+.tile-h b{font-size:15.5px}
+.tstat{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tile.ok .tstat{color:var(--green)}
+.tile.miss .tstat{color:var(--gold)}
+.tile-b{font-size:15.5px;line-height:1.55}
+.tile-b .dim{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.tile-b ul{list-style:none;margin:0;padding:0}
+.tile-b li{margin:3px 0;font-size:14.5px;line-height:1.5}
+.verdict{display:inline-block;border-radius:999px;padding:3px 11px;font-size:13.5px;font-weight:800}
+.verdict.ok{background:var(--green50);color:var(--green)}
+.verdict.part{background:var(--gold50);color:var(--gold)}
+.verdict.no{background:var(--red50);color:var(--red)}
+.verdict.warn{background:var(--gold50);color:var(--gold)}
+.verdict.none{background:var(--paper2);color:var(--muted)}
+.check-card{margin-top:12px}
+.check-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:2px}
+.check-head h3{font-size:18px;font-weight:800}
+.res-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.sec-head-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.board{display:grid;gap:10px;margin-top:12px}
+.bcard{border:1px solid var(--line);border-radius:18px;padding:15px 16px;background:#fff}
+.bcard.is-done{background:var(--green50);border-color:var(--green100)}
+.bc-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bc-main{flex:1;min-width:140px}
+.bc-main h4{font-size:17px;font-weight:800;line-height:1.35}
+.bc-btns{display:flex;gap:6px;flex-wrap:wrap}
+.bc-det{margin-top:10px;border-top:1px dashed var(--line2);padding-top:6px}
+.bc-det summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--ink2);min-height:36px;display:flex;align-items:center;gap:6px}
+.bc-det summary b{color:var(--green)}
+.empty{text-align:center;padding:26px 18px}
+.empty p+p{margin-top:4px}
+
+/* ── tab3 ── */
+.fblock{margin-top:2px}
+.flabel{font-size:13.5px;font-weight:800;color:var(--muted);margin:14px 0 8px}
+.fcount{font-size:14px;color:var(--muted);margin-top:12px}
+.school-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:780px){.school-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.school{padding:18px 17px;min-width:0}
+.sc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.sc-head h4{font-size:20px;font-weight:800}
+.sc-head .pill{margin-left:4px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:var(--paper2);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--green50);color:var(--green)}
+.sc-note{font-size:15px;color:var(--ink2);margin:6px 0 10px}
+.bars{display:grid;gap:6px;margin:8px 0 12px}
+.barrow{display:grid;grid-template-columns:42px 1fr 46px;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+.track{height:10px;border-radius:999px;background:var(--paper2);overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--green)}
+.barrow b{text-align:right;font-size:14px}
+.tlines{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tline{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.55}
+.sj{flex:none;min-width:40px;text-align:center;border-radius:8px;background:var(--green50);color:var(--green);font-size:12.5px;font-weight:800;padding:2px 5px;margin-top:1px}
+.tline p{color:var(--ink2);min-width:0}
+.tline .tdesc{display:block;font-size:13.5px;color:var(--muted)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;background:var(--gold50);color:var(--gold)}
+.res-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:780px){.res-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res{padding:17px 16px;min-width:0}
+.res-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.res h4{font-size:17.5px;font-weight:800;line-height:1.35}
+.res p{font-size:14.5px;color:var(--ink2);margin-top:5px}
+.res .out-link{margin-top:8px;font-size:14px}
+.note-box{margin-top:14px;border-left:4px solid var(--gold);background:var(--gold50);border-radius:0 14px 14px 0;padding:13px 15px;font-size:14.5px;color:var(--ink2)}
+.note-box a{font-weight:800;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+
+/* ── tab4 ── */
+.cmp{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:720px){.cmp{grid-template-columns:1fr 1fr}}
+.cmp-col{border-radius:20px;padding:18px 17px;border:1.5px solid;min-width:0}
+.cmp-col.ok{background:#FBFDFB;border-color:var(--green100)}
+.cmp-col.no{background:#FFFBFB;border-color:var(--red100)}
+.cmp-col h3{font-size:18.5px;font-weight:800;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.cmp-col.ok h3{color:var(--green)}
+.cmp-col.no h3{color:var(--red)}
+.cmp-col ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.cmp-col li{display:flex;gap:8px;font-size:15px;line-height:1.55}
+.cmp-col li::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;margin-top:8px}
+.cmp-col.ok li::before{background:var(--green)}
+.cmp-col.no li::before{background:var(--red)}
+.cmp-note{font-size:13.5px;color:var(--muted);margin-top:10px}
+.callout{border-left:4px solid var(--gold);background:var(--gold50);border-radius:0 14px 14px 0;padding:13px 15px;font-size:15px;color:var(--ink2)}
+.callout.green{border-left-color:var(--green);background:var(--green50)}
+.callout b{color:var(--ink)}
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.rec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:14px;line-height:1.45}
+.rec b{display:block;font-size:12.5px;color:var(--muted);margin-bottom:1px}
+.quote{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:10px}
+.pbar{height:8px;border-radius:999px;background:var(--paper2);overflow:hidden;margin:6px 0 6px}
+.pbar i{display:block;height:100%;background:var(--green)}
+.ai-card+.ai-card{margin-top:12px}
+
+/* ── tab5 ── */
+.print-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.print-note{font-size:14px;color:var(--muted);margin-top:10px}
+.sheet-scroll{overflow-x:auto;margin-top:16px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+#sheet{background:#fff;color:#000;border:1px solid #111;border-radius:6px;padding:26px 24px;min-width:660px;max-width:820px;margin:0 auto;font-size:13.5px;line-height:1.5}
+@media(max-width:700px){#sheet{zoom:.6}}
+@media(max-width:430px){#sheet{zoom:.5}}
+.sh-top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:10px;gap:12px}
+.sh-kicker{font-size:11px;font-weight:700;letter-spacing:.02em}
+.sh-title{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+.sh-date{font-size:12px;white-space:nowrap}
+.sh-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}
+.sh-table th,.sh-table td{border:1px solid #000;padding:6px 7px;text-align:left;vertical-align:top}
+.sh-table th{font-weight:800;white-space:nowrap}
+.sh-table td.t-name{min-width:140px}
+.sh-table .t-note{display:block;font-size:11px;color:#333}
+.sh-table .t-dd,.sh-table .t-chk{text-align:center;white-space:nowrap}
+.sh-table td:nth-child(5),.sh-table td:nth-child(3){white-space:nowrap}
+.sh-table .t-chk{font-size:15px}
+.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.sh-box{border:1px solid #000;padding:10px 12px}
+.sh-box h3{font-size:14px;font-weight:800;margin-bottom:4px}
+.sh-check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:12.5px}
+.sh-check li{white-space:nowrap}
+.sh-line{font-size:12.5px;margin-top:8px;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.sh-line i{flex:1;border-bottom:1px solid #000;height:1em;min-width:40px}
+.sh-foot{margin-top:12px;border-top:1px solid #000;padding-top:8px;font-size:11px}
+
+/* ── footer / toast ── */
+.site-foot{border-top:1px solid var(--line);background:var(--paper);padding:22px 0 30px;margin-top:10px}
+.foot-in{width:min(1000px,94vw);margin:0 auto;display:grid;gap:5px}
+.foot-in b{font-size:15px}
+.site-foot .small{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--green);color:#fff;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:700;box-shadow:0 8px 24px rgba(20,35,28,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── print ── */
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff !important}
+  .site-head,.tabs,.site-foot,.toast,.no-print,.page-head{display:none !important}
+  .wrap{width:auto !important;margin:0 !important;padding:0 !important}
+  .panel{display:none !important}
+  #panel-print{display:block !important}
+  .sheet-scroll{overflow:visible !important;margin:0 !important;padding:0 !important}
+  #sheet{min-width:0 !important;width:auto !important;max-width:none !important;border:0 !important;border-radius:0 !important;padding:0 !important;margin:0 !important;box-shadow:none !important;zoom:1 !important;font-size:11.5px}
+  .sh-title{font-size:19px}
+  .sh-box{break-inside:avoid}
+  .sh-table tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="head-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">📘</span>
+      <span class="brand-txt">
+        <b>수행평가 해부기</b>
+        <small>더콘텐츠스쿨 진학연구소 · 오현주</small>
+      </span>
+    </div>
+    <span class="head-tag">2027 대비</span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="주제 탭">
+  <div class="tabs-in" role="tablist">
+    <button class="tab" type="button" role="tab" id="tab-why" data-tab="why" aria-controls="panel-why" aria-selected="true">
+      <span class="tnum">1</span><span class="tt"><span class="lg">왜 중요할까?</span><span class="sm">왜 중요?</span></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-dissect" data-tab="dissect" aria-controls="panel-dissect" aria-selected="false">
+      <span class="tnum">2</span><span class="tt"><span class="lg">안내문 해부기</span><span class="sm">안내문 해부</span></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-schools" data-tab="schools" aria-controls="panel-schools" aria-selected="false">
+      <span class="tnum">3</span><span class="tt"><span class="lg">학교별 평가도구</span><span class="sm">평가도구</span></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-ai" data-tab="ai" aria-controls="panel-ai" aria-selected="false">
+      <span class="tnum">4</span><span class="tt"><span class="lg">AI 허용 기준</span><span class="sm">AI 기준</span></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-print" data-tab="print" aria-controls="panel-print" aria-selected="false">
+      <span class="tnum">5</span><span class="tt"><span class="lg">A4 출력 워크북</span><span class="sm">A4 워크북</span></span>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ═════════ 1 · 왜 중요할까? ═════════ -->
+  <section class="panel on" id="panel-why" role="tabpanel" aria-labelledby="tab-why">
+    <div class="page-head">
+      <span class="eyebrow">1 · 왜 중요할까?</span>
+      <h1>수행평가는<br>안내문 한 장에서 갈립니다</h1>
+      <p class="lead">학교에서 나눠 주는 수행평가 안내문, 파일 속에 묻어 두지 마세요. 7가지만 찾으면 우리 아이가 무엇을 해야 하는지 바로 보여요.</p>
+    </div>
+
+    <div class="card news">
+      <div class="news-top">
+        <span class="badge green">2028~2037 국가교육발전계획 시안</span>
+        <span class="muted small">2026. 12. 28. 발표 · 2027년 3월 말 최종안 확정 예정</span>
+      </div>
+      <h2>앞으로 평가는 이렇게 바뀐대요</h2>
+      <ul class="news-list">
+        <li>
+          <b>수행평가는 시기와 비율을 조정해요</b>
+          <span>쌓이는 수행평가가 또 하나의 시험이 되지 않도록, 시기와 비율을 고르게 나눈다는 글이 시안에 담겼어요.</span>
+        </li>
+        <li>
+          <b>서·논술형 평가는 차츰 늘려요</b>
+          <span>자기 생각을 완성된 문장으로 쓰는 평가를 단계적으로 늘린다고 해요. 외우는 공부에서, 써 보는 공부로.</span>
+        </li>
+        <li>
+          <b>AI는 선생님 채점을 돕는 참고자료까지만</b>
+          <span>AI가 답안을 살펴보더라도, 선생님이 검토하지 않으면 성적에 넣지 않는다고 해요.</span>
+        </li>
+      </ul>
+      <p class="news-note">대입 개편안은 이번 시안에 빠졌고, 의견을 더 모아 2027년 3월 말 최종안에 담는다고 해요. 그래서 지금은 “시안”으로 읽어요.</p>
+      <a class="out-link" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795614" target="_blank" rel="noopener">국가교육위원회 보도참고자료 보기 ↗</a>
+    </div>
+
+    <div class="sec">
+      <h2 class="sec-h">안내문에서 찾을 <em>7가지</em></h2>
+      <p class="sec-sub-t">형광펜 태그를 눌러 보세요. 안내문 예시에서 그 부분만 쏙 보여 드려요.</p>
+      <div class="guide-tags" id="guideTags"></div>
+
+      <div class="sample" id="guideSample">
+        <p class="s-title">〈예시 안내문〉 1학년 국어 · 서평 쓰기</p>
+        <p><span class="hl" data-g="1"><b class="hn">1</b>공통국어 Ⅱ. 책과 함께 자라기 (2단원)</span>을 배운 뒤, 진로와 이어진 책 한 권을 읽고 서평을 씁니다.</p>
+        <p><span class="hl" data-g="2"><b class="hn">2</b>이 과제는 학기 성적의 20%</span>입니다.</p>
+        <p><span class="hl" data-g="3"><b class="hn">3</b>최종 서평은 5월 7일(금) 22시까지 리로스쿨 ‘수행평가’ 게시판에 제출</span>합니다.</p>
+        <p><span class="hl" data-g="4"><b class="hn">4</b>공백 포함 1,200자 이상, A4 2장 이내, PDF 파일</span>로 냅니다.</p>
+        <p><span class="hl" data-g="5"><b class="hn">5</b>채점 기준: 내용 이해 40점, 근거의 타당성 30점, 표현 20점, 형식 10점</span>.</p>
+        <p><span class="hl" data-g="6"><b class="hn">6</b>마감 후 제출은 하루 10%씩 감점하고, 표절은 0점 처리</span>합니다.</p>
+        <p><span class="hl" data-g="7"><b class="hn">7</b>AI는 아이디어 정리와 맞춤법 교정까지만 허용하며, 사용했다면 맨 끝에 도구 이름과 사용한 부분을 밝힙니다</span>.</p>
+      </div>
+
+      <div class="guide-exp" id="guideExp">
+        <div class="ge-head"><span class="ge-num" id="geNum">1</span><h3 id="geName">과목·단원</h3></div>
+        <p class="ge-q" id="geQ"></p>
+        <p class="ge-tip" id="geTip"></p>
+        <p class="ge-gain" id="geGain"></p>
+        <label class="checkline"><input type="checkbox" id="geCheck"><span>이 요소는 확인했어요</span></label>
+      </div>
+
+      <div class="guide-foot">
+        <span class="muted small" id="guideProgress">0 / 7 확인</span>
+        <button type="button" class="btn line small" id="guideReset">확인 표시 지우기</button>
+      </div>
+    </div>
+
+    <div class="next-cta">
+      <p>내 아이 안내문으로 직접 해 볼까요?</p>
+      <button type="button" class="btn primary" id="goDissect">안내문 해부기로 가기 →</button>
+    </div>
+  </section>
+
+  <!-- ═════════ 2 · 안내문 해부기 ═════════ -->
+  <section class="panel" id="panel-dissect" role="tabpanel" aria-labelledby="tab-dissect">
+    <div class="page-head">
+      <span class="eyebrow">2 · 안내문 해부기</span>
+      <h1>안내문을 붙여넣고<br>해부하기를 누르세요</h1>
+      <p class="lead">마감일, 비중, 분량, 감점, AI 사용 범위를 7칸으로 정리해 드려요. 붙여넣은 글은 이 브라우저 안에서만 살펴보고, 어디로도 보내지 않아요.</p>
+    </div>
+
+    <div class="card">
+      <label class="field-label" for="noticeInput">수행평가 안내문 붙여넣기</label>
+      <textarea id="noticeInput" class="notice-input" rows="9" maxlength="8000" spellcheck="false" placeholder="예) 2027학년도 1학기 1학년 국어과 수행평가 안내&#10;안내문 글을 그대로 붙여넣으세요. (학생 이름·학교명은 지우고 붙여넣어도 좋아요)"></textarea>
+      <div class="rowline">
+        <button type="button" class="btn primary" id="btnDissect">✂️ 안내문 해부하기</button>
+        <button type="button" class="btn line" id="btnClear">지우기</button>
+        <span class="muted small" id="charCount">0자</span>
+      </div>
+      <div class="examples">
+        <span class="ex-label">예시로 먼저 해 보기</span>
+        <button type="button" class="chip exbtn" data-ex="1">예시 1 · 국어 서평 쓰기</button>
+        <button type="button" class="chip exbtn" data-ex="2">예시 2 · 영어 발표·에세이</button>
+      </div>
+    </div>
+
+    <div id="result" hidden role="region" aria-label="안내문 해부 결과"></div>
+
+    <section class="sec" id="boardSec">
+      <div class="sec-head-row">
+        <h2 class="sec-h">📌 내 수행평가 보드 <span class="count" id="boardCount">0</span></h2>
+        <button type="button" class="btn line small" id="boardClear" hidden>전체 지우기</button>
+      </div>
+      <p class="sec-sub-t">담은 과제는 이 기기의 브라우저에만 저장돼요. 새로고침해도 그대로 남아 있어요.</p>
+      <div id="boardList" class="board"></div>
+    </section>
+  </section>
+
+  <!-- ═════════ 3 · 학교별 평가도구 ═════════ -->
+  <section class="panel" id="panel-schools" role="tabpanel" aria-labelledby="tab-schools">
+    <div class="page-head">
+      <span class="eyebrow">3 · 학교별 평가도구</span>
+      <h1>학교마다 수행평가가<br>이렇게 다릅니다</h1>
+      <p class="lead">공개된 2026학년도 학교 평가계획과 교육청·국가 공식 자료를 모았어요. 과목과 역량을 눌러 우리 아이에게 맞는 사례를 찾아보세요.</p>
+    </div>
+
+    <div class="card fblock">
+      <div class="flabel">과목으로 고르기</div>
+      <div class="chips" id="fSubject" role="group" aria-label="과목 필터"></div>
+      <div class="flabel">역량으로 고르기</div>
+      <div class="chips" id="fComp" role="group" aria-label="역량 필터"></div>
+      <p class="fcount" id="fCount"></p>
+    </div>
+
+    <h3 class="sec-sub">🏫 학교별 수행평가 사례</h3>
+    <div id="schoolCards" class="school-grid"></div>
+
+    <h3 class="sec-sub">📚 교육청·국가 공식 평가도구</h3>
+    <div id="resCards" class="res-grid"></div>
+
+    <div class="note-box">
+      링크는 2026년 12월 29일에 직접 열어 정상 접속을 확인했어요. 학교마다 학년·학기마다 달라지니, 최신 계획은 <a href="https://www.schoolinfo.go.kr/" target="_blank" rel="noopener">학교알리미</a>와 학교 공지에서 꼭 다시 확인하세요.
+      서인천고·영동고·안산동산고는 원문 주소가 막혀 있거나 보도기사만 있어 카드에서 뺐어요.
+    </div>
+  </section>
+
+  <!-- ═════════ 4 · AI 허용 기준 ═════════ -->
+  <section class="panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai">
+    <div class="page-head">
+      <span class="eyebrow">4 · AI 허용 기준</span>
+      <h1>AI는 ‘설명하는 선생님’까지,<br>‘대신 써 주는 사람’은 안 돼요</h1>
+      <p class="lead">아일랜드 국가시험위원회(SEC)가 시험 과제의 AI 사용 규정을 정해 두었어요. 핵심은 세 가지예요 — 해도 되는 일은 정해져 있고, 썼으면 밝혀야 하고, 탐지기보다 과정 기록이 더 믿을 만해요.</p>
+    </div>
+
+    <div class="cmp">
+      <div class="cmp-col ok">
+        <h3>✅ 해도 돼요 · 아이디어 정리와 구조화</h3>
+        <ul>
+          <li>주제 후보를 브레인스토밍하기</li>
+          <li>과제 계획의 뼈대(목차) 잡기</li>
+          <li>어려운 개념·자료의 뜻 확인하기</li>
+          <li>믿을 만한 출처에서 배경 정보 찾기</li>
+          <li>내가 쓴 문장의 맞춤법·표현 다듬기 (내 글을 먼저 쓰고!)</li>
+        </ul>
+        <p class="cmp-note">AI가 준 내용이 맞는지, 편견은 없는지 꼭 내가 따져 봐요. 그리고 무엇을 썼는지 밝혀요.</p>
+      </div>
+      <div class="cmp-col no">
+        <h3>⛔ 하면 안 돼요 · 본문 대신 쓰기, 복붙 제출</h3>
+        <ul>
+          <li>AI가 쓴 본문을 그대로 복사해 내기</li>
+          <li>AI 문장을 조금 바꿔서 내 글인 척하기</li>
+          <li>출처 없이 AI가 말한 사실·자료 옮기기</li>
+          <li>AI가 지어낸 가짜 참고문헌 넣기</li>
+          <li>시험·수업 중 몰래 AI에 묻기</li>
+        </ul>
+        <p class="cmp-note">표절·규정 위반으로 과제 점수를 잃거나, 아예 0점이 될 수 있어요.</p>
+      </div>
+    </div>
+
+    <div class="card ai-card" style="margin-top:12px">
+      <h2 class="sec-h" style="font-size:19px">AI를 썼다면 이렇게 남겨요</h2>
+      <div class="rec">
+        <div><b>도구 이름·버전</b>ChatGPT, Gemini 등</div>
+        <div><b>만든 회사</b>OpenAI, Google 등</div>
+        <div><b>쓴 날짜</b>예) 2026년 10월 3일</div>
+        <div><b>무엇에 썼나</b>한 줄로 설명</div>
+        <div><b>물어본 말·링크</b>프롬프트가 있으면 함께</div>
+      </div>
+      <p class="quote">“이 과제의 주제를 정할 때 ChatGPT(OpenAI, 2026년 10월 3일)로 후보를 떠올렸습니다. 본문과 자료 확인은 직접 했습니다.”</p>
+    </div>
+
+    <div class="card ai-card">
+      <h2 class="sec-h" style="font-size:19px">탐지기보다 과정 기록이 더 믿을 만해요</h2>
+      <p class="callout">요즘 AI 탐지기는 사람이 쓴 글을 AI라고 하거나, AI가 쓴 글을 사람 글이라고 하는 오판이 있어요. 그래서 아일랜드 규정도 탐지기 결과만으로 판정하지 말라고 해요.</p>
+      <p style="margin-top:10px;font-size:15.5px;color:var(--ink2)">가장 안전한 방법은 <b>남기는 것</b>이에요. 초안 1·2·3, 메모, 수정 과정이 담긴 파일, 질문한 날짜와 내용을 버리지 마세요. 선생님이 물어보셨을 때 설명할 수 있으면 됩니다.</p>
+      <p class="cmp-note">참고: 아일랜드 국가시험위원회(SEC) 「Coursework Rules &amp; Procedures」 부록 2 · 아일랜드 교육부 「학교 AI 지침」</p>
+      <a class="out-link" href="https://scmap.ie/wp-content/uploads/2026/04/Coursework-Rules-and-Procedures-2025-2026.pdf" target="_blank" rel="noopener">SEC 과정평가 AI 규정(PDF) 보기 ↗</a>
+      <a class="out-link" href="https://www.gov.ie/en/department-of-education/press-releases/minister-mcentee-welcomes-new-national-guidance-on-the-use-of-ai-in-schools/" target="_blank" rel="noopener">아일랜드 교육부 학교 AI 지침 보기 ↗</a>
+    </div>
+
+    <div class="card ai-card">
+      <div class="check-head">
+        <h2 class="sec-h" style="font-size:19px;margin:0">제출 전 자기점검</h2>
+        <span class="muted small" id="aiProgress">0 / 8 확인</span>
+      </div>
+      <div class="pbar"><i id="aiBar" style="width:0%"></i></div>
+      <div id="aiList"></div>
+      <div class="guide-foot">
+        <span class="muted small">체크한 내용은 이 브라우저에 저장돼요.</span>
+        <button type="button" class="btn line small" id="aiReset">체크 지우기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 5 · A4 출력 워크북 ═════════ -->
+  <section class="panel" id="panel-print" role="tabpanel" aria-labelledby="tab-print">
+    <div class="page-head">
+      <span class="eyebrow">5 · A4 출력 워크북</span>
+      <h1>A4로 뽑아서<br>책상 위에 붙여 두세요</h1>
+      <p class="lead">‘내 수행평가 보드’에 담은 과제가 그대로 체크표에 들어가요. 흰 바탕·검은 글씨라 흑백 프린터에서도 또렷해요.</p>
+    </div>
+
+    <div class="print-controls no-print">
+      <button type="button" class="btn primary" id="btnPrint">🖨️ 인쇄 / PDF 저장</button>
+      <button type="button" class="btn line" id="btnGoBoard">내 보드 보러 가기</button>
+    </div>
+    <p class="print-note no-print" id="sheetHint">인쇄 창에서 프린터 대신 ‘PDF로 저장’을 고르면 파일로도 남길 수 있어요. 휴대폰에서는 A4 종이를 축소해 보여 주고, 인쇄하면 글자가 원래 크기로 나와요.</p>
+
+    <div class="sheet-scroll" id="sheetScroll">
+      <div id="sheet">
+        <div class="sh-top">
+          <div>
+            <div class="sh-kicker">더콘텐츠스쿨 진학연구소 · 오현주</div>
+            <h2 class="sh-title">우리 집 수행평가 체크표</h2>
+          </div>
+          <div class="sh-date" id="sheetDate"></div>
+        </div>
+
+        <table class="sh-table">
+          <thead>
+            <tr><th>과목</th><th>과제</th><th>마감</th><th>D-day</th><th>비중</th><th>확인</th></tr>
+          </thead>
+          <tbody id="sheetRows"></tbody>
+        </table>
+
+        <div class="sh-two">
+          <div class="sh-box">
+            <h3>안내문에서 꼭 찾을 7가지</h3>
+            <ul class="sh-check">
+              <li>☐ 과목·단원</li>
+              <li>☐ 평가 비중(%)</li>
+              <li>☐ 마감일·제출 방식</li>
+              <li>☐ 필수 분량·형식</li>
+              <li>☐ 채점 기준(루브릭)</li>
+              <li>☐ 감점·주의사항</li>
+              <li>☐ AI 사용 허용 범위</li>
+            </ul>
+          </div>
+          <div class="sh-box">
+            <h3>AI 사용 기록 메모</h3>
+            <div class="sh-line">도구·버전 <i></i></div>
+            <div class="sh-line">쓴 날짜 <i></i></div>
+            <div class="sh-line">무엇에 썼나 <i></i></div>
+            <div class="sh-line">물어본 말 <i></i></div>
+          </div>
+        </div>
+
+        <div class="sh-foot">실제 평가는 학교 공지와 담당 선생님 안내가 우선입니다. 이 체크표는 이 브라우저의 ‘내 수행평가 보드’에서 만들었어요. · 더콘텐츠스쿨 진학연구소 오현주</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <b>더콘텐츠스쿨 진학연구소 · 오현주</b>
+    <p class="small">이 웹앱은 공개된 학교 평가계획과 교육청 자료를 정리한 참고용이에요. 실제 평가는 학교 공지와 담당 선생님 안내가 우선입니다.</p>
+    <p class="small">붙여넣은 안내문은 이 브라우저 안에서만 살펴보고 어디로도 보내지 않아요. 저장한 내용은 이 기기의 브라우저에만 남습니다. 학생 이름·연락처는 적지 마세요.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ────────── helpers ────────── */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const LS = {
+  get(k, def){ try{ const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); }catch(e){ return def; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const K = { board:'perfeval.board.v1', draft:'perfeval.draft.v1', last:'perfeval.last.v1', guide:'perfeval.guide.v1', ai:'perfeval.aicheck.v1' };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+const WD = ['일','월','화','수','목','금','토'];
+const p2 = n => String(n).padStart(2, '0');
+
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2400);
+}
+
+/* ────────── tabs ────────── */
+const TAB_IDS = ['why','dissect','schools','ai','print'];
+function setTab(id, opts){
+  if(!TAB_IDS.includes(id)) id = 'why';
+  $$('.tab').forEach(b => {
+    const on = b.dataset.tab === id;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + id));
+  try{ history.replaceState(null, '', '#' + id); }catch(e){}
+  if(!(opts && opts.silent)) window.scrollTo(0, 0);
+  if(id === 'print') renderSheet();
+  if(id === 'schools') renderSchools();
+}
+$$('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+window.addEventListener('hashchange', () => setTab((location.hash || '#why').slice(1), {silent:true}));
+
+/* ────────── tab 1 · 7요소 가이드 ────────── */
+const GUIDE = [
+  {n:1, name:'과목·단원', q:'어느 과목의, 어느 단원에서 나오는 과제인가요?', tip:'안내문 맨 위에 적혀 있어요. 교과서 어디를 다시 펴야 하는지 바로 알 수 있어요.', gain:'찾으면: 오늘 펼 교과서 쪽수가 정해져요.'},
+  {n:2, name:'평가 비중(%)', q:'이 과제가 학기 성적에서 몇 %인가요?', tip:'학기 초에 받은 평가계획서와 꼭 맞춰 보세요. 안내문에 없으면 평가계획서에 있어요.', gain:'찾으면: 이 과제에 힘을 얼마나 줄지 보여요.'},
+  {n:3, name:'마감일·제출 방식', q:'몇 월 며칠, 몇 시까지, 어디에 내나요?', tip:'날짜 옆에 꼭 “까지”가 붙어요. 제출하는 곳(리로스쿨·이메일·출력 등)도 함께 적어 두세요.', gain:'찾으면: 달력에 바로 적고, 3일 전을 내 마감일로 잡아요.'},
+  {n:4, name:'필수 분량·형식', q:'몇 자, 몇 장, 몇 분? 어떤 파일 형식인가요?', tip:'분량이 모자라면 감점이에요. 파일 이름과 형식(.hwp, .pdf 등)도 여기서 정해져요.', gain:'찾으면: 아까운 감점을 막아요.'},
+  {n:5, name:'채점 기준(루브릭)', q:'무엇을 몇 점씩 주나요?', tip:'선생님이 보는 칸이에요. 이 칸을 먼저 채우는 것이 공부예요.', gain:'찾으면: 무엇을 먼저 써야 할지 순서가 보여요.'},
+  {n:6, name:'감점·주의사항', q:'지각하면, 분량이 모자라면, 표절하면 어떻게 되나요?', tip:'감점 조건은 안내문 구석에 작은 글씨로 숨어 있어요. 표절·부정은 0점인 경우가 많아요.', gain:'찾으면: 지킬 수 있는 점수를 지켜요.'},
+  {n:7, name:'AI 사용 허용 범위', q:'AI로 해도 되는 것과 안 되는 것은 무엇인가요?', tip:'“허용”인지 “금지”인지, 출처를 밝히는 방법까지 적혀 있어요. 4번 탭에서 더 자세히 볼 수 있어요.', gain:'찾으면: 써도 되는 선을 넘지 않아요.'}
+];
+let guideState = LS.get(K.guide, [false,false,false,false,false,false,false]);
+if(!Array.isArray(guideState) || guideState.length !== 7) guideState = [false,false,false,false,false,false,false];
+let guideSel = 0;
+
+function buildGuideTags(){
+  $('#guideTags').innerHTML = GUIDE.map((g, i) =>
+    '<button type="button" class="gtag" data-gi="' + i + '"><span class="gn">' + g.n + '</span><span>' + esc(g.name) + '</span></button>'
+  ).join('');
+  $$('#guideTags .gtag').forEach(b => b.addEventListener('click', () => { guideSel = +b.dataset.gi; renderGuide(); }));
+  $$('#guideSample .hl').forEach(h => h.addEventListener('click', () => { guideSel = (+h.dataset.g) - 1; renderGuide(); }));
+  $('#geCheck').addEventListener('change', e => {
+    guideState[guideSel] = e.target.checked;
+    LS.set(K.guide, guideState);
+    renderGuide();
+  });
+  $('#guideReset').addEventListener('click', () => {
+    guideState = [false,false,false,false,false,false,false];
+    LS.set(K.guide, guideState);
+    renderGuide();
+    toast('확인 표시를 지웠어요.');
+  });
+}
+function renderGuide(){
+  $$('#guideTags .gtag').forEach((b, i) => {
+    b.classList.toggle('on', i === guideSel);
+    b.classList.toggle('done', !!guideState[i]);
+  });
+  $$('#guideSample .hl').forEach(h => {
+    const i = (+h.dataset.g) - 1;
+    h.classList.toggle('done', !!guideState[i]);
+    h.classList.toggle('sel', i === guideSel);
+  });
+  const g = GUIDE[guideSel];
+  $('#geNum').textContent = g.n;
+  $('#geName').textContent = g.name;
+  $('#geQ').textContent = g.q;
+  $('#geTip').textContent = g.tip;
+  $('#geGain').textContent = g.gain;
+  $('#geCheck').checked = !!guideState[guideSel];
+  $('#guideProgress').textContent = guideState.filter(Boolean).length + ' / 7 확인';
+}
+
+/* ────────── 예시 안내문 ────────── */
+const SAMPLE1 = `2027학년도 1학기 1학년 국어과 수행평가 안내
+
+1. 과목 및 단원
+- 공통국어 Ⅱ. 책과 함께 자라기 (2단원)
+
+2. 평가 주제
+- 진로 분야와 이어진 책 한 권을 읽고 서평 쓰기
+
+3. 반영 비율
+- 이 과제는 학기 성적의 20%입니다. (정기고사 60%, 수행평가 40% 중)
+
+4. 일정
+- 비평문 초안 제출: 4월 16일(금) 23시 59분까지
+- 최종 서평 제출 마감: 5월 7일(금) 22시까지
+- 발표는 5월 13일 수업 시간에 진행
+
+5. 분량 및 형식
+- 공백 포함 1,200자 이상, A4 2장 이내
+- PDF 파일로 제출합니다.
+
+6. 제출 방법
+- 리로스쿨 → 수행평가 → 국어 → ‘서평 쓰기’ 게시판에 탑재
+
+7. 채점 기준 (루브릭)
+- 책의 내용을 정확히 이해했는가: 40점
+- 근거를 들어 내 생각을 설득력 있게 썼는가: 30점
+- 표현과 문장이 읽기 쉬운가: 20점
+- 형식과 인용 표기를 지켰는가: 10점
+
+8. 주의사항
+- 마감 후 제출하면 하루마다 10%씩 감점합니다.
+- 다른 사람의 글을 표절하면 0점 처리합니다.
+- 분량 미달 시 5점 감점
+
+9. AI 사용 안내
+- 아이디어 정리와 맞춤법 교정까지만 허용합니다.
+- 챗GPT 등 인공지능을 사용한 경우, 맨 끝에 도구 이름과 사용한 부분을 반드시 밝혀야 합니다.
+- 생성형 AI로 본문을 작성해 제출하는 것은 금지합니다.`;
+
+const SAMPLE2 = `2027학년도 2학기 1학년 영어과 수행평가 안내
+
+1. 과목 및 단원
+- 공통영어 (6단원. Culture and Communication)
+
+2. 평가 방법
+- 관심 진로의 영자신문 기사를 읽고 요약한 뒤, 2분 내외로 영어 발표하기
+
+3. 진행 과정
+- ① 책·기사 선정 → ② 핵심 단어로 영자신문 기사 찾기 → ③ 활동지·발표 대본·PPT 자료 준비 → ④ 수업 시간에 발표하고, 친구 발표에 피드백 주기
+
+4. 제출
+- 활동지, 발표 PPT, 대본은 10월 12일(화) 23시 55분까지 리로스쿨에 제출 (지각 시 감점)
+- 최종 에세이: 11월 3일(수) 17시까지 이메일 제출
+
+5. 분량
+- 발표 시간: 2분 내외 (최소 1분 20초)
+- 대본: 공백 포함 1,000자 이상
+- 에세이: 300단어 이상, 1장 분량
+
+6. 배점 및 채점 기준
+- 반영 비율: 학기 성적의 30%
+- 내용 이해 40%, 발표 30%, 듣기 10%, 에세이 20%
+- 유창성, 발음, 핵심 내용 포함 여부를 평가합니다.
+
+7. 유의 사항
+- 발표 순서는 당일 추첨합니다.
+- 무단 결석 시 감점, 기한 엄수.
+- 표절 및 번역기 복사가 확인되면 0점 처리합니다.
+- 인공지능(AI)을 이용해 발표 대본을 작성하는 것은 허용되지 않습니다. 번역기 사용도 금지합니다. (단, 단어 뜻을 찾는 사전 검색은 가능)
+
+8. 제출 파일 이름
+- 1학년_영어_발표_이름.hwp 또는 .pdf`;
+
+/* ────────── 안내문 해부 엔진 ────────── */
+function splitLines(text){ return text.split(/\n+/).map(s => s.trim()).filter(Boolean); }
+
+function dissect(raw){
+  const text = String(raw || '').replace(/\r/g, '').replace(/\u00a0/g, ' ').trim();
+  if(text.replace(/\s/g, '').length < 15) return null;
+  const now = new Date();
+  const lines = splitLines(text);
+  const head = lines.slice(0, 2).join(' ').slice(0, 90);
+
+  /* 과목 추정 */
+  const SUBJ = [
+    ['국어', /공통\s*국어|국어|문학|독서|화법과\s*작문|언어와\s*매체/g],
+    ['영어', /공통\s*영어|영어|영어\s*독해와\s*작문|진로\s*영어/g],
+    ['수학', /공통\s*수학|수학|대수|미적분|확률과\s*통계|기하/g],
+    ['사회', /통합\s*사회|사회\s*문화|한국\s*지리|세계\s*지리|세계사|한국사|역사|윤리|경제|정치와\s*법|법과\s*사회|사회/g],
+    ['과학', /통합\s*과학|과학\s*탐구\s*실험|물리|화학|생명\s*과학|지구\s*과학|과학/g],
+    ['정보', /정보\s*과목|정보\s*교과|과목\s*[:：]?\s*정보|\[정보\]|〈정보〉|소프트웨어\s*과목|프로그래밍\s*과목/g]
+  ];
+  let subject = null, sBest = 0;
+  SUBJ.forEach(([name, re]) => {
+    const hc = (head.match(re) || []).length;
+    const bc = (text.match(re) || []).length;
+    const score = hc * 3 + Math.min(bc, 6);
+    if(score > sBest){ sBest = score; subject = name; }
+  });
+  if(sBest === 0) subject = null;
+
+  /* 과제 유형 */
+  const KIND = [
+    ['서평·독서', /서평|독서\s*감상문|감상문|독후감|한\s*학기\s*한\s*권/g],
+    ['에세이·논술', /에세이|논술|비평|주장\s*글|칼럼|논증|글쓰기/g],
+    ['발표·토론', /발표|스피치|프레젠테이션|말하기|토론|토의|팟캐스트|방송/g],
+    ['탐구·실험', /탐구|실험|보고서/g],
+    ['제작·창작', /창작|시\s*쓰기|만들기|제작|기획|다큐|신문|포트폴리오/g],
+    ['어휘·듣기', /단어|어휘|받아쓰기|듣기/g]
+  ];
+  let kind = null, kBest = 0;
+  KIND.forEach(([name, re]) => {
+    const c = (text.match(re) || []).length + (head.match(re) || []).length * 2;
+    if(c > kBest){ kBest = c; kind = name; }
+  });
+
+  /* 단원 */
+  let unit = null;
+  for(const l of lines){
+    if(!/단원|chapter/i.test(l)) continue;
+    const c = l.replace(/^[-•·\d.)\s]+/, '').trim();
+    if(/^(과목|교과|영역)?\s*(및|·|,|\/)?\s*(단원|단원명|chapter)$/i.test(c)) continue;
+    if(c.length < 8) continue;
+    unit = clip(c, 48); break;
+  }
+
+  /* 날짜 */
+  const dates = [];
+  const reKo = /(?:(20\d{2})\s*년\s*)?(\d{1,2})\s*월\s*(\d{1,2})\s*일/g;
+  let m;
+  while((m = reKo.exec(text))){
+    const y = m[1] ? +m[1] : null, mo = +m[2], da = +m[3];
+    if(mo < 1 || mo > 12 || da < 1 || da > 31) continue;
+    const after = text.slice(reKo.lastIndex, reKo.lastIndex + 34);
+    const tm = after.match(/^[\s（(]*[월화수목금토일]?[)）]?\s*(오전|오후)?\s*(\d{1,2})\s*(?:시|:)\s*(?:(\d{1,2})\s*분)?/);
+    let hh = null, mi = 0;
+    if(tm){
+      hh = +tm[2]; mi = tm[3] ? +tm[3] : 0;
+      if(tm[1] === '오후' && hh < 12) hh += 12;
+      if(tm[1] === '오전' && hh === 12) hh = 0;
+      if(hh > 23 || mi > 59){ hh = null; mi = 0; }
+    }
+    const timeKnown = hh !== null;
+    const H = timeKnown ? hh : 23, M = timeKnown ? mi : 59;
+    const dt = new Date(y || now.getFullYear(), mo - 1, da, H, M, 0, 0);
+    if(!y && dt.getTime() < now.getTime()) dt.setFullYear(dt.getFullYear() + 1);
+
+    /* 같은 줄 문맥으로 점수 매기기 */
+    const ls = text.lastIndexOf('\n', m.index - 1) + 1;
+    let le = text.indexOf('\n', reKo.lastIndex);
+    if(le < 0) le = text.length;
+    const line = text.slice(ls, le);
+    let sc = 0;
+    if(/최종|마감|기한/.test(line)) sc += 5;
+    if(/제출/.test(line)) sc += 3;
+    if(/까지/.test(line)) sc += 2;
+    if(/초안|중간/.test(line)) sc -= 2;
+    if(/발표|실시|진행|수업/.test(line)) sc += 1;
+
+    dates.push({
+      ts: dt.getTime(), y: dt.getFullYear(), mo: dt.getMonth() + 1, da: dt.getDate(),
+      hh: H, mi: M, timeKnown: timeKnown, sc: sc,
+      label: dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + WD[dt.getDay()] + ')'
+        + (timeKnown ? ' ' + p2(H) + ':' + p2(M) : '')
+    });
+  }
+  let due = null;
+  if(dates.length){
+    const best = dates.slice().sort((a, b) => (b.sc - a.sc) || (a.ts - b.ts))[0];
+    due = {
+      iso: best.y + '-' + p2(best.mo) + '-' + p2(best.da) + 'T' + p2(best.hh) + ':' + p2(best.mi),
+      label: best.label + (best.timeKnown ? '' : ' (시간 미정)'),
+      timeKnown: best.timeKnown
+    };
+  }
+  const dateList = [];
+  dates.slice().sort((a, b) => a.ts - b.ts).forEach(d => { if(!dateList.includes(d.label)) dateList.push(d.label); });
+
+  /* 비율 */
+  const percents = [];
+  const pRe = /(\d{1,3}(?:\.\d+)?)\s*%/g;
+  while((m = pRe.exec(text))){
+    const v = m[1] + '%';
+    if(!percents.includes(v)) percents.push(v);
+  }
+  let percent = null;
+  const pm = text.match(/(?:반영\s*비율|평가\s*비중|비중|배점)[^%]{0,40}?(\d{1,3})\s*%/);
+  if(pm) percent = pm[1] + '%';
+  else if(percents.length) percent = percents[0];
+
+  /* 분량 */
+  const amtList = [];
+  const seenAmt = new Set();
+  function addAmt(str, idx){
+    const s = str.replace(/\s+/g, ' ').trim();
+    if(!s || seenAmt.has(s)) return;
+    seenAmt.add(s); amtList.push({t:s, i:idx});
+  }
+  const preOf = idx => text.slice(Math.max(0, idx - 3), idx);
+  let mm;
+  const a1 = /(\d{1,3}(?:,\d{3})*|\d+)\s*자\s*(이상|내외|이내|미만|정도)?/g;
+  while((mm = a1.exec(text))) addAmt(mm[0], mm.index);
+  const a2 = /(\d+(?:\.\d+)?)\s*(?:장|쪽|페이지)\s*(이내|이상|내외)?/g;
+  while((mm = a2.exec(text))) addAmt(mm[0], mm.index);
+  const a3 = /(\d+)\s*분(?:\s*(\d+)\s*초)?\s*(내외|이상|이내)?/g;
+  while((mm = a3.exec(text))){ if(/시\s*$/.test(preOf(mm.index))) continue; addAmt(mm[0], mm.index); }
+  const a4 = /(\d+)\s*초\s*(이상|이내|내외)?/g;
+  while((mm = a4.exec(text))){ if(/분\s*$/.test(preOf(mm.index))) continue; addAmt(mm[0], mm.index); }
+  const a5 = /(\d+)\s*(?:단어|words?)\s*(이상|내외|이내)?/gi;
+  while((mm = a5.exec(text))) addAmt(mm[0], mm.index);
+  const a6 = /(\d+)\s*(?:슬라이드|문항)\s*(이내|이상)?/g;
+  while((mm = a6.exec(text))) addAmt(mm[0], mm.index);
+  amtList.sort((a, b) => a.i - b.i);
+  const amounts = amtList.map(a => a.t);
+
+  /* 형식 */
+  const fmts = [];
+  const fRe = /\.?(hwp|hwpx|pdf|pptx?|docx?|xlsx?|jpg|jpeg|png|zip|mp4)\b|PDF|한글\s*파일|아래아\s*한글|파워포인트|PPT|워드|엑셀/g;
+  while((mm = fRe.exec(text))){
+    let v = mm[0].replace(/^\./, '').toUpperCase();
+    if(v === 'HWPX') v = 'HWPX';
+    if(!fmts.includes(v)) fmts.push(v);
+  }
+  if(/\bA4\b/i.test(text) && !fmts.includes('A4')) fmts.push('A4');
+
+  /* 제출처 */
+  const PLAT = [/리로스쿨/g, /클래스룸/g, /네이버\s*밴드|밴드/g, /카카오톡|카톡/g, /이메일|메일/g, /e-?알리미/g, /패들렛/gi, /노션/gi, /구글\s*폼|설문/g, /하이클래스|클래스팅/g, /출력|인쇄/g];
+  const plats = [];
+  PLAT.forEach(re => {
+    const hit = text.match(re);
+    if(hit){
+      const v = hit[0].replace(/\s+/g, ' ');
+      if(!plats.includes(v)) plats.push(v);
+    }
+  });
+  const platform = plats.join(' · ');
+
+  /* 채점 기준 */
+  let rubric = null;
+  for(let i = 0; i < lines.length; i++){
+    if(/채점\s*기준|루브릭|평가\s*기준|평가\s*요소|배점\s*기준/.test(lines[i])){
+      const items = [];
+      for(let j = i; j < Math.min(lines.length, i + 12); j++){
+        const l = lines[j].replace(/^[-•·\s]+/, '').trim();
+        if(j > i && /^(?:\d+[.)]\s*)?(분량|제출|일정|주의|유의|안내|참고|AI|인공지능|기타|평가\s*방법|진행)/i.test(l)) break;
+        l.split(/\s*[,，]\s*|\s*·\s*/).forEach(part => {
+          const q = part.match(/^(.{1,30}?)[\s:：]*(\d{1,3})\s*(점|%)/);
+          if(q){
+            const t = q[1].replace(/^[-•·\s]+/, '').trim();
+            if(t && !/반영\s*비율|성적|총점|만점|배점/.test(t)) items.push({t: clip(t, 26), p: q[2] + q[3]});
+          }
+        });
+      }
+      if(items.length){ rubric = items.slice(0, 10); break; }
+    }
+  }
+
+  /* 감점·주의 */
+  const penalties = [];
+  const seenPen = new Set();
+  const PEN = /감점|지각|표절|무단|미제출|미준수|(?<!\d)0점|부정|기한|결석|분량\s*미달|벌점|늦게/;
+  lines.forEach(l => {
+    const clean = l.replace(/^[-•·\s]+/, '').trim();
+    if(PEN.test(clean) && clean.length >= 8){
+      const s = clip(clean, 84);
+      if(!seenPen.has(s)){ seenPen.add(s); penalties.push(s); }
+    }
+  });
+  const penaltyList = penalties.slice(0, 6);
+
+  /* AI 사용 */
+  const AIK = /AI|인공지능|챗\s*GPT|ChatGPT|제미나이|Gemini|클로드|Claude|생성형|번역기|파파고/i;
+  const aiIdx = text.search(AIK);
+  let ai = {level:'none', label:'안내 없음 · 선생님께 확인', sentences:[], tools:[]};
+  if(aiIdx >= 0){
+    const zone = text.slice(Math.max(0, aiIdx - 60), aiIdx + 700);
+    const segs = [];
+    zone.split(/\n+/).forEach(l => {
+      l.split(/(?<=[.!?])\s+/).forEach(s => {
+        s = s.replace(/^[-•·\s]+/, '').trim();
+        if(s) segs.push(s);
+      });
+    });
+    const hits = segs.filter(s => AIK.test(s));
+    const relevant = segs.filter(s => AIK.test(s) || /허용|금지|가능|사용할\s*수\s*있|불가/.test(s));
+    const ban = relevant.filter(s => /금지|허용되지\s*않|허용하지\s*않|사용할\s*수\s*없|사용\s*불가|불가능|안\s*됩|할\s*수\s*없|못\s*합|금합니다/.test(s));
+    const allow = relevant.filter(s => !ban.includes(s) && /허용|가능|사용할\s*수\s*있|활용|참고|써도\s*됩/.test(s));
+    let level = 'none', label = '안내 없음 · 선생님께 확인';
+    if(ban.length && allow.length){ level = 'part'; label = '일부 허용 · 일부 금지'; }
+    else if(allow.length){ level = 'ok'; label = '허용 (범위 확인)'; }
+    else if(ban.length){ level = 'no'; label = '금지'; }
+    else if(hits.length){ level = 'warn'; label = '언급 있음 · 범위 확인 필요'; }
+    const sent = (ban.concat(allow)).length ? Array.from(new Set(ban.concat(allow))) : hits;
+    const toolMatch = text.match(/챗\s*GPT|ChatGPT|제미나이|Gemini|클로드|Claude|파파고|번역기|생성형\s*AI/gi) || [];
+    const tools = Array.from(new Set(toolMatch.map(s => s.replace(/\s+/g, ' ')))).slice(0, 4);
+    ai = {level: level, label: label, sentences: sent.slice(0, 4).map(s => clip(s, 96)), tools: tools};
+  }
+
+  /* 자동 체크리스트 */
+  const cl = [];
+  cl.push(subject ? ('과목·단원 확인 — ' + subject + (unit ? ' · ' + unit : '')) : '과목·단원 확인 — 안내문 맨 위에서 찾기');
+  cl.push(percent ? ('평가 비중 확인 — ' + percent) : '평가 비중 확인 — 학기 초 평가계획서에서 찾기');
+  cl.push(due ? ('마감일 달력에 적기 — ' + due.label) : '마감일 확인 — 날짜가 안 보이면 담당 선생님께 묻기');
+  cl.push(amounts.length ? ('분량·형식 지키기 — ' + amounts.slice(0, 3).join(' · ')) : '분량·형식 확인하기');
+  cl.push(rubric ? ('채점 기준 훑어보기 — ' + rubric.length + '개 항목') : '채점 기준(루브릭) 찾아보기');
+  cl.push(penaltyList.length ? ('감점 조건 메모 — ' + clip(penaltyList[0], 40)) : '감점·주의사항 찾아보기');
+  cl.push('AI 사용 범위 확인 — ' + ai.label);
+  cl.push(platform ? ('제출 경로 확인 — ' + platform) : '제출 경로·파일 이름 확인하기');
+  const checklist = cl.map(t => ({t: t, d: false}));
+
+  return {
+    subject: subject, kind: kind, unit: unit,
+    title: (subject ? subject + ' · ' : '') + (kind || '수행평가'),
+    percent: percent, percents: percents,
+    due: due, dates: dateList.slice(0, 6),
+    amounts: amounts, formats: fmts, platform: platform,
+    rubric: rubric, penalties: penaltyList, ai: ai,
+    checklist: checklist, savedId: null
+  };
+}
+
+/* ────────── D-day ────────── */
+function ddayInfo(iso){
+  if(!iso) return {text:'?', cls:'none', sub:'마감일 미상'};
+  const due = new Date(iso);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const dueDay = new Date(due.getFullYear(), due.getMonth(), due.getDate());
+  const diff = Math.round((dueDay - today) / 86400000);
+  const passed = now.getTime() > due.getTime();
+  if(passed){
+    if(diff >= 0) return {text:'마감됨', cls:'past', sub:'마감 시간이 지났어요'};
+    return {text:'D+' + (-diff), cls:'past', sub:'마감이 지났어요'};
+  }
+  if(diff === 0) return {text:'D-DAY', cls:'today', sub:'오늘 안에 마감'};
+  if(diff <= 3) return {text:'D-' + diff, cls:'today', sub:diff + '일 남았어요'};
+  if(diff <= 7) return {text:'D-' + diff, cls:'soon', sub:diff + '일 남았어요'};
+  return {text:'D-' + diff, cls:'far', sub:diff + '일 남았어요'};
+}
+
+/* ────────── 해부 결과 그리기 ────────── */
+let lastRes = null;
+
+function tileHtml(n, label, ok, body, stateText){
+  return '<div class="tile ' + (ok ? 'ok' : 'miss') + '">'
+    + '<div class="tile-h"><span class="tn">' + n + '</span><b>' + label + '</b><span class="tstat">' + (stateText || (ok ? '찾음' : '확인 필요')) + '</span></div>'
+    + '<div class="tile-b">' + body + '</div></div>';
+}
+
+function buildTiles(res){
+  const t = [];
+
+  /* 1 과목·단원 */
+  let b1;
+  if(res.subject){
+    b1 = '<span class="big">' + esc(res.subject) + '</span>'
+      + (res.unit ? '<span class="dim">' + esc(res.unit) + '</span>' : '<span class="dim">단원은 안내문에서 못 찾았어요.</span>');
+  } else {
+    b1 = '<span class="dim">과목을 찾지 못했어요. 안내문 맨 위의 제목을 살펴보세요.</span>';
+  }
+  t.push(tileHtml(1, '과목·단원', !!res.subject, b1));
+
+  /* 2 평가 비중 */
+  let b2;
+  if(res.percent){
+    const others = (res.percents || []).filter(v => v !== res.percent).slice(0, 4);
+    b2 = '<span class="big">' + esc(res.percent) + '</span>'
+      + (others.length ? '<span class="dim">안내문에 나온 다른 비율: ' + esc(others.join(' · ')) + '</span>' : '<span class="dim">학기 초 평가계획서와 맞춰 보세요.</span>');
+  } else {
+    b2 = '<span class="dim">비율(%)이 안 보여요. 학기 초 평가계획서에서 확인하세요.</span>';
+  }
+  t.push(tileHtml(2, '평가 비중(%)', !!res.percent, b2));
+
+  /* 3 마감일·제출 방식 */
+  let b3;
+  if(res.due){
+    const extra = (res.dates || []).filter(d => d !== res.due.label && d !== res.due.label.replace(' (시간 미정)', '')).slice(0, 3);
+    b3 = '<span class="big" style="font-size:18px">' + esc(res.due.label) + '</span>'
+      + '<span class="dim">' + (res.platform ? '제출: ' + esc(res.platform) : '제출하는 곳은 안내문에서 찾지 못했어요.') + '</span>'
+      + (extra.length ? '<span class="dim">다른 날짜: ' + esc(extra.join(' · ')) + '</span>' : '');
+  } else {
+    b3 = '<span class="dim">날짜가 안 보여요. 안내문에서 “까지”가 붙은 날짜를 찾아보세요.</span>';
+  }
+  t.push(tileHtml(3, '마감일·제출 방식', !!res.due, b3));
+
+  /* 4 필수 분량·형식 */
+  let b4;
+  if(res.amounts.length || (res.formats && res.formats.length)){
+    b4 = (res.amounts.length ? '<ul>' + res.amounts.slice(0, 5).map(a => '<li>· ' + esc(a) + '</li>').join('') + '</ul>' : '')
+      + (res.formats && res.formats.length ? '<span class="dim">형식: ' + esc(res.formats.join(', ')) + '</span>' : '');
+  } else {
+    b4 = '<span class="dim">분량·형식이 안 보여요. 안내문을 다시 확인해 보세요.</span>';
+  }
+  t.push(tileHtml(4, '필수 분량·형식', !!(res.amounts.length || (res.formats && res.formats.length)), b4));
+
+  /* 5 채점 기준 */
+  let b5;
+  if(res.rubric){
+    b5 = '<ul>' + res.rubric.slice(0, 6).map(r => '<li>· ' + esc(r.t) + ' <b>' + esc(r.p) + '</b></li>').join('') + '</ul>'
+      + (res.rubric.length > 6 ? '<span class="dim">… 모두 ' + res.rubric.length + '개 항목</span>' : '');
+  } else {
+    b5 = '<span class="dim">채점 기준이 안 보여요. 평가계획서에 있을 수 있어요.</span>';
+  }
+  t.push(tileHtml(5, '채점 기준(루브릭)', !!res.rubric, b5));
+
+  /* 6 감점·주의사항 */
+  let b6;
+  if(res.penalties && res.penalties.length){
+    b6 = '<ul>' + res.penalties.slice(0, 4).map(p => '<li>· ' + esc(p) + '</li>').join('') + '</ul>';
+  } else {
+    b6 = '<span class="dim">감점 문구가 없거나 찾지 못했어요. 안내문 아랫부분을 다시 보세요.</span>';
+  }
+  t.push(tileHtml(6, '감점·주의사항', !!(res.penalties && res.penalties.length), b6));
+
+  /* 7 AI 사용 범위 */
+  let b7;
+  const ai = res.ai || {level:'none', label:'안내 없음 · 선생님께 확인', sentences:[]};
+  if(ai.level === 'none'){
+    b7 = '<span class="verdict none">' + esc(ai.label) + '</span><span class="dim">안내문에 AI 이야기가 없어요. 선생님께 여쭤보세요.</span>';
+  } else {
+    b7 = '<span class="verdict ' + ai.level + '">' + esc(ai.label) + '</span>'
+      + (ai.sentences && ai.sentences.length ? '<ul style="margin-top:6px">' + ai.sentences.slice(0, 3).map(s => '<li>· ' + esc(s) + '</li>').join('') + '</ul>' : '');
+  }
+  t.push(tileHtml(7, 'AI 사용 허용 범위', ai.level !== 'none', b7));
+
+  return t.map(x => x).join('');
+}
+
+function renderResult(res){
+  const host = $('#result');
+  host.hidden = false;
+  const dd = res.due ? ddayInfo(res.due.iso) : {text:'?', cls:'none', sub:'마감일 미상'};
+
+  host.innerHTML =
+    '<div class="res-head card">'
+    + '<div class="rh-l">'
+    +   '<div class="badges"><span class="badge green">' + esc(res.subject || '과목 미상') + '</span>'
+    +   (res.kind ? '<span class="badge gold">' + esc(res.kind) + '</span>' : '') + '</div>'
+    +   '<h2 class="res-title">' + esc(res.title) + '</h2>'
+    +   '<p class="muted small">' + (res.due ? '마감 ' + esc(res.due.label) : '마감일을 안내문에서 찾지 못했어요') + '</p>'
+    + '</div>'
+    + '<div class="dday ' + dd.cls + '"><b>' + dd.text + '</b><span>' + dd.sub + '</span></div>'
+    + '</div>'
+    + '<div class="tiles">' + buildTiles(res) + '</div>'
+    + '<div class="card check-card">'
+    +   '<div class="check-head"><h3>이렇게 준비해요</h3><span class="muted small" id="clProgress"></span></div>'
+    +   '<div id="clList"></div>'
+    + '</div>'
+    + '<div class="res-actions">'
+    +   '<button type="button" class="btn primary" id="btnSave">📌 내 수행평가 보드에 담기</button>'
+    +   '<span class="muted small">담은 과제는 아래 보드와 A4 체크표에 그대로 들어가요.</span>'
+    + '</div>';
+
+  renderChecklist(res);
+  const sb = $('#btnSave');
+  sb.addEventListener('click', saveToBoard);
+  updateSaveBtn();
+}
+
+function renderChecklist(res){
+  const list = $('#clList');
+  if(!list) return;
+  list.innerHTML = res.checklist.map((c, i) =>
+    '<label class="checkline"><input type="checkbox" data-ci="' + i + '"' + (c.d ? ' checked' : '') + '><span>' + esc(c.t) + '</span></label>'
+  ).join('');
+  $$('#clList input[type=checkbox]').forEach(inp => inp.addEventListener('change', () => {
+    res.checklist[+inp.dataset.ci].d = inp.checked;
+    if(lastRes === res) LS.set(K.last, lastRes);
+    const pr = $('#clProgress'); if(pr) pr.textContent = res.checklist.filter(x => x.d).length + ' / ' + res.checklist.length + ' 확인';
+  }));
+  const pr = $('#clProgress'); if(pr) pr.textContent = res.checklist.filter(x => x.d).length + ' / ' + res.checklist.length + ' 확인';
+}
+
+function updateSaveBtn(){
+  const sb = $('#btnSave');
+  if(!sb || !lastRes) return;
+  const board = LS.get(K.board, []);
+  const saved = lastRes.savedId && board.some(b => b.id === lastRes.savedId);
+  sb.disabled = !!saved;
+  sb.textContent = saved ? '보드에 담김 ✓' : '📌 내 수행평가 보드에 담기';
+}
+
+function saveToBoard(){
+  if(!lastRes) return;
+  const board = LS.get(K.board, []);
+  if(lastRes.savedId && board.some(b => b.id === lastRes.savedId)){ toast('이미 내 보드에 담겨 있어요.'); return; }
+  const id = 'pe' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const item = {
+    id: id,
+    subject: lastRes.subject || '',
+    kind: lastRes.kind || '수행평가',
+    title: lastRes.title,
+    due: lastRes.due ? {iso: lastRes.due.iso, label: lastRes.due.label} : null,
+    percent: lastRes.percent || '',
+    note: (lastRes.amounts && lastRes.amounts.length) ? lastRes.amounts.slice(0, 2).join(' · ') : (lastRes.unit || ''),
+    checklist: lastRes.checklist.map(x => ({t: x.t, d: !!x.d})),
+    done: false,
+    created: Date.now()
+  };
+  board.unshift(item);
+  LS.set(K.board, board);
+  lastRes.savedId = id;
+  LS.set(K.last, lastRes);
+  renderBoard();
+  updateSaveBtn();
+  renderSheet();
+  toast('내 수행평가 보드에 담았어요.');
+}
+
+function runDissect(text){
+  const res = dissect(text);
+  if(!res){ toast('안내문을 조금 더 길게 붙여넣어 주세요.'); return; }
+  lastRes = res;
+  LS.set(K.last, lastRes);
+  renderResult(res);
+  const host = $('#result');
+  requestAnimationFrame(() => { host.scrollIntoView({behavior:'smooth', block:'start'}); });
+  toast('7가지 요소로 해부했어요.');
+}
+
+/* ────────── 입력부 ────────── */
+const ta = $('#noticeInput');
+function syncCount(){ $('#charCount').textContent = ta.value.length + '자'; }
+ta.addEventListener('input', () => {
+  syncCount();
+  LS.set(K.draft, ta.value);
+});
+ta.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); runDissect(ta.value); }
+});
+$('#btnDissect').addEventListener('click', () => runDissect(ta.value));
+$('#btnClear').addEventListener('click', () => {
+  ta.value = ''; syncCount(); LS.set(K.draft, '');
+  toast('붙여넣은 글을 지웠어요.');
+  ta.focus();
+});
+$$('.exbtn').forEach(b => b.addEventListener('click', () => {
+  ta.value = b.dataset.ex === '1' ? SAMPLE1 : SAMPLE2;
+  syncCount(); LS.set(K.draft, ta.value);
+  runDissect(ta.value);
+}));
+$('#goDissect').addEventListener('click', () => { setTab('dissect'); setTimeout(() => ta.focus(), 60); });
+
+/* ────────── 내 수행평가 보드 ────────── */
+let armId = null, armTimer = null;
+function clearArm(){
+  armId = null;
+  const b = $('#boardClear'); if(b){ b.classList.remove('armed'); b.textContent = '전체 지우기'; }
+}
+
+function boardItemHtml(it){
+  const dd = it.due ? ddayInfo(it.due.iso) : {text:'?', cls:'none', sub:'마감일 미상'};
+  const doneCount = it.checklist.filter(x => x.d).length;
+  const total = it.checklist.length || 0;
+  const pct = total ? Math.round(doneCount / total * 100) : 0;
+  return '<article class="bcard' + (it.done ? ' is-done' : '') + '" data-id="' + esc(it.id) + '">'
+    + '<div class="bc-top">'
+    +   '<span class="dday ' + (it.done ? 'done' : dd.cls) + '"><b>' + (it.done ? '완료' : dd.text) + '</b><span>' + (it.done ? '체크 완료' : dd.sub) + '</span></span>'
+    +   '<div class="bc-main">'
+    +     '<h4>' + esc(it.title) + '</h4>'
+    +     '<p class="muted small">' + (it.due ? esc(it.due.label) : '마감일 미상') + (it.percent ? ' · 비중 ' + esc(it.percent) : '') + '</p>'
+    +   '</div>'
+    +   '<div class="bc-btns">'
+    +     '<button type="button" class="btn line small" data-act="toggle">' + (it.done ? '되돌리기' : '완료 ✓') + '</button>'
+    +     '<button type="button" class="btn line small danger" data-act="del">' + (armId === it.id ? '한 번 더 누르면 삭제' : '삭제') + '</button>'
+    +   '</div>'
+    + '</div>'
+    + '<details class="bc-det">'
+    +   '<summary>할 일 체크리스트 <b>' + doneCount + ' / ' + total + '</b></summary>'
+    +   '<div class="pbar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>'
+    +   it.checklist.map((x, i) => '<label class="checkline"><input type="checkbox" data-ci="' + i + '"' + (x.d ? ' checked' : '') + '><span>' + esc(x.t) + '</span></label>').join('')
+    + '</details>'
+    + '</article>';
+}
+
+function renderBoard(){
+  const board = LS.get(K.board, []);
+  const list = $('#boardList');
+  $('#boardCount').textContent = board.length;
+  $('#boardClear').hidden = board.length === 0;
+  if(!board.length){
+    list.innerHTML = '<div class="card empty"><p><b>아직 담은 수행평가가 없어요.</b></p><p class="muted small">위에서 안내문을 해부하고 <b>[📌 내 수행평가 보드에 담기]</b>를 눌러 보세요.</p></div>';
+  } else {
+    list.innerHTML = board.map(boardItemHtml).join('');
+  }
+}
+
+$('#boardList').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-act]');
+  if(!btn) return;
+  const card = btn.closest('.bcard');
+  const id = card.dataset.id;
+  const board = LS.get(K.board, []);
+  const idx = board.findIndex(b => b.id === id);
+  if(idx < 0) return;
+  if(btn.dataset.act === 'toggle'){
+    board[idx].done = !board[idx].done;
+    LS.set(K.board, board);
+    clearArm();
+    renderBoard(); updateSaveBtn(); renderSheet();
+    toast(board[idx].done ? '완료로 표시했어요.' : '완료를 풀었어요.');
+  } else if(btn.dataset.act === 'del'){
+    if(armId !== id){
+      clearArm();
+      armId = id;
+      btn.classList.add('armed');
+      btn.textContent = '한 번 더 누르면 삭제';
+      armTimer = setTimeout(() => { clearArm(); renderBoard(); }, 3200);
+      return;
+    }
+    board.splice(idx, 1);
+    LS.set(K.board, board);
+    clearArm();
+    renderBoard(); updateSaveBtn(); renderSheet();
+    toast('보드에서 뺐어요.');
+  }
+});
+$('#boardList').addEventListener('change', e => {
+  const inp = e.target.closest('input[data-ci]');
+  if(!inp) return;
+  const card = inp.closest('.bcard');
+  const id = card.dataset.id;
+  const board = LS.get(K.board, []);
+  const idx = board.findIndex(b => b.id === id);
+  if(idx < 0) return;
+  board[idx].checklist[+inp.dataset.ci].d = inp.checked;
+  LS.set(K.board, board);
+  renderBoard(); renderSheet();
+});
+
+$('#boardClear').addEventListener('click', function(){
+  if(!this.classList.contains('armed')){
+    clearArm(); armId = '__all__';
+    this.classList.add('armed'); this.textContent = '한 번 더 누르면 전체 삭제';
+    armTimer = setTimeout(() => { clearArm(); }, 3200);
+    return;
+  }
+  LS.set(K.board, []);
+  clearArm();
+  renderBoard(); updateSaveBtn(); renderSheet();
+  toast('보드를 비웠어요.');
+});
+
+/* ────────── 표 렌더 ────────── */
+function renderSheet(){
+  const board = LS.get(K.board, []);
+  const rows = $('#sheetRows');
+  if(!rows) return;
+  const now = new Date();
+  $('#sheetDate').textContent = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + WD[now.getDay()] + ')';
+  let html = '';
+  if(board.length){
+    board.forEach(it => {
+      const dd = it.due ? ddayInfo(it.due.iso) : null;
+      const dueShort = it.due ? it.due.label.replace(/^\d{4}년 /, '').replace(' (시간 미정)', '') : '-';
+      html += '<tr>'
+        + '<td>' + esc(it.subject || '-') + '</td>'
+        + '<td class="t-name">' + esc(it.kind || '수행평가') + (it.note ? '<span class="t-note">' + esc(it.note) + '</span>' : '') + '</td>'
+        + '<td>' + esc(dueShort) + '</td>'
+        + '<td class="t-dd">' + (it.done ? '완료' : (dd ? dd.text : '-')) + '</td>'
+        + '<td>' + esc(it.percent || '-') + '</td>'
+        + '<td class="t-chk">' + (it.done ? '☑' : '☐') + '</td>'
+        + '</tr>';
+    });
+  } else {
+    for(let i = 0; i < 4; i++){
+      html += '<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td class="t-chk">☐</td></tr>';
+    }
+  }
+  rows.innerHTML = html;
+  const hint = $('#sheetHint');
+  if(hint){
+    hint.textContent = (board.length
+      ? '내 보드의 ' + board.length + '개 과제가 표에 들어갔어요. '
+      : '아직 보드가 비어 있어 빈 줄로 채워 두었어요. ')
+      + '인쇄 창에서 프린터 대신 “PDF로 저장”을 고르면 파일로도 남길 수 있어요. 휴대폰에서는 A4 종이를 축소해 보여 주고, 인쇄하면 글자가 원래 크기로 나와요.';
+  }
+}
+
+$('#btnPrint').addEventListener('click', () => {
+  renderSheet();
+  document.body.classList.add('printing');
+  window.print();
+});
+window.addEventListener('beforeprint', () => { renderSheet(); document.body.classList.add('printing'); });
+window.addEventListener('afterprint', () => { document.body.classList.remove('printing'); });
+$('#btnGoBoard').addEventListener('click', () => {
+  setTab('dissect');
+  setTimeout(() => { const b = $('#boardSec'); if(b) b.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+});
+
+/* ────────── 3 · 학교별 평가도구 자료 ────────── */
+const SCHOOLS = [
+  {
+    id:'sd', name:'성덕고', region:'서울 강동', source:'학교 공식',
+    url:'https://www.ssd.hs.kr/?act=doc&mcode=1212',
+    note:'말하기와 쓰기가 고루 섞여 있어요. 영어는 발표·팟캐스트·받아쓰기까지 40%.',
+    ratios:{'국어':40,'수학':40,'영어':40},
+    subjects:['국어','수학','영어'],
+    comps:['표현·발표','글쓰기·논술','탐구·분석'],
+    lines:[
+      {s:'국어', txt:'인문학 글쓰기 20% · 음운 변동 현상 발표 20%', d:'사람과 삶을 주제로 쓴 글과, 말소리가 바뀌는 규칙을 찾아 발표하는 과제.'},
+      {s:'수학', txt:'수학 주제 탐구 20% · 창의 논술 20%', d:'궁금한 주제를 수학으로 파고들고, 생각을 논리로 풀어 써요.'},
+      {s:'영어', txt:'관심 분야 영어 방송 발표 14% · 1인 팟캐스트 대본 14% · 받아쓰기 12%', d:'좋아하는 분야를 영어로 말하고, 혼자 말하는 방송 대본을 써요.'}
+    ]
+  },
+  {
+    id:'jd', name:'저동고', region:'경기 고양', source:'학교 공식',
+    url:'https://jeodong-h.goegy.kr/jeodong-h/na/ntt/selectNttInfo.do?bbsId=1205&mi=3140&nttSn=1192297',
+    note:'국어 비중이 60%로 가장 높아요. 정보 과목에서는 AI 분류 모델을 직접 만들어 봐요.',
+    ratios:{'국어':60,'수학':50,'영어':50},
+    subjects:['국어','수학','영어','정보'],
+    comps:['표현·발표','글쓰기·논술','탐구·분석','AI·디지털'],
+    lines:[
+      {s:'국어', txt:'사회 쟁점 논술 20% · 독서 나눔 10% · 논증 토론 10% · 독서일지 10% · 활동 포트폴리오 10%', d:'쟁점을 골라 논술하고, 토론과 독서 기록을 차곡차곡 모아요.'},
+      {s:'수학', txt:'복소수 신문 만들기 30% · 실생활 이차함수 탐구 20%', d:'배운 개념으로 신문을 만들고, 생활 속에서 함수를 찾아요.'},
+      {s:'영어', txt:'나의 강점 발표 20% · 로봇 관련 주장 글쓰기 20% · 학습일지 10%', d:'나를 소개하고, 로봇에 대한 내 주장을 영어로 써요.'},
+      {s:'정보', txt:'AI 분류 모델 개발·탐구 25%', d:'AI가 글을 어떻게 나누는지, 직접 모델을 만들어 봐요.'}
+    ]
+  },
+  {
+    id:'hn', name:'향남고', region:'경기 화성', source:'학교 공식',
+    url:'https://hyangnam-h.goehs.kr/hyangnam-h/na/ntt/selectNttInfo.do?bbsId=3413&mi=6772&nttSn=1258891',
+    note:'수학 수행평가가 60%로 가장 높아요. 과학탐구실험에서는 기후변화 자료를 분석해요.',
+    ratios:{'국어':40,'수학':60,'영어':40},
+    subjects:['국어','수학','영어','과학'],
+    comps:['글쓰기·논술','탐구·분석','표현·발표'],
+    lines:[
+      {s:'국어', txt:'공감 대화 설계 20% · 사회 쟁점 글쓰기 20%', d:'상대의 마음을 헤아리는 대화를 짜 보고, 사회 문제에 대한 글을 써요.'},
+      {s:'수학', txt:'개념별 문제 해결 14% · 주제 탐구 24% · 원리 적용과 해석 I·II 각 11%', d:'개념을 문제로 풀고, 궁금한 주제를 골라 깊이 탐구해요.'},
+      {s:'영어', txt:'창의적 영작 20% · 학습일지 20%', d:'내 생각을 영어 문장으로 새롭게 쓰고, 배운 점을 일지로 남겨요.'},
+      {s:'과학', txt:'기후변화 자료 분석 (과학탐구실험)', d:'여러 자료를 모아 기후변화의 흐름을 읽어요.'}
+    ]
+  },
+  {
+    id:'dm', name:'덕문고', region:'부산', source:'학교 공식',
+    url:'https://school.busanedu.net/duckmun-h/cm/cntnts/cntntsView.do?cntntsId=15535&mi=628785',
+    note:'영어는 일상 브이로그가 30%. 통합사회는 사회문제를 다큐멘터리로 기획해요.',
+    ratios:{'국어':40,'수학':40,'영어':40},
+    subjects:['국어','수학','영어','사회'],
+    comps:['표현·발표','글쓰기·논술','탐구·분석','창의·기획','공감·설득'],
+    lines:[
+      {s:'국어', txt:'논리적 글쓰기·설득 말하기 20% · 문학·작문 포트폴리오 20%', d:'근거를 세워 설득하는 글과 말, 그리고 한 학기의 문학·작문 기록.'},
+      {s:'수학', txt:'수학적 문제해결 20% · 실생활 탐구보고서 20%', d:'문제를 내 힘으로 풀고, 생활 속 수학을 보고서로 남겨요.'},
+      {s:'영어', txt:'일상 브이로그 30% · 영어 듣기 10%', d:'내 하루를 영어 브이로그로 만들고, 듣기도 함께 봐요.'},
+      {s:'사회', txt:'사회문제 탐구·다큐멘터리 기획 (통합사회)', d:'사회 문제 하나를 골라 다큐멘터리로 기획해요.'}
+    ]
+  },
+  {
+    id:'dj', name:'대전관저고', region:'대전', source:'학교 공식',
+    url:'https://gjhs.djsch.kr/boardCnts/list.do?boardID=58236&m=0201&s=gwanjeohs',
+    note:'국어는 현대시를 직접 쓰고 해설까지 달아요. 영어는 조언 편지와 발명품 소개.',
+    ratios:{'국어':30,'수학':40,'영어':40},
+    subjects:['국어','수학','영어'],
+    comps:['글쓰기·논술','창의·기획','탐구·분석','표현·발표'],
+    lines:[
+      {s:'국어', txt:'현대시 창작과 작품 해설 30%', d:'시를 직접 쓰고, 내 시를 풀어 쓰는 해설을 달아요.'},
+      {s:'수학', txt:'개념일지 20% · 부등식 해의 구조와 추론 20%', d:'배운 개념을 일지로 정리하고, 부등식의 해를 논리로 따져요.'},
+      {s:'영어', txt:'조언 편지 20% · 인류의 발명품 소개 20%', d:'누군가에게 조언하는 편지를 쓰고, 발명품을 소개해요.'}
+    ]
+  },
+  {
+    id:'is', name:'이사벨고', region:'부산', source:'학교 공식',
+    url:'https://school.busanedu.net/isabelle-h/cm/cntnts/cntntsView.do?cntntsId=16005&mi=647536',
+    note:'읽기·발표·글쓰기를 고루 봐요. 국어는 한 학기 한 권 읽기와 다양한 글 분석.',
+    ratios:{'국어':40,'수학':40,'영어':40},
+    subjects:['국어','수학','영어'],
+    comps:['표현·발표','글쓰기·논술','탐구·분석'],
+    lines:[
+      {s:'국어', txt:'한 학기 한 권 읽기 20% · 다양한 글 분석 20%', d:'한 학기에 책 한 권을 끝까지 읽고, 여러 갈래의 글을 따져 봐요.'},
+      {s:'수학', txt:'방정식·부등식 탐구 20% · 다항식·행렬 발표 20%', d:'식을 깊이 따지고, 배운 내용을 친구에게 발표해요.'},
+      {s:'영어', txt:'영어 요약·발표 20% · 질문 기반 포트폴리오 10% · 다문화 소통 글쓰기 10%', d:'읽은 글을 요약해 말하고, 내 질문으로 포트폴리오를 만들어요.'}
+    ]
+  },
+  {
+    id:'ds', name:'대성여고', region:'광주', source:'학교 공식 PDF',
+    url:'https://cic.jge.go.kr/xboard/board.php?keyset=&mode=downpost&number=28002&page=1&sCat=365&searchword=&tbnum=56',
+    note:'세 과목 모두 수행평가가 30%로 같은 비율. 듣기·독해일지·문학 감상이 들어 있어요.',
+    ratios:{'국어':30,'수학':30,'영어':30},
+    subjects:['국어','수학','영어'],
+    comps:['표현·발표','글쓰기·논술','탐구·분석'],
+    lines:[
+      {s:'국어', txt:'문학작품 분류·감상 15% · 사회 쟁점 설득 글쓰기 15%', d:'문학 작품을 갈래로 나눠 감상하고, 쟁점을 설득하는 글을 써요.'},
+      {s:'수학', txt:'항등식과 조립제법 15% · 이차함수 최댓값·최솟값 15%', d:'식을 활용해 문제를 풀고, 그래프로 최댓값·최솟값을 찾아요.'},
+      {s:'영어', txt:'영어 듣기 10% · 독해일지 발표 20%', d:'듣기 평가와 함께, 읽은 글을 일지로 정리해 발표해요.'}
+    ]
+  }
+];
+
+const RESOURCES = [
+  {org:'경기도교육청', year:'2025', title:'2025 경기 성취평가 표준화 평가도구 — 고등 7과목', desc:'공통국어·공통수학·공통영어·통합사회·통합과학·한국사·체육의 지필·수행평가 예시 자료(PDF).', subjects:['국어','수학','영어','사회','과학'], comps:['표현·발표','글쓰기·논술','탐구·분석'], url:'https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?nttSn=2332492', kind:'자료실'},
+  {org:'경기도교육청', year:'2025', title:'2025 경기 성취평가 표준화 평가도구 — 음악·미술·정보 등', desc:'음악·미술·정보·기술·가정·중국어·일본어·한문의 평가 예시 자료(PDF).', subjects:['정보','예체능·기타'], comps:['표현·발표','창의·기획'], url:'https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?mi=10&nttSn=2332493', kind:'자료실'},
+  {org:'경기도교육청', year:'2026', title:'2026 경기 성취평가 표준화 평가도구 — 문학·대수·영어Ⅰ', desc:'2026년 12월 6일 공개. 성취기준·성취수준에 근거한 정기시험과 수행평가 과제 개발 예시 자료.', subjects:['국어','수학','영어'], comps:['글쓰기·논술','탐구·분석'], url:'https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?mi=10961&nttSn=2384202', kind:'자료실'},
+  {org:'경기도교육청', year:'2026', title:'2026 경기 성취평가 표준화 평가도구 — 사회과', desc:'2026년 12월 6일 공개. 금융과 경제생활·윤리문제 탐구·기후변화와 지속가능한 세계·역사로 탐구하는 현대 세계.', subjects:['사회'], comps:['글쓰기·논술','탐구·분석'], url:'https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?mi=10961&nttSn=2384204', kind:'자료실'},
+  {org:'경기도교육청', year:'2026', title:'고등 19개 선택 과목 평가도구 개발·보급 (보도자료)', desc:'2026년 12월 3일 보도자료. 19개 선택 과목의 정기시험 문항과 수행평가 과제 개발 사례를 보급한다는 내용.', subjects:['국어','수학','영어','사회','과학','정보','예체능·기타'], comps:['글쓰기·논술','탐구·분석','AI·디지털'], url:'https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?mi=10102&nttSn=2383837', kind:'보도자료'},
+  {org:'경기도교육청', year:'2025', title:'논술형 길라잡이 (과목별 PDF)', desc:'국어·수학·영어·사회·과학·정보 등 과목별 쪽수 안내가 들어 있는 자료집.', subjects:['국어','수학','영어','사회','과학','정보','예체능·기타'], comps:['글쓰기·논술'], url:'https://www.goe.go.kr/resource/old/BBSMSTR_000000030136/BBS_202502250541481233.pdf', kind:'PDF'},
+  {org:'경기도교육청', year:'2025', title:'서·논술형 상세 문항 — 국어', desc:'평가 개요, 문항, 채점 기준, 예시 답안이 들어 있는 PDF.', subjects:['국어'], comps:['글쓰기·논술'], url:'https://www.goe.go.kr/resource/old/BBSMSTR_000000030136/BBS_202502250541478772.pdf', kind:'PDF'},
+  {org:'경기도교육청', year:'2025', title:'서·논술형 상세 문항 — 사회·윤리·역사·지리', desc:'평가 개요, 문항, 채점 기준, 예시 답안이 들어 있는 PDF.', subjects:['사회'], comps:['글쓰기·논술'], url:'https://www.goe.go.kr/resource/old/BBSMSTR_000000030136/BBS_202502250546498822.pdf', kind:'PDF'},
+  {org:'경기도교육청', year:'2025', title:'서·논술형 상세 문항 — 물리·화학·생명과학·지구과학', desc:'평가 개요, 문항, 채점 기준, 예시 답안이 들어 있는 PDF.', subjects:['과학'], comps:['글쓰기·논술'], url:'https://www.goe.go.kr/resource/old/BBSMSTR_000000030136/BBS_202502250546495451.pdf', kind:'PDF'},
+  {org:'한국교육과정평가원', year:'상시', title:'KICE 학생평가지원포털', desc:'수행평가 도구와 서·논술형 평가 도구를 학교급·과목·핵심역량별로 찾아볼 수 있어요. 일부 자료는 교사 회원만 열려요.', subjects:['전체'], comps:['표현·발표','글쓰기·논술','탐구·분석','AI·디지털'], url:'https://stas.moe.go.kr/cmn/main', kind:'포털'},
+  {org:'교육부·KERIS', year:'상시', title:'학교알리미', desc:'학교 이름으로 검색 → 학업성취사항 → 교과별 교수·학습 및 평가계획을 볼 수 있어요.', subjects:['전체'], comps:[], url:'https://www.schoolinfo.go.kr/', kind:'포털'},
+  {org:'쌤동네', year:'2015 개정', title:'5교과 수행평가 문항 자료집', desc:'국어·영어·수학·사회·과학 자료집(PDF). 로그인이 필요할 수 있어요.', subjects:['국어','영어','수학','사회','과학'], comps:['글쓰기·논술','표현·발표'], url:'https://www.teacherville.co.kr/aabb/contents/3863.edu', kind:'자료실'}
+];
+
+const F_SUBJ = ['전체','국어','수학','영어','사회','과학','정보','예체능·기타'];
+const F_COMP = ['전체','표현·발표','글쓰기·논술','탐구·분석','AI·디지털','창의·기획','공감·설득'];
+let fSubj = '전체', fComp = '전체';
+
+function buildFilters(){
+  $('#fSubject').innerHTML = F_SUBJ.map(v => '<button type="button" class="chip" data-v="' + esc(v) + '" aria-pressed="false">' + esc(v) + '</button>').join('');
+  $('#fComp').innerHTML = F_COMP.map(v => '<button type="button" class="chip" data-v="' + esc(v) + '" aria-pressed="false">' + esc(v) + '</button>').join('');
+  $$('#fSubject .chip').forEach(b => b.addEventListener('click', () => { fSubj = b.dataset.v; renderSchools(); }));
+  $$('#fComp .chip').forEach(b => b.addEventListener('click', () => { fComp = b.dataset.v; renderSchools(); }));
+}
+
+function schoolCardHtml(s){
+  const bars = Object.keys(s.ratios).map(k =>
+    '<div class="barrow"><span>' + esc(k) + '</span><div class="track"><i style="width:' + s.ratios[k] + '%"></i></div><b>' + s.ratios[k] + '%</b></div>'
+  ).join('');
+  const lines = s.lines.map(l =>
+    '<li class="tline"><span class="sj">' + esc(l.s) + '</span><p><span>' + esc(l.txt) + '</span><span class="tdesc">' + esc(l.d) + '</span></p></li>'
+  ).join('');
+  const tags = s.comps.map(c => '<span class="tag">' + esc(c) + '</span>').join('');
+  return '<article class="school card">'
+    + '<div class="sc-head"><h4>' + esc(s.name) + ' <span class="pill">' + esc(s.region) + '</span></h4><span class="pill ok">' + esc(s.source) + '</span></div>'
+    + '<p class="sc-note">' + esc(s.note) + '</p>'
+    + '<div class="bars">' + bars + '</div>'
+    + '<ul class="tlines">' + lines + '</ul>'
+    + '<div class="tagrow">' + tags + '</div>'
+    + '<a class="out-link" href="' + esc(s.url) + '" target="_blank" rel="noopener">평가계획 원문 보기 ↗</a>'
+    + '</article>';
+}
+
+function resCardHtml(r){
+  const tags = r.comps.map(c => '<span class="tag">' + esc(c) + '</span>').join('');
+  return '<article class="res card">'
+    + '<div class="res-top"><span class="pill ok">' + esc(r.org) + '</span><span class="pill">' + esc(r.year) + '</span><span class="pill">' + esc(r.kind) + '</span></div>'
+    + '<h4>' + esc(r.title) + '</h4>'
+    + '<p>' + esc(r.desc) + '</p>'
+    + (tags ? '<div class="tagrow">' + tags + '</div>' : '')
+    + '<a class="out-link" href="' + esc(r.url) + '" target="_blank" rel="noopener">자료 열기 ↗</a>'
+    + '</article>';
+}
+
+function renderSchools(){
+  $$('#fSubject .chip').forEach(b => { const on = b.dataset.v === fSubj; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  $$('#fComp .chip').forEach(b => { const on = b.dataset.v === fComp; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+
+  const sc = SCHOOLS.filter(s =>
+    (fSubj === '전체' || s.subjects.includes(fSubj)) &&
+    (fComp === '전체' || s.comps.includes(fComp))
+  );
+  const rc = RESOURCES.filter(r =>
+    (fSubj === '전체' || r.subjects.includes('전체') || r.subjects.includes(fSubj)) &&
+    (fComp === '전체' || r.comps.includes(fComp))
+  );
+  $('#fCount').textContent = '학교 사례 ' + sc.length + '곳 · 공식 자료 ' + rc.length + '개';
+  $('#schoolCards').innerHTML = sc.length ? sc.map(schoolCardHtml).join('')
+    : '<div class="card empty"><p><b>조건에 맞는 학교 사례가 없어요.</b></p><p class="muted small">과목이나 역량을 “전체”로 바꿔 보세요.</p></div>';
+  $('#resCards').innerHTML = rc.length ? rc.map(resCardHtml).join('')
+    : '<div class="card empty"><p><b>조건에 맞는 공식 자료가 없어요.</b></p><p class="muted small">과목이나 역량을 “전체”로 바꿔 보세요.</p></div>';
+}
+
+/* ────────── 4 · AI 자기점검 ────────── */
+const AI_CHECKS = [
+  '나의 생각을 먼저 메모한 뒤에 AI에 물었다.',
+  'AI가 준 내용이 사실인지 따로 찾아 확인했다.',
+  'AI 문장을 그대로 쓰지 않고 내 말투로 다시 썼다.',
+  '어떤 AI 도구를, 언제, 무엇에 썼는지 적었다.',
+  '내가 물어본 말(프롬프트)이나 대화 링크를 남겼다.',
+  '초안·메모·수정 과정을 버리지 않고 보관했다.',
+  '학교 안내문에서 AI 허용 범위를 다시 확인했다.',
+  '최종 글을 소리 내어 읽고 내 이야기인지 확인했다.'
+];
+let aiState = LS.get(K.ai, [false,false,false,false,false,false,false,false]);
+if(!Array.isArray(aiState) || aiState.length !== 8) aiState = [false,false,false,false,false,false,false,false];
+
+function buildAiChecks(){
+  $('#aiList').innerHTML = AI_CHECKS.map((c, i) =>
+    '<label class="checkline"><input type="checkbox" data-ai="' + i + '"' + (aiState[i] ? ' checked' : '') + '><span>' + esc(c) + '</span></label>'
+  ).join('');
+  $$('#aiList input[type=checkbox]').forEach(inp => inp.addEventListener('change', () => {
+    aiState[+inp.dataset.ai] = inp.checked;
+    LS.set(K.ai, aiState);
+    renderAiProgress();
+  }));
+  $('#aiReset').addEventListener('click', () => {
+    aiState = [false,false,false,false,false,false,false,false];
+    LS.set(K.ai, aiState);
+    buildAiChecks();
+    renderAiProgress();
+    toast('체크를 지웠어요.');
+  });
+  renderAiProgress();
+}
+function renderAiProgress(){
+  const n = aiState.filter(Boolean).length;
+  $('#aiProgress').textContent = n + ' / 8 확인';
+  $('#aiBar').style.width = Math.round(n / 8 * 100) + '%';
+}
+
+/* ────────── 초기화 ────────── */
+buildGuideTags();
+renderGuide();
+
+const savedDraft = LS.get(K.draft, '');
+if(typeof savedDraft === 'string' && savedDraft){ ta.value = savedDraft; }
+syncCount();
+
+const savedLast = LS.get(K.last, null);
+if(savedLast && savedLast.title){
+  lastRes = savedLast;
+  if(!lastRes.checklist) lastRes.checklist = [];
+  renderResult(lastRes);
+}
+
+buildFilters();
+renderSchools();
+buildAiChecks();
+renderBoard();
+renderSheet();
+
+setTab((location.hash || '#why').slice(1), {silent:true});
+
+})();
+</script>
+</body>
+</html>
