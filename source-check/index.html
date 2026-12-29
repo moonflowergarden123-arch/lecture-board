@@ -1,0 +1,1650 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1E4332">
+<title>탐구보고서 근거·출처 점검기 | 더콘텐츠스쿨 진학연구소 · 오현주 강사</title>
+<meta name="description" content="탐구보고서·수행평가 초안을 붙여넣으면 출처·인용 표시, 단정·과장 표현, 빈 문장, 숫자·통계 목록, AI 사용 명시 여부를 브라우저 안에서 바로 점검해 주는 무료 웹앱. 공식 출처 도감, AI 활용 명시 문장 생성기, A4 흑백 1쪽 점검표까지.">
+<meta property="og:title" content="탐구보고서 근거·출처 점검기 | 더콘텐츠스쿨 진학연구소">
+<meta property="og:description" content="붙여넣고 점검하기 · 공식 출처 도감 · AI 사용 명시 문장 2줄 · A4 흑백 1쪽 점검표">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231E4332'/><text x='50' y='70' font-size='54' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>검</text></svg>">
+<style>
+
+@font-face{font-family:'Paperlogy';font-weight:400;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-4Regular.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:500;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-5Medium.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:600;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-6SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:700;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-7Bold.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:800;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-8ExtraBold.woff2') format('woff2')}
+
+:root{
+  --bg:#FFFFFF; --paper:#FAF9F5; --paper2:#F3F1EA;
+  --ink:#14231C; --ink2:#37473D; --muted:#5C6B62;
+  --green:#1E4332; --green7:#163325; --green50:#E8F0EA; --green100:#CFDFD4;
+  --gold:#8A5A12; --gold6:#A05E12; --gold50:#FBF3E3; --gold100:#F6E7C8;
+  --red:#B42318; --red50:#FEF3F2; --red100:#F6D5D1;
+  --line:#E4E2DA; --line2:#CFCCC0;
+  --r:22px;
+  --shadow:0 1px 2px rgba(20,35,28,.04), 0 10px 28px rgba(20,35,28,.06);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Paperlogy',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  font-size:17px;line-height:1.65;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.03em}
+p{margin:0}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none;letter-spacing:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #6E9A80;outline-offset:2px}
+.small{font-size:13.5px}
+.muted{color:var(--muted)}
+.big{font-size:22px;font-weight:800;letter-spacing:-.02em}
+
+/* ── header ── */
+.site-head{background:#fff;border-bottom:1px solid var(--line)}
+.head-in{width:min(1000px,94vw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{flex:none;width:44px;height:44px;border-radius:14px;background:var(--green50);border:1px solid var(--green100);font-size:21px;display:grid;place-items:center}
+.brand-txt{display:flex;flex-direction:column;line-height:1.28;min-width:0}
+.brand-txt b{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.brand-txt small{font-size:12px;font-weight:600;color:var(--muted)}
+.head-tag{flex:none;font-size:12.5px;font-weight:700;color:var(--green);background:var(--green50);border:1px solid var(--green100);border-radius:999px;padding:4px 11px;white-space:nowrap}
+@media(min-width:760px){.brand-txt b{font-size:18px}.brand-txt small{font-size:13px}}
+
+/* ── tabs ── */
+.tabs{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.tabs-in{width:min(1000px,94vw);margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:9px 0}
+.tab{min-width:0;border:1px solid transparent;border-radius:999px;padding:10px 4px;font-size:13.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:background .15s,color .15s}
+.tab:nth-child(1),.tab:nth-child(2),.tab:nth-child(3){grid-column:span 2}
+.tab:nth-child(4),.tab:nth-child(5){grid-column:span 3}
+.tab:hover{background:var(--paper)}
+.tab.on{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(30,67,50,.22)}
+.tab .tnum{flex:none;width:19px;height:19px;border-radius:50%;background:var(--paper2);color:var(--muted);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.tab.on .tnum{background:#fff;color:var(--green)}
+.tab .sm{display:inline}
+.tab .lg{display:none}
+@media(min-width:760px){
+  .tabs-in{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .tab{grid-column:auto !important;font-size:15.5px;padding:12px 8px}
+  .tab .sm{display:none}
+  .tab .lg{display:inline}
+  .tab .tnum{width:22px;height:22px;font-size:12.5px}
+}
+
+/* ── layout ── */
+.wrap{width:min(1000px,94vw);margin:0 auto;padding:22px 0 44px}
+.panel{display:none}
+.panel.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel.on{animation:none}}
+.page-head{margin-bottom:16px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:var(--green);letter-spacing:.01em}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.page-head h1{margin:7px 0 8px;font-size:27px;font-weight:800;letter-spacing:-.035em}
+@media(min-width:760px){.page-head h1{font-size:36px}}
+.lead{font-size:16.5px;line-height:1.65;color:var(--ink2)}
+@media(min-width:760px){.lead{font-size:18px}}
+.sec{margin-top:28px}
+.sec-h{font-size:21px;font-weight:800;display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.sec-h em{font-style:normal;color:var(--gold)}
+.sec-h .count{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px;background:var(--green);color:#fff;font-size:13px;font-weight:800;padding:0 7px}
+.sec-sub-t{font-size:15px;color:var(--muted);margin:0 0 12px}
+.sec-sub{font-size:19px;font-weight:800;margin:26px 0 4px;display:flex;align-items:center;gap:7px}
+
+/* ── common ── */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+@media(max-width:520px){.card{padding:18px 16px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:14px;padding:11px 18px;font-size:16px;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s,transform .06s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(30,67,50,.22)}
+.btn.primary:hover{background:var(--green7)}
+.btn.line{border:1.5px solid var(--line2);background:#fff;color:var(--ink2)}
+.btn.line:hover{border-color:var(--green);color:var(--green)}
+.btn.line.danger:hover{border-color:var(--red);color:var(--red)}
+.btn.line.armed{border-color:var(--red);color:var(--red);background:var(--red50)}
+.btn.small{min-height:40px;padding:7px 13px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.6;cursor:default;box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:8px 15px;font-size:15px;font-weight:700;color:var(--ink2);transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--green);color:var(--green)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.chip.on:hover{color:#fff}
+.badge{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.badge.green{background:var(--green50);color:var(--green)}
+.badge.gold{background:var(--gold50);color:var(--gold)}
+.badge.red{background:var(--red50);color:var(--red)}
+.checkline{display:flex;align-items:flex-start;gap:10px;padding:9px 1px;font-size:15.5px;line-height:1.5;cursor:pointer}
+.checkline input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--green)}
+.out-link{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;font-weight:800;font-size:14.5px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.out-link:hover{color:var(--green7)}
+
+/* ── tab1 ── */
+.news-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.news h2{font-size:21px;font-weight:800;margin-bottom:10px}
+.news-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.news-list li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px 15px}
+.news-list b{display:block;font-size:16.5px;font-weight:800}
+.news-list span{display:block;font-size:15px;color:var(--ink2);margin-top:2px}
+.news-note{font-size:14.5px;color:var(--muted);margin-top:12px}
+.guide-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.guide-tags{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gtag{display:flex;align-items:center;gap:8px;min-height:54px;text-align:left;border:1.5px solid var(--line2);border-radius:14px;padding:9px 11px;background:#fff;font-weight:700;font-size:15px;line-height:1.25;transition:background .15s,border-color .15s,color .15s}
+.gtag:hover{border-color:var(--green);color:var(--green)}
+.gtag .gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green50);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:13px}
+.gtag.on{background:var(--green);border-color:var(--green);color:#fff}
+.gtag.on .gn{background:#fff;color:var(--green)}
+.gtag.done .gn{background:var(--green);color:#fff}
+.gtag.on.done .gn{background:#fff;color:var(--green)}
+.sample{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 17px;font-size:15.5px;line-height:1.95;margin-top:12px}
+.sample p{margin:0 0 9px}
+.sample p:last-child{margin-bottom:0}
+.s-title{font-weight:800;font-size:16px}
+.hl{border-radius:6px;padding:1px 3px;background:#FFF1BF;box-shadow:inset 0 -0.45em 0 rgba(224,160,64,.28);cursor:pointer;transition:background .15s,color .15s}
+.hl.done{background:#E3EFE6}
+.hl.sel{background:var(--green);color:#fff;box-shadow:none}
+.hn{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--green);border:1.5px solid var(--green);font-size:11px;font-weight:800;margin-right:4px;vertical-align:1px}
+.hl.done .hn{background:var(--green);color:#fff}
+.hl.sel .hn{background:#fff;color:var(--green);border-color:#fff}
+.guide-exp{border:1.5px solid var(--green);border-radius:18px;padding:16px 16px;margin-top:12px;background:#fff}
+.ge-head{display:flex;align-items:center;gap:9px}
+.ge-num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.ge-head h3{font-size:19px;font-weight:800}
+.ge-q{font-size:16px;font-weight:700;margin-top:8px}
+.ge-tip{font-size:15.5px;color:var(--ink2);margin-top:6px}
+.ge-gain{font-size:15px;font-weight:700;color:var(--green);background:var(--green50);border-radius:12px;padding:9px 12px;margin-top:10px}
+.guide-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.next-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;padding:18px;border-radius:20px;background:var(--green50);border:1px solid var(--green100)}
+.next-cta p{font-size:17px;font-weight:800;color:var(--green)}
+
+/* ── tab2 ── */
+.field-label{display:block;font-weight:800;font-size:16.5px}
+.notice-input{width:100%;min-height:210px;resize:vertical;border:1.5px solid var(--line2);border-radius:16px;padding:14px 15px;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:var(--paper);margin-top:8px}
+.notice-input:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(30,67,50,.12)}
+.rowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2)}
+.ex-label{flex:none;font-size:13.5px;font-weight:700;color:var(--muted);margin-right:2px}
+.exbtn{font-size:14px;min-height:42px;padding:8px 14px;background:var(--gold50);border-color:var(--gold100);color:var(--gold)}
+.exbtn:hover{border-color:var(--gold6);color:var(--gold6)}
+#result{scroll-margin-top:130px}
+.res-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.res-title{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.dday{flex:none;min-width:98px;text-align:center;border-radius:18px;padding:11px 10px;border:1.5px solid var(--line2);display:flex;flex-direction:column;gap:2px;background:var(--paper)}
+.dday b{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.dday span{font-size:12px;font-weight:600;color:var(--muted)}
+.dday.far{background:var(--green50);border-color:var(--green100);color:var(--green)}
+.dday.soon{background:var(--gold50);border-color:var(--gold100);color:var(--gold)}
+.dday.today{background:var(--red50);border-color:var(--red100);color:var(--red)}
+.dday.past{background:var(--paper2);border-color:var(--line2);color:var(--muted)}
+.dday.done{background:var(--green50);border-color:var(--green100);color:var(--green)}
+@media(max-width:480px){.res-head{align-items:flex-start}.dday{min-width:84px;padding:10px 8px}.dday b{font-size:21px}.res-title{font-size:21px}}
+.tiles{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border:1px solid var(--line);border-radius:18px;padding:14px 15px;background:#fff;min-width:0}
+.tile.ok{border-color:var(--green100);background:#FCFDFB}
+.tile.miss{border-color:var(--gold100);background:#FFFCF5}
+.tile-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tn{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--green50);color:var(--green)}
+.tile.miss .tn{background:var(--gold50);color:var(--gold)}
+.tile-h b{font-size:15.5px}
+.tstat{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tile.ok .tstat{color:var(--green)}
+.tile.miss .tstat{color:var(--gold)}
+.tile-b{font-size:15.5px;line-height:1.55}
+.tile-b .dim{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.tile-b ul{list-style:none;margin:0;padding:0}
+.tile-b li{margin:3px 0;font-size:14.5px;line-height:1.5}
+.verdict{display:inline-block;border-radius:999px;padding:3px 11px;font-size:13.5px;font-weight:800}
+.verdict.ok{background:var(--green50);color:var(--green)}
+.verdict.part{background:var(--gold50);color:var(--gold)}
+.verdict.no{background:var(--red50);color:var(--red)}
+.verdict.warn{background:var(--gold50);color:var(--gold)}
+.verdict.none{background:var(--paper2);color:var(--muted)}
+.check-card{margin-top:12px}
+.check-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:2px}
+.check-head h3{font-size:18px;font-weight:800}
+.res-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.sec-head-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.board{display:grid;gap:10px;margin-top:12px}
+.bcard{border:1px solid var(--line);border-radius:18px;padding:15px 16px;background:#fff}
+.bcard.is-done{background:var(--green50);border-color:var(--green100)}
+.bc-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bc-main{flex:1;min-width:140px}
+.bc-main h4{font-size:17px;font-weight:800;line-height:1.35}
+.bc-btns{display:flex;gap:6px;flex-wrap:wrap}
+.bc-det{margin-top:10px;border-top:1px dashed var(--line2);padding-top:6px}
+.bc-det summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--ink2);min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
+.bc-det summary::-webkit-details-marker{display:none}
+.bc-det summary::after{content:'펼치기 ▾';margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:700}
+.bc-det[open] summary::after{content:'접기 ▴'}
+.bc-det summary b{color:var(--green)}
+.empty{text-align:center;padding:26px 18px}
+.empty p+p{margin-top:4px}
+
+/* ── tab3 ── */
+.fblock{margin-top:2px}
+.flabel{font-size:13.5px;font-weight:800;color:var(--muted);margin:14px 0 8px}
+.fcount{font-size:14px;color:var(--muted);margin-top:12px}
+.school-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:780px){.school-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.school{padding:18px 17px;min-width:0}
+.sc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.sc-head h4{font-size:20px;font-weight:800}
+.sc-head .pill{margin-left:4px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:var(--paper2);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--green50);color:var(--green)}
+.sc-note{font-size:15px;color:var(--ink2);margin:6px 0 10px}
+.bars{display:grid;gap:6px;margin:8px 0 12px}
+.barrow{display:grid;grid-template-columns:42px 1fr 46px;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+.track{height:10px;border-radius:999px;background:var(--paper2);overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--green)}
+.barrow b{text-align:right;font-size:14px}
+.tlines{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tline{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.55}
+.sj{flex:none;min-width:40px;text-align:center;border-radius:8px;background:var(--green50);color:var(--green);font-size:12.5px;font-weight:800;padding:2px 5px;margin-top:1px}
+.tline p{color:var(--ink2);min-width:0}
+.tline .tdesc{display:block;font-size:13.5px;color:var(--muted)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;background:var(--gold50);color:var(--gold)}
+.res-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:780px){.res-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res{padding:17px 16px;min-width:0}
+.res-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.res h4{font-size:17.5px;font-weight:800;line-height:1.35}
+.res p{font-size:14.5px;color:var(--ink2);margin-top:5px}
+.res .out-link{margin-top:8px;font-size:14px}
+.note-box{margin-top:14px;border-left:4px solid var(--gold);background:var(--gold50);border-radius:0 14px 14px 0;padding:13px 15px;font-size:14.5px;color:var(--ink2)}
+.note-box a{font-weight:800;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+
+/* ── tab4 ── */
+.cmp{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:720px){.cmp{grid-template-columns:1fr 1fr}}
+.cmp-col{border-radius:20px;padding:18px 17px;border:1.5px solid;min-width:0}
+.cmp-col.ok{background:#FBFDFB;border-color:var(--green100)}
+.cmp-col.no{background:#FFFBFB;border-color:var(--red100)}
+.cmp-col h3{font-size:18.5px;font-weight:800;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.cmp-col.ok h3{color:var(--green)}
+.cmp-col.no h3{color:var(--red)}
+.cmp-col ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.cmp-col li{display:flex;gap:8px;font-size:15px;line-height:1.55}
+.cmp-col li::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;margin-top:8px}
+.cmp-col.ok li::before{background:var(--green)}
+.cmp-col.no li::before{background:var(--red)}
+.cmp-note{font-size:13.5px;color:var(--muted);margin-top:10px}
+.callout{border-left:4px solid var(--gold);background:var(--gold50);border-radius:0 14px 14px 0;padding:13px 15px;font-size:15px;color:var(--ink2)}
+.callout.green{border-left-color:var(--green);background:var(--green50)}
+.callout b{color:var(--ink)}
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.rec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:14px;line-height:1.45}
+.rec b{display:block;font-size:12.5px;color:var(--muted);margin-bottom:1px}
+.quote{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:10px}
+.pbar{height:8px;border-radius:999px;background:var(--paper2);overflow:hidden;margin:6px 0 6px}
+.pbar i{display:block;height:100%;background:var(--green)}
+.ai-card+.ai-card{margin-top:12px}
+
+/* ── tab5 ── */
+.print-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.print-note{font-size:14px;color:var(--muted);margin-top:10px}
+.sheet-scroll{overflow-x:auto;margin-top:16px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+#sheet{background:#fff;color:#000;border:1px solid #111;border-radius:6px;padding:26px 24px;min-width:660px;max-width:820px;margin:0 auto;font-size:13.5px;line-height:1.5}
+@media(max-width:700px){#sheet{zoom:.6}}
+@media(max-width:430px){#sheet{zoom:.5}}
+.sh-top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:10px;gap:12px}
+.sh-kicker{font-size:11px;font-weight:700;letter-spacing:.02em}
+.sh-title{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+.sh-date{font-size:12px;white-space:nowrap}
+.sh-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}
+.sh-table th,.sh-table td{border:1px solid #000;padding:6px 7px;text-align:left;vertical-align:top}
+.sh-table th{font-weight:800;white-space:nowrap}
+.sh-table td.t-name{min-width:140px}
+.sh-table .t-note{display:block;font-size:11px;color:#333}
+.sh-table .t-dd,.sh-table .t-chk{text-align:center;white-space:nowrap}
+.sh-table td:nth-child(5),.sh-table td:nth-child(3){white-space:nowrap}
+.sh-table .t-chk{font-size:15px}
+.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.sh-box{border:1px solid #000;padding:10px 12px}
+.sh-box h3{font-size:14px;font-weight:800;margin-bottom:4px}
+.sh-check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:12.5px}
+.sh-check li{white-space:nowrap}
+.sh-line{font-size:12.5px;margin-top:8px;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.sh-line i{flex:1;border-bottom:1px solid #000;height:1em;min-width:40px}
+.sh-foot{margin-top:12px;border-top:1px solid #000;padding-top:8px;font-size:11px}
+
+/* ── footer / toast ── */
+.site-foot{border-top:1px solid var(--line);background:var(--paper);padding:22px 0 30px;margin-top:10px}
+.foot-in{width:min(1000px,94vw);margin:0 auto;display:grid;gap:5px}
+.foot-in b{font-size:15px}
+.site-foot .small{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--green);color:#fff;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:700;box-shadow:0 8px 24px rgba(20,35,28,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── print ── */
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff !important}
+  .site-head,.tabs,.site-foot,.toast,.no-print,.page-head{display:none !important}
+  .wrap{width:auto !important;margin:0 !important;padding:0 !important}
+  .panel{display:none !important}
+  #panel-print{display:block !important}
+  .sheet-scroll{overflow:visible !important;margin:0 !important;padding:0 !important}
+  #sheet{min-width:0 !important;width:auto !important;max-width:none !important;border:0 !important;border-radius:0 !important;padding:0 !important;margin:0 !important;box-shadow:none !important;zoom:1 !important;font-size:11.5px}
+  .sh-title{font-size:19px}
+  .sh-box{break-inside:avoid}
+  .sh-table tr{break-inside:avoid}
+}
+
+
+/* ── source-check additions ── */
+.buddy-bar{background:var(--green50);border-bottom:1px solid var(--green100)}
+.buddy-in{width:min(1000px,94vw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px 10px;padding:7px 0;flex-wrap:wrap}
+.buddy-in span{font-size:13px;font-weight:700;color:var(--green)}
+.buddy-link{display:inline-flex;align-items:center;min-height:34px;font-size:14px;font-weight:800;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.buddy-link:hover{color:var(--green7)}
+.buddy-in .buddy-links{display:flex;gap:2px 14px;flex-wrap:wrap;align-items:center}
+.buddy-in .buddy-links .buddy-link{min-height:32px}
+.buddy-card{margin-top:22px;display:grid;gap:10px;padding:16px 18px;border-radius:20px;border:1.5px dashed var(--green100);background:#fff}
+@media(min-width:760px){.buddy-card{grid-template-columns:1fr 1fr}}
+.buddy-card .bc-lead{grid-column:1/-1;font-size:15.5px;font-weight:800;color:var(--ink2)}
+.buddy-go{display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--green100);border-radius:16px;padding:13px 15px;background:var(--green50);text-decoration:none;min-height:66px;transition:border-color .15s,background .15s;min-width:0}
+.buddy-go:hover{border-color:var(--green);background:#fff}
+.buddy-go b{font-size:16.5px;font-weight:800;color:var(--green);display:flex;align-items:center;gap:6px}
+.buddy-go span{font-size:13.5px;color:var(--ink2);line-height:1.45}
+.linkbtn{display:inline-flex;align-items:center;gap:3px;min-height:38px;font-size:14px;font-weight:800;color:var(--green);text-decoration:underline;text-underline-offset:3px;padding:0 2px}
+.linkbtn:hover{color:var(--green7)}
+
+/* tab1 */
+.steps3{display:grid;gap:8px;margin-top:10px}
+@media(min-width:760px){.steps3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step3{border:1px solid var(--line);border-radius:16px;padding:13px 15px;background:var(--paper);min-width:0;display:flex;flex-direction:column}
+.step3 b{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:800}
+.step3 b i{font-style:normal;flex:none;width:23px;height:23px;border-radius:50%;background:var(--green);color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center}
+.step3 p{font-size:14.5px;color:var(--ink2);margin-top:5px;line-height:1.5}
+.step3 .linkbtn{margin-top:auto;align-self:flex-start}
+.src-note{font-size:14px;color:var(--muted);line-height:1.55}
+
+/* tab2 */
+.tinp{width:100%;border:1.5px solid var(--line2);border-radius:13px;padding:11px 13px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink);margin-top:6px}
+.tinp:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(30,67,50,.12)}
+.notice-input{min-height:220px}
+.privacy-line{margin-top:12px;font-size:13.5px;color:var(--muted);line-height:1.55;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.stale-note{margin-top:10px;font-size:14px;font-weight:700;color:var(--gold);background:var(--gold50);border:1px solid var(--gold100);border-radius:12px;padding:9px 12px}
+.tile.bad{border-color:var(--red100);background:#FFFBFB}
+.tile.bad .tn{background:var(--red50);color:var(--red)}
+.tile.bad .tstat{color:var(--red)}
+.tile-b .tl{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.tile-b .tl b{color:var(--ink2)}
+.mark-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:2px 0 10px}
+.ml{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.ml i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.1)}
+.ml.over i{background:#F8CBC5}.ml.src i{background:#BFE3CC}.ml.num i{background:#C9DCF7}.ml.vague i{background:#FFE9A8}
+.mark-text{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px 16px;font-size:15.5px;line-height:2.0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:540px;overflow-y:auto}
+.mk-over{background:#F8CBC5;border-radius:5px;padding:1px 3px;box-shadow:inset 0 -0.35em 0 rgba(180,35,24,.14)}
+.mk-src{background:#BFE3CC;border-radius:5px;padding:1px 3px}
+.mk-num{background:#C9DCF7;border-radius:5px;padding:1px 3px}
+.mk-vague{background:#FFE9A8;border-radius:5px;padding:1px 3px}
+.olist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.oitem{border:1px solid var(--red100);background:#FFFCFB;border-radius:14px;padding:11px 13px}
+.oitem.gold{border-color:var(--gold100);background:#FFFDF7}
+.ow{display:inline-block;font-size:13.5px;font-weight:800;color:var(--red);background:var(--red50);border-radius:999px;padding:2px 10px;margin-bottom:4px}
+.oitem.gold .ow{color:var(--gold);background:var(--gold50)}
+.oitem p{font-size:14.5px;color:var(--ink2);line-height:1.55}
+.oitem .otip{display:block;font-size:13.5px;color:var(--muted);margin-top:3px;font-weight:600}
+.numlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.numrow{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:13px;padding:9px 11px;background:#fff;cursor:pointer;font-size:14.5px;line-height:1.5}
+.numrow input{flex:none;width:21px;height:21px;margin:1px 0 0;accent-color:var(--green)}
+.numrow .nbody{flex:1;min-width:0}
+.numrow .ntop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.numrow .ntok{font-weight:800;color:#1F4E8C;background:#E3ECFB;border-radius:7px;padding:1px 7px;font-size:14px}
+.numrow .nk{font-size:11.5px;font-weight:800;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.numrow .ntxt{display:block;color:var(--ink2);margin-top:3px;font-size:13.5px;line-height:1.5}
+.numrow.done{background:var(--green50);border-color:var(--green100)}
+.numrow.done .ntxt{color:var(--muted);text-decoration:line-through}
+.numprog{font-size:13.5px;font-weight:700;color:var(--muted);margin-top:8px}
+.found{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fchip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;font-size:12.5px;font-weight:700;padding:3px 10px;background:var(--green50);color:var(--green);border:1px solid var(--green100);max-width:100%;overflow-wrap:anywhere}
+.fchip em{font-style:normal;font-size:11px;color:var(--muted);font-weight:700;white-space:nowrap}
+.fgrp{margin-top:8px}
+.fgrp>b{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:2px}
+.aires{border:1px solid var(--green100);background:#FCFDFB;border-radius:14px;padding:11px 13px;font-size:14.5px;color:var(--ink2);line-height:1.55;margin-top:10px}
+.aires.warn{border-color:var(--gold100);background:#FFFCF5}
+
+/* tab3 */
+.srcgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:760px){.srcgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.srccard{border:1px solid var(--line);border-radius:18px;padding:15px 16px;background:#fff;min-width:0;display:flex;flex-direction:column}
+.sc-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.srccard h3{font-size:17.5px;font-weight:800;line-height:1.35}
+.sc-desc{font-size:14px;color:var(--ink2);margin-top:3px;line-height:1.5}
+.sc-when{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.5}
+.sc-when b{color:var(--green);font-weight:800}
+.sc-ex{font-size:12.5px;color:var(--ink2);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.5;word-break:break-all}
+.sc-ex b{display:block;font-size:11.5px;color:var(--muted);font-weight:800;margin-bottom:1px}
+.sc-go{margin-top:auto;padding-top:8px}
+.sc-go a{display:inline-flex;align-items:center;min-height:38px;font-size:14px;font-weight:800;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.sc-go a:hover{color:var(--green7)}
+.src-count{font-size:13.5px;color:var(--muted);margin-top:8px}
+.warnlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.warnitem{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:var(--paper)}
+.warnitem b{font-size:15.5px;font-weight:800}
+.warnitem p{font-size:14px;color:var(--ink2);margin-top:3px;line-height:1.5}
+.warnitem .wgood{display:block;font-size:13.5px;color:var(--green);font-weight:700;margin-top:4px;line-height:1.5}
+.cite-form{margin-top:4px}
+
+/* tab4 */
+.cite-out{display:grid;gap:8px;margin-top:10px}
+.cite-line{background:var(--green50);border:1px solid var(--green100);border-radius:14px;padding:13px 15px;font-size:16px;line-height:1.65;font-weight:500;word-break:keep-all}
+.cite-num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:800;margin-right:6px;vertical-align:1px}
+.cite-note{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.55}
+.rule-quote{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.6;color:var(--ink2);margin-top:10px}
+.rule-quote b{color:var(--ink)}
+
+/* tab5 print sheet ── all black on white */
+.sh-who{display:flex;gap:12px;font-size:11.5px;margin-top:8px;white-space:nowrap;align-items:baseline}
+.sh-who i{flex:1;border-bottom:1px solid #000;height:1em;min-width:50px;display:inline-block}
+.sh-sec{margin-top:11px}
+.sh-sec h3{font-size:13.5px;font-weight:800;margin-bottom:4px}
+.sh-ref{font-size:10.5px;font-weight:600;color:#222}
+.sh-check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:11.5px;line-height:1.55}
+.sh-check li{display:flex;gap:5px;align-items:baseline}
+.sh-check li b{flex:none;font-size:10.5px;font-weight:800;white-space:nowrap}
+.sh-numtable{width:100%;border-collapse:collapse;margin-top:6px;font-size:11px;line-height:1.4}
+.sh-numtable th,.sh-numtable td{border:1px solid #000;padding:4px 6px;text-align:left;vertical-align:top}
+.sh-numtable th{font-weight:800;background:#fff}
+.sh-numtable td.c-num{font-weight:800;white-space:nowrap;width:62px}
+.sh-numtable td.c-chk{width:44px;text-align:center;white-space:nowrap;font-size:12px}
+.sh-numtable td.c-src{width:112px}
+.sh-numtable td.c-sent{color:#222}
+.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:11px}
+.sh-box{border:1px solid #000;padding:9px 11px}
+.sh-box h3{font-size:13px;font-weight:800;margin-bottom:4px}
+.sh-line{font-size:11.5px;margin-top:7px;display:flex;align-items:baseline;gap:6px}
+.sh-line b{flex:none;font-weight:800}
+.sh-line span{flex:1;border-bottom:1px solid #000;min-height:1.1em;display:inline-block}
+.sh-think p{font-size:11px;font-weight:700;margin-top:6px}
+.sh-think p b{margin-right:3px}
+.sh-think i.sh-ul{display:block;border-bottom:1px solid #000;height:1.05em;margin-top:2px}
+.sh-foot{margin-top:11px;border-top:1px solid #000;padding-top:6px;font-size:10.5px;line-height:1.5}
+.sh-empty{font-size:11px;color:#333}
+
+@media print{
+  .buddy-bar{display:none !important}
+  .sh-check li,.sh-line,.sh-think p,.sh-box{break-inside:avoid}
+  .sh-numtable tr{break-inside:avoid}
+}
+
+@media print{
+  #sheet{font-size:14px;line-height:1.55}
+  .sh-title{font-size:24px}
+  .sh-kicker{font-size:12px}
+  .sh-date{font-size:12.5px}
+  .sh-who{font-size:12.5px;margin-top:10px}
+  .sh-sec{margin-top:14px}
+  .sh-sec h3{font-size:15.5px;margin-bottom:5px}
+  .sh-ref{font-size:11.5px}
+  .sh-check{font-size:13px;gap:3px 14px;line-height:1.6}
+  .sh-check li b{font-size:11.5px}
+  .sh-numtable{font-size:12.5px;line-height:1.45;margin-top:7px}
+  .sh-numtable th,.sh-numtable td{padding:6px 7px}
+  .sh-numtable td.c-num{width:74px}
+  .sh-numtable td.c-src{width:130px}
+  .sh-numtable td.c-chk{width:50px;font-size:14px}
+  .sh-two{gap:14px;margin-top:14px}
+  .sh-box{padding:12px 14px}
+  .sh-box h3{font-size:14.5px;margin-bottom:6px}
+  .sh-line{font-size:13px;margin-top:10px}
+  .sh-think p{font-size:12.5px;margin-top:9px}
+  .sh-foot{font-size:11.5px;margin-top:14px;padding-top:8px}
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="head-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🔎</span>
+      <span class="brand-txt">
+        <b>탐구보고서 근거·출처 점검기</b>
+        <small>더콘텐츠스쿨 진학연구소 · 오현주 강사</small>
+      </span>
+    </div>
+    <span class="head-tag">무료 · 무설치</span>
+  </div>
+</header>
+
+<div class="buddy-bar">
+  <div class="buddy-in">
+    <span>👯 짝꿍 앱 3종 세트 · 수행평가·정기시험까지</span>
+    <span class="buddy-links">
+      <a class="buddy-link" href="../performance-eval/">① 수행평가 해부기 →</a>
+      <a class="buddy-link" href="../regular-exam/">② 정기시험 해부기 →</a>
+    </span>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="주제 탭">
+  <div class="tabs-in" role="tablist">
+    <button class="tab" type="button" role="tab" id="tab-why" data-tab="why" aria-controls="panel-why" aria-selected="true">
+      <span class="tnum">1</span><span class="tt"><span class="lg">왜 근거 점검인가</span><span class="sm">왜 점검</span></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-check" data-tab="check" aria-controls="panel-check" aria-selected="false">
+      <span class="tnum">2</span><span class="tt"><span class="lg">내 보고서 점검기</span><span class="sm">보고서 점검</span></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-sources" data-tab="sources" aria-controls="panel-sources" aria-selected="false">
+      <span class="tnum">3</span><span class="tt"><span class="lg">공식 출처 도감</span><span class="sm">출처 도감</span></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-cite" data-tab="cite" aria-controls="panel-cite" aria-selected="false">
+      <span class="tnum">4</span><span class="tt"><span class="lg">AI 사용 명시 문장</span><span class="sm">AI 명시</span></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-print" data-tab="print" aria-controls="panel-print" aria-selected="false">
+      <span class="tnum">5</span><span class="tt"><span class="lg">A4 1쪽 점검표</span><span class="sm">A4 점검표</span></span>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ═════════ 1 · 왜 근거 점검인가 ═════════ -->
+  <section class="panel on" id="panel-why" role="tabpanel" aria-labelledby="tab-why">
+    <div class="page-head">
+      <span class="eyebrow">1 · 왜 근거 점검인가</span>
+      <h1>AI가 쓴 문장이 그럴듯해도,<br>그 근거가 맞다는 뜻은 아니에요</h1>
+      <p class="lead">법률 AI ‘슈퍼로이어’는 AI가 인용한 판례·법령이 실제로 맞는지 스스로 다시 검증합니다. 탐구보고서도 똑같아요. 제출 전에 문장마다 “진짜 그 출처에 그 말이 있나?”를 한 번 더 확인해야 합니다.</p>
+    </div>
+
+    <div class="card news">
+      <div class="news-top">
+        <span class="badge green">3줄로 이해하기</span>
+        <span class="muted small">인용 적절성 자체 평가 → 탐구보고서 근거 점검</span>
+      </div>
+      <h2>슈퍼로이어의 원리를<br>탐구보고서에 옮기면</h2>
+      <ul class="news-list">
+        <li>
+          <b>① AI는 빠르게 쓰지만, 인용이 맞는지는 다시 봐야 해요</b>
+          <span>슈퍼로이어는 서면 초안을 만든 뒤, AI가 인용한 판례와 법령이 실제로 있는지 다시 검증하고 원문 링크를 함께 붙입니다.</span>
+        </li>
+        <li>
+          <b>② AI가 쓴 문장은 매끄러워도 출처·숫자·인용이 틀릴 수 있어요</b>
+          <span>AI는 ‘그럴듯한 다음 문장’을 만들 뿐, 국가통계포털 통계가 정말 그 숫자인지, 그 책에 정말 그 문장이 있는지 확인하지 않습니다.</span>
+        </li>
+        <li>
+          <b>③ 그래서 제출 전에 내가 다시 확인해요 — 출처 검증과 내 선택</b>
+          <span>이 도구는 보고서의 출처 표시·단정 표현·빈 문장·숫자·AI 명시 문장을 한 번에 훑어 주고, 원문 대조는 내가 직접 할 수 있게 목록으로 뽑아 줍니다.</span>
+        </li>
+      </ul>
+      <p class="news-note">이 도구는 자동 규칙 기반 사전 점검기이며, 학교 평가 결과나 표절·AI 사용 여부를 최종 판정하지 않습니다. 최종 판단은 선생님과 학교 기준에 따라요.</p>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="news-top">
+        <span class="badge green">신언서판 身·言·書·判</span>
+        <span class="muted small">찾고 · 읽고 · 쓰고 · 말하는 힘 위에 ‘判’을 얹기</span>
+      </div>
+      <h2>옛 기준 네 가지에, 오늘의 ‘判’을 얹습니다</h2>
+      <p class="muted" style="margin-top:4px;font-size:15px">신언서판은 옛날 관리의 네 가지 기준이에요 — 몸(身), 말(言), 글(書), 판단(判). 찾고·읽고·쓰고·말하는 힘 위에, 출처 검증과 내 선택이라는 ‘判’이 오늘의 핵심이에요.</p>
+      <div class="sxp-grid">
+        <div class="sxp"><div class="sx"><b>身</b><h4>건강·태도</h4></div><p>탐구는 체력 싸움이에요. 자료를 찾고 읽을 수 있는 시간과 자세.</p><em>내가: 자료 찾기 전 25분 타이머</em></div>
+        <div class="sxp"><div class="sx"><b>言</b><h4>말</h4></div><p>설명할 수 있어야 안다고 봐요. 내 결론을 친구에게 말하듯 풀어 보기.</p><em>내가: 결론을 3문장으로 말해 보기</em></div>
+        <div class="sxp"><div class="sx"><b>書</b><h4>글</h4></div><p>내 생각을 문장으로 완성하는 힘. 보고서의 뼈대가 이 힘이에요.</p><em>내가: 숫자·출처 있는 문장으로 쓰기</em></div>
+        <div class="sxp"><div class="sx"><b>判</b><h4>판단 · 출처 검증과 내 선택</h4></div><p>AI가 준 문장과 출처가 맞는지 스스로 따지고, 내 것으로 고르는 힘. 오늘 이 탭이 ‘判’이에요.</p><em>내가: 2번 탭에서 내 보고서 점검하기</em></div>
+      </div>
+      <p class="callout green" style="margin-top:12px">AI는 답을 빨리 알려 주지만, ‘내 탐구’에 책임지는 사람은 나예요. <b>출처를 확인하고(判), 내 말로 다시 쓰는 것</b>이 오늘의 목표입니다.</p>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="news-top"><span class="badge green">이 도구의 범위</span></div>
+      <h2>이 도구가 하는 것 / 하지 않는 것</h2>
+      <div class="cmp">
+        <div class="cmp-col ok">
+          <h3>✅ 하는 것</h3>
+          <ul>
+            <li>붙여넣은 글에서 출처 표시·단정 표현·빈 문장·숫자·AI 명시 문장을 규칙으로 찾아 목록으로 보여 줍니다.</li>
+            <li>믿을 만한 공식 출처 도감과 인용 예시, AI 사용 명시 문장 틀을 제공합니다.</li>
+            <li>A4 흑백 1쪽 점검표로 인쇄·PDF 저장합니다.</li>
+            <li>모든 처리는 내 브라우저 안에서만 합니다(서버 전송 0).</li>
+          </ul>
+        </div>
+        <div class="cmp-col no">
+          <h3>🚫 하지 않는 것</h3>
+          <ul>
+            <li>표절 여부, AI 작성 여부, 학교 평가 결과를 판정하지 않습니다.</li>
+            <li>붙여넣은 글을 어디로도 보내지 않고, AI 학습에도 쓰지 않습니다.</li>
+            <li>학생 이름·학교 이름 같은 개인 정보를 받지 않습니다. 적지 마세요.</li>
+            <li>교육부나 어떤 기관의 ‘인증’을 받은 도구가 아닙니다.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="news-top"><span class="badge green">3단계로 쓰기</span></div>
+      <h2>오늘 점검은 이렇게</h2>
+      <div class="steps3">
+        <div class="step3"><b><i>1</i>붙여넣고 점검</b><p>2번 탭에 보고서 초안을 붙여넣고 [점검 시작]을 눌러요.</p><button class="linkbtn" type="button" data-goto="check">보고서 점검기로 →</button></div>
+        <div class="step3"><b><i>2</i>원문 대조하고 고치기</b><p>표시된 과장 표현·빈 문장을 고치고, 숫자·통계는 3번 탭 공식 출처에서 원문을 확인해 체크해요.</p><button class="linkbtn" type="button" data-goto="sources">공식 출처 도감으로 →</button></div>
+        <div class="step3"><b><i>3</i>AI 명시 문장 넣고 인쇄</b><p>4번 탭에서 AI 사용 명시 문장 2줄을 만들고, 5번 탭 A4 점검표를 인쇄해 제출 전 마지막으로 확인해요.</p><button class="linkbtn" type="button" data-goto="print">A4 점검표로 →</button></div>
+      </div>
+    </div>
+
+    <div class="buddy-card">
+      <p class="bc-lead">👯 짝꿍 앱 3종 세트 — 수행평가·정기시험까지 한 번에</p>
+      <a class="buddy-go" href="../performance-eval/">
+        <b>① 수행평가 해부기 →</b>
+        <span>수행평가 안내문 7요소 해부 · AI 허용 기준 · A4 워크북</span>
+      </a>
+      <a class="buddy-go" href="../regular-exam/">
+        <b>② 정기시험 해부기 →</b>
+        <span>정기시험 범위 안내문 6칸 해부 · 서·논술형 3줄 연습기 · A4 D-14 준비표</span>
+      </a>
+    </div>
+
+    <p class="src-note" style="margin-top:14px">참고: 교육부가 2026년 12월 16일 공개한 「교육분야 인공지능 윤리원칙(2026) 시안」은 과제·연구 결과물에 AI 활용 사실과 범위를 밝히고, 사람이 한 부분과 AI 도움을 받은 부분을 구분해 제시하는 것을 투명성 원칙으로 제시합니다. 시안(법적 구속력 없는 자율 규범)이며, 세부 기준과 표기 방법은 학교가 정해요. <a class="linkbtn" href="https://www.moe.go.kr/boardCnts/view.do?boardID=294&boardSeq=108103&lev=0&m=020402&page=1&s=moe&statusYN=W" target="_blank" rel="noopener">교육부 보도자료 보기 ↗</a></p>
+  </section>
+
+  <!-- ═════════ 2 · 내 보고서 점검기 ═════════ -->
+  <section class="panel" id="panel-check" role="tabpanel" aria-labelledby="tab-check">
+    <div class="page-head">
+      <span class="eyebrow">2 · 내 보고서 점검기</span>
+      <h1>붙여넣고 누르면,<br>제출 전에 볼 곳을 표시해 드려요</h1>
+      <p class="lead">탐구보고서·수행평가·독후감 초안을 그대로 붙여넣으세요. 서버로 보내지 않고 이 브라우저 안에서만 규칙으로 훑어 봅니다.</p>
+    </div>
+
+    <div class="card">
+      <label class="field-label" for="rTitle">보고서 제목 <span class="muted small" style="font-weight:600">(선택 · 인쇄 점검표에 쓰여요)</span></label>
+      <input type="text" id="rTitle" class="tinp" maxlength="60" placeholder="예) 우리 학교 화단 식물이 미세먼지를 줄여 줄까?" autocomplete="off">
+      <label class="field-label" for="rText" style="display:block;margin-top:14px">보고서 본문 붙여넣기</label>
+      <textarea id="rText" class="notice-input" maxlength="20000" placeholder="탐구보고서·수행평가·독후감 초안을 그대로 붙여넣으세요.&#10;예) 국가통계포털에 따르면 2024년 기준 …"></textarea>
+      <div class="rowline">
+        <button type="button" class="btn primary" id="btnCheck">🔎 점검 시작</button>
+        <button type="button" class="btn line small danger" id="btnReset">초기화</button>
+        <span class="muted small" id="rCount">0자</span>
+      </div>
+      <div class="examples">
+        <span class="ex-label">샘플 불러오기 (가상 예시)</span>
+        <button type="button" class="chip exbtn" data-sample="sci">🧪 중학생 과학 탐구</button>
+        <button type="button" class="chip exbtn" data-sample="soc">🌏 고등학생 사회 탐구</button>
+      </div>
+      <p class="privacy-line">🔒 붙여넣은 글은 서버로 전송되지 않고 이 기기의 브라우저에만 저장돼요. AI 학습에도 쓰지 않아요. <b>학생 이름·학교 이름은 적지 마세요.</b></p>
+      <p class="stale-note" id="staleNote" hidden>본문이 바뀌었어요. [점검 시작]을 다시 눌러 새로 점검해 주세요.</p>
+    </div>
+
+    <div id="result" hidden>
+      <div class="res-head">
+        <div>
+          <div class="badges" id="resBadges"></div>
+          <h2 class="res-title" id="resTitleOut">점검 결과</h2>
+        </div>
+        <div class="dday ok" id="resScore"><b>0/5</b><span>확인된 항목</span></div>
+      </div>
+      <p class="small muted" id="resMeta"></p>
+
+      <div class="tiles" id="tiles"></div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="sec-head-row">
+          <h3 class="sec-h" style="font-size:19px;margin:0">표시된 내 글</h3>
+          <span class="small muted">색은 아래 범례와 같아요</span>
+        </div>
+        <div class="mark-legend">
+          <span class="ml over"><i></i>단정·과장 표현</span>
+          <span class="ml src"><i></i>출처·인용 표시</span>
+          <span class="ml num"><i></i>숫자·통계</span>
+          <span class="ml vague"><i></i>AI 티·빈 문장</span>
+        </div>
+        <div class="mark-text" id="markedText"></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3 class="sec-h" style="font-size:19px;margin:0 0 2px">단정·과장 표현 <span class="count" id="overCount">0</span></h3>
+        <p class="small muted">근거 없이 단정하거나 지나치게 넓게 말한 곳이에요. 범위를 좁히거나 출처를 붙여 보세요.</p>
+        <div id="overList"></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3 class="sec-h" style="font-size:19px;margin:0 0 2px">AI 티·빈 문장 <span class="count" id="vagueCount">0</span></h3>
+        <p class="small muted">구체적인 숫자나 내 경험 없이 추상어만 많은 문장이에요. 숫자·경험·내 생각을 하나 넣어 보세요.</p>
+        <div id="vagueList"></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3 class="sec-h" style="font-size:19px;margin:0 0 2px">숫자·통계 원문 대조 목록 <span class="count" id="numCount">0</span></h3>
+        <p class="small muted">본문에서 찾은 숫자예요. “정말 그 출처에 그 숫자인지” 원문을 열어 확인하고 체크하세요. 체크 상태는 이 브라우저에 저장돼요.</p>
+        <div id="numList"></div>
+        <p class="numprog" id="numProg"></p>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3 class="sec-h" style="font-size:19px;margin:0 0 2px">출처·인용으로 확인된 표시</h3>
+        <p class="small muted">본문에서 찾은 출처 표시예요. 어디에 무엇을 인용했는지 보고, 원문을 직접 열어 확인하세요.</p>
+        <div id="srcFound"></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3 class="sec-h" style="font-size:19px;margin:0 0 2px">AI 사용 사실 명시 문장</h3>
+        <div id="aiFound"></div>
+        <div class="rowline"><button type="button" class="btn line small" data-goto="cite">✍️ 4번 탭에서 명시 문장 만들기 →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 3 · 공식 출처 도감 ═════════ -->
+  <section class="panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources">
+    <div class="page-head">
+      <span class="eyebrow">3 · 공식 출처 도감</span>
+      <h1>여기서 찾으면,<br>근거가 단단해져요</h1>
+      <p class="lead">학생·학부모가 무료로 쓰는 공식 출처만 모았어요. 모든 주소는 2026-12-29에 직접 열어 정상(200 OK)인 것을 확인했습니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="news-top"><span class="badge green">인용 한 줄 공식</span></div>
+      <h2>기관 · 자료명 · 연도 · 주소 (확인한 날짜)</h2>
+      <div class="rule-quote">예) <b>국가통계포털(KOSIS)</b>, 「2026년 12월 인구동향」, 2026, <b>https://kosis.kr</b> (2026-12-29 확인)</div>
+      <p class="small muted" style="margin-top:8px">· 온라인 자료는 ‘확인한 날짜’를 꼭 적어요. · 기관·저자명은 정식 이름으로 쓰세요. · 같은 내용을 두 곳에서 확인하면 훨씬 단단해요.</p>
+    </div>
+
+    <div class="fblock" style="margin-top:16px">
+      <p class="flabel" style="margin-top:0">분야 고르기</p>
+      <div class="chips" id="srcFilter" role="group" aria-label="출처 분야 필터"></div>
+      <p class="src-count" id="srcCount"></p>
+      <div class="srcgrid" id="srcGrid"></div>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <div class="news-top"><span class="badge red">주의 출처</span><span class="muted small">단독으로 인용하지 않기</span></div>
+      <h2>이런 글은 근거로 약해요</h2>
+      <ul class="warnlist">
+        <li class="warnitem"><b>블로그 요약 글</b><p>누가 썼는지, 원문이 어디인지 확인하기 어려워요.</p><span class="wgood">→ 글 끝 ‘참고한 자료’를 따라가 원문(기관 누리집·논문·기사)을 직접 확인하고, 그 원문을 인용하세요.</span></li>
+        <li class="warnitem"><b>AI 답변 (챗GPT·제미나이·클로드)</b><p>그럴듯하지만 출처가 틀리거나 아예 없는 경우가 있어요.</p><span class="wgood">→ ‘출처 알려 줘’라고 다시 묻고, 그 주소를 직접 열어 숫자·문장을 대조하세요. 못 찾으면 쓰지 마세요.</span></li>
+        <li class="warnitem"><b>익명 커뮤니티·카페 글</b><p>작성자를 알 수 없고, 사실 확인이 안 된 경우가 많아요.</p><span class="wgood">→ 공식 기관·논문·언론 보도로 같은 내용을 확인할 수 있을 때만 보조 자료로 쓰세요.</span></li>
+        <li class="warnitem"><b>위키백과 단독 인용</b><p>누구나 고칠 수 있고, 다른 자료를 요약한 2차 자료예요.</p><span class="wgood">→ 글 아래 ‘각주·참고 문헌’을 눌러 1차 자료(기관·논문·책)를 찾아 그 원문을 인용하세요.</span></li>
+        <li class="warnitem"><b>언론 기사만 보고 인용</b><p>기사는 기관 발표를 옮긴 경우가 많아요.</p><span class="wgood">→ 기사에 나온 기관명·보도자료를 찾아 원문(정책브리핑·기관 누리집)을 함께 확인하세요.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═════════ 4 · AI 사용 명시 문장 생성기 ═════════ -->
+  <section class="panel" id="panel-cite" role="tabpanel" aria-labelledby="tab-cite">
+    <div class="page-head">
+      <span class="eyebrow">4 · AI 사용 명시·인용 문장 생성기</span>
+      <h1>AI를 썼다면,<br>정직하게 두 줄로 밝혀요</h1>
+      <p class="lead">아래에서 과제 종류·도구·도움 받은 단계를 고르면, 보고서 끝에 붙일 수 있는 명시 문장 2줄을 만들어 드려요.</p>
+    </div>
+
+    <div class="card cite-form">
+      <p class="flabel" style="margin-top:0">1) 어떤 과제인가요?</p>
+      <div class="chips" id="kindChips" role="group" aria-label="과제 종류"></div>
+      <p class="flabel">2) 어떤 AI 도구를 썼나요?</p>
+      <div class="chips" id="toolChips" role="group" aria-label="AI 도구"></div>
+      <div id="toolCustomWrap" hidden style="margin-top:8px">
+        <label class="field-label" for="toolCustom" style="font-size:14.5px">도구 이름 직접 적기</label>
+        <input type="text" id="toolCustom" class="tinp" maxlength="24" placeholder="예) 뤼튼, 캐럿" autocomplete="off">
+      </div>
+      <p class="flabel">3) 도움 받은 단계 (여러 개 고를 수 있어요)</p>
+      <div class="chips" id="stepChips" role="group" aria-label="도움 받은 단계"></div>
+      <p class="flabel">4) 직접 확인·수정한 내용 (여러 개 고를 수 있어요)</p>
+      <div class="chips" id="editChips" role="group" aria-label="직접 확인·수정한 내용"></div>
+      <label class="field-label" for="editCustom" style="display:block;margin-top:14px;font-size:14.5px">더 적을 내용 <span class="muted small" style="font-weight:600">(선택)</span></label>
+      <input type="text" id="editCustom" class="tinp" maxlength="60" placeholder="예) 표와 그래프는 내가 직접 만들었다" autocomplete="off">
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="news-top"><span class="badge green">복붙용 문장 2줄</span><span class="muted small">보고서 맨 끝 ‘AI 활용 안내’에 붙여 넣으세요</span></div>
+      <div class="cite-out" id="citeOut">
+        <p class="cite-line" id="citeLine1"></p>
+        <p class="cite-line" id="citeLine2"></p>
+      </div>
+      <div class="rowline">
+        <button type="button" class="btn primary" id="btnCopyCite">📋 두 문장 복사</button>
+        <span class="muted small">문장은 고른 내용에 맞춰 바로 바뀌어요. 과제에 맞지 않는 부분은 빼고 써도 돼요.</span>
+      </div>
+      <p class="cite-note">· 1번 문장은 ‘AI 활용 사실과 범위’, 2번 문장은 ‘인용·출처 확인’이에요. · 보고서에는 보통 표지 아래나 맨 끝 ‘참고 자료’ 앞에 적어요.</p>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="news-top"><span class="badge gold">교육부 「교육분야 인공지능 윤리원칙(2026) 시안」 방향</span></div>
+      <h2>“활용 사실과 범위를 밝히고, 사람과 AI의 몫을 나눠 적어요”</h2>
+      <p style="margin-top:6px;font-size:15px;color:var(--ink2)">교육부는 2026년 12월 16일 「교육분야 인공지능 윤리원칙(2026) 시안」을 공개했어요. 투명성 원칙에는 과제·연구 결과물에 AI 활용 사실과 범위를 명확히 밝히고, 사람이 수행한 부분과 AI 도움을 받은 부분을 구분해 제시하라고 담겨 있습니다.</p>
+      <ul class="warnlist" style="margin-top:10px">
+        <li class="warnitem"><b>다만, 시안입니다</b><p>법적 구속력이 없는 자율 규범이고, 최종안은 2027년 신학기 전에 확정될 예정이라고 해요.</p></li>
+        <li class="warnitem"><b>학교별 기준이 먼저입니다</b><p>과목·평가마다 AI 허용 범위와 표기 방법이 달라요. 제출 전에 수행평가 안내문과 평가계획서를 꼭 확인하세요.</p></li>
+        <li class="warnitem"><b>AI를 안 썼다면</b><p>명시 문장을 억지로 넣지 않아도 돼요. 대신 출처와 숫자 확인은 그대로 해야 합니다.</p></li>
+      </ul>
+      <div class="rowline">
+        <a class="btn line small" href="https://www.moe.go.kr/boardCnts/view.do?boardID=294&boardSeq=108103&lev=0&m=020402&page=1&s=moe&statusYN=W" target="_blank" rel="noopener">교육부 보도자료 원문 열기 ↗</a>
+        <button type="button" class="btn line small" data-goto="check">내 보고서 점검하러 가기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 5 · A4 흑백 1쪽 점검표 ═════════ -->
+  <section class="panel" id="panel-print" role="tabpanel" aria-labelledby="tab-print">
+    <div class="page-head">
+      <span class="eyebrow">5 · A4 흑백 1쪽 점검표</span>
+      <h1>A4 한 장으로,<br>제출 전 마지막 점검</h1>
+      <p class="lead">근거·출처 체크 7항목, 내 보고서 핵심 숫자 원문 대조표, AI 사용 범위 기록칸, 내 생각 3줄 확인이 한 장에 들어가요. 흰 바탕·검은 글씨라 흑백 프린터에서도 또렷해요.</p>
+    </div>
+
+    <div class="print-controls no-print">
+      <button type="button" class="btn primary" id="btnPrint">🖨️ 인쇄 / PDF 저장</button>
+      <button type="button" class="btn line" data-goto="check">보고서 점검 결과 보러 가기</button>
+    </div>
+    <p class="print-note no-print">인쇄 창에서 프린터 대신 ‘PDF로 저장’을 고르면 파일로도 남길 수 있어요. 휴대폰에서는 A4 종이를 축소해 보여 주고, 인쇄하면 글자가 원래 크기로 나와요. 2번 탭의 점검 결과와 4번 탭의 선택 내용이 자동으로 채워져요.</p>
+
+    <div class="sheet-scroll" id="sheetScroll">
+      <div id="sheet">
+        <div class="sh-top">
+          <div>
+            <div class="sh-kicker">더콘텐츠스쿨 진학연구소 · 오현주 강사</div>
+            <h2 class="sh-title">제출 전 탐구보고서 근거·출처 점검표</h2>
+          </div>
+          <div class="sh-date" id="sheetDate"></div>
+        </div>
+        <div class="sh-who">과목 <i></i> 이름 <i></i> 제출일 <i></i></div>
+
+        <div class="sh-sec">
+          <h3>① 제출 전 근거·출처 체크 7항목</h3>
+          <ul class="sh-check">
+            <li><b>☐ 1</b><span>내 주장(결론)을 한 문장으로 말할 수 있다.</span></li>
+            <li><b>☐ 2</b><span>주장을 받쳐 주는 근거를 2개 이상 찾았다.</span></li>
+            <li><b>☐ 3</b><span>근거의 출처(기관·책·저자·연도)를 적었다.</span></li>
+            <li><b>☐ 4</b><span>블로그·AI 답변·커뮤니티만 인용하지 않았다.</span></li>
+            <li><b>☐ 5</b><span>출처 원문을 직접 열어 숫자·문장을 대조했다.</span></li>
+            <li><b>☐ 6</b><span>과장·단정 표현(무조건·100%·모든 등)을 바꿨다.</span></li>
+            <li><b>☐ 7</b><span>AI를 썼다면 사용 사실과 범위를 적었다.</span></li>
+          </ul>
+        </div>
+
+        <div class="sh-sec">
+          <h3>② 내 보고서 핵심 숫자 원문 대조표 <span class="sh-ref" id="shRef"></span></h3>
+          <table class="sh-numtable">
+            <thead><tr><th>숫자·통계</th><th>내 글 속 문장</th><th>확인한 출처 (기관·자료명)</th><th>원문 확인</th></tr></thead>
+            <tbody id="sheetRows"></tbody>
+          </table>
+        </div>
+
+        <div class="sh-two">
+          <div class="sh-box">
+            <h3>③ AI 사용 범위 기록칸</h3>
+            <p class="sh-line"><b>사용한 AI 도구</b><span id="shTool"></span></p>
+            <p class="sh-line"><b>도움 받은 단계</b><span id="shSteps"></span></p>
+            <p class="sh-line"><b>내가 직접 확인·수정한 것</b><span id="shEdits"></span></p>
+            <p class="sh-line"><b>직접 쓴 부분</b><span></span></p>
+          </div>
+          <div class="sh-box">
+            <h3>④ 내 생각 3줄 확인</h3>
+            <div class="sh-think">
+              <p><b>①</b>내가 새로 알게 된 것</p><i class="sh-ul"></i>
+              <p><b>②</b>아직 확실하지 않아 더 확인할 것</p><i class="sh-ul"></i>
+              <p><b>③</b>그래서 내가 하고 싶은 말</p><i class="sh-ul"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="sh-foot">이 점검표는 자동 규칙 기반 사전 점검기로 만든 워크시트이며, 학교 평가 결과나 표절·AI 사용 여부를 최종 판정하지 않습니다. · 더콘텐츠스쿨 진학연구소 오현주 강사</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <b>더콘텐츠스쿨 진학연구소 · 오현주 강사</b>
+    <p class="small">이 웹앱은 붙여넣은 글에 나타난 출처 표시·표현·숫자를 규칙으로 훑어 보여 주는 사전 점검기예요. 학교 평가 결과나 표절·AI 사용 여부를 최종 판정하지 않습니다.</p>
+    <p class="small">붙여넣은 글과 점검 체크는 이 브라우저 안에서만 살펴보고 어디로도 보내지 않아요. 저장한 내용은 이 기기의 브라우저에만 남습니다. 학생 이름·학교 이름은 적지 마세요.</p>
+    <p class="small"><a class="out-link" href="../performance-eval/" style="margin-top:4px">👯 짝꿍 앱 · 수행평가 해부기 →</a> &nbsp; <a class="out-link" href="../regular-exam/" style="margin-top:4px">👯 짝꿍 앱 · 정기시험 해부기 →</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script>
+(function(){
+'use strict';
+
+/* ────────── helpers ────────── */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const LS = {
+  get(k, def){ try{ const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); }catch(e){ return def; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const K = { report: 'srcchk.report.v1', ai: 'srcchk.ai.v1' };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+const DEB = (fn, ms) => { let t; return function(){ const a = arguments; clearTimeout(t); t = setTimeout(() => fn.apply(null, a), ms); }; };
+const p2 = n => String(n).padStart(2, '0');
+const WD = ['일','월','화','수','목','금','토'];
+function fmtDT(d){ return d.getFullYear() + '-' + p2(d.getMonth()+1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+function fmtDateKo(d){ return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')'; }
+function josa(word, withB, withoutB){
+  const w = String(word || '').trim();
+  if(!w) return withoutB;
+  const c = w.charCodeAt(w.length - 1);
+  if(c < 0xAC00 || c > 0xD7A3) return withoutB;
+  return ((c - 0xAC00) % 28) ? withB : withoutB;
+}
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); if(!t) return;
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2400);
+}
+
+/* ────────── tabs ────────── */
+const TAB_IDS = ['why','check','sources','cite','print'];
+function setTab(id, opts){
+  if(TAB_IDS.indexOf(id) < 0) id = 'why';
+  $$('.tab').forEach(b => {
+    const on = b.dataset.tab === id;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + id));
+  try{ history.replaceState(null, '', '#' + id); }catch(e){}
+  if(!(opts && opts.silent)) window.scrollTo(0, 0);
+  if(id === 'print') renderSheet();
+}
+$$('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+window.addEventListener('hashchange', () => setTab((location.hash || '#why').slice(1), {silent:true}));
+document.addEventListener('click', e => {
+  if(!e.target || !e.target.closest) return;
+  const g = e.target.closest('[data-goto]');
+  if(g) setTab(g.dataset.goto);
+});
+
+/* ────────── 샘플 (가상 예시) ────────── */
+const SAMPLES = {
+  sci: {
+    title: '우리 학교 화단 식물이 미세먼지를 줄여 줄까?',
+    text: `[탐구 동기]
+봄철마다 미세먼지가 심해진다. 뉴스에서 식물이 공기를 정화해 준다고 들었기 때문에 이번 기회에 꼭 확인해 보고 싶었다. 환경 보호의 중요성은 아무리 강조해도 지나치지 않다.
+
+[탐구 방법]
+2026년 5월 4일부터 5월 18일까지 2주 동안 학교 화단의 나무 6그루(잎이 넓은 나무 3그루, 잎이 좁은 나무 3그루)에서 잎을 각각 10장씩 채취했다. 알루미늄 호일을 10cm × 10cm로 잘라 잎에 붙였다가 떼어 내고, 붙은 먼지의 무게를 전자저울로 측정했다.
+
+[탐구 결과]
+잎이 넓은 나무의 잎 1장에는 평균 0.12g, 잎이 좁은 나무는 0.08g의 먼지가 붙었다. 그래서 잎이 넓은 나무가 미세먼지를 30% 정도 더 많이 잡는다는 것을 알 수 있었다. 전문가들은 식물이 미세먼지를 100% 흡수한다고 말한다. 식물은 미세먼지를 무조건 정화해 주기 때문에 학교 곳곳에 나무를 많이 심어야 한다. 과학적으로 증명된 사실이므로 모든 사람이 동의할 것이다.
+
+[느낀 점]
+이 실험이 환경을 지키는 데 큰 도움이 된다는 것을 알게 되었다. 미세먼지는 정말 무서운 것이므로 앞으로도 많은 관심을 가져야 한다. 이처럼 작은 실천이 매우 중요하다고 생각한다.`
+  },
+  soc: {
+    title: '청년 1인 가구의 주거비 부담, 어떤 정책이 실제로 도움이 될까?',
+    text: `[서론]
+국가통계포털(KOSIS)에 따르면 2024년 기준 1인 가구는 전체 가구의 35.5%인 804만 가구였다(국가통계포털, 2025년 조회). 이 중 청년 1인 가구의 비중이 계속 늘고 있다.
+국토교통부 「2025년 주거실태조사」에서는 청년 가구의 월 평균 주거비가 45만 원으로 나타났다(국토교통부, 2025).
+
+[탐구 방법]
+서울시 청년 주거 지원 사업인 ‘청년월세지원’의 공고문 원문을 국토교통부 누리집에서 직접 내려받아 2024년과 2026년 기준을 비교했다. 또한 커리어넷에서 청년 주거 정책 관련 자료 3건을 찾아 읽었다.
+
+[탐구 결과]
+2024년 기준 월세 지원은 최대 20만 원을 12개월 동안 지원하는 방식이었다. 그러나 2026년에는 지원 대상이 중위소득 60% 이하로 바뀌었다. 전문가들은 이 정책이 무조건 성공했다고 평가한다.
+
+[결론]
+청년 주거 정책은 대상 기준을 더 단순하게 알려 줄 필요가 있다. 본 보고서의 통계 수치는 원문과 직접 대조해 확인했으며, 이 보고서는 챗GPT의 도움을 받아 문장을 다듬고 목차 구성을 정리한 뒤 내가 직접 작성했다.`
+  }
+};
+
+/* ────────── 공식 출처 도감 ────────── */
+const CATS = [
+  { id:'all', name:'전체' },
+  { id:'stat', name:'통계·수치' },
+  { id:'career', name:'진로·진학' },
+  { id:'law', name:'법령·정책' },
+  { id:'study', name:'학술·도서' },
+  { id:'record', name:'기록·백과' }
+];
+const CATNAME = { stat:'통계·수치', career:'진로·진학', law:'법령·정책', study:'학술·도서', record:'기록·백과' };
+const SOURCES = [
+  { cat:'stat', org:'국가통계포털', name:'국가통계포털(KOSIS)', url:'https://kosis.kr/',
+    desc:'인구·가계·고용·교육 등 국가 승인 통계를 한 곳에서 찾는 공식 포털이에요.',
+    when:'‘○○명’, ‘○○%’ 같은 인구·사회 통계 수치의 원문을 확인할 때',
+    ex:'국가통계포털(KOSIS), 「2026년 12월 인구동향」, 2026, https://kosis.kr (2026-12-29 확인)' },
+  { cat:'stat', org:'국무조정실', name:'e-나라지표', url:'https://www.index.go.kr/',
+    desc:'국가 주요 지표의 추이를 그래프와 표로 모아 보여 주는 정부 지표 포털이에요.',
+    when:'해마다 달라지는 지표(출생률, 고용률 등)의 추이를 인용할 때',
+    ex:'e-나라지표, 「청년 고용 지표」, 2026, https://www.index.go.kr (2026-12-29 확인)' },
+  { cat:'stat', org:'한국은행', name:'한국은행 경제통계시스템(ECOS)', url:'https://ecos.bok.or.kr/',
+    desc:'기준금리·물가·환율·통화량 같은 경제 수치의 공식 원문을 찾는 곳이에요.',
+    when:'물가 상승률, 기준금리처럼 경제·금융 수치를 인용할 때',
+    ex:'한국은행 경제통계시스템(ECOS), 「소비자물가지수」, 2026, https://ecos.bok.or.kr (2026-12-29 확인)' },
+  { cat:'stat', org:'기상청', name:'기상청 날씨누리', url:'https://www.weather.go.kr/',
+    desc:'기온·강수량·미세먼지 등 기상 관측값과 기후 통계를 제공하는 공식 누리집이에요.',
+    when:'날씨·기후 탐구에서 관측값이나 평년값을 인용할 때',
+    ex:'기상청 날씨누리, 「2026년 5월 서울 기후통계」, 2026, https://www.weather.go.kr (2026-12-29 확인)' },
+
+  { cat:'career', org:'교육부·KERIS', name:'커리어넷', url:'https://www.career.go.kr/',
+    desc:'직업·학과 정보와 진로 심리검사까지 제공하는 교육부 진로정보망이에요.',
+    when:'직업 정보(하는 일, 되는 길, 전망)나 학과 정보를 인용할 때',
+    ex:'커리어넷, 「직업정보: ○○」, 한국교육학술정보원, 2026, https://www.career.go.kr (2026-12-29 확인)' },
+  { cat:'career', org:'한국대학교육협의회', name:'대입정보포털 ‘어디가’', url:'https://www.adiga.kr/',
+    desc:'대학·학과·전형·입시 결과를 공식으로 비교하는 대입 정보 포털이에요.',
+    when:'대학·학과·전형의 모집인원, 경쟁률, 입시 결과를 확인할 때',
+    ex:'대입정보포털 ‘어디가’, 「2027학년도 전형계획」, 한국대학교육협의회, 2026, https://www.adiga.kr (2026-12-29 확인)' },
+  { cat:'career', org:'한국대학교육협의회', name:'대학알리미', url:'https://www.academyinfo.go.kr/',
+    desc:'대학의 취업률·재학생 수·등록금·장학금을 공시한 대학 정보 공시 누리집이에요.',
+    when:'대학별 취업률·등록금 같은 공시 수치를 비교할 때',
+    ex:'대학알리미, 「2025년 졸업생 취업률 공시」, 한국대학교육협의회, 2026, https://www.academyinfo.go.kr (2026-12-29 확인)' },
+  { cat:'career', org:'교육부·시도교육청', name:'학교알리미', url:'https://www.schoolinfo.go.kr/',
+    desc:'학교별 학생 수·시설·교육활동·급식 등 학교 정보를 공시하는 누리집이에요.',
+    when:'학교 현황이나 지역별 학교 비교 자료가 필요할 때',
+    ex:'학교알리미, 「○○중학교 2026년 학교 공시 정보」, 2026, https://www.schoolinfo.go.kr (2026-12-29 확인)' },
+  { cat:'career', org:'고용노동부', name:'고용24', url:'https://www.work24.go.kr/',
+    desc:'채용·직업훈련·고용 정책을 한 곳에서 안내하는 고용노동부 누리집이에요.',
+    when:'직업훈련 과정이나 고용 지원 정책을 찾을 때',
+    ex:'고용24, 「국민내일배움카드 안내」, 고용노동부, 2026, https://www.work24.go.kr (2026-12-29 확인)' },
+
+  { cat:'law', org:'법제처', name:'국가법령정보센터', url:'https://www.law.go.kr/',
+    desc:'법률·시행령·교육부 훈령 같은 법령 원문을 찾는 법제처 누리집이에요.',
+    when:'‘법에 이렇게 나와 있다’는 주장의 원문을 확인할 때',
+    ex:'국가법령정보센터, 「학교생활기록 작성 및 관리지침」(교육부훈령 제555호), 2026, https://www.law.go.kr (2026-12-29 확인)' },
+  { cat:'law', org:'문화체육관광부', name:'대한민국 정책브리핑', url:'https://www.korea.kr/',
+    desc:'정부 부처 보도자료와 정책 설명을 모아 놓은 공식 정책 포털이에요.',
+    when:'정부 정책의 발표 내용과 시행 시기를 인용할 때',
+    ex:'대한민국 정책브리핑, 「○○ 정책 보도자료」, 2026, https://www.korea.kr (2026-12-29 확인)' },
+  { cat:'law', org:'교육부', name:'교육부 누리집', url:'https://www.moe.go.kr/',
+    desc:'교육 정책·보도자료·훈령·통계 자료를 내려받을 수 있는 교육부 누리집이에요.',
+    when:'교육 제도·훈령·학교 정책의 원문 발표를 확인할 때',
+    ex:'교육부, 「2026년 ○○ 보도자료」, 2026-12-16, https://www.moe.go.kr (2026-12-29 확인)' },
+  { cat:'law', org:'교육부', name:'「교육분야 인공지능 윤리원칙(2026) 시안」 보도자료', url:'https://www.moe.go.kr/boardCnts/view.do?boardID=294&boardSeq=108103&lev=0&m=020402&page=1&s=moe&statusYN=W',
+    desc:'2026-12-16 공개한 시안. 과제·연구 결과물에 AI 활용 사실과 범위를 밝히고, 사람이 한 부분과 AI 도움을 받은 부분을 구분해 제시하는 투명성 원칙이 담겼어요.',
+    when:'AI 사용 명시 문장을 쓸 때 그 취지와 범위를 확인할 때 (시안이며 법적 구속력은 없어요)',
+    ex:'교육부, 「교육분야 인공지능 윤리원칙(2026) 시안」 보도자료, 2026-12-16, https://www.moe.go.kr (boardSeq=108103, 2026-12-29 확인)' },
+
+  { cat:'study', org:'한국교육학술정보원', name:'RISS 학술연구정보서비스', url:'https://www.riss.kr/',
+    desc:'국내 학술논문·학위논문·학술지의 서지 정보를 찾는 학술연구정보서비스예요.',
+    when:'논문·학위논문·학술지 글을 근거로 쓸 때 (요약이 아니라 초록·원문을 직접 확인)',
+    ex:'○○○, 「논문 제목」, ○○학회, 2024, RISS(https://www.riss.kr) (2026-12-29 확인)' },
+  { cat:'study', org:'한국연구재단', name:'KCI 한국학술지인용색인', url:'https://www.kci.go.kr/',
+    desc:'국내 학술지와 논문의 인용 정보를 공식으로 보여 주는 누리집이에요.',
+    when:'학술지 논문의 발표 연도·수록 학술지를 정확히 적을 때',
+    ex:'한국연구재단 KCI, 「○○학술지 ○○권」, 2025, https://www.kci.go.kr (2026-12-29 확인)' },
+  { cat:'study', org:'국립중앙도서관', name:'국립중앙도서관', url:'https://www.nl.go.kr/',
+    desc:'국내에서 나온 책과 학술자료의 서지 정보를 검색하는 국가 도서관이에요.',
+    when:'『책 제목』의 저자·출판사·출판연도를 정확히 적을 때',
+    ex:'○○○, 『책 제목』, ○○출판사, 2024. 국립중앙도서관 소장 정보 확인, https://www.nl.go.kr (2026-12-29 확인)' },
+  { cat:'study', org:'국립국어원', name:'표준국어대사전', url:'https://stdict.korean.go.kr/',
+    desc:'국립국어원이 펴낸, 표준어와 뜻풀이의 기준이 되는 사전이에요.',
+    when:'용어의 정확한 뜻과 표기를 확인할 때',
+    ex:'국립국어원, 「표제어」, 표준국어대사전, https://stdict.korean.go.kr (2026-12-29 확인)' },
+  { cat:'study', org:'arXiv.org', name:'arXiv', url:'https://arxiv.org/',
+    desc:'물리·수학·컴퓨터과학·인공지능 분야의 국제 논문 공개 저장소예요.',
+    when:'영문 과학·AI 논문의 원문(초록)을 직접 확인할 때',
+    ex:'Author A., “Title”, arXiv:XXXX.XXXXX, 2025, https://arxiv.org/abs/… (2026-12-29 확인)' },
+  { cat:'study', org:'교육부·KERIS', name:'에듀넷', url:'https://www.edunet.net/',
+    desc:'교육부와 한국교육학술정보원이 운영하는 학습 자료·평가 자료 포털이에요.',
+    when:'수업·평가와 연결된 공식 학습 자료를 찾을 때',
+    ex:'에듀넷, 「○○ 자료」, 한국교육학술정보원, 2026, https://www.edunet.net (2026-12-29 확인)' },
+
+  { cat:'record', org:'한국학중앙연구원', name:'한국민족문화대백과사전', url:'https://encykorea.aks.ac.kr/',
+    desc:'한국학중앙연구원이 편찬한 역사·문화·인물·지명 백과사전이에요.',
+    when:'역사·문화 용어와 인물·사건의 기본 사실을 확인할 때 (글 끝 참고문헌으로 원문까지)',
+    ex:'한국학중앙연구원, 「항목명」, 한국민족문화대백과사전, https://encykorea.aks.ac.kr (2026-12-29 확인)' },
+  { cat:'record', org:'행정안전부', name:'국가기록원', url:'https://www.archives.go.kr/',
+    desc:'정부 기록물과 역사 기록을 보존·공개하는 국가 기록 누리집이에요.',
+    when:'역사 사실이나 정부 기록 자료의 원문을 찾을 때',
+    ex:'국가기록원, 「○○ 기록물」, 행정안전부, 2026, https://www.archives.go.kr (2026-12-29 확인)' },
+  { cat:'record', org:'특허청', name:'특허정보넷 키프리스', url:'https://www.kipris.or.kr/',
+    desc:'국내외 특허·실용신안·상표 정보를 검색하는 특허청 누리집이에요.',
+    when:'발명·아이디어 탐구에서 기존 기술과 특허를 확인할 때',
+    ex:'특허정보넷 키프리스, 「특허 ○○○」, 특허청, https://www.kipris.or.kr (2026-12-29 확인)' }
+];
+
+/* ────────── 점검 엔진 ────────── */
+const OVER_RULES = [
+  { re:/100\s*%/g, tip:'‘100%’ 대신 계산한 값과 조건을 함께 적어 보세요.' },
+  { re:/무조건/g, tip:'‘우리 실험 조건에서는’처럼 범위를 좁혀 보세요.' },
+  { re:/절대(?!적)/g, tip:'‘절대’ 대신 조건을 붙여 ‘~하면 ~하다’로 써 보세요.' },
+  { re:/항상/g, tip:'예외가 있는지 생각하고 ‘대체로’로 바꿔 보세요.' },
+  { re:/언제나/g, tip:'예외가 있는지 생각하고 ‘대체로’로 바꿔 보세요.' },
+  { re:/과학적으로\s*증명(?:된|되었다|됐다)?/g, tip:'어떤 연구·기관이 확인했는지 출처를 적어 보세요.' },
+  { re:/증명(?:되었다|됐다|한다)/g, tip:'어떤 연구·기관이 확인했는지 출처를 적어 보세요.' },
+  { re:/전문가들은/g, tip:'전문가가 누구인지(기관·연구자) 밝히고 출처를 적어 보세요.' },
+  { re:/모든\s*(?:사람들|사람|경우|것|학생|가구|국가|지역)/g, tip:'‘모든’은 너무 넓어요. ‘대부분’, ‘일부’처럼 범위를 줄여 보세요.' },
+  { re:/누구나/g, tip:'‘누구나’ 대신 ‘많은 사람이’로 줄이고 근거를 곁들여 보세요.' },
+  { re:/틀림없(?:이|다)/g, tip:'단정 대신 ‘~로 보인다’, ‘~일 가능성이 크다’로 바꿔 보세요.' },
+  { re:/분명히/g, tip:'단정 대신 ‘~로 보인다’, ‘~일 가능성이 크다’로 바꿔 보세요.' },
+  { re:/확실히/g, tip:'단정 대신 ‘~로 보인다’, ‘~일 가능성이 크다’로 바꿔 보세요.' },
+  { re:/반드시/g, tip:'‘반드시’ 대신 조건을 붙여 ‘~하면 ~하다’로 써 보세요.' },
+  { re:/완벽(?:한|하다|하게)?/g, tip:'‘완벽’ 대신 어느 정도인지 숫자로 보여 주세요.' },
+  { re:/유일(?:한|하다|하게)?/g, tip:'‘유일’하다고 하려면 비교한 대상을 모두 보여 주세요.' },
+  { re:/최고(?:의|다)?/g, tip:'무엇을 기준으로 최고인지(기준·자료) 적어 보세요.' },
+  { re:/대부분의\s*사람들/g, tip:'‘대부분의 사람들’이 누구인지, 얼마나인지 숫자로 적어 보세요.' },
+  { re:/의심할\s*여지\s*없이/g, tip:'단정 대신 근거와 조건을 함께 적어 보세요.' },
+  { re:/자명하다|당연하다|당연히/g, tip:'당연하다고 넘기지 말고, 왜 그런지 근거를 적어 보세요.' },
+  { re:/말할\s*필요도\s*없이/g, tip:'말로 넘기지 말고 근거를 숫자·출처로 적어 보세요.' },
+  { re:/모두가/g, tip:'‘모두가’는 너무 넓어요. ‘대부분’, ‘일부’처럼 범위를 줄여 보세요.' }
+];
+const VAGUE_WORDS = ['중요성','중요하다','중요한','필요성','필요하다','필요가 있다','필요가 있습니다','다양한','다양하게','여러 가지','긍정적','많은 도움이','큰 도움이','도움이 된다','종합적으로','다각도로','꾸준히','지속적으로','앞으로도','많은 관심','노력해야','노력이 필요','강조해도 지나치지','생각해 본다','생각한다','라고 할 수 있다','라고 볼 수 있다','매우','정말','아주','새롭게','중요한 문제','실천이 중요'];
+const CONCRETE = ['측정','관찰','실험','조사','비교','확인','분석','설문','인터뷰','내려받','대조','계산','기록','찾아','읽었','물어','해 보았다','해 봤다','직접'];
+
+const ORG_NAMES = ['통계청','국가통계포털','KOSIS','e-나라지표','한국은행','기상청','질병관리청','교육부','국토교통부','보건복지부','환경부','고용노동부','과학기술정보통신부','문화체육관광부','법무부','외교부','행정안전부','여성가족부','산업통상자원부','중소벤처기업부','해양수산부','농림축산식품부','기획재정부','법제처','국무조정실','국가기록원','국립중앙도서관','국립국어원','표준국어대사전','한국민족문화대백과사전','한국교육개발원','한국교육과정평가원','한국교육학술정보원','한국연구재단','한국대학교육협의회','한국학중앙연구원','한국과학창의재단','한국청소년정책연구원','커리어넷','대학어디가','대학알리미','학교알리미','고용24','RISS','KCI','특허청','키프리스','식품의약품안전처','에듀넷','서울시','서울특별시','경기도','부산광역시','인천광역시','대구광역시','대전광역시','광주광역시','울산광역시','세종특별자치시','제주특별자치도','정책브리핑'];
+
+const NUM_RE_SRC = '(?:\\d{1,2}\\s*월\\s*\\d{1,2}\\s*일)|(?:(?:19|20)\\d{2}\\s*년)|(?:(?:\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?)\\s*(?:만\\s*)?(?:%|퍼센트|개월|시간|분|초|그루|가구|명|건|개|곳|장|권|회|종|팀|배|원|주|쪽|페이지|cm|mm|km|kg|g|℃|도))';
+const AI_TOOL_RE = /(챗\s*GPT|ChatGPT|GPT|제미나이|Gemini|클로드|Claude|코파일럿|Copilot|뤼튼|캐럿|인공지능|\bAI\b)/i;
+const AI_USE_RE = /(사용|활용|도움|도와|물어|질문|받아|이용|써서|썼|작성했|정리했|다듬)/;
+
+function splitSentences(text){
+  const out = [];
+  const n = text.length;
+  function push(st, en){
+    let s = text.slice(st, en), a = st, b = en;
+    const head = s.match(/^\s+/); if(head){ a += head[0].length; s = s.slice(head[0].length); }
+    const tail = s.match(/\s+$/); if(tail){ b -= tail[0].length; s = s.slice(0, s.length - tail[0].length); }
+    if(s.length >= 4) out.push({ start: a, end: b, text: s });
+  }
+  function isTerm(c){ return c === '.' || c === '!' || c === '?' || c === '。' || c === '！' || c === '？'; }
+  let st = 0, i = 0;
+  while(i < n){
+    const c = text[i];
+    if(c === '\n'){ push(st, i); st = i + 1; i++; continue; }
+    if(isTerm(c)){
+      const prev = text[i - 1] || '', next = text[i + 1] || '';
+      if(c === '.' && /\d/.test(prev) && /\d/.test(next)){ i++; continue; }
+      let j = i + 1;
+      while(j < n && isTerm(text[j])) j++;
+      push(st, j); st = j; i = j; continue;
+    }
+    i++;
+  }
+  if(st < n) push(st, n);
+  return out;
+}
+function sentAt(sents, idx){
+  for(let i = 0; i < sents.length; i++){ if(idx >= sents[i].start && idx < sents[i].end) return sents[i].text; }
+  return '';
+}
+function scanOver(text, sents){
+  const hits = [], seen = {};
+  OVER_RULES.forEach(rule => {
+    const re = new RegExp(rule.re.source, 'g');
+    let m;
+    while((m = re.exec(text))){
+      const start = m.index, end = m.index + m[0].length;
+      const k = start + ':' + end;
+      if(seen[k]) continue;
+      seen[k] = 1;
+      hits.push({ w: m[0], tip: rule.tip, start: start, end: end, sent: clip(sentAt(sents, start) || '', 110) });
+    }
+  });
+  hits.sort((a, b) => a.start - b.start);
+  return hits;
+}
+function scanVague(sents){
+  const out = [];
+  sents.forEach(s => {
+    if(s.text.length < 12) return;
+    if(/\d/.test(s.text)) return;
+    if(CONCRETE.some(c => s.text.indexOf(c) >= 0)) return;
+    const ws = VAGUE_WORDS.filter(w => s.text.indexOf(w) >= 0);
+    if(ws.length) out.push({ start: s.start, end: s.end, text: s.text, words: ws });
+  });
+  return out;
+}
+function numKind(t){
+  if(/%|퍼센트/.test(t)) return '비율';
+  if(/년|월|일/.test(t)) return '날짜·연도';
+  if(/원/.test(t)) return '금액';
+  if(/배/.test(t)) return '배수';
+  if(/명|건|개|곳|그루|장|권|회|가구|종|팀|주|쪽|페이지|시간|분|초/.test(t)) return '개수';
+  return '측정값';
+}
+function scanNums(text, sents){
+  const re = new RegExp(NUM_RE_SRC, 'g');
+  const items = [], seenTok = {};
+  let m;
+  while((m = re.exec(text))){
+    const tok = m[0].replace(/\s+/g, ' ').trim();
+    if(!tok || seenTok[tok]) continue;
+    seenTok[tok] = 1;
+    items.push({ tok: tok, kind: numKind(tok), start: m.index, end: m.index + m[0].length, sent: clip(sentAt(sents, m.index) || '', 120) });
+  }
+  return items;
+}
+function scanSources(text){
+  const urls = [], orgs = [], titles = [], parens = [], years = [];
+  const seen = { u:{}, o:{}, t:{}, p:{}, y:{} };
+  function push(arr, s, obj){ if(s[obj.t]) return; s[obj.t] = 1; arr.push(obj); }
+  let m;
+  const urlRe = /(?:https?:\/\/[^\s<>"')\]]+)|(?:(?:www\.)?[a-z0-9-]{2,}\.(?:go\.kr|or\.kr|ac\.kr|re\.kr|co\.kr|kr|com|org|net)(?:\/[^\s<>"')\]]*)?)/gi;
+  while((m = urlRe.exec(text))){
+    const t = m[0].replace(/[.,;]+$/, '');
+    push(urls, seen.u, { t: t, start: m.index, end: m.index + t.length });
+  }
+  ORG_NAMES.forEach(name => {
+    let from = 0, idx;
+    while((idx = text.indexOf(name, from)) >= 0){
+      push(orgs, seen.o, { t: name, start: idx, end: idx + name.length });
+      from = idx + name.length;
+    }
+  });
+  const orgRe = /[가-힣]{2,6}(?:연구원|연구소|학회|협회|위원회|재단|대학교|대학|박물관|도서관|진흥원|평가원|정보원|교육청|구청|시청|도청)/g;
+  while((m = orgRe.exec(text))){ push(orgs, seen.o, { t: m[0], start: m.index, end: m.index + m[0].length }); }
+  const titleRe = /「[^」\n]{1,40}」|《[^》\n]{1,40}》|“[^”\n]{2,40}”|"[^"\n]{2,40}"/g;
+  while((m = titleRe.exec(text))){ push(titles, seen.t, { t: m[0], start: m.index, end: m.index + m[0].length }); }
+  const pRe = /\([^()\n]{2,40}\)/g;
+  while((m = pRe.exec(text))){
+    const inner = m[0].slice(1, -1);
+    const hasYear = /(?:(?:19|20)\d{2}|\d{4})/.test(inner);
+    const hasWord = /(출처|참고|각주|쪽|p\.)/.test(inner);
+    const hasOrg = ORG_NAMES.some(n => inner.indexOf(n) >= 0);
+    if(hasYear || hasWord || hasOrg) push(parens, seen.p, { t: m[0], start: m.index, end: m.index + m[0].length });
+  }
+  const yRe = /(?:19|20)\d{2}\s*년/g;
+  while((m = yRe.exec(text))){ push(years, seen.y, { t: m[0].replace(/\s+/g, ''), start: m.index, end: m.index + m[0].length }); }
+  return { urls: urls, orgs: orgs, titles: titles, parens: parens, years: years };
+}
+function scanAI(sents){
+  const tool = sents.filter(s => AI_TOOL_RE.test(s.text));
+  const found = tool.filter(s => AI_USE_RE.test(s.text));
+  return { toolCount: tool.length, found: found.map(s => s.text), ok: found.length > 0 };
+}
+function analyze(text, title){
+  const sents = splitSentences(text);
+  const sentCount = sents.filter(s => s.text.length >= 8).length;
+  return {
+    title: title || '', text: text, ts: Date.now(), sents: sents, sentCount: sentCount,
+    over: scanOver(text, sents), vague: scanVague(sents), nums: scanNums(text, sents),
+    src: scanSources(text), ai: scanAI(sents), sample: null
+  };
+}
+function numKey(tok){ return 'num:' + tok; }
+
+/* ────────── 표시용 하이라이트 ────────── */
+function paintMarks(text, res){
+  const n = text.length;
+  if(!n) return '';
+  const pri = new Uint8Array(n);
+  const lbl = new Array(n).fill(null);
+  function mark(st, en, cls, p){
+    st = Math.max(0, st); en = Math.min(n, en);
+    for(let i = st; i < en; i++){ if(p >= pri[i]){ pri[i] = p; lbl[i] = cls; } }
+  }
+  res.nums.forEach(x => mark(x.start, x.end, 'mk-num', 1));
+  res.vague.forEach(x => mark(x.start, x.end, 'mk-vague', 2));
+  res.src.urls.forEach(x => mark(x.start, x.end, 'mk-src', 3));
+  res.src.orgs.forEach(x => mark(x.start, x.end, 'mk-src', 3));
+  res.src.titles.forEach(x => mark(x.start, x.end, 'mk-src', 3));
+  res.src.parens.forEach(x => mark(x.start, x.end, 'mk-src', 3));
+  res.over.forEach(x => mark(x.start, x.end, 'mk-over', 4));
+  let html = '', cur = null, buf = '';
+  for(let i = 0; i < n; i++){
+    const c = lbl[i];
+    if(c !== cur){
+      if(buf) html += cur ? '<mark class="' + cur + '">' + esc(buf) + '</mark>' : esc(buf);
+      buf = ''; cur = c;
+    }
+    buf += text[i];
+  }
+  if(buf) html += cur ? '<mark class="' + cur + '">' + esc(buf) + '</mark>' : esc(buf);
+  return html;
+}
+
+/* ────────── 상태 ────────── */
+const state = {
+  title: '', text: '', checks: {}, res: null,
+  ai: { kind:'탐구보고서', tool:'챗GPT', toolCustom:'', steps:['아이디어 찾기'], edits:['출처 원문 직접 확인'], custom:'' },
+  aiSet: false, citeLines: []
+};
+
+function saveReport(){
+  LS.set(K.report, { title: state.title, text: state.text, checks: state.checks, ts: Date.now() });
+}
+const saveReportDeb = DEB(saveReport, 350);
+function sampleOf(text){
+  const t = String(text || '').trim();
+  for(const k in SAMPLES){ if(SAMPLES[k].text.trim() === t) return k; }
+  return null;
+}
+
+function computeStatus(res){
+  const S = res.src, st = state.checks || {};
+  const strong = S.urls.length + S.orgs.length + S.titles.length + S.parens.length;
+  const nChecked = res.nums.filter(n => !!st[numKey(n.tok)]).length;
+  const ratio = res.sentCount ? res.vague.length / res.sentCount : 0;
+  const t1 = strong >= 2 ? 'ok' : (strong === 1 ? 'warn' : 'bad');
+  const t2 = res.over.length === 0 ? 'ok' : (res.over.length <= 2 ? 'warn' : 'bad');
+  const t3 = res.vague.length === 0 ? 'ok' : ((res.vague.length === 1 || ratio < 0.25) ? 'warn' : 'bad');
+  const t4 = res.nums.length === 0 ? 'warn' : (nChecked >= res.nums.length ? 'ok' : 'warn');
+  const t5 = res.ai.ok ? 'ok' : 'warn';
+  const arr = [t1, t2, t3, t4, t5];
+  return { t: arr, strong: strong, nChecked: nChecked, ok: arr.filter(x => x === 'ok').length, ratio: ratio };
+}
+function tileEl(no, status, title, stat, bodyHtml){
+  const cls = status === 'ok' ? 'ok' : (status === 'warn' ? 'miss' : 'bad');
+  return '<div class="tile ' + cls + '"><div class="tile-h"><span class="tn">' + no + '</span><b>' + esc(title) + '</b><span class="tstat">' + esc(stat) + '</span></div><div class="tile-b">' + bodyHtml + '</div></div>';
+}
+function tilesHtml(res){
+  const S = res.src, cs = computeStatus(res), t = cs.t;
+  const V = { ok:'ok', warn:'part', bad:'no' };
+  // 1 출처
+  let b1;
+  if(t[0] === 'ok') b1 = '<span class="verdict ok">출처 충분</span><span class="tl">URL ' + S.urls.length + ' · 기관명 ' + S.orgs.length + ' · 괄호 인용 ' + S.parens.length + ' · 제목 ' + S.titles.length + ' · 연도 ' + S.years.length + '</span>';
+  else if(t[0] === 'warn') b1 = '<span class="verdict part">표시 1곳뿐</span><span class="tl">표시가 하나뿐이에요. 주장마다 (기관명, 연도)를 붙여 보세요.</span>';
+  else b1 = '<span class="verdict no">표시 없음</span><span class="tl">숫자·사실 주장 뒤에 (기관명, 연도)나 주소를 붙여 보세요. 연도 표기 ' + S.years.length + '개.</span>';
+  // 2 과장
+  let b2;
+  if(t[1] === 'ok') b2 = '<span class="verdict ok">과장 표현 없음</span><span class="tl">단정·과장 표현이 눈에 띄지 않아요.</span>';
+  else b2 = '<span class="verdict ' + V[t[1]] + '">' + (t[1] === 'bad' ? '많이 고칠 것' : '확인 필요') + '</span><span class="tl">' + esc(Array.from(new Set(res.over.map(o => o.w))).slice(0, 8).join(' · ')) + '</span>';
+  // 3 빈 문장
+  let b3;
+  if(t[2] === 'ok') b3 = '<span class="verdict ok">빈 문장 없음</span><span class="tl">문장 ' + res.sentCount + '개 모두 숫자·경험이나 구체적인 내용을 담고 있어요.</span>';
+  else b3 = '<span class="verdict ' + V[t[2]] + '">' + (t[2] === 'bad' ? '많이 고칠 것' : '확인 필요') + '</span><span class="tl">문장 ' + res.sentCount + '개 중 ' + res.vague.length + '개(' + Math.round(cs.ratio * 100) + '%)가 숫자·경험 없이 추상어 위주예요.</span>';
+  // 4 숫자 대조
+  let b4;
+  if(res.nums.length === 0) b4 = '<span class="verdict part">숫자·통계 없음</span><span class="tl">본문에서 숫자·통계를 찾지 못했어요. “무엇이 얼마나” 바뀌었는지 숫자로 하나 넣어 보세요.</span>';
+  else if(t[3] === 'ok') b4 = '<span class="verdict ok">대조 완료</span><span class="tl">' + res.nums.length + '개 숫자를 원문과 전부 대조했어요. 좋아요.</span>';
+  else b4 = '<span class="verdict part">대조 필요</span><span class="tl">' + cs.nChecked + ' / ' + res.nums.length + '개 대조 완료. 아래 “숫자·통계 원문 대조 목록”에서 원문과 대조하며 체크하세요.</span>';
+  // 5 AI 명시
+  let b5;
+  if(res.ai.ok) b5 = '<span class="verdict ok">명시 있음</span><span class="tl">“' + esc(clip(res.ai.found[0], 70)) + '”</span>';
+  else if(res.ai.toolCount) b5 = '<span class="verdict part">사용 범위 문장 부족</span><span class="tl">AI 도구 이름은 나오는데, 어느 단계에서 어떻게 썼는지 알려 주는 문장이 보이지 않아요.</span>';
+  else b5 = '<span class="verdict part">명시 문장 없음</span><span class="tl">AI 사용 사실을 밝힌 문장이 보이지 않아요. AI를 썼다면 꼭 밝히고, 안 썼다면 그대로 두어도 돼요.</span>';
+
+  return tileEl(1, t[0], '출처·인용 표시', cs.strong + '곳', b1) +
+         tileEl(2, t[1], '단정·과장 표현', res.over.length + '곳', b2) +
+         tileEl(3, t[2], 'AI 티·빈 문장', res.vague.length + '문장', b3) +
+         tileEl(4, t[3], '숫자·통계 원문 대조', cs.nChecked + ' / ' + res.nums.length, b4) +
+         tileEl(5, t[4], 'AI 사용 사실 명시', res.ai.ok ? '있음' : '없음', b5);
+}
+
+function foundGroup(name, arr){
+  if(!arr.length) return '';
+  const chips = arr.slice(0, 12).map(x => '<span class="fchip">' + esc(clip(x.t, 46)) + '</span>').join('');
+  const more = arr.length > 12 ? '<span class="fchip">외 ' + (arr.length - 12) + '개</span>' : '';
+  return '<div class="fgrp"><b>' + esc(name) + ' · ' + arr.length + '</b><div class="found">' + chips + more + '</div></div>';
+}
+
+function renderResult(res){
+  const S = res.src, st = state.checks || {}, cs = computeStatus(res);
+  $('#result').hidden = false;
+  $('#resBadges').innerHTML = (res.sample ? '<span class="badge gold">가상 샘플 · 실제 학생 글 아님</span>' : '') + '<span class="badge green">규칙 기반 사전 점검</span>';
+  $('#resTitleOut').textContent = res.title || '제목 없는 보고서';
+  $('#resScore').innerHTML = '<b>' + cs.ok + '/5</b><span>확인된 항목</span>';
+  $('#resScore').className = 'dday ' + (cs.ok >= 4 ? 'done' : cs.ok >= 2 ? 'soon' : 'today');
+  $('#resMeta').textContent = fmtDT(new Date(res.ts)) + ' 점검 · ' + res.text.length.toLocaleString('ko-KR') + '자 · 문장 ' + res.sentCount + '개';
+  $('#tiles').innerHTML = tilesHtml(res);
+  $('#markedText').innerHTML = paintMarks(res.text, res);
+
+  $('#overCount').textContent = res.over.length;
+  $('#overList').innerHTML = res.over.length
+    ? '<ul class="olist">' + res.over.map(o => '<li class="oitem"><span class="ow">' + esc(o.w) + '</span><p>“' + esc(o.sent) + '”</p><span class="otip">💡 ' + esc(o.tip) + '</span></li>').join('') + '</ul>'
+    : '<p class="aires">단정·과장 표현이 눈에 띄지 않아요. 좋아요.</p>';
+
+  $('#vagueCount').textContent = res.vague.length;
+  $('#vagueList').innerHTML = res.vague.length
+    ? '<ul class="olist">' + res.vague.map(v => '<li class="oitem gold"><span class="ow">' + esc(v.words.slice(0, 3).join(' · ')) + '</span><p>“' + esc(clip(v.text, 130)) + '”</p><span class="otip">💡 구체적인 숫자·경험·내 생각을 하나 넣어 보세요.</span></li>').join('') + '</ul>'
+    : '<p class="aires">숫자·경험 없이 추상어만 많은 문장이 없어요. 좋아요.</p>';
+
+  $('#numCount').textContent = res.nums.length;
+  if(res.nums.length){
+    $('#numList').innerHTML = '<ul class="numlist">' + res.nums.map(n => {
+      const k = numKey(n.tok), ck = !!st[k];
+      return '<li><label class="numrow' + (ck ? ' done' : '') + '"><input type="checkbox" data-numkey="' + esc(k) + '"' + (ck ? ' checked' : '') + '><span class="nbody"><span class="ntop"><span class="ntok">' + esc(n.tok) + '</span><span class="nk">' + esc(n.kind) + '</span></span><span class="ntxt">“' + esc(n.sent) + '”</span></span></label></li>';
+    }).join('') + '</ul>';
+  } else {
+    $('#numList').innerHTML = '<p class="aires warn">본문에서 숫자·통계를 찾지 못했어요. “무엇이 얼마나” 바뀌었는지 숫자로 하나 넣어 보세요.</p>';
+  }
+  updateNumProg();
+
+  const groups = foundGroup('주소(URL)', S.urls) + foundGroup('기관·단체명', S.orgs) + foundGroup('괄호 인용', S.parens) + foundGroup('자료·책 제목', S.titles) + foundGroup('연도 표기', S.years);
+  $('#srcFound').innerHTML = groups || '<p class="aires warn">출처·인용 표시를 찾지 못했어요. 숫자·사실 주장 뒤에 (기관명, 연도)나 주소를 붙여 보세요.</p>';
+
+  if(res.ai.ok) $('#aiFound').innerHTML = '<div class="aires">✅ ' + res.ai.found.map(t => '“' + esc(clip(t, 140)) + '”').join('<br>') + '</div>';
+  else if(res.ai.toolCount) $('#aiFound').innerHTML = '<div class="aires warn">⚠️ AI 도구 이름은 보이는데, ‘어느 단계에서 어떻게 썼는지’ 알려 주는 문장이 보이지 않아요. 아래 4번 탭에서 문장을 만들어 붙여 보세요.</div>';
+  else $('#aiFound').innerHTML = '<div class="aires warn">⚠️ AI 사용 사실을 밝힌 문장이 보이지 않아요. AI를 썼다면 꼭 밝히고, 안 썼다면 그대로 두어도 돼요.</div>';
+}
+function updateNumProg(){
+  const res = state.res; if(!res) return;
+  const st = state.checks || {};
+  const done = res.nums.filter(n => st[numKey(n.tok)]).length;
+  const el = $('#numProg'); if(!el) return;
+  el.textContent = res.nums.length ? ('원문 대조 완료 ' + done + ' / ' + res.nums.length + (done === res.nums.length ? ' — 전부 확인했어요. 좋아요.' : '')) : '';
+}
+function refreshScore(){
+  const cs = computeStatus(state.res);
+  $('#resScore').innerHTML = '<b>' + cs.ok + '/5</b><span>확인된 항목</span>';
+  $('#resScore').className = 'dday ' + (cs.ok >= 4 ? 'done' : cs.ok >= 2 ? 'soon' : 'today');
+  $('#tiles').innerHTML = tilesHtml(state.res);
+}
+
+/* ────────── 2번 탭 이벤트 ────────── */
+function updateCount(){
+  const el = $('#rCount'); if(el) el.textContent = $('#rText').value.length.toLocaleString('ko-KR') + '자';
+}
+function checkStale(){
+  const el = $('#staleNote'); if(!el) return;
+  el.hidden = !(state.res && state.res.text !== $('#rText').value);
+}
+function runCheck(){
+  const text = $('#rText').value;
+  const title = $('#rTitle').value.trim();
+  if(text.trim().length < 20){ toast('점검할 보고서 내용을 먼저 붙여넣어 주세요.'); return; }
+  state.title = title; state.text = text;
+  const res = analyze(text, title);
+  res.sample = sampleOf(text);
+  state.res = res;
+  saveReport();
+  renderResult(res);
+  $('#staleNote').hidden = true;
+  toast('점검을 마쳤어요. 아래 결과를 확인하세요.');
+  const el = $('#result');
+  if(el && el.scrollIntoView) setTimeout(() => el.scrollIntoView({ behavior:'smooth', block:'start' }), 80);
+}
+$('#btnCheck').addEventListener('click', runCheck);
+$('#rText').addEventListener('input', () => { state.text = $('#rText').value; updateCount(); checkStale(); saveReportDeb(); });
+$('#rTitle').addEventListener('input', () => { state.title = $('#rTitle').value; checkStale(); saveReportDeb(); });
+$$('[data-sample]').forEach(btn => btn.addEventListener('click', () => {
+  const s = SAMPLES[btn.dataset.sample]; if(!s) return;
+  $('#rTitle').value = s.title; $('#rText').value = s.text;
+  state.title = s.title; state.text = s.text; state.checks = {};
+  updateCount();
+  runCheck();
+  toast('가상 샘플을 불러와 점검했어요. 실제 학생 글이 아닙니다.');
+}));
+$('#btnReset').addEventListener('click', function(){
+  if(!this.classList.contains('armed')){
+    this.classList.add('armed'); this.textContent = '한 번 더 누르면 지워요';
+    setTimeout(() => { if(this.isConnected && this.classList.contains('armed')){ this.classList.remove('armed'); this.textContent = '초기화'; } }, 3200);
+    return;
+  }
+  this.classList.remove('armed'); this.textContent = '초기화';
+  $('#rTitle').value = ''; $('#rText').value = '';
+  state.title = ''; state.text = ''; state.checks = {}; state.res = null;
+  LS.del(K.report);
+  $('#result').hidden = true; $('#staleNote').hidden = true;
+  updateCount();
+  toast('붙여넣은 글과 체크를 지웠어요.');
+});
+$('#numList').addEventListener('change', e => {
+  if(!e.target || !e.target.closest) return;
+  const cb = e.target.closest('input[data-numkey]');
+  if(!cb) return;
+  const k = cb.getAttribute('data-numkey');
+  if(cb.checked) state.checks[k] = true; else delete state.checks[k];
+  const row = cb.closest('.numrow'); if(row) row.classList.toggle('done', cb.checked);
+  saveReport();
+  refreshScore();
+  updateNumProg();
+});
+
+/* ────────── 3번 탭 · 출처 도감 ────────── */
+let srcCat = 'all';
+function renderSrcFilter(){
+  $('#srcFilter').innerHTML = CATS.map(c => '<button type="button" class="chip' + (c.id === srcCat ? ' on' : '') + '" data-cat="' + c.id + '">' + esc(c.name) + '</button>').join('');
+}
+function renderSources(){
+  const list = SOURCES.filter(s => srcCat === 'all' || s.cat === srcCat);
+  $('#srcCount').textContent = list.length + '곳의 공식 출처 · 모든 주소는 2026-12-29 직접 열어 확인(200 OK)';
+  $('#srcGrid').innerHTML = list.map(s =>
+    '<article class="srccard">' +
+      '<div class="sc-top"><span class="badge green">' + esc(CATNAME[s.cat]) + '</span><span class="pill">' + esc(s.org) + '</span></div>' +
+      '<h3>' + esc(s.name) + '</h3>' +
+      '<p class="sc-desc">' + esc(s.desc) + '</p>' +
+      '<p class="sc-when"><b>언제 쓰면 좋은가</b> ' + esc(s.when) + '</p>' +
+      '<p class="sc-ex"><b>인용 예시</b>' + esc(s.ex) + '</p>' +
+      '<div class="sc-go"><a href="' + esc(s.url) + '" target="_blank" rel="noopener">원문 열기 ↗</a></div>' +
+    '</article>').join('');
+}
+$('#srcFilter').addEventListener('click', e => {
+  if(!e.target || !e.target.closest) return;
+  const b = e.target.closest('[data-cat]'); if(!b) return;
+  srcCat = b.dataset.cat; renderSrcFilter(); renderSources();
+});
+
+/* ────────── 4번 탭 · AI 사용 명시 문장 ────────── */
+const CITE = {
+  kinds: ['탐구보고서', '발표자료', '독후감'],
+  tools: ['챗GPT', '제미나이', '클로드', '기타'],
+  steps: ['아이디어 찾기', '목차·구조 잡기', '맞춤법·문장 다듬기', '자료 요약'],
+  edits: ['출처 원문 직접 확인', '숫자 원문 대조', '내 말로 다시 쓰기', '결론·생각 직접 쓰기']
+};
+function toggleIn(arr, v){
+  const i = arr.indexOf(v);
+  if(i >= 0) arr.splice(i, 1); else arr.push(v);
+}
+function renderCiteChips(){
+  const a = state.ai;
+  $('#kindChips').innerHTML = CITE.kinds.map(k => '<button type="button" class="chip' + (a.kind === k ? ' on' : '') + '" data-kind="' + esc(k) + '">' + esc(k) + '</button>').join('');
+  $('#toolChips').innerHTML = CITE.tools.map(k => '<button type="button" class="chip' + (a.tool === k ? ' on' : '') + '" data-tool="' + esc(k) + '">' + esc(k) + '</button>').join('');
+  $('#stepChips').innerHTML = CITE.steps.map(k => '<button type="button" class="chip' + (a.steps.indexOf(k) >= 0 ? ' on' : '') + '" data-step="' + esc(k) + '">' + esc(k) + '</button>').join('');
+  $('#editChips').innerHTML = CITE.edits.map(k => '<button type="button" class="chip' + (a.edits.indexOf(k) >= 0 ? ' on' : '') + '" data-edit="' + esc(k) + '">' + esc(k) + '</button>').join('');
+  $('#toolCustomWrap').hidden = a.tool !== '기타';
+}
+function buildCite(){
+  const a = state.ai;
+  const kind = a.kind || '탐구보고서';
+  let tool = a.tool || '챗GPT';
+  if(tool === '기타') tool = (a.toolCustom || '').trim() || '생성형 AI';
+  const steps = a.steps.length ? a.steps : ['필요한 부분'];
+  const edits = a.edits.slice();
+  const custom = (a.custom || '').trim();
+  if(custom) edits.push(custom);
+  const stepTxt = steps.join(', ');
+  const editTxt = edits.length ? edits.join(', ') : 'AI가 제안한 내용을 검토하고 고르는 일';
+  const l1 = '이 ' + kind + '에서는 ' + tool + josa(tool, '을', '를') + ' ' + stepTxt + ' 단계에서만 활용했다. ' + editTxt + josa(editTxt, '은', '는') + ' 내가 직접 했다.';
+  let l2;
+  if(a.edits.indexOf('출처 원문 직접 확인') >= 0) l2 = '본문에 인용한 자료는 원문을 직접 열어 확인했고, 참고한 자료는 글 끝 ‘참고 자료’에 기관명·연도와 함께 적었다.';
+  else if(a.edits.indexOf('숫자 원문 대조') >= 0) l2 = '본문의 숫자와 통계는 출처 원문과 대조해 확인했고, 참고한 자료는 글 끝 ‘참고 자료’에 기관명·연도와 함께 적었다.';
+  else l2 = 'AI가 제안한 문장은 그대로 옮기지 않고 내 말로 다시 써서 반영했으며, 참고한 자료는 글 끝 ‘참고 자료’에 출처를 적었다.';
+  return [l1, l2];
+}
+function renderCite(){
+  const lines = buildCite();
+  state.citeLines = lines;
+  $('#citeLine1').innerHTML = '<span class="cite-num">1</span>' + esc(lines[0]);
+  $('#citeLine2').innerHTML = '<span class="cite-num">2</span>' + esc(lines[1]);
+}
+function saveAI(){
+  LS.set(K.ai, { kind: state.ai.kind, tool: state.ai.tool, toolCustom: state.ai.toolCustom, steps: state.ai.steps, edits: state.ai.edits, custom: state.ai.custom, aiSet: state.aiSet });
+}
+$('#panel-cite').addEventListener('click', e => {
+  if(!e.target || !e.target.closest) return;
+  const k = e.target.closest('[data-kind]'), t = e.target.closest('[data-tool]'), s = e.target.closest('[data-step]'), ed = e.target.closest('[data-edit]');
+  if(k) state.ai.kind = k.dataset.kind;
+  else if(t) state.ai.tool = t.dataset.tool;
+  else if(s) toggleIn(state.ai.steps, s.dataset.step);
+  else if(ed) toggleIn(state.ai.edits, ed.dataset.edit);
+  else return;
+  state.aiSet = true;
+  renderCiteChips(); renderCite(); saveAI(); renderSheet();
+});
+$('#toolCustom').addEventListener('input', function(){ state.ai.toolCustom = this.value; state.aiSet = true; renderCite(); saveAI(); renderSheet(); });
+$('#editCustom').addEventListener('input', function(){ state.ai.custom = this.value; state.aiSet = true; renderCite(); saveAI(); renderSheet(); });
+
+function fallbackCopy(txt, okMsg, failMsg){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    toast(ok ? okMsg : failMsg);
+  }catch(e){ toast(failMsg); }
+}
+$('#btnCopyCite').addEventListener('click', () => {
+  const txt = (state.citeLines && state.citeLines.length ? state.citeLines : buildCite()).join('\n');
+  const okMsg = '두 문장을 복사했어요.', failMsg = '복사가 안 되면 문장을 길게 눌러 직접 복사해 주세요.';
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(() => toast(okMsg)).catch(() => fallbackCopy(txt, okMsg, failMsg));
+  } else fallbackCopy(txt, okMsg, failMsg);
+});
+
+/* ────────── 5번 탭 · A4 점검표 ────────── */
+function renderSheet(){
+  $('#sheetDate').textContent = fmtDateKo(new Date());
+  const res = state.res;
+  const rows = [];
+  const nums = res ? res.nums.slice(0, 6) : [];
+  nums.forEach(n => {
+    rows.push('<tr><td class="c-num">' + esc(n.tok) + '</td><td class="c-sent">' + esc(clip(n.sent, 54)) + '</td><td class="c-src"></td><td class="c-chk">☐</td></tr>');
+  });
+  while(rows.length < 6) rows.push('<tr><td class="c-num">&nbsp;</td><td class="c-sent"></td><td class="c-src"></td><td class="c-chk">☐</td></tr>');
+  $('#sheetRows').innerHTML = rows.join('');
+  $('#shRef').textContent = res && res.title ? '— 「' + clip(res.title, 32) + '」' : '';
+  let tool = '', stepsTxt = '', editsTxt = '';
+  if(state.aiSet){
+    const a = state.ai;
+    tool = a.tool === '기타' ? (a.toolCustom || '') : a.tool;
+    stepsTxt = a.steps.join(', ');
+    editsTxt = a.edits.concat(a.custom ? [a.custom] : []).join(', ');
+  }
+  $('#shTool').textContent = tool;
+  $('#shSteps').textContent = stepsTxt;
+  $('#shEdits').textContent = editsTxt;
+}
+$('#btnPrint').addEventListener('click', () => { renderSheet(); window.print(); });
+
+/* ────────── 초기화 ────────── */
+(function initReport(){
+  const saved = LS.get(K.report, null);
+  if(saved && typeof saved === 'object'){
+    state.title = typeof saved.title === 'string' ? saved.title : '';
+    state.text = typeof saved.text === 'string' ? saved.text : '';
+    state.checks = (saved.checks && typeof saved.checks === 'object' && !Array.isArray(saved.checks)) ? saved.checks : {};
+    $('#rTitle').value = state.title;
+    $('#rText').value = state.text;
+    updateCount();
+    if(state.text.trim().length >= 20){
+      const res = analyze(state.text, state.title);
+      res.sample = sampleOf(state.text);
+      state.res = res;
+      renderResult(res);
+    }
+  }
+})();
+(function initAI(){
+  const saved = LS.get(K.ai, null);
+  if(saved && typeof saved === 'object'){
+    state.ai = {
+      kind: CITE.kinds.indexOf(saved.kind) >= 0 ? saved.kind : '탐구보고서',
+      tool: CITE.tools.indexOf(saved.tool) >= 0 ? saved.tool : '챗GPT',
+      toolCustom: typeof saved.toolCustom === 'string' ? saved.toolCustom : '',
+      steps: Array.isArray(saved.steps) ? saved.steps.filter(x => CITE.steps.indexOf(x) >= 0) : [],
+      edits: Array.isArray(saved.edits) ? saved.edits.filter(x => CITE.edits.indexOf(x) >= 0) : [],
+      custom: typeof saved.custom === 'string' ? saved.custom : ''
+    };
+    state.aiSet = !!saved.aiSet;
+  }
+  $('#toolCustom').value = state.ai.toolCustom;
+  $('#editCustom').value = state.ai.custom;
+  renderCiteChips(); renderCite();
+})();
+renderSrcFilter(); renderSources();
+$('#sheetDate').textContent = fmtDateKo(new Date());
+setTab((location.hash || '#why').slice(1), { silent:true });
+
+})();
+
+</script>
+</body>
+</html>
