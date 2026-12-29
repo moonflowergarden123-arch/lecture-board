@@ -1,0 +1,2034 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1E4332">
+<title>정기시험 해부기 (구 지필평가) | 더콘텐츠스쿨 진학연구소 · 오현주 강사</title>
+<meta name="description" content="학교에서 온 정기시험(구 지필평가) 범위 안내문을 붙여넣으면 시험일·과목·출제 범위·객관식/서술형 비중·준비물·주의사항을 6칸으로 정리해 주는 무료 웹앱. 서·논술형 3줄 연습기, 오답 원인 찾기, A4 D-14 시험 준비표까지.">
+<meta property="og:title" content="정기시험 해부기 (구 지필평가) | 더콘텐츠스쿨 진학연구소">
+<meta property="og:description" content="시험 범위 안내문 한 장 붙여넣고 해부하기 · 서·논술형 3줄 연습기 · 오답 원인 찾기 · A4 D-14 준비표">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231E4332'/><text x='50' y='70' font-size='54' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'>정</text></svg>">
+<style>
+
+@font-face{font-family:'Paperlogy';font-weight:400;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-4Regular.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:500;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-5Medium.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:600;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-6SemiBold.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:700;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-7Bold.woff2') format('woff2')}
+@font-face{font-family:'Paperlogy';font-weight:800;font-style:normal;font-display:swap;src:url('fonts/Paperlogy-8ExtraBold.woff2') format('woff2')}
+
+:root{
+  --bg:#FFFFFF; --paper:#FAF9F5; --paper2:#F3F1EA;
+  --ink:#14231C; --ink2:#37473D; --muted:#5C6B62;
+  --green:#1E4332; --green7:#163325; --green50:#E8F0EA; --green100:#CFDFD4;
+  --gold:#8A5A12; --gold6:#A05E12; --gold50:#FBF3E3; --gold100:#F6E7C8;
+  --red:#B42318; --red50:#FEF3F2; --red100:#F6D5D1;
+  --line:#E4E2DA; --line2:#CFCCC0;
+  --r:22px;
+  --shadow:0 1px 2px rgba(20,35,28,.04), 0 10px 28px rgba(20,35,28,.06);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Paperlogy',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  font-size:17px;line-height:1.65;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.03em}
+p{margin:0}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none;letter-spacing:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid #6E9A80;outline-offset:2px}
+.small{font-size:13.5px}
+.muted{color:var(--muted)}
+.big{font-size:22px;font-weight:800;letter-spacing:-.02em}
+
+/* ── header ── */
+.site-head{background:#fff;border-bottom:1px solid var(--line)}
+.head-in{width:min(1000px,94vw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{flex:none;width:44px;height:44px;border-radius:14px;background:var(--green50);border:1px solid var(--green100);font-size:21px;display:grid;place-items:center}
+.brand-txt{display:flex;flex-direction:column;line-height:1.28;min-width:0}
+.brand-txt b{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.brand-txt small{font-size:12px;font-weight:600;color:var(--muted)}
+.head-tag{flex:none;font-size:12.5px;font-weight:700;color:var(--green);background:var(--green50);border:1px solid var(--green100);border-radius:999px;padding:4px 11px;white-space:nowrap}
+@media(min-width:760px){.brand-txt b{font-size:18px}.brand-txt small{font-size:13px}}
+
+/* ── tabs ── */
+.tabs{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.tabs-in{width:min(1000px,94vw);margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:9px 0}
+.tab{min-width:0;border:1px solid transparent;border-radius:999px;padding:10px 4px;font-size:13.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:background .15s,color .15s}
+.tab:nth-child(1),.tab:nth-child(2),.tab:nth-child(3){grid-column:span 2}
+.tab:nth-child(4),.tab:nth-child(5){grid-column:span 3}
+.tab:hover{background:var(--paper)}
+.tab.on{background:var(--green);color:#fff;box-shadow:0 4px 12px rgba(30,67,50,.22)}
+.tab .tnum{flex:none;width:19px;height:19px;border-radius:50%;background:var(--paper2);color:var(--muted);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.tab.on .tnum{background:#fff;color:var(--green)}
+.tab .sm{display:inline}
+.tab .lg{display:none}
+@media(min-width:760px){
+  .tabs-in{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .tab{grid-column:auto !important;font-size:15.5px;padding:12px 8px}
+  .tab .sm{display:none}
+  .tab .lg{display:inline}
+  .tab .tnum{width:22px;height:22px;font-size:12.5px}
+}
+
+/* ── layout ── */
+.wrap{width:min(1000px,94vw);margin:0 auto;padding:22px 0 44px}
+.panel{display:none}
+.panel.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel.on{animation:none}}
+.page-head{margin-bottom:16px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;color:var(--green);letter-spacing:.01em}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.page-head h1{margin:7px 0 8px;font-size:27px;font-weight:800;letter-spacing:-.035em}
+@media(min-width:760px){.page-head h1{font-size:36px}}
+.lead{font-size:16.5px;line-height:1.65;color:var(--ink2)}
+@media(min-width:760px){.lead{font-size:18px}}
+.sec{margin-top:28px}
+.sec-h{font-size:21px;font-weight:800;display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.sec-h em{font-style:normal;color:var(--gold)}
+.sec-h .count{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:999px;background:var(--green);color:#fff;font-size:13px;font-weight:800;padding:0 7px}
+.sec-sub-t{font-size:15px;color:var(--muted);margin:0 0 12px}
+.sec-sub{font-size:19px;font-weight:800;margin:26px 0 4px;display:flex;align-items:center;gap:7px}
+
+/* ── common ── */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+@media(max-width:520px){.card{padding:18px 16px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:14px;padding:11px 18px;font-size:16px;font-weight:700;white-space:nowrap;transition:background .15s,border-color .15s,transform .06s}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(30,67,50,.22)}
+.btn.primary:hover{background:var(--green7)}
+.btn.line{border:1.5px solid var(--line2);background:#fff;color:var(--ink2)}
+.btn.line:hover{border-color:var(--green);color:var(--green)}
+.btn.line.danger:hover{border-color:var(--red);color:var(--red)}
+.btn.line.armed{border-color:var(--red);color:var(--red);background:var(--red50)}
+.btn.small{min-height:40px;padding:7px 13px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.6;cursor:default;box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border:1.5px solid var(--line2);background:#fff;border-radius:999px;padding:8px 15px;font-size:15px;font-weight:700;color:var(--ink2);transition:background .15s,border-color .15s,color .15s}
+.chip:hover{border-color:var(--green);color:var(--green)}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.chip.on:hover{color:#fff}
+.badge{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.badge.green{background:var(--green50);color:var(--green)}
+.badge.gold{background:var(--gold50);color:var(--gold)}
+.badge.red{background:var(--red50);color:var(--red)}
+.checkline{display:flex;align-items:flex-start;gap:10px;padding:9px 1px;font-size:15.5px;line-height:1.5;cursor:pointer}
+.checkline input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--green)}
+.out-link{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;font-weight:800;font-size:14.5px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.out-link:hover{color:var(--green7)}
+
+/* ── tab1 ── */
+.news-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.news h2{font-size:21px;font-weight:800;margin-bottom:10px}
+.news-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.news-list li{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px 15px}
+.news-list b{display:block;font-size:16.5px;font-weight:800}
+.news-list span{display:block;font-size:15px;color:var(--ink2);margin-top:2px}
+.news-note{font-size:14.5px;color:var(--muted);margin-top:12px}
+.guide-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.guide-tags{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.gtag{display:flex;align-items:center;gap:8px;min-height:54px;text-align:left;border:1.5px solid var(--line2);border-radius:14px;padding:9px 11px;background:#fff;font-weight:700;font-size:15px;line-height:1.25;transition:background .15s,border-color .15s,color .15s}
+.gtag:hover{border-color:var(--green);color:var(--green)}
+.gtag .gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green50);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:13px}
+.gtag.on{background:var(--green);border-color:var(--green);color:#fff}
+.gtag.on .gn{background:#fff;color:var(--green)}
+.gtag.done .gn{background:var(--green);color:#fff}
+.gtag.on.done .gn{background:#fff;color:var(--green)}
+.sample{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 17px;font-size:15.5px;line-height:1.95;margin-top:12px}
+.sample p{margin:0 0 9px}
+.sample p:last-child{margin-bottom:0}
+.s-title{font-weight:800;font-size:16px}
+.hl{border-radius:6px;padding:1px 3px;background:#FFF1BF;box-shadow:inset 0 -0.45em 0 rgba(224,160,64,.28);cursor:pointer;transition:background .15s,color .15s}
+.hl.done{background:#E3EFE6}
+.hl.sel{background:var(--green);color:#fff;box-shadow:none}
+.hn{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:var(--green);border:1.5px solid var(--green);font-size:11px;font-weight:800;margin-right:4px;vertical-align:1px}
+.hl.done .hn{background:var(--green);color:#fff}
+.hl.sel .hn{background:#fff;color:var(--green);border-color:#fff}
+.guide-exp{border:1.5px solid var(--green);border-radius:18px;padding:16px 16px;margin-top:12px;background:#fff}
+.ge-head{display:flex;align-items:center;gap:9px}
+.ge-num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.ge-head h3{font-size:19px;font-weight:800}
+.ge-q{font-size:16px;font-weight:700;margin-top:8px}
+.ge-tip{font-size:15.5px;color:var(--ink2);margin-top:6px}
+.ge-gain{font-size:15px;font-weight:700;color:var(--green);background:var(--green50);border-radius:12px;padding:9px 12px;margin-top:10px}
+.guide-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+.next-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;padding:18px;border-radius:20px;background:var(--green50);border:1px solid var(--green100)}
+.next-cta p{font-size:17px;font-weight:800;color:var(--green)}
+
+/* ── tab2 ── */
+.field-label{display:block;font-weight:800;font-size:16.5px}
+.notice-input{width:100%;min-height:210px;resize:vertical;border:1.5px solid var(--line2);border-radius:16px;padding:14px 15px;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:var(--paper);margin-top:8px}
+.notice-input:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(30,67,50,.12)}
+.rowline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2)}
+.ex-label{flex:none;font-size:13.5px;font-weight:700;color:var(--muted);margin-right:2px}
+.exbtn{font-size:14px;min-height:42px;padding:8px 14px;background:var(--gold50);border-color:var(--gold100);color:var(--gold)}
+.exbtn:hover{border-color:var(--gold6);color:var(--gold6)}
+#result{scroll-margin-top:130px}
+.res-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.res-title{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.dday{flex:none;min-width:98px;text-align:center;border-radius:18px;padding:11px 10px;border:1.5px solid var(--line2);display:flex;flex-direction:column;gap:2px;background:var(--paper)}
+.dday b{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.dday span{font-size:12px;font-weight:600;color:var(--muted)}
+.dday.far{background:var(--green50);border-color:var(--green100);color:var(--green)}
+.dday.soon{background:var(--gold50);border-color:var(--gold100);color:var(--gold)}
+.dday.today{background:var(--red50);border-color:var(--red100);color:var(--red)}
+.dday.past{background:var(--paper2);border-color:var(--line2);color:var(--muted)}
+.dday.done{background:var(--green50);border-color:var(--green100);color:var(--green)}
+@media(max-width:480px){.res-head{align-items:flex-start}.dday{min-width:84px;padding:10px 8px}.dday b{font-size:21px}.res-title{font-size:21px}}
+.tiles{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{border:1px solid var(--line);border-radius:18px;padding:14px 15px;background:#fff;min-width:0}
+.tile.ok{border-color:var(--green100);background:#FCFDFB}
+.tile.miss{border-color:var(--gold100);background:#FFFCF5}
+.tile-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.tn{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--green50);color:var(--green)}
+.tile.miss .tn{background:var(--gold50);color:var(--gold)}
+.tile-h b{font-size:15.5px}
+.tstat{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tile.ok .tstat{color:var(--green)}
+.tile.miss .tstat{color:var(--gold)}
+.tile-b{font-size:15.5px;line-height:1.55}
+.tile-b .dim{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+.tile-b ul{list-style:none;margin:0;padding:0}
+.tile-b li{margin:3px 0;font-size:14.5px;line-height:1.5}
+.verdict{display:inline-block;border-radius:999px;padding:3px 11px;font-size:13.5px;font-weight:800}
+.verdict.ok{background:var(--green50);color:var(--green)}
+.verdict.part{background:var(--gold50);color:var(--gold)}
+.verdict.no{background:var(--red50);color:var(--red)}
+.verdict.warn{background:var(--gold50);color:var(--gold)}
+.verdict.none{background:var(--paper2);color:var(--muted)}
+.check-card{margin-top:12px}
+.check-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:2px}
+.check-head h3{font-size:18px;font-weight:800}
+.res-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.sec-head-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.board{display:grid;gap:10px;margin-top:12px}
+.bcard{border:1px solid var(--line);border-radius:18px;padding:15px 16px;background:#fff}
+.bcard.is-done{background:var(--green50);border-color:var(--green100)}
+.bc-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bc-main{flex:1;min-width:140px}
+.bc-main h4{font-size:17px;font-weight:800;line-height:1.35}
+.bc-btns{display:flex;gap:6px;flex-wrap:wrap}
+.bc-det{margin-top:10px;border-top:1px dashed var(--line2);padding-top:6px}
+.bc-det summary{cursor:pointer;font-size:14.5px;font-weight:700;color:var(--ink2);min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}
+.bc-det summary::-webkit-details-marker{display:none}
+.bc-det summary::after{content:'펼치기 ▾';margin-left:auto;font-size:12.5px;color:var(--muted);font-weight:700}
+.bc-det[open] summary::after{content:'접기 ▴'}
+.bc-det summary b{color:var(--green)}
+.empty{text-align:center;padding:26px 18px}
+.empty p+p{margin-top:4px}
+
+/* ── tab3 ── */
+.fblock{margin-top:2px}
+.flabel{font-size:13.5px;font-weight:800;color:var(--muted);margin:14px 0 8px}
+.fcount{font-size:14px;color:var(--muted);margin-top:12px}
+.school-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:780px){.school-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.school{padding:18px 17px;min-width:0}
+.sc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.sc-head h4{font-size:20px;font-weight:800}
+.sc-head .pill{margin-left:4px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:var(--paper2);color:var(--muted);white-space:nowrap}
+.pill.ok{background:var(--green50);color:var(--green)}
+.sc-note{font-size:15px;color:var(--ink2);margin:6px 0 10px}
+.bars{display:grid;gap:6px;margin:8px 0 12px}
+.barrow{display:grid;grid-template-columns:42px 1fr 46px;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+.track{height:10px;border-radius:999px;background:var(--paper2);overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--green)}
+.barrow b{text-align:right;font-size:14px}
+.tlines{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tline{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.55}
+.sj{flex:none;min-width:40px;text-align:center;border-radius:8px;background:var(--green50);color:var(--green);font-size:12.5px;font-weight:800;padding:2px 5px;margin-top:1px}
+.tline p{color:var(--ink2);min-width:0}
+.tline .tdesc{display:block;font-size:13.5px;color:var(--muted)}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;background:var(--gold50);color:var(--gold)}
+.res-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:780px){.res-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res{padding:17px 16px;min-width:0}
+.res-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.res h4{font-size:17.5px;font-weight:800;line-height:1.35}
+.res p{font-size:14.5px;color:var(--ink2);margin-top:5px}
+.res .out-link{margin-top:8px;font-size:14px}
+.note-box{margin-top:14px;border-left:4px solid var(--gold);background:var(--gold50);border-radius:0 14px 14px 0;padding:13px 15px;font-size:14.5px;color:var(--ink2)}
+.note-box a{font-weight:800;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+
+/* ── tab4 ── */
+.cmp{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+@media(min-width:720px){.cmp{grid-template-columns:1fr 1fr}}
+.cmp-col{border-radius:20px;padding:18px 17px;border:1.5px solid;min-width:0}
+.cmp-col.ok{background:#FBFDFB;border-color:var(--green100)}
+.cmp-col.no{background:#FFFBFB;border-color:var(--red100)}
+.cmp-col h3{font-size:18.5px;font-weight:800;display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.cmp-col.ok h3{color:var(--green)}
+.cmp-col.no h3{color:var(--red)}
+.cmp-col ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.cmp-col li{display:flex;gap:8px;font-size:15px;line-height:1.55}
+.cmp-col li::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;margin-top:8px}
+.cmp-col.ok li::before{background:var(--green)}
+.cmp-col.no li::before{background:var(--red)}
+.cmp-note{font-size:13.5px;color:var(--muted);margin-top:10px}
+.callout{border-left:4px solid var(--gold);background:var(--gold50);border-radius:0 14px 14px 0;padding:13px 15px;font-size:15px;color:var(--ink2)}
+.callout.green{border-left-color:var(--green);background:var(--green50)}
+.callout b{color:var(--ink)}
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.rec div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:14px;line-height:1.45}
+.rec b{display:block;font-size:12.5px;color:var(--muted);margin-bottom:1px}
+.quote{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:10px}
+.pbar{height:8px;border-radius:999px;background:var(--paper2);overflow:hidden;margin:6px 0 6px}
+.pbar i{display:block;height:100%;background:var(--green)}
+.ai-card+.ai-card{margin-top:12px}
+
+/* ── tab5 ── */
+.print-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.print-note{font-size:14px;color:var(--muted);margin-top:10px}
+.sheet-scroll{overflow-x:auto;margin-top:16px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+#sheet{background:#fff;color:#000;border:1px solid #111;border-radius:6px;padding:26px 24px;min-width:660px;max-width:820px;margin:0 auto;font-size:13.5px;line-height:1.5}
+@media(max-width:700px){#sheet{zoom:.6}}
+@media(max-width:430px){#sheet{zoom:.5}}
+.sh-top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:10px;gap:12px}
+.sh-kicker{font-size:11px;font-weight:700;letter-spacing:.02em}
+.sh-title{font-size:22px;font-weight:800;letter-spacing:-.03em;margin-top:2px}
+.sh-date{font-size:12px;white-space:nowrap}
+.sh-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}
+.sh-table th,.sh-table td{border:1px solid #000;padding:6px 7px;text-align:left;vertical-align:top}
+.sh-table th{font-weight:800;white-space:nowrap}
+.sh-table td.t-name{min-width:140px}
+.sh-table .t-note{display:block;font-size:11px;color:#333}
+.sh-table .t-dd,.sh-table .t-chk{text-align:center;white-space:nowrap}
+.sh-table td:nth-child(5),.sh-table td:nth-child(3){white-space:nowrap}
+.sh-table .t-chk{font-size:15px}
+.sh-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.sh-box{border:1px solid #000;padding:10px 12px}
+.sh-box h3{font-size:14px;font-weight:800;margin-bottom:4px}
+.sh-check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;font-size:12.5px}
+.sh-check li{white-space:nowrap}
+.sh-line{font-size:12.5px;margin-top:8px;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.sh-line i{flex:1;border-bottom:1px solid #000;height:1em;min-width:40px}
+.sh-foot{margin-top:12px;border-top:1px solid #000;padding-top:8px;font-size:11px}
+
+/* ── footer / toast ── */
+.site-foot{border-top:1px solid var(--line);background:var(--paper);padding:22px 0 30px;margin-top:10px}
+.foot-in{width:min(1000px,94vw);margin:0 auto;display:grid;gap:5px}
+.foot-in b{font-size:15px}
+.site-foot .small{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--green);color:#fff;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:700;box-shadow:0 8px 24px rgba(20,35,28,.28);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── print ── */
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff !important}
+  .site-head,.tabs,.site-foot,.toast,.no-print,.page-head{display:none !important}
+  .wrap{width:auto !important;margin:0 !important;padding:0 !important}
+  .panel{display:none !important}
+  #panel-print{display:block !important}
+  .sheet-scroll{overflow:visible !important;margin:0 !important;padding:0 !important}
+  #sheet{min-width:0 !important;width:auto !important;max-width:none !important;border:0 !important;border-radius:0 !important;padding:0 !important;margin:0 !important;box-shadow:none !important;zoom:1 !important;font-size:11.5px}
+  .sh-title{font-size:19px}
+  .sh-box{break-inside:avoid}
+  .sh-table tr{break-inside:avoid}
+}
+
+
+/* ── regular-exam additions ── */
+.buddy-bar{background:var(--green50);border-bottom:1px solid var(--green100)}
+.buddy-in{width:min(1000px,94vw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:6px 10px;padding:7px 0;flex-wrap:wrap}
+.buddy-in span{font-size:13px;font-weight:700;color:var(--green)}
+.buddy-link{display:inline-flex;align-items:center;min-height:34px;font-size:14px;font-weight:800;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.buddy-link:hover{color:var(--green7)}
+.buddy-card{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:15px 18px;border-radius:20px;border:1.5px dashed var(--green100);background:#fff}
+.buddy-card p{font-size:15.5px;font-weight:700;color:var(--ink2)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.ctable{width:100%;min-width:640px;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+.ctable th,.ctable td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.ctable thead th{background:var(--green50);color:var(--green);font-weight:800;font-size:15px;border-bottom:1.5px solid var(--green100)}
+.ctable thead th span{display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:1px}
+.ctable tbody th{width:78px;white-space:nowrap;font-weight:800;background:var(--paper)}
+.ctable tbody tr:last-child th,.ctable tbody tr:last-child td{border-bottom:0}
+.ratio-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:760px){.ratio-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rcard{border:1px solid var(--line);border-radius:18px;padding:15px 16px;background:#fff;min-width:0}
+.rcard .rbig{font-size:27px;font-weight:800;color:var(--green);letter-spacing:-.03em;line-height:1.15}
+.rcard .rbig small{font-size:14px;font-weight:700;color:var(--green);margin-left:2px}
+.rcard h3{font-size:16.5px;font-weight:800;margin-top:4px}
+.rcard .rwhere{display:inline-block;font-size:12.5px;font-weight:800;color:var(--gold);background:var(--gold50);border-radius:999px;padding:2px 9px;margin-top:6px}
+.rcard p{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.5}
+.rcard .rtrack{height:9px;border-radius:999px;background:var(--paper2);overflow:hidden;margin-top:9px}
+.rcard .rtrack i{display:block;height:100%;border-radius:999px;background:var(--green)}
+.rgroup{margin-top:12px}
+.rg-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line2);font-size:14.5px;line-height:1.5}
+.rg-row:last-child{border-bottom:0}
+.rg-k{flex:none;min-width:88px;font-weight:800;color:var(--green)}
+.rg-v{color:var(--ink2)}
+.hlbox{margin-top:2px;border:1px solid var(--line);border-radius:16px;padding:0 14px;background:#fff}
+.hlbox summary{cursor:pointer;font-weight:800;font-size:16px;min-height:48px;display:flex;align-items:center;list-style:none}
+.hlbox summary::-webkit-details-marker{display:none}
+.hlbox[open]{padding-bottom:14px}
+.hlcats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.hlcat{font-size:12.5px;font-weight:800;border-radius:999px;padding:3px 10px}
+.hl-body{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:15px;line-height:1.9}
+.hl-body .hlrow{display:block}
+.hl-body .hlrow.head{font-weight:800;color:var(--ink)}
+.mk{border-radius:5px;padding:1px 4px;box-shadow:inset 0 -0.3em 0 rgba(0,0,0,.04)}
+.mk-date{background:#FFF1BF}
+.mk-subject{background:#E3EFE6}
+.mk-range{background:#E3ECFB}
+.mk-ratio{background:#F0E8FB}
+.mk-supply{background:#DFF3EE}
+.mk-caution{background:#FCE4E1}
+.srow{display:grid;gap:2px;margin:7px 0 2px}
+.srow-top{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700}
+.srow-top span:last-child{color:var(--muted);font-weight:700;white-space:nowrap}
+.split{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--paper2)}
+.split i{display:block;height:100%}
+.split .so{background:var(--green)}
+.split .sd{background:var(--gold6)}
+.ef{margin-top:12px;border-top:1px dashed var(--line2);padding-top:12px;display:grid;gap:8px}
+.ef label{font-size:13px;font-weight:800;color:var(--muted);display:block;margin-bottom:2px}
+.ef input,.ef textarea{width:100%;border:1.5px solid var(--line2);border-radius:11px;padding:9px 11px;font:inherit;font-size:15px;background:var(--paper);color:var(--ink)}
+.ef input:focus,.ef textarea:focus{outline:none;border-color:var(--green);background:#fff}
+.ef textarea{min-height:64px;resize:vertical}
+.ef-2{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:620px){.ef-2{grid-template-columns:1fr 1fr}}
+.ef-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.bc-line{font-size:14px;color:var(--ink2);margin:4px 0;line-height:1.5}
+.bc-line b{color:var(--green);font-weight:800;margin-right:4px}
+.wgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+@media(min-width:780px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wcard{border:1.5px solid var(--line);border-radius:20px;padding:16px 16px;background:#fff;min-width:0}
+.wcard.sur{border-color:var(--green100);background:#FBFDFB}
+.wcard.ess{border-color:var(--gold100);background:#FFFCF5}
+.wtag{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:800;background:var(--green50);color:var(--green)}
+.wtag.gold{background:var(--gold50);color:var(--gold)}
+.wtag.red{background:var(--red50);color:var(--red)}
+.wcard h4{font-size:18px;font-weight:800;margin:8px 0 6px}
+.wq{font-size:14px;color:var(--muted);background:var(--paper);border-radius:10px;padding:8px 10px}
+.wa{font-size:15px;font-weight:700;margin-top:6px}
+.wcard ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.wcard li{font-size:14px;line-height:1.45;color:var(--ink2);display:flex;gap:6px}
+.wcard li::before{content:'·';font-weight:800;color:var(--green)}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.score{border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:#fff}
+.score b{display:flex;align-items:center;gap:6px;font-size:15.5px;font-weight:800}
+.score b i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--green50);color:var(--green);font-size:12px;font-weight:800;display:grid;place-items:center}
+.score p{font-size:13.5px;color:var(--ink2);margin-top:4px;line-height:1.45}
+.score em{display:block;font-style:normal;font-size:13px;color:var(--gold);font-weight:700;margin-top:5px}
+.prac-q{width:100%;border:1.5px solid var(--line2);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.prac-q:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(30,67,50,.12)}
+.pline{border:1px solid var(--line);border-radius:16px;padding:12px 13px;background:#fff;margin-top:10px}
+.pline-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pline-h .pn{flex:none;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:12.5px;font-weight:800;display:grid;place-items:center}
+.pline-h b{font-size:16px;font-weight:800}
+.pline-h span{font-size:13px;color:var(--muted);font-weight:700}
+.tpl{font-size:13.5px;color:var(--gold);font-weight:700;background:var(--gold50);border-radius:10px;padding:6px 10px}
+.pline textarea{width:100%;min-height:80px;resize:vertical;border:1.5px solid var(--line2);border-radius:12px;padding:10px 12px;font:inherit;font-size:15.5px;line-height:1.55;color:var(--ink);background:var(--paper);margin-top:8px}
+.pline textarea:focus{outline:none;border-color:var(--green);background:#fff}
+.pline .pc{font-size:12.5px;color:var(--muted);text-align:right;margin-top:3px}
+.cause-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.cause-btn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid var(--line2);border-radius:14px;padding:10px 12px;background:#fff;min-height:76px;transition:border-color .15s,background .15s}
+.cause-btn:hover{border-color:var(--green);background:var(--green50)}
+.cause-btn b{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.cause-btn b i{font-style:normal;flex:none;width:21px;height:21px;border-radius:50%;background:var(--green50);color:var(--green);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.cause-btn:hover b i{background:#fff}
+.cause-btn span{font-size:13px;color:var(--muted);line-height:1.35}
+.mnote{width:100%;border:1.5px solid var(--line2);border-radius:14px;padding:11px 14px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.mnote:focus{outline:none;border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(30,67,50,.12)}
+.cbars{display:grid;gap:8px;margin-top:12px}
+.cbar{display:grid;grid-template-columns:122px 1fr 50px;align-items:center;gap:8px;font-size:14px;font-weight:700}
+.cbar .ctrack{height:12px;border-radius:999px;background:var(--paper2);overflow:hidden}
+.cbar .ctrack i{display:block;height:100%;border-radius:999px;background:var(--green)}
+.cbar.top .ctrack i{background:var(--gold6)}
+.cbar b{text-align:right}
+@media(max-width:420px){.cbar{grid-template-columns:104px 1fr 44px;font-size:13px}}
+.mlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.mlist li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14.5px;background:#fff}
+.mlist .mtxt{flex:1;min-width:120px;color:var(--ink2)}
+.mlist time{font-size:12px;color:var(--muted)}
+.cbadge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:800;background:var(--green50);color:var(--green);white-space:nowrap}
+.cbadge.k2{background:var(--gold50);color:var(--gold)}
+.cbadge.k3{background:var(--red50);color:var(--red)}
+.cbadge.k4{background:#E3ECFB;color:#1F4E8C}
+.cbadge.k5{background:#DFF3EE;color:#175D52}
+.sxp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.sxp{border:1px solid var(--line);border-radius:16px;padding:12px 13px;background:var(--paper)}
+.sxp .sx{display:flex;align-items:center;gap:8px}
+.sxp .sx b{font-size:27px;font-weight:800;color:var(--green);line-height:1}
+.sxp h4{font-size:15.5px;font-weight:800}
+.sxp p{font-size:13.5px;color:var(--ink2);margin-top:5px;line-height:1.45}
+.sxp em{display:block;font-style:normal;font-size:13px;font-weight:700;color:var(--gold);margin-top:6px}
+.sh-who{display:flex;gap:12px;font-size:11.5px;margin-top:8px;white-space:nowrap;align-items:baseline}
+.sh-who i{flex:1;border-bottom:1px solid #000;height:1em;min-width:50px;display:inline-block}
+.sh-sec{margin-top:12px}
+.sh-sec h3{font-size:14px;font-weight:800;margin-bottom:4px}
+.sh-dl{display:grid;grid-template-columns:64px 1fr;gap:2px 8px;margin:0;font-size:11.5px;line-height:1.45}
+.sh-dl dt{font-weight:800}
+.sh-dl dd{margin:0}
+.sh-dl dd span{display:block}
+.sh-empty{font-size:11.5px;color:#333}
+.sh-d14{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px 14px;font-size:11.5px;line-height:1.5}
+.sh-d14 li{display:flex;gap:5px;align-items:baseline}
+.sh-d14 li b{flex:none;font-size:10.5px;font-weight:800;white-space:nowrap}
+.sh-fix{margin-top:5px;font-size:11.5px;border-top:1px dashed #000;padding-top:4px}
+.sh-mrow{display:flex;align-items:center;gap:6px;font-size:11.5px;line-height:1.6}
+.sh-mrow b{flex:none;min-width:80px;font-weight:800}
+.sh-mrow i{flex:none;letter-spacing:1px;font-style:normal;min-width:16px}
+.sh-mrow span{color:#333}
+#sheet .sh-table td.t-sub{font-weight:800;white-space:nowrap}
+#sheet .sh-table td.t-dd2{text-align:center;white-space:nowrap}
+#sheet .sh-table td.t-range,#sheet .sh-table td.t-sup{white-space:normal}
+#sheet .sh-table td.t-range{width:34%}
+@media print{
+  .buddy-bar{display:none !important}
+  .sh-d14 li,.sh-mrow,.sh-dl dd{break-inside:avoid}
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="head-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">📝</span>
+      <span class="brand-txt">
+        <b>정기시험 해부기</b>
+        <small>더콘텐츠스쿨 진학연구소 · 오현주 강사</small>
+      </span>
+    </div>
+    <span class="head-tag">2027 대비</span>
+  </div>
+</header>
+
+<div class="buddy-bar">
+  <div class="buddy-in">
+    <span>👯 짝꿍 앱 · 수행평가까지 한 번에</span>
+    <a class="buddy-link" href="../performance-eval/">수행평가 해부기 바로가기 →</a>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="주제 탭">
+  <div class="tabs-in" role="tablist">
+    <button class="tab" type="button" role="tab" id="tab-overview" data-tab="overview" aria-controls="panel-overview" aria-selected="true">
+      <span class="tnum">1</span><span class="tt"><span class="lg">한눈에 보기</span><span class="sm">한눈에</span></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-scope" data-tab="scope" aria-controls="panel-scope" aria-selected="false">
+      <span class="tnum">2</span><span class="tt"><span class="lg">시험 범위 해부기</span><span class="sm">범위 해부</span></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-writing" data-tab="writing" aria-controls="panel-writing" aria-selected="false">
+      <span class="tnum">3</span><span class="tt"><span class="lg">서·논술형 3줄 연습기</span><span class="sm">3줄 연습</span></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-mistakes" data-tab="mistakes" aria-controls="panel-mistakes" aria-selected="false">
+      <span class="tnum">4</span><span class="tt"><span class="lg">오답 원인 찾기</span><span class="sm">오답 원인</span></span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-print" data-tab="print" aria-controls="panel-print" aria-selected="false">
+      <span class="tnum">5</span><span class="tt"><span class="lg">A4 흑백 준비표</span><span class="sm">A4 준비표</span></span>
+    </button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ═════════ 1 · 한눈에 보기 ═════════ -->
+  <section class="panel on" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+    <div class="page-head">
+      <span class="eyebrow">1 · 한눈에 보기</span>
+      <h1>이제 ‘지필평가’가 아니라<br>‘정기시험’입니다</h1>
+      <p class="lead">2026년 3월 1일부터 「학교생활기록 작성 및 관리지침」의 ‘지필평가’가 ‘정기시험’으로 바뀌었어요. 이름만 바뀐 게 아니라, 시험 문제의 모양과 준비 방법도 함께 달라졌습니다.</p>
+    </div>
+
+    <div class="card news">
+      <div class="news-top">
+        <span class="badge green">교육부 훈령 제555호</span>
+        <span class="muted small">2026. 2. 12. 일부개정 · 2026. 3. 1. 시행</span>
+      </div>
+      <h2>‘지필평가’ → ‘정기시험’, 공식 명칭이 바뀌었어요</h2>
+      <ul class="news-list">
+        <li>
+          <b>학교생활기록부와 학업성적 지침의 용어가 ‘정기시험’으로</b>
+          <span>「학교생활기록 작성 및 관리지침」(교육부훈령 제555호) 별표9에서 ‘지필평가’가 ‘정기시험’으로 바뀌었어요. 2026년 2월 12일 일부개정, 3월 1일부터 시행.</span>
+        </li>
+        <li>
+          <b>초등학교 ‘세부능력 및 특기사항’도 이름이 달라져요</b>
+          <span>초등학교 교과학습발달상황의 ‘세부능력 및 특기사항’이 ‘성취수준 및 특기사항’으로 바뀌고, 성취기준에 따른 성취수준을 적도록 규정했어요(제15조).</span>
+        </li>
+        <li>
+          <b>경기도는 논술형평가 비율도 30%로 맞췄어요</b>
+          <span>경기도교육청 2026 중·고 학업성적관리 시행지침 개정 — 수행평가와 논술형평가 비율을 중·고 모두 30% 이상으로 조정하고, ‘지필평가’를 ‘정기시험’으로 변경.</span>
+        </li>
+      </ul>
+      <p class="news-note">‘정기시험’은 어려운 말이 아니라 “학기 중 정해진 때 보는 시험”이라는 뜻이에요. 수행평가의 짝꿍으로 불러 주세요.</p>
+      <a class="out-link" href="https://www.law.go.kr/%ED%96%89%EC%A0%95%EA%B7%9C%EC%B9%99/%ED%95%99%EA%B5%90%EC%83%9D%ED%99%9C%EA%B8%B0%EB%A1%9D%EC%9E%91%EC%84%B1%EB%B0%8F%EA%B4%80%EB%A6%AC%EC%A7%80%EC%B9%A8" target="_blank" rel="noopener">국가법령정보센터 — 학교생활기록 작성 및 관리지침(교육부훈령 제555호) 보기 ↗</a><br>
+      <a class="out-link" href="https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?nttSn=2340448" target="_blank" rel="noopener">경기도교육청 보도자료 — 2026 중·고 학업성적관리 시행지침 개정 보기 ↗</a>
+    </div>
+
+    <div class="sec">
+      <h2 class="sec-h">시험 문제는 <em>두 가지</em> 모양으로 나와요</h2>
+      <p class="sec-sub-t">선택형은 ‘골라내는 힘’, 구성형은 ‘풀어 쓰는 힘’을 봐요. (한국교육과정평가원·국가교육위원회 숙의 자료의 구분 기준)</p>
+      <div class="table-scroll">
+        <table class="ctable">
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col">선택형 <span>객관식 · 진위 · 연결</span></th>
+              <th scope="col">구성형 <span>완성 · 단답 · 서술 · 논술</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">문항 모양</th><td>객관식(5지선다), 진위형(참/거짓), 연결형(짝 맞추기)</td><td>완성형(빈칸), 단답형(한 단어), 서술형(1~3문장), 논술형(1문단 이상)</td></tr>
+            <tr><th scope="row">정답</th><td>하나로 정해진 답</td><td>내가 쓴 문장 (여러 답을 인정)</td></tr>
+            <tr><th scope="row">채점</th><td>맞으면 점수, 틀리면 0점</td><td>채점 기준에 따라 부분 점수</td></tr>
+            <tr><th scope="row">묻는 힘</th><td>알고 있는가, 헷갈리는 선지를 정확히 골라내는가</td><td>왜 그런지 설명하고, 근거로 세울 수 있는가</td></tr>
+            <tr><th scope="row">준비법</th><td>용어의 차이를 비교해 정리 · 틀린 선지에 ‘왜 아닌지’ 한 줄 쓰기</td><td>3줄(정의·근거·주장)로 써 보기 → 3번 탭에서 연습</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout green" style="margin-top:12px"><b>서술형은 부분 점수가 있어요.</b> 다 못 써도, 무엇인지(정의)만 써도 점수를 받아요. 빈칸으로 두지 말고 아는 데까지 쓰세요.</div>
+    </div>
+
+    <div class="sec">
+      <h2 class="sec-h">시도교육청별 <em>서·논술형</em> 반영 비율</h2>
+      <p class="sec-sub-t">모든 시도교육청이 통상 20~40% 이상을 권장하거나 의무로 두고 있어요. 아래는 확인된 지침 기준만 골랐어요.</p>
+      <div class="ratio-grid">
+        <article class="rcard">
+          <div class="rbig">40<small>% 이상</small></div>
+          <h3>경남</h3>
+          <span class="rwhere">정기시험 배점 기준</span>
+          <p>정기시험에는 서·논술형 평가를 정기시험 배점의 40% 이상 포함. 수행평가의 서·논술형은 이 40%에 포함되지 않아요.</p>
+          <div class="rtrack"><i style="width:100%"></i></div>
+        </article>
+        <article class="rcard">
+          <div class="rbig">30<small>% 이상</small></div>
+          <h3>강원</h3>
+          <span class="rwhere">학기말 총 배점 기준</span>
+          <p>서·논술형 문항 배점은 과목별 학기말 총 배점의 30% 이상. 정기시험을 볼 때는 매회 서·논술형 문항을 포함해요.</p>
+          <div class="rtrack"><i style="width:75%"></i></div>
+        </article>
+        <article class="rcard">
+          <div class="rbig">30<small>% 이상</small></div>
+          <h3>경기 · 논술형</h3>
+          <span class="rwhere">학기 단위 성적 기준</span>
+          <p>논술형 평가 반영비율은 학기 단위 성적의 30% 이상. 체육·예술·전문교과 등은 20% 이상.</p>
+          <div class="rtrack"><i style="width:75%"></i></div>
+        </article>
+      </div>
+      <div class="card rgroup">
+        <div class="rg-row"><span class="rg-k">40% 이상</span><span class="rg-v">경남</span></div>
+        <div class="rg-row"><span class="rg-k">30% 이상</span><span class="rg-v">강원 · 경기 · 광주 · 대전 · 부산 · 세종</span></div>
+        <div class="rg-row"><span class="rg-k">20% 이상</span><span class="rg-v">경북 · 대구 · 울산 · 전남 · 전북 · 제주 · 충남 · 충북</span></div>
+        <div class="rg-row"><span class="rg-k">별도 비율 없음</span><span class="rg-v">서울 · 인천 (지침에 비율을 따로 두지 않고 권장)</span></div>
+        <p class="muted small" style="margin-top:8px">출처: 국가교육위원회 「미래 대입 제도 국민과 함께 그리는 국민참여위원회 숙의 자료집」(2026. 8.) 부록1 · 각 시도교육청 학업성적관리 시행지침</p>
+      </div>
+      <div class="note-box">
+        <b>꼭 기억하세요.</b> 비율을 재는 기준이 교육청마다 달라요 — 경남은 ‘정기시험 배점’의 40%, 경기는 ‘학기 단위 성적’의 30%, 강원은 ‘학기말 총 배점’의 30%예요. 지침상 비율과 실제 학교 시행은 다를 수 있으니 <b>학교·학년도별 실제 지침은 가정통신문과 과목별 평가계획서로 꼭 확인하세요.</b>
+      </div>
+      <a class="out-link" href="https://www.goe.go.kr/resource/goe/na/bbs_2675/2026/02/410e7664-15c3-434c-82a0-b6a4ee78eec1.pdf" target="_blank" rel="noopener">경기도교육청 2026학년도 고등학교 학업성적관리 시행지침(PDF) 보기 ↗</a><br>
+      <a class="out-link" href="https://www.gne.go.kr/component/file/ND_fileDownload.do?q_fileId=a386dd82-e4f4-41ee-8a81-d90df9d2cf79&q_fileSn=181585416" target="_blank" rel="noopener">경상남도교육청 2026학년도 고등학교 학업성적관리 시행지침(PDF) 보기 ↗</a>
+    </div>
+
+    <div class="next-cta">
+      <p>우리 아이 시험 범위 안내문, 한 번 해부해 볼까요?</p>
+      <button type="button" class="btn primary" id="goScope">시험 범위 해부기로 가기 →</button>
+    </div>
+
+    <div class="buddy-card">
+      <p>👯 짝꿍 앱 · <b>수행평가 해부기</b>도 있어요</p>
+      <a class="btn line small" href="../performance-eval/">수행평가 해부기 가기 →</a>
+    </div>
+  </section>
+
+  <!-- ═════════ 2 · 시험 범위 안내문 해부기 ═════════ -->
+  <section class="panel" id="panel-scope" role="tabpanel" aria-labelledby="tab-scope">
+    <div class="page-head">
+      <span class="eyebrow">2 · 시험 범위 안내문 해부기</span>
+      <h1>시험 범위 안내문을 붙여넣고<br>해부하기를 누르세요</h1>
+      <p class="lead">시험일, 과목, 출제 범위, 객관식/서술형 비중, 준비물, 주의사항을 6칸으로 정리해 드려요. 붙여넣은 글은 이 브라우저 안에서만 살펴보고, 어디로도 보내지 않아요.</p>
+    </div>
+
+    <div class="card">
+      <label class="field-label" for="scopeInput">시험 범위 안내문 붙여넣기</label>
+      <textarea id="scopeInput" class="notice-input" rows="9" maxlength="8000" spellcheck="false" placeholder="예) 2027학년도 1학기 정기시험 시험 범위 안내&#10;안내문 글을 그대로 붙여넣으세요. (학생 이름·학교명은 지우고 붙여넣어도 좋아요)"></textarea>
+      <div class="rowline">
+        <button type="button" class="btn primary" id="btnDissect">✂️ 안내문 해부하기</button>
+        <button type="button" class="btn line" id="btnClear">지우기</button>
+        <span class="muted small" id="charCount">0자</span>
+      </div>
+      <div class="examples">
+        <span class="ex-label">먼저 해 보기</span>
+        <button type="button" class="chip exbtn" id="btnSample">가상의 예시 안내문으로 체험하기</button>
+        <span class="muted small">※ 실제 학교 안내문이 아닌, 사용법을 위한 가상의 예시예요.</span>
+      </div>
+    </div>
+
+    <div id="result" hidden role="region" aria-label="시험 범위 안내문 해부 결과"></div>
+
+    <section class="sec" id="boardSec">
+      <div class="sec-head-row">
+        <h2 class="sec-h">📌 내 정기시험 보드 <span class="count" id="boardCount">0</span></h2>
+        <button type="button" class="btn line small" id="boardClear" hidden>전체 지우기</button>
+      </div>
+      <p class="sec-sub-t">과목별 체크보드예요. 담은 시험은 이 기기의 브라우저에만 저장되고, 새로고침해도 그대로 남아 있어요. <b>편집</b>으로 이름·시험일·범위를 고치고, <b>삭제</b>로 뺄 수 있어요.</p>
+      <div id="boardList" class="board"></div>
+    </section>
+  </section>
+
+  <!-- ═════════ 3 · 서·논술형 3줄 연습기 ═════════ -->
+  <section class="panel" id="panel-writing" role="tabpanel" aria-labelledby="tab-writing">
+    <div class="page-head">
+      <span class="eyebrow">3 · 서·논술형 3줄 연습기</span>
+      <h1>서술형은 ‘세 줄’로<br>답의 뼈대를 세웁니다</h1>
+      <p class="lead">선생님이 채점할 때 찾는 것은 다섯 가지예요 — 정의, 근거, 인과, 주장, 완결성. 세 줄 안에 이 뼈대를 넣는 연습을 해요.</p>
+    </div>
+
+    <div class="wgrid">
+      <article class="wcard">
+        <span class="wtag">단답형</span>
+        <h4>한 단어, 짧은 답</h4>
+        <p class="wq">예) 민주주의의 핵심 원리는?</p>
+        <p class="wa">→ 국민 주권</p>
+        <ul><li>답이 하나로 딱 떨어져요</li><li>맞으면 점수, 틀리면 0점</li><li>배점이 작아요 (1~3점)</li></ul>
+      </article>
+      <article class="wcard sur">
+        <span class="wtag">서술형 · 1~3문장</span>
+        <h4>정의 → 근거 → 마무리</h4>
+        <p class="wq">예) 국민 주권의 뜻을 쓰고, 그 이유를 한 가지 들어 설명하시오.</p>
+        <p class="wa">→ 3줄 뼈대로 써요</p>
+        <ul><li>1줄 정의, 2줄 근거·인과, 3줄 주장</li><li>채점 기준에 따라 부분 점수</li><li>배점 3~6점</li></ul>
+      </article>
+      <article class="wcard ess">
+        <span class="wtag gold">논술형 · 1문단 이상</span>
+        <h4>주장 + 근거 + 결론</h4>
+        <p class="wq">예) ○○에 대한 내 입장을 근거를 들어 논하시오.</p>
+        <p class="wa">→ 한 문단으로 이어 써요</p>
+        <ul><li>주장이 첫머리에 분명하게</li><li>근거·예·반론을 한데 엮어요</li><li>분량과 문단 나누기까지 채점</li></ul>
+      </article>
+    </div>
+    <p class="muted small" style="margin-top:8px">※ 단답형·서술형·논술형 배점은 학교와 과목마다 달라요. 시험 안내문의 문항 구성을 꼭 확인하세요.</p>
+
+    <div class="sec">
+      <h2 class="sec-h">채점표가 찾는 <em>5가지</em></h2>
+      <p class="sec-sub-t">답을 쓰기 전에 이 다섯 칸을 떠올려 보세요. 쓸 수 있는 만큼만 써도 부분 점수를 받아요.</p>
+      <div class="score-grid">
+        <div class="score"><b><i>1</i>정의</b><p>무엇인지 한 문장으로.</p><em>“○○은/는 ○○이다.”</em></div>
+        <div class="score"><b><i>2</i>근거</b><p>왜 그런지, 자료·예로 보여 주기.</p><em>“예를 들어 ~ / 교과서에 따르면 ~”</em></div>
+        <div class="score"><b><i>3</i>인과</b><p>그래서 어떻게 되는지 이어 주기.</p><em>“왜냐하면 ~기 때문이다.”</em></div>
+        <div class="score"><b><i>4</i>주장</b><p>내 생각을 분명하게 밝히기.</p><em>“따라서 ~라고 생각한다.”</em></div>
+        <div class="score"><b><i>5</i>완결성</b><p>문장 끝까지, 질문에 딱 맞게.</p><em>질문의 말을 첫 문장에 다시 쓰기</em></div>
+      </div>
+      <div class="quote" style="margin-top:10px;font-size:14.5px;line-height:1.7">
+        <b>3줄 뼈대 예시</b><br>
+        ① <b>정의</b> 국민 주권은 나라의 주인이 국민이라는 생각이다.<br>
+        ② <b>근거·인과</b> 왜냐하면 헌법은 모든 권력이 국민으로부터 나온다고 정했고, 그래서 대통령도 국민이 뽑기 때문이다.<br>
+        ③ <b>주장·완결</b> 따라서 국민은 선거에 참여해 자신의 생각을 나타내야 한다.
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="check-head">
+        <h2 class="sec-h" style="font-size:19px;margin:0">감점 피하는 자기 체크리스트 5개</h2>
+        <span class="muted small" id="wProgress">0 / 5 확인</span>
+      </div>
+      <div class="pbar"><i id="wBar" style="width:0%"></i></div>
+      <div id="wList"></div>
+      <div class="guide-foot">
+        <span class="muted small">체크한 내용은 이 브라우저에 저장돼요.</span>
+        <button type="button" class="btn line small" id="wReset">체크 지우기</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2 class="sec-h" style="font-size:19px;margin:0 0 4px">3칸 연습 메모장</h2>
+      <p class="sec-sub-t">시험 범위에서 나올 만한 질문 하나를 골라, 세 칸에 나눠 써 보세요. 쓴 글은 이 브라우저에만 저장되고 어디로도 보내지 않아요.</p>
+      <label class="field-label" for="pQ">오늘 연습할 질문 (선택)</label>
+      <input type="text" id="pQ" class="prac-q" maxlength="120" placeholder="예) 국민 주권의 뜻을 쓰고, 그 이유를 한 가지 들어 설명하시오." autocomplete="off" style="margin-top:6px">
+      <div class="pline">
+        <div class="pline-h"><span class="pn">1</span><b>정의</b><span>무엇인지 한 문장으로</span></div>
+        <p class="tpl">“○○은/는 ○○이다.”</p>
+        <textarea id="p1" placeholder="정의를 한 문장으로 써 보세요."></textarea>
+        <div class="pc" id="pc1">0자 · 아직 비어 있어요</div>
+      </div>
+      <div class="pline">
+        <div class="pline-h"><span class="pn">2</span><b>근거·인과</b><span>왜 그런지, 그래서 어떻게 되는지</span></div>
+        <p class="tpl">“왜냐하면 ~기 때문이다. 그래서 ~하게 된다.”</p>
+        <textarea id="p2" placeholder="근거와 인과를 1~2문장으로 써 보세요."></textarea>
+        <div class="pc" id="pc2">0자 · 아직 비어 있어요</div>
+      </div>
+      <div class="pline">
+        <div class="pline-h"><span class="pn">3</span><b>주장·완결</b><span>내 생각을 분명하게, 문장 끝까지</span></div>
+        <p class="tpl">“따라서 ~라고 생각한다.”</p>
+        <textarea id="p3" placeholder="질문에 딱 맞는 주장으로 마무리해 보세요."></textarea>
+        <div class="pc" id="pc3">0자 · 아직 비어 있어요</div>
+      </div>
+      <div class="rowline">
+        <button type="button" class="btn primary" id="btnCopy">📋 세 줄 복사</button>
+        <button type="button" class="btn line danger" id="btnPracReset">초기화</button>
+        <span class="muted small">복사한 글은 노트·메시지에 붙여 넣어 소리 내어 읽어 보세요.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 4 · 오답 원인 찾기 ═════════ -->
+  <section class="panel" id="panel-mistakes" role="tabpanel" aria-labelledby="tab-mistakes">
+    <div class="page-head">
+      <span class="eyebrow">4 · 오답 원인 찾기 (AI 없이 스스로)</span>
+      <h1>틀린 이유를 세면,<br>다음 시험에서 덜 틀립니다</h1>
+      <p class="lead">AI에 답을 묻기 전에, 내가 어디서 넘어졌는지 먼저 봐요. 틀린 문제를 다섯 가지 원인 중 하나에 넣고, 어떤 원인이 많은지 세어 봅니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="news-top">
+        <span class="badge green">AI 없는 자가 점검</span>
+        <span class="muted small">신언서판(身·言·書·判) 잇기</span>
+      </div>
+      <h2>AI 시대에 사람이 직접 가져야 할 네 가지</h2>
+      <p class="muted" style="margin-top:4px;font-size:15px">신언서판은 옛날 관리의 네 가지 기준이에요 — 몸(身), 말(言), 글(書), 판단(判). 오늘 공부에 그대로 얹어 봅니다.</p>
+      <div class="sxp-grid">
+        <div class="sxp"><div class="sx"><b>身</b><h4>건강·태도</h4></div><p>몸이 먼저예요. 시험 전날 잠, 바른 자세, 꾸준히 앉아 있는 힘.</p><em>내가: 시험 전날 11시 전에 잠자기</em></div>
+        <div class="sxp"><div class="sx"><b>言</b><h4>말</h4></div><p>설명할 수 있어야 안다고 봐요. 친구에게 말하듯 풀어 말해 보기.</p><em>내가: 틀린 문제를 소리 내어 설명하기</em></div>
+        <div class="sxp"><div class="sx"><b>書</b><h4>글</h4></div><p>내 생각을 문장으로 완성하는 힘. 서술형·논술형이 이 힘을 봐요.</p><em>내가: 3번 탭 3줄 연습기로 하루 한 문제</em></div>
+        <div class="sxp"><div class="sx"><b>判</b><h4>판단</h4></div><p>AI가 준 답이 맞는지 스스로 따지는 힘. 오늘 이 탭이 ‘判’이에요.</p><em>내가: AI에 묻기 전에 오답 원인부터 세기</em></div>
+      </div>
+      <p class="callout green" style="margin-top:12px">AI는 답을 빨리 알려 주지만, 시험장에는 나만 들어가요. 몸(身)·말(言)·글(書)·판단(判)은 내가 직접 익혀야 점수가 돼요.</p>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2 class="sec-h" style="font-size:19px;margin:0 0 6px">틀린 문제 하나씩, 원인 붙이기</h2>
+      <label class="field-label" for="mNote">틀린 문제 적기 <span class="muted small" style="font-weight:600">(선택 · 예: 국어 12번, 수학 서술형 2번)</span></label>
+      <input type="text" id="mNote" class="mnote" maxlength="40" placeholder="예) 국어 12번" autocomplete="off" style="margin-top:6px">
+      <p class="flabel" style="margin:12px 0 0">이 문제, 왜 틀렸나요? 하나를 누르면 바로 기록돼요.</p>
+      <div class="cause-grid" id="causeGrid"></div>
+      <div class="sec-head-row" style="margin-top:18px">
+        <h3 style="font-size:17px;font-weight:800">오늘의 오답 원인 <span class="muted small" id="mTotal" style="font-weight:700">0개 기록</span></h3>
+        <button type="button" class="btn line small danger" id="mClear" hidden>전체 지우기</button>
+      </div>
+      <div class="cbars" id="cbars"></div>
+      <div id="mDiag" style="margin-top:12px"></div>
+      <ul class="mlist" id="mList"></ul>
+    </div>
+  </section>
+
+  <!-- ═════════ 5 · A4 흑백 시험 준비표 ═════════ -->
+  <section class="panel" id="panel-print" role="tabpanel" aria-labelledby="tab-print">
+    <div class="page-head">
+      <span class="eyebrow">5 · A4 흑백 시험 준비표</span>
+      <h1>A4 한 장으로<br>D-14 시험 준비를 끝내요</h1>
+      <p class="lead">내 정기시험 보드의 시험 범위 안내, 오늘 해부한 안내문, 오답 원인 요약, D-14 준비 체크리스트가 한 장에 들어가요. 흰 바탕·검은 글씨라 흑백 프린터에서도 또렷해요.</p>
+    </div>
+
+    <div class="print-controls no-print">
+      <button type="button" class="btn primary" id="btnPrint">🖨️ 인쇄 / PDF 저장</button>
+      <button type="button" class="btn line" id="btnGoBoard">내 정기시험 보드 보러 가기</button>
+    </div>
+    <p class="print-note no-print" id="sheetHint">인쇄 창에서 프린터 대신 ‘PDF로 저장’을 고르면 파일로도 남길 수 있어요. 휴대폰에서는 A4 종이를 축소해 보여 주고, 인쇄하면 글자가 원래 크기로 나와요.</p>
+
+    <div class="sheet-scroll" id="sheetScroll">
+      <div id="sheet">
+        <div class="sh-top">
+          <div>
+            <div class="sh-kicker">더콘텐츠스쿨 진학연구소 · 오현주 강사</div>
+            <h2 class="sh-title">우리 집 정기시험 D-14 준비표</h2>
+          </div>
+          <div class="sh-date" id="sheetDate"></div>
+        </div>
+        <div class="sh-who">학교 <i></i> 학년·반 <i></i> 이름 <i></i></div>
+
+        <div class="sh-sec">
+          <h3>① 내 정기시험 범위 (보드에서)</h3>
+          <table class="sh-table">
+            <thead>
+              <tr><th>과목</th><th>시험일</th><th>출제 범위</th><th>서술형 비중</th><th>준비물</th><th>확인</th></tr>
+            </thead>
+            <tbody id="sheetRows"></tbody>
+          </table>
+        </div>
+
+        <div class="sh-two">
+          <div class="sh-box">
+            <h3>② 오늘 해부한 시험 범위 안내</h3>
+            <div id="sheetToday"></div>
+          </div>
+          <div class="sh-box">
+            <h3>③ 오답 원인 요약</h3>
+            <div id="sheetMistakes"></div>
+          </div>
+        </div>
+
+        <div class="sh-box sh-sec">
+          <h3>④ D-14 시험 준비 체크리스트</h3>
+          <ul class="sh-d14">
+            <li><b>D-14</b><span>☐ 시험 범위 안내문을 받아 시험일·과목을 달력에 적었다</span></li>
+            <li><b>D-14</b><span>☐ 과목별 출제 범위를 교과서 목차에 표시했다</span></li>
+            <li><b>D-14</b><span>☐ 과목별 객관식·서술형 비중을 확인했다</span></li>
+            <li><b>D-10</b><span>☐ 틀린 문제를 오답 원인 5가지로 나눠 적었다</span></li>
+            <li><b>D-10</b><span>☐ 개념이 부족한 단원은 교과서를 다시 읽고 3줄로 정리했다</span></li>
+            <li><b>D-10</b><span>☐ 서술형 답을 ‘정의·근거·주장’ 3줄로 써 봤다</span></li>
+            <li><b>D-7</b><span>☐ 예시 문항을 시간을 재고 한 번 풀어 봤다</span></li>
+            <li><b>D-7</b><span>☐ 질문 끝(‘~하시오’)에 동그라미 치며 문제를 읽었다</span></li>
+            <li><b>D-7</b><span>☐ 준비물(사인펜·수정테이프·계산기 등)을 가방에 넣었다</span></li>
+            <li><b>D-3</b><span>☐ 쉬운 문제부터 푸는 순서와 시간 배분을 정했다</span></li>
+            <li><b>D-3</b><span>☐ 서술형 답안을 소리 내어 읽으며 문장 끝을 점검했다</span></li>
+            <li><b>D-DAY</b><span>☐ 10분 전 도착 · 답안지 이름·번호 · 검정 펜 확인</span></li>
+          </ul>
+        </div>
+
+        <div class="sh-foot">실제 시험 일정과 범위는 학교 가정통신문·담당 선생님 안내가 우선입니다. 이 준비표는 이 브라우저의 ‘내 정기시험 보드’와 ‘오답 원인’ 기록으로 만들었어요. · 더콘텐츠스쿨 진학연구소 오현주 강사</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-in">
+    <b>더콘텐츠스쿨 진학연구소 · 오현주 강사</b>
+    <p class="small">이 웹앱은 공개된 교육부 훈령·교육청 시행지침을 정리한 참고용이에요. 실제 시험 일정·범위·비율은 학교 가정통신문과 과목별 평가계획서가 우선입니다.</p>
+    <p class="small">붙여넣은 안내문과 연습 메모는 이 브라우저 안에서만 살펴보고 어디로도 보내지 않아요. 저장한 내용은 이 기기의 브라우저에만 남습니다. 학생 이름·연락처는 적지 마세요.</p>
+    <p class="small"><a class="out-link" href="../performance-eval/" style="margin-top:4px">👯 짝꿍 앱 · 수행평가 해부기 바로가기 →</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ────────── helpers ────────── */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const LS = {
+  get(k, def){ try{ const v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); }catch(e){ return def; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const K = {
+  board:'regexam.board.v1', draft:'regexam.draft.v1', last:'regexam.last.v1',
+  practice:'regexam.practice.v1', wcheck:'regexam.wcheck.v1', mistakes:'regexam.mistakes.v1'
+};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
+const WD = ['일','월','화','수','목','금','토'];
+const p2 = n => String(n).padStart(2, '0');
+
+let toastTimer = null;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2400);
+}
+
+/* ────────── tabs ────────── */
+const TAB_IDS = ['overview','scope','writing','mistakes','print'];
+function setTab(id, opts){
+  if(!TAB_IDS.includes(id)) id = 'overview';
+  $$('.tab').forEach(b => {
+    const on = b.dataset.tab === id;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + id));
+  try{ history.replaceState(null, '', '#' + id); }catch(e){}
+  if(!(opts && opts.silent)) window.scrollTo(0, 0);
+  if(id === 'print') renderSheet();
+  if(id === 'mistakes') renderMistakes();
+}
+$$('.tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+window.addEventListener('hashchange', () => setTab((location.hash || '#overview').slice(1), {silent:true}));
+
+/* ────────── 시험 범위 안내문 해부 엔진 ────────── */
+const SUBJ_WORDS = ['공통국어','공통수학','공통영어','통합사회','통합과학','과학탐구실험','한국사','사회문화','세계지리','한국지리','세계사','정치와 법','정치와법','윤리와 사상','윤리와사상','생명과학','지구과학','기술·가정','기술가정','진로와 직업','확률과 통계','확률과통계','화법과 작문','화법과작문','언어와 매체','언어와매체','일본어','중국어','물리학','화학','국어','수학','영어','역사','도덕','정보','경제','문학','독서','대수','미적분','기하','물리','음악','미술','체육','한문','윤리','철학','심리학','교육학'];
+const SUBJ_NORM = SUBJ_WORDS.map(w => w.replace(/\s+/g, ''));
+
+function isSubjectName(s){
+  const n = String(s || '').replace(/\s+/g, '').replace(/^[-•·*\s]+/, '');
+  if(!n || n.length > 8) return false;
+  if(SUBJ_NORM.includes(n)) return true;
+  if(/^[가-힣]{1,5}[ⅠⅡ]?$/.test(n) && /(국어|수학|영어|사회|과학|역사|도덕|정보|음악|미술|체육|한문|기술|가정|경제|문학|독서|대수|기하|미적분|확률|물리|화학|생명|지구|윤리|철학)/.test(n)) return true;
+  return false;
+}
+
+function splitLines(text){ return text.split(/\n+/).map(s => s.trim()).filter(Boolean); }
+
+const SEC_RULES = [
+  ['range', /(출제\s*범위|시험\s*범위|범위\s*안내|범위)/],
+  ['date', /(시험\s*일시|시험일|일시|시간표|시험\s*시간)/],
+  ['ratio', /(문항\s*구성|문항\s*비율|출제\s*비율|배점|비중|문항)/],
+  ['supply', /(준비물|지참|가져올|필기구|준비\s*사항)/],
+  ['caution', /(유의\s*사항|주의\s*사항|유의|주의|당부|금지|안내\s*사항)/],
+  ['subject', /(과목\s*별|과목|교시\s*별)/]
+];
+function headingOf(line){
+  const c = line.replace(/^[-•·*\s]+/, '').trim();
+  if(!c || c.length > 30) return null;
+  if(/[:：]\s*\S/.test(c)) return null;
+  if(/\d{2,4}\s*학년도/.test(c)) return null;
+  if(/[.!?]$/.test(c) && !/^[①②③④⑤]/.test(c)) {
+    if(!/(일시|범위|구성|준비물|유의사항|주의사항)$/.test(c)) return null;
+  }
+  for(const [k, re] of SEC_RULES){ if(re.test(c)) return k; }
+  return null;
+}
+
+function collectSections(lines){
+  const secs = {date:[], subject:[], range:[], ratio:[], supply:[], caution:[]};
+  let cur = null;
+  lines.forEach(l => {
+    const h = headingOf(l);
+    if(h){ cur = h; return; }
+    if(cur) secs[cur].push(l);
+  });
+  return secs;
+}
+
+function parsePair(clean){
+  const ci = clean.search(/[:：]/);
+  if(ci > 0){
+    const lhs = clean.slice(0, ci).replace(/^\d+\s*교시\s*/, '').trim();
+    const rhs = clean.slice(ci + 1).trim();
+    if(isSubjectName(lhs) && rhs) return {s: lhs, t: rhs};
+  }
+  return null;
+}
+
+function extractExamName(text){
+  let grade = '', sem = '', round = '';
+  const g = text.match(/(\d)\s*학년(?!도)/); if(g) grade = g[1] + '학년';
+  const s = text.match(/(\d)\s*학기/); if(s) sem = s[1] + '학기';
+  const r = text.match(/(\d)\s*차\s*(?:정기시험|지필평가)?/); if(r) round = r[1] + '차';
+  if(!round){
+    if(/중간\s*(?:고사|시험|정기시험)/.test(text)) round = '중간';
+    else if(/기말\s*(?:고사|시험|정기시험)/.test(text)) round = '기말';
+  }
+  return [grade, sem, round, '정기시험'].filter(Boolean).join(' ');
+}
+
+function extractSubjects(lines){
+  const out = [];
+  const add = s => { s = String(s).replace(/^[-•·*\s]+/, '').trim(); if(s && !out.includes(s)) out.push(s); };
+  lines.forEach(l => {
+    const c = l.replace(/^[-•·*\d.)\s]+/, '').trim();
+    let mm;
+    const reT = /교시\s*[:：]\s*([가-힣A-Za-zⅠⅡ·]+)/g;
+    while((mm = reT.exec(c))){ if(isSubjectName(mm[1])) add(mm[1]); }
+    const ci = c.search(/[:：]/);
+    if(ci > 0){
+      const lhs = c.slice(0, ci).replace(/^\d+\s*교시\s*/, '').trim();
+      if(isSubjectName(lhs)) add(lhs);
+    }
+    const m2 = c.match(/^((?:[가-힣]{1,6}(?:[ⅠⅡ])?\s*[,·/]\s*){1,6}[가-힣]{1,6})\s*(?:시험|과목|정기시험)/);
+    if(m2){ m2[1].split(/\s*[,·/]\s*/).forEach(x => { if(isSubjectName(x)) add(x); }); }
+  });
+  return out;
+}
+
+function extractDates(text, lines, now){
+  const reKo = /(?:(20\d{2})\s*년\s*)?(\d{1,2})\s*월\s*(\d{1,2})\s*일/g;
+  const found = [];
+  let m;
+  while((m = reKo.exec(text))){
+    const y = m[1] ? +m[1] : null, mo = +m[2], da = +m[3];
+    if(mo < 1 || mo > 12 || da < 1 || da > 31) continue;
+    const after = text.slice(reKo.lastIndex, reKo.lastIndex + 30);
+    let tm = after.match(/^[\s（(]*[월화수목금토일]?[)）]?\s*(오전|오후)?\s*(\d{1,2})\s*(?:시|:)\s*(\d{1,2})?/);
+    let hh = null, mi = 0;
+    if(tm){
+      const rest = after.slice(tm[0].length);
+      if(/^\s*(교시|차시)/.test(rest) || /교시/.test(tm[0])) tm = null;
+    }
+    if(tm){
+      hh = +tm[2]; mi = tm[3] ? +tm[3] : 0;
+      if(tm[1] === '오후' && hh < 12) hh += 12;
+      if(tm[1] === '오전' && hh === 12) hh = 0;
+      if(hh > 23 || mi > 59){ hh = null; mi = 0; }
+    }
+    const timeKnown = hh !== null;
+    const H = timeKnown ? hh : 23, M = timeKnown ? mi : 59;
+    const dt = new Date(y || now.getFullYear(), mo - 1, da, H, M, 0, 0);
+    if(!y && dt.getTime() < now.getTime()) dt.setFullYear(dt.getFullYear() + 1);
+
+    const ls = text.lastIndexOf('\n', m.index - 1) + 1;
+    let le = text.indexOf('\n', reKo.lastIndex);
+    if(le < 0) le = text.length;
+    const line = text.slice(ls, le);
+    let sc = 0;
+    if(/시험/.test(line)) sc += 4;
+    if(/정기시험|지필평가/.test(line)) sc += 3;
+    if(/실시|시작|응시/.test(line)) sc += 2;
+    if(/교시/.test(line)) sc += 1;
+    if(/제출|마감|과제/.test(line)) sc -= 4;
+    if(/안내/.test(line)) sc -= 1;
+
+    found.push({
+      ts: dt.getTime(), y: dt.getFullYear(), mo: dt.getMonth() + 1, da: dt.getDate(),
+      hh: H, mi: M, timeKnown: timeKnown, sc: sc,
+      iso: dt.getFullYear() + '-' + p2(dt.getMonth() + 1) + '-' + p2(dt.getDate()) + 'T' + p2(H) + ':' + p2(M),
+      label: dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + WD[dt.getDay()] + ')'
+        + (timeKnown ? ' ' + p2(H) + ':' + p2(M) : '')
+    });
+  }
+  const uniq = [];
+  found.forEach(d => { if(!uniq.some(x => x.iso === d.iso)) uniq.push(d); });
+  let main = null;
+  if(uniq.length){
+    const future = uniq.filter(d => d.ts >= now.getTime()).sort((a, b) => (b.sc - a.sc) || (a.ts - b.ts));
+    const pick = future.length ? future[0] : uniq.slice().sort((a, b) => (b.sc - a.sc) || (b.ts - a.ts))[0];
+    main = {iso: pick.iso, label: pick.label};
+  }
+  const list = uniq.slice().sort((a, b) => a.ts - b.ts).map(d => d.label);
+  return {main: main, list: list};
+}
+
+function extractRanges(lines, secs){
+  const out = [];
+  const seen = new Set();
+  const push = (s, t) => {
+    t = String(t || '').replace(/\s+/g, ' ').trim(); if(!t) return;
+    const key = s + '|' + t; if(seen.has(key)) return; seen.add(key);
+    out.push({s: s || '', t: clip(t, 74)});
+  };
+  const addLines = arr => arr.forEach(l => {
+    const c = l.replace(/^[-•·*\s]+/, '').trim(); if(!c) return;
+    const pr = parsePair(c);
+    if(pr) push(pr.s, pr.t); else push('', c);
+  });
+  addLines(secs.range || []);
+  if(!out.length){
+    lines.forEach(l => {
+      const c = l.replace(/^[-•·*\s]+/, '').trim();
+      if(headingOf(l)) return;
+      if(/단원|쪽|페이지|p\.\s*\d|교과서|부교재|수업\s*노트/.test(c) && c.length >= 4){
+        const pr = parsePair(c); if(pr) push(pr.s, pr.t); else push('', c);
+      }
+    });
+  }
+  return out.slice(0, 6);
+}
+
+function extractRatios(lines, secs){
+  const pool = (secs.ratio && secs.ratio.length)
+    ? secs.ratio
+    : lines.filter(l => /객관식|선택형|서술형|논술형|주관식|서답형|서·\s*논술형/.test(l) && /%|문항/.test(l));
+  const items = [];
+  pool.forEach(l => {
+    const c = l.replace(/^[-•·*\s]+/, '').trim();
+    if(!/%|문항/.test(c)) return;
+    if(/채점\s*기준|루브릭/.test(c)) return;
+    const ds = c.match(/(?:서·?\s*논술형|서술형|논술형|주관식|서답형|구성형)[^0-9%]{0,10}(\d{1,3})\s*%/);
+    const os = c.match(/(?:객관식|선택형|객관형|객관)[^0-9%]{0,10}(\d{1,3})\s*%/);
+    let obj = os ? +os[1] : null, desc = ds ? +ds[1] : null;
+    if(obj === null && desc === null){
+      const oc = c.match(/(?:객관식|선택형|객관)[^0-9]{0,8}(\d{1,3})\s*문항/);
+      const dc = c.match(/(?:서·?\s*논술형|서술형|논술형|주관식|서답형)[^0-9]{0,8}(\d{1,3})\s*문항/);
+      if(oc || dc){
+        const o = oc ? +oc[1] : 0, d = dc ? +dc[1] : 0, tot = o + d;
+        if(tot > 0){ obj = Math.round(o / tot * 100); desc = 100 - obj; }
+      }
+    }
+    if(obj === null && desc === null) return;
+    if(obj !== null && desc === null) desc = Math.max(0, 100 - obj);
+    if(desc !== null && obj === null) obj = Math.max(0, 100 - desc);
+    let s = '';
+    const ci = c.search(/[:：]/);
+    if(ci > 0){
+      const lhs = c.slice(0, ci).trim();
+      if(isSubjectName(lhs)) s = lhs;
+    }
+    const note = (c.match(/\d{1,3}\s*문항/g) || []).join(' · ');
+    items.push({s: s, obj: obj, desc: desc, note: note});
+  });
+  const out = [];
+  items.forEach(it => { if(!out.some(x => x.s === it.s)) out.push(it); });
+  return out.slice(0, 8);
+}
+
+function splitItems(s){
+  return s.split(/\s*[,，、]\s*|\s+\+\s+/).map(x => x.replace(/^[-•·*\s]+/, '').trim()).filter(x => x && x.length <= 44);
+}
+function extractSupplies(lines, secs){
+  const out = [];
+  const add = x => { x = x.replace(/\s+/g, ' ').trim(); if(x && !out.includes(x)) out.push(clip(x, 34)); };
+  (secs.supply || []).forEach(l => {
+    const c = l.replace(/^[-•·*\s]+/, '').trim(); if(!c) return;
+    const pr = parsePair(c);
+    if(pr){ splitItems(pr.t).forEach(t => add(pr.s + ': ' + t)); }
+    else splitItems(c).forEach(add);
+  });
+  if(!out.length){
+    const re = /(컴퓨터용\s*사인펜|사인펜|수정테이프|삼각자|계산기|샤프|연필|지우개|형광펜|필기구|실내화|학생증)/g;
+    let mm;
+    const all = lines.join('\n');
+    while((mm = re.exec(all))) add(mm[1]);
+  }
+  return out.slice(0, 8);
+}
+
+const PEN_RE = /부정행위|0점|감점|지각|착석|휴대전화|휴대폰|스마트워치|답안지|반입|금지|처리|단축|미제출|이름을\s*쓰지|검정\s*펜|무단|결시/;
+function extractCautions(lines, secs){
+  const out = [];
+  const add = s => { s = clip(s.replace(/\s+/g, ' ').trim(), 92); if(s.length >= 8 && !out.includes(s)) out.push(s); };
+  (secs.caution || []).forEach(l => {
+    const c = l.replace(/^[-•·*\s]+/, '').trim(); if(!c) return;
+    add(c);
+  });
+  if(!out.length){
+    lines.forEach(l => {
+      const c = l.replace(/^[-•·*\s]+/, '').trim();
+      if(!headingOf(l) && PEN_RE.test(c)) add(c);
+    });
+  }
+  return out.slice(0, 6);
+}
+
+function classifyLine(l, cur){
+  const c = l.replace(/^[-•·*\s]+/, '').trim();
+  if(!c) return null;
+  if(/\d{1,2}\s*월\s*\d{1,2}\s*일/.test(c)) return 'date';
+  if(/객관식|선택형|서술형|논술형|주관식|서답형|서·\s*논술형/.test(c) && /%|문항/.test(c)) return 'ratio';
+  if(cur === 'date') return 'date';
+  if(cur === 'range') return 'range';
+  if(cur === 'ratio') return 'ratio';
+  if(cur === 'supply') return 'supply';
+  if(cur === 'caution') return 'caution';
+  if(cur === 'subject') return 'subject';
+  if(/단원|쪽|페이지|p\.\s*\d|교과서|부교재/.test(c)) return 'range';
+  if(/사인펜|수정테이프|계산기|삼각자|필기구|연필|샤프|지우개/.test(c)) return 'supply';
+  if(/부정행위|0점|감점|지각|착석|휴대전화|스마트워치|답안지|금지/.test(c)) return 'caution';
+  const ci = c.search(/[:：]/);
+  if(ci > 0 && isSubjectName(c.slice(0, ci).trim())) return 'subject';
+  return null;
+}
+
+function buildHighlight(lines){
+  let cur = null;
+  const out = [];
+  lines.forEach(l => {
+    const h = headingOf(l);
+    if(h){ cur = h; out.push({t: l, c: 'head'}); return; }
+    out.push({t: l, c: classifyLine(l, cur)});
+  });
+  return out;
+}
+
+function dissect(raw, isSample){
+  const text = String(raw || '').replace(/\r/g, '').replace(/\u00a0/g, ' ').trim();
+  if(text.replace(/\s/g, '').length < 15) return null;
+  const now = new Date();
+  const lines = splitLines(text);
+  const secs = collectSections(lines);
+
+  const examName = extractExamName(text);
+  const subjects = extractSubjects(lines);
+  const dateInfo = extractDates(text, lines, now);
+  const ranges = extractRanges(lines, secs);
+  const ratios = extractRatios(lines, secs);
+  const supplies = extractSupplies(lines, secs);
+  const cautions = extractCautions(lines, secs);
+  const highlight = buildHighlight(lines);
+
+  const descVals = ratios.map(r => r.desc).filter(v => typeof v === 'number');
+  const nz = descVals.filter(v => v > 0);
+  const baseVals = nz.length ? nz : descVals;
+  let ratioSummary = '';
+  if(ratios.length && baseVals.length){
+    const mn = Math.min.apply(null, baseVals), mx = Math.max.apply(null, baseVals);
+    ratioSummary = mn === mx ? ('서술형 ' + mn + '%') : ('서술형 ' + mn + '~' + mx + '%');
+  }
+
+  const checklist = [
+    {t: dateInfo.main ? ('시험일 달력에 적기 — ' + dateInfo.main.label) : '시험일 확인 — 안내문에서 날짜를 찾고 달력에 적기', d:false},
+    {t: subjects.length ? ('과목 확인 — ' + subjects.join(' · ')) : '과목·시험 이름 확인하기', d:false},
+    {t: ranges.length ? ('출제 범위 교과서 펴기 — ' + clip(ranges[0].t, 34) + (ranges.length > 1 ? ' 외 ' + (ranges.length - 1) + '개' : '')) : '출제 범위 확인 — 교과서 목차에 표시하기', d:false},
+    {t: ratioSummary ? ('객관식/서술형 비중 확인 — ' + ratioSummary) : '객관식/서술형 비중 확인 — 담당 선생님께 여쭤보기', d:false},
+    {t: supplies.length ? ('준비물 챙기기 — ' + supplies.slice(0, 3).join(', ')) : '준비물 확인하기 — 사인펜·수정테이프·필기구', d:false},
+    {t: cautions.length ? ('주의사항 읽기 — ' + cautions.length + '가지 (지각·부정행위·답안 작성)') : '주의사항 확인하기', d:false},
+    {t: '3번 탭 3줄 연습기에서 서술형 범위 1문제 써 보기', d:false},
+    {t: '5번 탭 A4 D-14 준비표를 뽑아서 책상에 붙이기', d:false}
+  ];
+
+  return {
+    isSample: !!isSample,
+    examName: examName,
+    title: examName + ' · 시험 범위 안내',
+    subjects: subjects,
+    mainDate: dateInfo.main,
+    dateList: dateInfo.list,
+    ranges: ranges,
+    ratios: ratios,
+    ratioSummary: ratioSummary,
+    supplies: supplies,
+    cautions: cautions,
+    highlight: highlight,
+    checklist: checklist,
+    savedId: null
+  };
+}
+
+/* ────────── 가상 예시 안내문 ────────── */
+const SAMPLE = `〈가상의 예시 안내문 · 실제 학교 안내문이 아닙니다〉
+
+2027학년도 1학기 2학년 1차 정기시험 시험 범위 안내
+
+1. 시험 일시
+- 2027년 4월 27일(화) 1교시: 국어, 2교시: 수학
+- 2027년 4월 28일(수) 1교시: 영어, 2교시: 통합사회
+
+2. 과목별 출제 범위
+- 국어: 공통국어 1~3단원, 교과서 45~112쪽, 수업 노트
+- 수학: 공통수학 2단원(다항식) ~ 3단원(방정식과 부등식), 교과서 60~150쪽
+- 영어: 공통영어 3~4단원, 부교재 12~20쪽
+- 통합사회: 1~2단원, 교과서 20~88쪽
+
+3. 문항 구성
+- 국어: 객관식 70%(25문항) + 서술형 30%(3문항)
+- 수학: 객관식 80% + 서술형 20%
+- 영어: 객관식 100% (듣기 20문항 포함)
+- 통합사회: 객관식 60% + 서술형·논술형 40%
+
+4. 준비물
+- 컴퓨터용 사인펜(검정), 수정테이프, 자, 샤프 또는 연필
+- 수학: 계산기(학교 지정 모델), 삼각자
+- 통합사회: A4 단면 60쪽 이내 필기 노트 (시험 중 참고 가능)
+
+5. 유의사항
+- 시험 시작 10분 전까지 지정 좌석에 착석하세요. 지각 시 시험 시간이 단축됩니다.
+- 시험 중 휴대전화·스마트워치 소지 시 부정행위로 0점 처리됩니다.
+- 답안지에 이름을 쓰지 않으면 0점 처리합니다.
+- 서술형 문항은 연필로 쓰면 감점될 수 있으니 반드시 검정 펜으로 작성하세요.`;
+
+/* ────────── D-day ────────── */
+function ddayInfo(iso){
+  if(!iso) return {text:'?', cls:'none', sub:'시험일 미상'};
+  const due = new Date(iso);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const dueDay = new Date(due.getFullYear(), due.getMonth(), due.getDate());
+  const diff = Math.round((dueDay - today) / 86400000);
+  const passed = now.getTime() > due.getTime();
+  if(passed){
+    if(diff >= 0) return {text:'마감됨', cls:'past', sub:'시험 시간이 지났어요'};
+    return {text:'D+' + (-diff), cls:'past', sub:'시험이 지났어요'};
+  }
+  if(diff === 0) return {text:'D-DAY', cls:'today', sub:'오늘 시험이에요'};
+  if(diff <= 3) return {text:'D-' + diff, cls:'today', sub:diff + '일 남았어요'};
+  if(diff <= 7) return {text:'D-' + diff, cls:'soon', sub:diff + '일 남았어요'};
+  return {text:'D-' + diff, cls:'far', sub:diff + '일 남았어요'};
+}
+
+/* ────────── 해부 결과 그리기 ────────── */
+let lastRes = null;
+
+function tileHtml(n, label, ok, body, stateText){
+  return '<div class="tile ' + (ok ? 'ok' : 'miss') + '">'
+    + '<div class="tile-h"><span class="tn">' + n + '</span><b>' + label + '</b><span class="tstat">' + (stateText || (ok ? '찾음' : '확인 필요')) + '</span></div>'
+    + '<div class="tile-b">' + body + '</div></div>';
+}
+
+function buildTiles(res){
+  const t = [];
+
+  /* 1 시험일 */
+  let b1;
+  if(res.mainDate){
+    b1 = '<span class="big" style="font-size:19px">' + esc(res.mainDate.label) + '</span><span class="dim">가장 가까운 시험일 기준이에요.</span>';
+    const others = (res.dateList || []).filter(x => x !== res.mainDate.label);
+    if(others.length) b1 += '<span class="dim">다른 날짜: ' + esc(others.slice(0, 3).join(' · ')) + '</span>';
+  } else {
+    b1 = '<span class="dim">날짜를 찾지 못했어요. 안내문에서 “월·일”이 있는 줄을 살펴보세요.</span>';
+  }
+  t.push(tileHtml(1, '시험일', !!res.mainDate, b1));
+
+  /* 2 과목 */
+  let b2;
+  if(res.subjects.length){
+    b2 = '<span class="big" style="font-size:19px">' + esc(res.subjects.join(' · ')) + '</span><span class="dim">범위 안내에 나온 과목 ' + res.subjects.length + '개</span>';
+  } else {
+    b2 = '<span class="dim">과목 이름을 찾지 못했어요. 안내문 맨 위 제목을 확인해 보세요.</span>';
+  }
+  t.push(tileHtml(2, '과목', res.subjects.length > 0, b2));
+
+  /* 3 출제 범위 */
+  let b3;
+  if(res.ranges.length){
+    b3 = '<ul>' + res.ranges.slice(0, 5).map(r => '<li>· ' + (r.s ? '<b>' + esc(r.s) + '</b> ' : '') + esc(r.t) + '</li>').join('') + '</ul>'
+      + (res.ranges.length > 5 ? '<span class="dim">… 모두 ' + res.ranges.length + '개</span>' : '');
+  } else {
+    b3 = '<span class="dim">출제 범위를 찾지 못했어요. “단원·쪽수”가 적힌 줄을 다시 확인해 보세요.</span>';
+  }
+  t.push(tileHtml(3, '출제 범위', res.ranges.length > 0, b3));
+
+  /* 4 객관식/서술형 비중 */
+  let b4;
+  if(res.ratios.length){
+    b4 = '<span class="big" style="font-size:19px">' + esc(res.ratioSummary || '비중 확인') + '</span>';
+    res.ratios.slice(0, 4).forEach(r => {
+      const label = r.s || '전체';
+      const o = Math.max(0, Math.min(100, r.obj)), d = Math.max(0, Math.min(100, r.desc));
+      b4 += '<div class="srow"><div class="srow-top"><span>' + esc(label) + '</span><span>객관 ' + r.obj + '% · 서술 ' + r.desc + '%</span></div>'
+        + '<div class="split"><i class="so" style="width:' + o + '%"></i><i class="sd" style="width:' + d + '%"></i></div></div>';
+    });
+    const zeros = res.ratios.filter(r => r.desc === 0).map(r => r.s || '전체');
+    if(zeros.length) b4 += '<span class="dim">객관식만 나오는 과목: ' + esc(zeros.join(' · ')) + '</span>';
+    b4 += '<span class="dim">초록 = 객관식·선택형 / 금색 = 서술형·논술형</span>';
+  } else {
+    b4 = '<span class="dim">객관식·서술형 비중이 안 보여요. 담당 선생님께 확인하거나 평가계획서를 보세요.</span>';
+  }
+  t.push(tileHtml(4, '객관식/서술형 비중', res.ratios.length > 0, b4));
+
+  /* 5 준비물 */
+  let b5;
+  if(res.supplies.length){
+    b5 = '<ul>' + res.supplies.slice(0, 6).map(x => '<li>· ' + esc(x) + '</li>').join('') + '</ul>'
+      + (res.supplies.length > 6 ? '<span class="dim">… 모두 ' + res.supplies.length + '개</span>' : '');
+  } else {
+    b5 = '<span class="dim">준비물이 안 보여요. 안내문 아래쪽을 다시 확인해 보세요.</span>';
+  }
+  t.push(tileHtml(5, '준비물', res.supplies.length > 0, b5));
+
+  /* 6 주의사항 */
+  let b6;
+  if(res.cautions.length){
+    b6 = '<ul>' + res.cautions.slice(0, 4).map(x => '<li>· ' + esc(clip(x, 88)) + '</li>').join('') + '</ul>'
+      + (res.cautions.length > 4 ? '<span class="dim">… 모두 ' + res.cautions.length + '개</span>' : '');
+  } else {
+    b6 = '<span class="dim">주의사항 문구를 찾지 못했어요. 안내문 마지막 부분을 다시 보세요.</span>';
+  }
+  t.push(tileHtml(6, '주의사항', res.cautions.length > 0, b6));
+
+  return t.join('');
+}
+
+const HLCAT = {date:'시험일', subject:'과목', range:'출제 범위', ratio:'객관식/서술형 비중', supply:'준비물', caution:'주의사항'};
+function renderHighlight(res){
+  const counts = {};
+  (res.highlight || []).forEach(r => { if(r.c && r.c !== 'head') counts[r.c] = (counts[r.c] || 0) + 1; });
+  const legend = Object.keys(HLCAT).filter(k => counts[k]).map(k => '<span class="hlcat mk-' + k + '">' + HLCAT[k] + ' ' + counts[k] + '</span>').join('');
+  const body = (res.highlight || []).map(r => {
+    if(r.c === 'head') return '<span class="hlrow head">' + esc(r.t) + '</span>';
+    if(r.c) return '<span class="mk mk-' + r.c + '">' + esc(r.t) + '</span><br>';
+    return esc(r.t) + '<br>';
+  }).join('');
+  return '<details class="hlbox"><summary>🖍️ 안내문 형광펜 정리 보기 (6가지 색)</summary>'
+    + '<div class="hl-body"><div class="hlcats">' + (legend || '<span class="muted small">표시할 부분을 찾지 못했어요.</span>') + '</div>'
+    + (body || '<span class="muted small">내용이 없어요.</span>') + '</div></details>';
+}
+
+function renderResult(res){
+  const host = $('#result');
+  host.hidden = false;
+  const dd = res.mainDate ? ddayInfo(res.mainDate.iso) : {text:'?', cls:'none', sub:'시험일 미상'};
+  const subjBadge = res.subjects.length === 1 ? res.subjects[0] : (res.subjects.length ? res.subjects.length + '과목' : '과목 미상');
+
+  host.innerHTML =
+    '<div class="res-head card">'
+    + '<div class="rh-l">'
+    +   '<div class="badges"><span class="badge green">' + esc(subjBadge) + '</span>'
+    +   '<span class="badge gold">' + esc(res.examName) + '</span>'
+    +   (res.isSample ? '<span class="badge red">가상 예시</span>' : '')
+    +   '</div>'
+    +   '<h2 class="res-title">' + esc(res.title) + '</h2>'
+    +   '<p class="muted small">' + (res.mainDate ? '시험일 ' + esc(res.mainDate.label) : '시험일을 안내문에서 찾지 못했어요') + '</p>'
+    + '</div>'
+    + '<div class="dday ' + dd.cls + '"><b>' + dd.text + '</b><span>' + dd.sub + '</span></div>'
+    + '</div>'
+    + '<div class="tiles">' + buildTiles(res) + '</div>'
+    + '<div class="card check-card">'
+    +   '<div class="check-head"><h3>이렇게 준비해요</h3><span class="muted small" id="clProgress"></span></div>'
+    +   '<div id="clList"></div>'
+    + '</div>'
+    + '<div style="margin-top:12px">' + renderHighlight(res) + '</div>'
+    + '<div class="res-actions">'
+    +   '<button type="button" class="btn primary" id="btnSave">📌 내 정기시험 보드에 담기</button>'
+    +   '<span class="muted small">담은 시험은 아래 보드와 A4 준비표에 그대로 들어가요.</span>'
+    + '</div>';
+
+  renderChecklist(res);
+  $('#btnSave').addEventListener('click', saveToBoard);
+  updateSaveBtn();
+}
+
+function renderChecklist(res){
+  const list = $('#clList');
+  if(!list) return;
+  list.innerHTML = res.checklist.map((c, i) =>
+    '<label class="checkline"><input type="checkbox" data-ci="' + i + '"' + (c.d ? ' checked' : '') + '><span>' + esc(c.t) + '</span></label>'
+  ).join('');
+  $$('#clList input[type=checkbox]').forEach(inp => inp.addEventListener('change', () => {
+    res.checklist[+inp.dataset.ci].d = inp.checked;
+    if(lastRes === res) LS.set(K.last, lastRes);
+    const pr = $('#clProgress'); if(pr) pr.textContent = res.checklist.filter(x => x.d).length + ' / ' + res.checklist.length + ' 확인';
+  }));
+  const pr = $('#clProgress'); if(pr) pr.textContent = res.checklist.filter(x => x.d).length + ' / ' + res.checklist.length + ' 확인';
+}
+
+function updateSaveBtn(){
+  const sb = $('#btnSave');
+  if(!sb || !lastRes) return;
+  const board = getBoard();
+  const saved = lastRes.savedId && board.some(b => b.id === lastRes.savedId);
+  sb.disabled = !!saved;
+  sb.textContent = saved ? '보드에 담김 ✓' : '📌 내 정기시험 보드에 담기';
+}
+
+function dateShortOf(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')';
+}
+function labelOfDate(dv){
+  const d = new Date(dv + 'T00:00:00');
+  return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')';
+}
+
+function saveToBoard(){
+  if(!lastRes) return;
+  const board = getBoard();
+  if(lastRes.savedId && board.some(b => b.id === lastRes.savedId)){ toast('이미 내 보드에 담겨 있어요.'); return; }
+  const id = 're' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const dateIso = lastRes.mainDate ? lastRes.mainDate.iso : '';
+  const item = {
+    id: id,
+    examName: lastRes.examName,
+    subjects: lastRes.subjects.slice(),
+    subjectShort: lastRes.subjects.length === 1 ? lastRes.subjects[0] : (lastRes.subjects.length ? lastRes.subjects.length + '과목' : '정기시험'),
+    dateIso: dateIso,
+    dateLabel: lastRes.mainDate ? lastRes.mainDate.label : '',
+    dateShort: dateIso ? dateShortOf(dateIso) : '',
+    rangeText: lastRes.ranges.map(r => (r.s ? r.s + ' — ' : '') + r.t).join(' / '),
+    ratioSummary: lastRes.ratioSummary || '',
+    suppliesText: lastRes.supplies.join(', '),
+    cautions: lastRes.cautions.slice(0, 3),
+    checklist: lastRes.checklist.map(x => ({t: x.t, d: !!x.d})),
+    isSample: !!lastRes.isSample,
+    done: false,
+    created: Date.now()
+  };
+  board.unshift(item);
+  LS.set(K.board, board);
+  lastRes.savedId = id;
+  LS.set(K.last, lastRes);
+  renderBoard();
+  updateSaveBtn();
+  renderSheet();
+  toast('내 정기시험 보드에 담았어요.');
+}
+
+function runDissect(text, isSample){
+  const res = dissect(text, isSample);
+  if(!res){ toast('안내문을 조금 더 길게 붙여넣어 주세요.'); return; }
+  lastRes = res;
+  LS.set(K.last, lastRes);
+  renderResult(res);
+  renderSheet();
+  const host = $('#result');
+  requestAnimationFrame(() => { host.scrollIntoView({behavior:'smooth', block:'start'}); });
+  toast('6가지로 해부했어요.');
+}
+
+/* ────────── 입력부 ────────── */
+const ta = $('#scopeInput');
+function syncCount(){ $('#charCount').textContent = ta.value.length + '자'; }
+ta.addEventListener('input', () => {
+  syncCount();
+  LS.set(K.draft, ta.value);
+});
+ta.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); runDissect(ta.value, false); }
+});
+$('#btnDissect').addEventListener('click', () => runDissect(ta.value, false));
+$('#btnClear').addEventListener('click', () => {
+  ta.value = ''; syncCount(); LS.set(K.draft, '');
+  toast('붙여넣은 글을 지웠어요.');
+  ta.focus();
+});
+$('#btnSample').addEventListener('click', () => {
+  ta.value = SAMPLE;
+  syncCount(); LS.set(K.draft, ta.value);
+  runDissect(ta.value, true);
+});
+$('#goScope').addEventListener('click', () => { setTab('scope'); setTimeout(() => ta.focus(), 60); });
+
+/* ────────── 내 정기시험 보드 ────────── */
+let armId = null, armTimer = null, editId = null;
+function clearArm(){
+  armId = null;
+  const b = $('#boardClear'); if(b){ b.classList.remove('armed'); b.textContent = '전체 지우기'; }
+}
+function getBoard(){ const b = LS.get(K.board, []); return Array.isArray(b) ? b : []; }
+
+function boardItemHtml(it){
+  const dd = it.dateIso ? ddayInfo(it.dateIso) : {text:'?', cls:'none', sub:'시험일 미상'};
+  const doneCount = it.checklist.filter(x => x.d).length;
+  const total = it.checklist.length || 0;
+  const pct = total ? Math.round(doneCount / total * 100) : 0;
+  const subjs = (it.subjects || []).join(' · ');
+  let h = '<article class="bcard' + (it.done ? ' is-done' : '') + '" data-id="' + esc(it.id) + '">'
+    + '<div class="bc-top">'
+    +   '<span class="dday ' + (it.done ? 'done' : dd.cls) + '"><b>' + (it.done ? '완료' : dd.text) + '</b><span>' + (it.done ? '준비 완료' : dd.sub) + '</span></span>'
+    +   '<div class="bc-main">'
+    +     '<h4>' + esc(it.examName) + (it.isSample ? ' <span class="pill">가상 예시</span>' : '') + '</h4>'
+    +     '<p class="muted small">' + esc(subjs || it.subjectShort || '') + (it.dateLabel ? ' · ' + esc(it.dateLabel) : '') + (it.ratioSummary ? ' · ' + esc(it.ratioSummary) : '') + '</p>'
+    +   '</div>'
+    +   '<div class="bc-btns">'
+    +     '<button type="button" class="btn line small" data-act="edit">' + (editId === it.id ? '편집 닫기' : '편집') + '</button>'
+    +     '<button type="button" class="btn line small" data-act="toggle">' + (it.done ? '되돌리기' : '완료 ✓') + '</button>'
+    +     '<button type="button" class="btn line small danger" data-act="del">' + (armId === it.id ? '한 번 더 누르면 삭제' : '삭제') + '</button>'
+    +   '</div>'
+    + '</div>';
+
+  if(editId === it.id){
+    const dv = it.dateIso ? it.dateIso.slice(0, 10) : '';
+    h += '<div class="ef">'
+      + '<div class="ef-2">'
+      +   '<div><label>시험 이름</label><input type="text" data-f="examName" maxlength="40" value="' + esc(it.examName) + '"></div>'
+      +   '<div><label>시험일</label><input type="date" data-f="date" value="' + esc(dv) + '"></div>'
+      + '</div>'
+      + '<div><label>출제 범위 메모</label><textarea data-f="rangeText" maxlength="400">' + esc(it.rangeText || '') + '</textarea></div>'
+      + '<div class="ef-2">'
+      +   '<div><label>서술형 비중 메모</label><input type="text" data-f="ratioSummary" maxlength="40" value="' + esc(it.ratioSummary || '') + '"></div>'
+      +   '<div><label>준비물 메모</label><input type="text" data-f="suppliesText" maxlength="180" value="' + esc(it.suppliesText || '') + '"></div>'
+      + '</div>'
+      + '<div class="ef-btns"><button type="button" class="btn primary small" data-act="save">저장</button><button type="button" class="btn line small" data-act="cancel">취소</button></div>'
+      + '</div>';
+  }
+
+  h += '<details class="bc-det">'
+    +   '<summary>출제 범위·준비물·체크리스트 <b>' + doneCount + ' / ' + total + '</b></summary>'
+    +   '<div class="pbar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>'
+    +   (it.rangeText ? '<p class="bc-line"><b>출제 범위</b> ' + esc(it.rangeText) + '</p>' : '')
+    +   (it.suppliesText ? '<p class="bc-line"><b>준비물</b> ' + esc(it.suppliesText) + '</p>' : '')
+    +   ((it.cautions && it.cautions.length) ? '<p class="bc-line"><b>주의</b> ' + esc(clip(it.cautions.join(' / '), 160)) + '</p>' : '')
+    +   it.checklist.map((x, i) => '<label class="checkline"><input type="checkbox" data-ci="' + i + '"' + (x.d ? ' checked' : '') + '><span>' + esc(x.t) + '</span></label>').join('')
+    + '</details>'
+    + '</article>';
+  return h;
+}
+
+function renderBoard(){
+  const board = getBoard();
+  const list = $('#boardList');
+  $('#boardCount').textContent = board.length;
+  const bc = $('#boardClear'); if(bc) bc.hidden = board.length === 0;
+  if(!board.length){
+    list.innerHTML = '<div class="card empty"><p><b>아직 담은 정기시험이 없어요.</b></p><p class="muted small">위에서 시험 범위 안내문을 해부하고 <b>[📌 내 정기시험 보드에 담기]</b>를 눌러 보세요.</p></div>';
+    return;
+  }
+  const sorted = board.slice().sort((a, b) => {
+    if(a.done !== b.done) return a.done ? 1 : -1;
+    const da = a.dateIso || '9999', db = b.dateIso || '9999';
+    if(da !== db) return da < db ? -1 : 1;
+    return b.created - a.created;
+  });
+  list.innerHTML = sorted.map(boardItemHtml).join('');
+}
+
+$('#boardList').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-act]');
+  if(!btn) return;
+  const card = btn.closest('.bcard');
+  const id = card.dataset.id;
+  const board = getBoard();
+  const idx = board.findIndex(b => b.id === id);
+  if(idx < 0) return;
+  const act = btn.dataset.act;
+
+  if(act === 'toggle'){
+    board[idx].done = !board[idx].done;
+    LS.set(K.board, board);
+    clearArm(); renderBoard(); updateSaveBtn(); renderSheet();
+    toast(board[idx].done ? '이 시험 준비를 완료로 표시했어요.' : '완료를 풀었어요.');
+  } else if(act === 'del'){
+    if(armId !== id){
+      clearArm();
+      armId = id;
+      btn.classList.add('armed');
+      btn.textContent = '한 번 더 누르면 삭제';
+      armTimer = setTimeout(() => { clearArm(); renderBoard(); }, 3200);
+      return;
+    }
+    if(editId === id) editId = null;
+    board.splice(idx, 1);
+    LS.set(K.board, board);
+    clearArm(); renderBoard(); updateSaveBtn(); renderSheet();
+    toast('보드에서 뺐어요.');
+  } else if(act === 'edit'){
+    editId = (editId === id) ? null : id;
+    clearArm();
+    renderBoard();
+    if(editId){
+      const inp = $('#boardList .bcard[data-id="' + id + '"] .ef input');
+      if(inp) inp.focus();
+    }
+  } else if(act === 'cancel'){
+    editId = null; renderBoard();
+  } else if(act === 'save'){
+    const g = f => { const el = card.querySelector('[data-f="' + f + '"]'); return el ? el.value.trim() : ''; };
+    const name = g('examName');
+    if(!name){ toast('시험 이름을 한 글자 이상 적어 주세요.'); return; }
+    const dv = g('date');
+    board[idx].examName = name;
+    board[idx].rangeText = g('rangeText');
+    board[idx].ratioSummary = g('ratioSummary');
+    board[idx].suppliesText = g('suppliesText');
+    if(dv && /^\d{4}-\d{2}-\d{2}$/.test(dv)){
+      board[idx].dateIso = dv + 'T23:59';
+      board[idx].dateLabel = labelOfDate(dv);
+      board[idx].dateShort = dateShortOf(board[idx].dateIso);
+    } else if(!dv){
+      board[idx].dateIso = ''; board[idx].dateLabel = ''; board[idx].dateShort = '';
+    }
+    LS.set(K.board, board);
+    editId = null;
+    renderBoard(); renderSheet();
+    toast('시험 정보를 저장했어요.');
+  }
+});
+
+$('#boardList').addEventListener('change', e => {
+  const inp = e.target.closest('input[data-ci]');
+  if(!inp) return;
+  const card = inp.closest('.bcard');
+  const id = card.dataset.id;
+  const board = getBoard();
+  const idx = board.findIndex(b => b.id === id);
+  if(idx < 0) return;
+  board[idx].checklist[+inp.dataset.ci].d = inp.checked;
+  LS.set(K.board, board);
+  renderBoard(); renderSheet();
+});
+
+$('#boardClear').addEventListener('click', function(){
+  if(!this.classList.contains('armed')){
+    clearArm();
+    armId = '__all__';
+    this.classList.add('armed');
+    this.textContent = '한 번 더 누르면 전체 삭제';
+    armTimer = setTimeout(() => { clearArm(); }, 3200);
+    return;
+  }
+  LS.set(K.board, []);
+  editId = null;
+  clearArm();
+  renderBoard(); updateSaveBtn(); renderSheet();
+  toast('보드를 비웠어요.');
+});
+
+/* ────────── 5 · A4 준비표 렌더 ────────── */
+function renderSheet(){
+  const rows = $('#sheetRows');
+  if(!rows) return;
+  const now = new Date();
+  $('#sheetDate').textContent = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + WD[now.getDay()] + ')';
+
+  const board = getBoard().slice().sort((a, b) => {
+    const da = a.dateIso || '9999', db = b.dateIso || '9999';
+    return da < db ? -1 : da > db ? 1 : 0;
+  });
+  let html = '';
+  if(board.length){
+    board.slice(0, 4).forEach(it => {
+      html += '<tr>'
+        + '<td class="t-sub">' + esc(it.subjectShort || '정기시험') + '</td>'
+        + '<td class="t-dd2">' + esc(it.dateShort || '-') + '</td>'
+        + '<td class="t-range">' + esc(clip(it.rangeText || '-', 60)) + '</td>'
+        + '<td class="t-dd2">' + esc(clip(it.ratioSummary || '-', 18)) + '</td>'
+        + '<td class="t-sup">' + esc(clip(it.suppliesText || '-', 26)) + '</td>'
+        + '<td class="t-chk">' + (it.done ? '☑' : '☐') + '</td>'
+        + '</tr>';
+    });
+  } else {
+    for(let i = 0; i < 3; i++){
+      html += '<tr><td class="t-sub">&nbsp;</td><td></td><td></td><td></td><td></td><td class="t-chk">☐</td></tr>';
+    }
+  }
+  rows.innerHTML = html;
+
+  const td = $('#sheetToday');
+  if(td){
+    if(lastRes && lastRes.title){
+      const r = lastRes;
+      let h = '<dl class="sh-dl">';
+      h += '<dt>시험일</dt><dd>' + esc(r.mainDate ? r.mainDate.label : '못 찾음') + '</dd>';
+      h += '<dt>과목</dt><dd>' + esc(r.subjects.length ? r.subjects.join(' · ') : '못 찾음') + '</dd>';
+      h += '<dt>출제 범위</dt><dd>' + (r.ranges.length ? r.ranges.slice(0, 4).map(x => '<span>' + esc((x.s ? x.s + ' — ' : '') + x.t) + '</span>').join('') : '<span>못 찾음</span>') + '</dd>';
+      h += '<dt>객관·서술</dt><dd>' + (r.ratios.length ? r.ratios.slice(0, 4).map(x => '<span>' + esc((x.s ? x.s + ' ' : '') + '객관 ' + x.obj + '% · 서술 ' + x.desc + '%') + '</span>').join('') : '<span>못 찾음</span>') + '</dd>';
+      h += '<dt>준비물</dt><dd>' + esc(r.supplies.length ? clip(r.supplies.join(', '), 84) : '못 찾음') + '</dd>';
+      h += '<dt>주의사항</dt><dd>' + (r.cautions.length ? r.cautions.slice(0, 2).map(c => '<span>· ' + esc(clip(c, 66)) + '</span>').join('') : '<span>못 찾음</span>') + '</dd>';
+      h += '</dl>';
+      td.innerHTML = h;
+    } else {
+      td.innerHTML = '<p class="sh-empty">2번 탭에서 시험 범위 안내문을 해부하면, 오늘 정리한 내용이 여기에 들어와요.</p>';
+    }
+  }
+
+  const md = $('#sheetMistakes');
+  if(md){
+    const c = counts();
+    if(mistakes.length){
+      let topIdx = 0;
+      c.forEach((v, i) => { if(v > c[topIdx]) topIdx = i; });
+      let h = CAUSES.map((x, i) => '<div class="sh-mrow"><b>' + (i + 1) + '. ' + esc(x.name) + '</b><i>' + '■'.repeat(Math.min(c[i], 16)) + '</i><span>' + c[i] + '개</span></div>').join('');
+      h += '<div class="sh-fix"><b>오늘의 고치기 — </b>' + esc(CAUSES[topIdx].fix) + '</div>';
+      md.innerHTML = h;
+    } else {
+      md.innerHTML = '<p class="sh-empty">4번 탭에서 틀린 문제의 원인을 세면, 가장 많은 원인과 고치기가 여기에 들어와요.</p>';
+    }
+  }
+
+  const hint = $('#sheetHint');
+  if(hint){
+    hint.textContent = (board.length ? '내 보드의 ' + board.length + '개 시험이 표에 들어갔어요. ' : '아직 보드가 비어 있어 빈 줄로 채워 두었어요. ')
+      + '인쇄 창에서 프린터 대신 “PDF로 저장”을 고르면 파일로도 남길 수 있어요. 휴대폰에서는 A4 종이를 축소해 보여 주고, 인쇄하면 글자가 원래 크기로 나와요.';
+  }
+}
+
+$('#btnPrint').addEventListener('click', () => {
+  renderSheet();
+  document.body.classList.add('printing');
+  window.print();
+});
+window.addEventListener('beforeprint', () => { renderSheet(); document.body.classList.add('printing'); });
+window.addEventListener('afterprint', () => { document.body.classList.remove('printing'); });
+$('#btnGoBoard').addEventListener('click', () => {
+  setTab('scope');
+  setTimeout(() => { const b = $('#boardSec'); if(b) b.scrollIntoView({behavior:'smooth', block:'start'}); }, 60);
+});
+
+/* ────────── 3 · 서·논술형 3줄 연습기 ────────── */
+const WCHECKS = [
+  '질문이 묻는 것을 끝까지 읽고, 질문의 말로 답했다.',
+  '핵심어를 첫 문장에 넣어 채점 기준이 보이게 썼다.',
+  '근거는 교과서·수업에서 배운 말로 썼다.',
+  '문장을 “~이다 / ~한다”로 끝까지 썼다.',
+  '검정 펜으로, 또박또박, 분량을 채워 썼다.'
+];
+let wState = LS.get(K.wcheck, [false,false,false,false,false]);
+if(!Array.isArray(wState) || wState.length !== 5) wState = [false,false,false,false,false];
+
+function renderWProgress(){
+  const n = wState.filter(Boolean).length;
+  $('#wProgress').textContent = n + ' / 5 확인';
+  $('#wBar').style.width = Math.round(n / 5 * 100) + '%';
+}
+function buildWChecks(){
+  $('#wList').innerHTML = WCHECKS.map((c, i) =>
+    '<label class="checkline"><input type="checkbox" data-wc="' + i + '"' + (wState[i] ? ' checked' : '') + '><span>' + esc(c) + '</span></label>'
+  ).join('');
+  $$('#wList input[type=checkbox]').forEach(inp => inp.addEventListener('change', () => {
+    wState[+inp.dataset.wc] = inp.checked;
+    LS.set(K.wcheck, wState);
+    renderWProgress();
+  }));
+  renderWProgress();
+}
+$('#wReset').addEventListener('click', () => {
+  wState = [false,false,false,false,false];
+  LS.set(K.wcheck, wState);
+  buildWChecks();
+  toast('체크를 지웠어요.');
+});
+
+let prac = LS.get(K.practice, null);
+if(!prac || typeof prac !== 'object') prac = {q:'', l1:'', l2:'', l3:''};
+['q','l1','l2','l3'].forEach(k => { if(typeof prac[k] !== 'string') prac[k] = ''; });
+const PRAC_IDS = {q:'#pQ', l1:'#p1', l2:'#p2', l3:'#p3'};
+
+function updatePracCount(){
+  ['l1','l2','l3'].forEach((k, i) => {
+    const n = prac[k].length;
+    const el = $('#pc' + (i + 1));
+    if(el) el.textContent = n + '자' + (n === 0 ? ' · 아직 비어 있어요' : '');
+  });
+}
+function syncPrac(){
+  Object.keys(PRAC_IDS).forEach(k => { const el = $(PRAC_IDS[k]); if(el) el.value = prac[k]; });
+  updatePracCount();
+}
+Object.keys(PRAC_IDS).forEach(k => {
+  const el = $(PRAC_IDS[k]); if(!el) return;
+  el.addEventListener('input', () => { prac[k] = el.value; LS.set(K.practice, prac); updatePracCount(); });
+});
+
+function pracText(){
+  const out = [];
+  if(prac.q.trim()) out.push('질문: ' + prac.q.trim());
+  if(prac.l1.trim()) out.push('1. 정의: ' + prac.l1.trim());
+  if(prac.l2.trim()) out.push('2. 근거·인과: ' + prac.l2.trim());
+  if(prac.l3.trim()) out.push('3. 주장·완결: ' + prac.l3.trim());
+  return out.join('\n');
+}
+function copyPrac(){
+  const t = pracText();
+  if(!t){ toast('먼저 세 칸에 답을 써 보세요.'); return; }
+  const fallback = () => {
+    let ok = false;
+    try{
+      const tmp = document.createElement('textarea');
+      tmp.value = t; tmp.setAttribute('readonly', ''); tmp.style.position = 'fixed'; tmp.style.opacity = '0';
+      document.body.appendChild(tmp); tmp.select();
+      ok = document.execCommand('copy');
+      document.body.removeChild(tmp);
+    }catch(e){ ok = false; }
+    toast(ok ? '세 줄을 복사했어요.' : '복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.');
+  };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(t).then(() => toast('세 줄을 복사했어요.'), fallback);
+  } else fallback();
+}
+$('#btnCopy').addEventListener('click', copyPrac);
+
+let pracArm = false, pracArmTimer = null;
+$('#btnPracReset').addEventListener('click', function(){
+  if(!pracArm){
+    pracArm = true;
+    this.classList.add('armed');
+    this.textContent = '한 번 더 누르면 지워요';
+    pracArmTimer = setTimeout(() => { pracArm = false; this.classList.remove('armed'); this.textContent = '초기화'; }, 3200);
+    return;
+  }
+  clearTimeout(pracArmTimer);
+  pracArm = false;
+  this.classList.remove('armed'); this.textContent = '초기화';
+  prac = {q:'', l1:'', l2:'', l3:''};
+  LS.set(K.practice, prac);
+  syncPrac();
+  toast('연습 메모를 지웠어요.');
+});
+
+/* ────────── 4 · 오답 원인 찾기 ────────── */
+const CAUSES = [
+  {n:1, name:'개념 부족', desc:'답을 몰라서 틀렸어요', fix:'교과서 개념을 내 말 3줄(정의·근거·예)로 정리하고, 3번 탭에서 써 보세요.'},
+  {n:2, name:'문제 잘못 읽음', desc:'무엇을 묻는지 놓쳤어요', fix:'문제를 풀기 전에 질문의 끝(“~하시오”)에 동그라미, 조건(옳은 것/옳지 않은 것)에 밑줄을 긋는 연습을 하세요.'},
+  {n:3, name:'서술 감점', desc:'알지만 글로 못 써서 점수를 잃었어요', fix:'3번 탭에서 “정의 → 근거·인과 → 주장” 세 줄로 답하는 연습을 하고, 채점 기준어를 첫 문장에 넣어 보세요.'},
+  {n:4, name:'시간 부족', desc:'못 풀고 넘어갔어요', fix:'쉬운 문제부터 풀고, 시간을 재어 한 회분을 끝까지 푸는 연습을 하세요. 막히면 표시하고 넘어가요.'},
+  {n:5, name:'실수', desc:'답 옮기기·부호·단위·칸 착각', fix:'답안 옮겨 적는 시간 5분을 남기고, 문제 번호와 답안 번호 칸을 한 줄씩 대조하세요.'}
+];
+let mistakes = LS.get(K.mistakes, []);
+if(!Array.isArray(mistakes)) mistakes = [];
+let mArmId = null;
+
+function counts(){
+  const c = [0,0,0,0,0];
+  mistakes.forEach(r => { const i = (r.cause | 0) - 1; if(i >= 0 && i < 5) c[i]++; });
+  return c;
+}
+
+function buildCauses(){
+  $('#causeGrid').innerHTML = CAUSES.map(x =>
+    '<button type="button" class="cause-btn" data-cause="' + x.n + '"><b><i>' + x.n + '</i>' + esc(x.name) + '</b><span>' + esc(x.desc) + '</span></button>'
+  ).join('');
+  $$('#causeGrid .cause-btn').forEach(b => b.addEventListener('click', () => addMistake(+b.dataset.cause)));
+}
+
+function addMistake(cause){
+  const note = ($('#mNote').value || '').trim();
+  mistakes.push({id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), note: clip(note, 40), cause: cause, ts: Date.now()});
+  LS.set(K.mistakes, mistakes);
+  $('#mNote').value = '';
+  renderMistakes();
+  toast(cause + '번 ' + CAUSES[cause - 1].name + '으로 기록했어요.');
+}
+
+function fmtMDate(ts){
+  const d = new Date(ts);
+  return (d.getMonth() + 1) + '/' + d.getDate();
+}
+
+function renderMistakes(){
+  if(!$('#cbars')) return;
+  const c = counts();
+  const total = mistakes.length;
+  let topIdx = -1;
+  if(total){ topIdx = 0; c.forEach((v, i) => { if(v > c[topIdx]) topIdx = i; }); }
+
+  $('#mTotal').textContent = total + '개 기록';
+  const mc = $('#mClear'); if(mc) mc.hidden = !total;
+
+  $('#cbars').innerHTML = CAUSES.map((x, i) => {
+    const pct = total ? Math.round(c[i] / total * 100) : 0;
+    const w = total && c[i] ? Math.max(pct, 6) : 0;
+    return '<div class="cbar' + (i === topIdx ? ' top' : '') + '"><span>' + (i + 1) + '. ' + esc(x.name) + '</span>'
+      + '<div class="ctrack"><i style="width:' + w + '%"></i></div><b>' + c[i] + '개</b></div>';
+  }).join('');
+
+  if(total){
+    $('#mDiag').innerHTML = '<div class="callout green"><b>가장 많은 원인은 ' + (topIdx + 1) + '번 ' + esc(CAUSES[topIdx].name) + ' (' + c[topIdx] + '개, ' + Math.round(c[topIdx] / total * 100) + '%)</b><br>'
+      + esc(CAUSES[topIdx].fix) + '</div>';
+  } else {
+    $('#mDiag').innerHTML = '<div class="callout">아직 기록한 오답이 없어요. 위에서 틀린 문제를 하나 적고, 다섯 가지 원인 중 하나를 눌러 보세요.</div>';
+  }
+
+  if(!total){
+    $('#mList').innerHTML = '';
+  } else {
+    $('#mList').innerHTML = mistakes.slice().reverse().map(r => {
+      const x = CAUSES[(r.cause | 0) - 1] || CAUSES[0];
+      return '<li><span class="cbadge k' + x.n + '">' + x.n + ' ' + esc(x.name) + '</span>'
+        + '<span class="mtxt">' + (r.note ? esc(r.note) : '<span class="muted">메모 없음</span>') + '</span>'
+        + '<time>' + fmtMDate(r.ts) + '</time>'
+        + '<button type="button" class="btn line small' + (mArmId === r.id ? ' armed' : ' danger') + '" data-mdel="' + esc(r.id) + '">' + (mArmId === r.id ? '한 번 더 누르면 삭제' : '삭제') + '</button></li>';
+    }).join('');
+  }
+  renderSheet();
+}
+
+$('#mList').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-mdel]');
+  if(!btn) return;
+  const id = btn.dataset.mdel;
+  if(mArmId !== id){
+    mArmId = id;
+    renderMistakes();
+    setTimeout(() => { if(mArmId === id){ mArmId = null; renderMistakes(); } }, 3200);
+    return;
+  }
+  mArmId = null;
+  mistakes = mistakes.filter(r => r.id !== id);
+  LS.set(K.mistakes, mistakes);
+  renderMistakes();
+  toast('기록을 지웠어요.');
+});
+
+$('#mClear').addEventListener('click', function(){
+  if(!this.classList.contains('armed')){
+    this.classList.add('armed');
+    this.textContent = '한 번 더 누르면 전체 삭제';
+    setTimeout(() => { if(this.isConnected){ this.classList.remove('armed'); this.textContent = '전체 지우기'; } }, 3200);
+    return;
+  }
+  mistakes = [];
+  LS.set(K.mistakes, mistakes);
+  this.classList.remove('armed'); this.textContent = '전체 지우기';
+  renderMistakes();
+  toast('오답 기록을 모두 지웠어요.');
+});
+
+/* ────────── 초기화 ────────── */
+buildWChecks();
+syncPrac();
+buildCauses();
+
+const savedDraft = LS.get(K.draft, '');
+if(typeof savedDraft === 'string' && savedDraft){ ta.value = savedDraft; }
+syncCount();
+
+const savedLast = LS.get(K.last, null);
+if(savedLast && savedLast.title && Array.isArray(savedLast.checklist) && Array.isArray(savedLast.highlight)){
+  lastRes = savedLast;
+  renderResult(lastRes);
+}
+
+renderMistakes();
+renderBoard();
+renderSheet();
+setTab((location.hash || '#overview').slice(1), {silent:true});
+})();
+
+</script>
+</body>
+</html>
